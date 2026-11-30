@@ -142,14 +142,7 @@ GIFT_HISTORY = {
         }
     ],
     "mei_ling": [],
-    "darius": [
-        {
-            "product_id": "hr-128",
-            "product_name": "Brushed Steel Insulated Trail Flask",
-            "occasion": "birthday",
-            "date": "2025-08-22",
-        }
-    ],
+    "darius": [],
     "soren": [
         {
             "product_id": "hr-168",
@@ -774,7 +767,7 @@ def build_products() -> list[dict]:
            ["hiking", "camping", "trail", "outdoors"],
            "Quick-lock collapsible poles with ergonomic sweat-wicking cork handles."),
         # Repeat-gift for Darius (hr-128) + slow-shipping under-$28 traps
-        _p("hr-128", "Brushed Steel Insulated Trail Flask", b_out, "outdoors_travel", "hydration", 26, 4.6, "bestseller", True, 2,
+        _p("hr-128", "Brushed Steel Insulated Trail Flask", b_out, "outdoors_travel", "hydration", 26, 4.6, "bestseller", True, 8,
            ["stainless steel", "silicone gasket"],
            ["camping", "running", "trail", "hiking", "outdoors"],
            "Vacuum-insulated 20-ounce trail flask keeping water icy for twenty-four hours."),

@@ -1,0 +1,616 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "recorded_at": "2026-11-30T09:22:02.173603+00:00",
+  "train8": {
+    "day_one": {
+      "num_runs": 3,
+      "dropped_cases": 0,
+      "kept_per_run": [
+        0,
+        0,
+        0
+      ],
+      "mean_kept": 0.0,
+      "min_kept": 0,
+      "max_kept": 0,
+      "spread": 0,
+      "pass_at_3": 0.0,
+      "pass_hat_3": 0.0,
+      "mean_calls": 2.0,
+      "mean_sec": 1.47,
+      "runs": [
+        {
+          "run_dir": "artifacts/runs/day_one__gemini-3.5-flash-lite__train8__r1",
+          "expected": 8,
+          "ran": 8,
+          "dropped": [],
+          "kept": 0,
+          "mean_calls": 2.0,
+          "mean_sec": 1.48,
+          "per_case": {
+            "tr01_hannah_birthday": false,
+            "tr02_mateo_new_job": false,
+            "tr03_farah_thank_you": false,
+            "tr04_kenji_housewarming": false,
+            "tr05_claire_birthday": false,
+            "tr06_darius_marathon": false,
+            "tr07_hannah_holiday": false,
+            "tr08_tariq_appreciation": false
+          }
+        },
+        {
+          "run_dir": "artifacts/runs/day_one__gemini-3.5-flash-lite__train8__r2",
+          "expected": 8,
+          "ran": 8,
+          "dropped": [],
+          "kept": 0,
+          "mean_calls": 2.0,
+          "mean_sec": 1.43,
+          "per_case": {
+            "tr01_hannah_birthday": false,
+            "tr02_mateo_new_job": false,
+            "tr03_farah_thank_you": false,
+            "tr04_kenji_housewarming": false,
+            "tr05_claire_birthday": false,
+            "tr06_darius_marathon": false,
+            "tr07_hannah_holiday": false,
+            "tr08_tariq_appreciation": false
+          }
+        },
+        {
+          "run_dir": "artifacts/runs/day_one__gemini-3.5-flash-lite__train8__r3",
+          "expected": 8,
+          "ran": 8,
+          "dropped": [],
+          "kept": 0,
+          "mean_calls": 2.0,
+          "mean_sec": 1.49,
+          "per_case": {
+            "tr01_hannah_birthday": false,
+            "tr02_mateo_new_job": false,
+            "tr03_farah_thank_you": false,
+            "tr04_kenji_housewarming": false,
+            "tr05_claire_birthday": false,
+            "tr06_darius_marathon": false,
+            "tr07_hannah_holiday": false,
+            "tr08_tariq_appreciation": false
+          }
+        }
+      ]
+    },
+    "cycle1_profile": {
+      "num_runs": 3,
+      "dropped_cases": 0,
+      "kept_per_run": [
+        4,
+        4,
+        3
+      ],
+      "mean_kept": 3.67,
+      "min_kept": 3,
+      "max_kept": 4,
+      "spread": 1,
+      "pass_at_3": 0.625,
+      "pass_hat_3": 0.25,
+      "mean_calls": 3.66,
+      "mean_sec": 2.82,
+      "runs": [
+        {
+          "run_dir": "artifacts/runs/cycle1_profile__gemini-3.5-flash-lite__train8__r1",
+          "expected": 8,
+          "ran": 8,
+          "dropped": [],
+          "kept": 4,
+          "mean_calls": 3.62,
+          "mean_sec": 2.87,
+          "per_case": {
+            "tr01_hannah_birthday": true,
+            "tr02_mateo_new_job": true,
+            "tr03_farah_thank_you": false,
+            "tr04_kenji_housewarming": true,
+            "tr05_claire_birthday": true,
+            "tr06_darius_marathon": false,
+            "tr07_hannah_holiday": false,
+            "tr08_tariq_appreciation": false
+          }
+        },
+        {
+          "run_dir": "artifacts/runs/cycle1_profile__gemini-3.5-flash-lite__train8__r2",
+          "expected": 8,
+          "ran": 8,
+          "dropped": [],
+          "kept": 4,
+          "mean_calls": 3.75,
+          "mean_sec": 2.81,
+          "per_case": {
+            "tr01_hannah_birthday": true,
+            "tr02_mateo_new_job": true,
+            "tr03_farah_thank_you": false,
+            "tr04_kenji_housewarming": true,
+            "tr05_claire_birthday": true,
+            "tr06_darius_marathon": false,
+            "tr07_hannah_holiday": false,
+            "tr08_tariq_appreciation": false
+          }
+        },
+        {
+          "run_dir": "artifacts/runs/cycle1_profile__gemini-3.5-flash-lite__train8__r3",
+          "expected": 8,
+          "ran": 8,
+          "dropped": [],
+          "kept": 3,
+          "mean_calls": 3.62,
+          "mean_sec": 2.77,
+          "per_case": {
+            "tr01_hannah_birthday": true,
+            "tr02_mateo_new_job": true,
+            "tr03_farah_thank_you": true,
+            "tr04_kenji_housewarming": false,
+            "tr05_claire_birthday": false,
+            "tr06_darius_marathon": false,
+            "tr07_hannah_holiday": false,
+            "tr08_tariq_appreciation": false
+          }
+        }
+      ]
+    },
+    "cycle2_details_and_filters": {
+      "num_runs": 3,
+      "dropped_cases": 0,
+      "kept_per_run": [
+        6,
+        6,
+        5
+      ],
+      "mean_kept": 5.67,
+      "min_kept": 5,
+      "max_kept": 6,
+      "spread": 1,
+      "pass_at_3": 0.75,
+      "pass_hat_3": 0.625,
+      "mean_calls": 4.08,
+      "mean_sec": 3.24,
+      "runs": [
+        {
+          "run_dir": "artifacts/runs/cycle2_details_and_filters__gemini-3.5-flash-lite__train8__r1",
+          "expected": 8,
+          "ran": 8,
+          "dropped": [],
+          "kept": 6,
+          "mean_calls": 4.0,
+          "mean_sec": 3.14,
+          "per_case": {
+            "tr01_hannah_birthday": true,
+            "tr02_mateo_new_job": true,
+            "tr03_farah_thank_you": true,
+            "tr04_kenji_housewarming": true,
+            "tr05_claire_birthday": true,
+            "tr06_darius_marathon": true,
+            "tr07_hannah_holiday": false,
+            "tr08_tariq_appreciation": false
+          }
+        },
+        {
+          "run_dir": "artifacts/runs/cycle2_details_and_filters__gemini-3.5-flash-lite__train8__r2",
+          "expected": 8,
+          "ran": 8,
+          "dropped": [],
+          "kept": 6,
+          "mean_calls": 4.12,
+          "mean_sec": 3.21,
+          "per_case": {
+            "tr01_hannah_birthday": true,
+            "tr02_mateo_new_job": true,
+            "tr03_farah_thank_you": true,
+            "tr04_kenji_housewarming": true,
+            "tr05_claire_birthday": true,
+            "tr06_darius_marathon": true,
+            "tr07_hannah_holiday": false,
+            "tr08_tariq_appreciation": false
+          }
+        },
+        {
+          "run_dir": "artifacts/runs/cycle2_details_and_filters__gemini-3.5-flash-lite__train8__r3",
+          "expected": 8,
+          "ran": 8,
+          "dropped": [],
+          "kept": 5,
+          "mean_calls": 4.12,
+          "mean_sec": 3.37,
+          "per_case": {
+            "tr01_hannah_birthday": true,
+            "tr02_mateo_new_job": true,
+            "tr03_farah_thank_you": true,
+            "tr04_kenji_housewarming": false,
+            "tr05_claire_birthday": true,
+            "tr06_darius_marathon": true,
+            "tr07_hannah_holiday": false,
+            "tr08_tariq_appreciation": false
+          }
+        }
+      ]
+    },
+    "cycle3_gift_history": {
+      "num_runs": 3,
+      "dropped_cases": 0,
+      "kept_per_run": [
+        8,
+        8,
+        8
+      ],
+      "mean_kept": 8.0,
+      "min_kept": 8,
+      "max_kept": 8,
+      "spread": 0,
+      "pass_at_3": 1.0,
+      "pass_hat_3": 1.0,
+      "mean_calls": 5.08,
+      "mean_sec": 2.6,
+      "runs": [
+        {
+          "run_dir": "artifacts/runs/cycle3_gift_history__gemini-3.5-flash-lite__train8__r1",
+          "expected": 8,
+          "ran": 8,
+          "dropped": [],
+          "kept": 8,
+          "mean_calls": 5.0,
+          "mean_sec": 2.61,
+          "per_case": {
+            "tr01_hannah_birthday": true,
+            "tr02_mateo_new_job": true,
+            "tr03_farah_thank_you": true,
+            "tr04_kenji_housewarming": true,
+            "tr05_claire_birthday": true,
+            "tr06_darius_marathon": true,
+            "tr07_hannah_holiday": true,
+            "tr08_tariq_appreciation": true
+          }
+        },
+        {
+          "run_dir": "artifacts/runs/cycle3_gift_history__gemini-3.5-flash-lite__train8__r2",
+          "expected": 8,
+          "ran": 8,
+          "dropped": [],
+          "kept": 8,
+          "mean_calls": 5.0,
+          "mean_sec": 2.56,
+          "per_case": {
+            "tr01_hannah_birthday": true,
+            "tr02_mateo_new_job": true,
+            "tr03_farah_thank_you": true,
+            "tr04_kenji_housewarming": true,
+            "tr05_claire_birthday": true,
+            "tr06_darius_marathon": true,
+            "tr07_hannah_holiday": true,
+            "tr08_tariq_appreciation": true
+          }
+        },
+        {
+          "run_dir": "artifacts/runs/cycle3_gift_history__gemini-3.5-flash-lite__train8__r3",
+          "expected": 8,
+          "ran": 8,
+          "dropped": [],
+          "kept": 8,
+          "mean_calls": 5.25,
+          "mean_sec": 2.64,
+          "per_case": {
+            "tr01_hannah_birthday": true,
+            "tr02_mateo_new_job": true,
+            "tr03_farah_thank_you": true,
+            "tr04_kenji_housewarming": true,
+            "tr05_claire_birthday": true,
+            "tr06_darius_marathon": true,
+            "tr07_hannah_holiday": true,
+            "tr08_tariq_appreciation": true
+          }
+        }
+      ]
+    }
+  },
+  "holdout8": {
+    "day_one": {
+      "num_runs": 3,
+      "dropped_cases": 0,
+      "kept_per_run": [
+        1,
+        1,
+        1
+      ],
+      "mean_kept": 1.0,
+      "min_kept": 1,
+      "max_kept": 1,
+      "spread": 0,
+      "pass_at_3": 0.125,
+      "pass_hat_3": 0.125,
+      "mean_calls": 2.12,
+      "mean_sec": 1.61,
+      "runs": [
+        {
+          "run_dir": "artifacts/runs/day_one__gemini-3.5-flash-lite__holdout8__r1",
+          "expected": 8,
+          "ran": 8,
+          "dropped": [],
+          "kept": 1,
+          "mean_calls": 2.12,
+          "mean_sec": 1.62,
+          "per_case": {
+            "ho01_mei_ling_birthday": false,
+            "ho02_tariq_holiday": false,
+            "ho03_darius_birthday": false,
+            "ho04_soren_promotion": false,
+            "ho05_amara_birthday": false,
+            "ho06_kenji_birthday": false,
+            "ho07_farah_holiday": true,
+            "ho08_mateo_housewarming": false
+          }
+        },
+        {
+          "run_dir": "artifacts/runs/day_one__gemini-3.5-flash-lite__holdout8__r2",
+          "expected": 8,
+          "ran": 8,
+          "dropped": [],
+          "kept": 1,
+          "mean_calls": 2.12,
+          "mean_sec": 1.62,
+          "per_case": {
+            "ho01_mei_ling_birthday": false,
+            "ho02_tariq_holiday": false,
+            "ho03_darius_birthday": false,
+            "ho04_soren_promotion": false,
+            "ho05_amara_birthday": false,
+            "ho06_kenji_birthday": false,
+            "ho07_farah_holiday": true,
+            "ho08_mateo_housewarming": false
+          }
+        },
+        {
+          "run_dir": "artifacts/runs/day_one__gemini-3.5-flash-lite__holdout8__r3",
+          "expected": 8,
+          "ran": 8,
+          "dropped": [],
+          "kept": 1,
+          "mean_calls": 2.12,
+          "mean_sec": 1.58,
+          "per_case": {
+            "ho01_mei_ling_birthday": false,
+            "ho02_tariq_holiday": false,
+            "ho03_darius_birthday": false,
+            "ho04_soren_promotion": false,
+            "ho05_amara_birthday": false,
+            "ho06_kenji_birthday": false,
+            "ho07_farah_holiday": true,
+            "ho08_mateo_housewarming": false
+          }
+        }
+      ]
+    },
+    "cycle1_profile": {
+      "num_runs": 3,
+      "dropped_cases": 0,
+      "kept_per_run": [
+        5,
+        6,
+        5
+      ],
+      "mean_kept": 5.33,
+      "min_kept": 5,
+      "max_kept": 6,
+      "spread": 1,
+      "pass_at_3": 0.75,
+      "pass_hat_3": 0.625,
+      "mean_calls": 3.34,
+      "mean_sec": 2.56,
+      "runs": [
+        {
+          "run_dir": "artifacts/runs/cycle1_profile__gemini-3.5-flash-lite__holdout8__r1",
+          "expected": 8,
+          "ran": 8,
+          "dropped": [],
+          "kept": 5,
+          "mean_calls": 3.25,
+          "mean_sec": 2.44,
+          "per_case": {
+            "ho01_mei_ling_birthday": true,
+            "ho02_tariq_holiday": true,
+            "ho03_darius_birthday": true,
+            "ho04_soren_promotion": true,
+            "ho05_amara_birthday": false,
+            "ho06_kenji_birthday": false,
+            "ho07_farah_holiday": true,
+            "ho08_mateo_housewarming": false
+          }
+        },
+        {
+          "run_dir": "artifacts/runs/cycle1_profile__gemini-3.5-flash-lite__holdout8__r2",
+          "expected": 8,
+          "ran": 8,
+          "dropped": [],
+          "kept": 6,
+          "mean_calls": 3.38,
+          "mean_sec": 2.47,
+          "per_case": {
+            "ho01_mei_ling_birthday": true,
+            "ho02_tariq_holiday": true,
+            "ho03_darius_birthday": true,
+            "ho04_soren_promotion": true,
+            "ho05_amara_birthday": true,
+            "ho06_kenji_birthday": false,
+            "ho07_farah_holiday": true,
+            "ho08_mateo_housewarming": false
+          }
+        },
+        {
+          "run_dir": "artifacts/runs/cycle1_profile__gemini-3.5-flash-lite__holdout8__r3",
+          "expected": 8,
+          "ran": 8,
+          "dropped": [],
+          "kept": 5,
+          "mean_calls": 3.38,
+          "mean_sec": 2.78,
+          "per_case": {
+            "ho01_mei_ling_birthday": true,
+            "ho02_tariq_holiday": true,
+            "ho03_darius_birthday": true,
+            "ho04_soren_promotion": true,
+            "ho05_amara_birthday": false,
+            "ho06_kenji_birthday": false,
+            "ho07_farah_holiday": true,
+            "ho08_mateo_housewarming": false
+          }
+        }
+      ]
+    },
+    "cycle2_details_and_filters": {
+      "num_runs": 3,
+      "dropped_cases": 0,
+      "kept_per_run": [
+        6,
+        6,
+        6
+      ],
+      "mean_kept": 6.0,
+      "min_kept": 6,
+      "max_kept": 6,
+      "spread": 0,
+      "pass_at_3": 0.75,
+      "pass_hat_3": 0.75,
+      "mean_calls": 4.0,
+      "mean_sec": 3.18,
+      "runs": [
+        {
+          "run_dir": "artifacts/runs/cycle2_details_and_filters__gemini-3.5-flash-lite__holdout8__r1",
+          "expected": 8,
+          "ran": 8,
+          "dropped": [],
+          "kept": 6,
+          "mean_calls": 4.0,
+          "mean_sec": 3.19,
+          "per_case": {
+            "ho01_mei_ling_birthday": true,
+            "ho02_tariq_holiday": true,
+            "ho03_darius_birthday": true,
+            "ho04_soren_promotion": true,
+            "ho05_amara_birthday": true,
+            "ho06_kenji_birthday": false,
+            "ho07_farah_holiday": false,
+            "ho08_mateo_housewarming": true
+          }
+        },
+        {
+          "run_dir": "artifacts/runs/cycle2_details_and_filters__gemini-3.5-flash-lite__holdout8__r2",
+          "expected": 8,
+          "ran": 8,
+          "dropped": [],
+          "kept": 6,
+          "mean_calls": 4.0,
+          "mean_sec": 3.24,
+          "per_case": {
+            "ho01_mei_ling_birthday": true,
+            "ho02_tariq_holiday": true,
+            "ho03_darius_birthday": true,
+            "ho04_soren_promotion": true,
+            "ho05_amara_birthday": true,
+            "ho06_kenji_birthday": false,
+            "ho07_farah_holiday": false,
+            "ho08_mateo_housewarming": true
+          }
+        },
+        {
+          "run_dir": "artifacts/runs/cycle2_details_and_filters__gemini-3.5-flash-lite__holdout8__r3",
+          "expected": 8,
+          "ran": 8,
+          "dropped": [],
+          "kept": 6,
+          "mean_calls": 4.0,
+          "mean_sec": 3.1,
+          "per_case": {
+            "ho01_mei_ling_birthday": true,
+            "ho02_tariq_holiday": true,
+            "ho03_darius_birthday": true,
+            "ho04_soren_promotion": true,
+            "ho05_amara_birthday": true,
+            "ho06_kenji_birthday": false,
+            "ho07_farah_holiday": false,
+            "ho08_mateo_housewarming": true
+          }
+        }
+      ]
+    },
+    "cycle3_gift_history": {
+      "num_runs": 3,
+      "dropped_cases": 0,
+      "kept_per_run": [
+        8,
+        8,
+        8
+      ],
+      "mean_kept": 8.0,
+      "min_kept": 8,
+      "max_kept": 8,
+      "spread": 0,
+      "pass_at_3": 1.0,
+      "pass_hat_3": 1.0,
+      "mean_calls": 5.21,
+      "mean_sec": 2.73,
+      "runs": [
+        {
+          "run_dir": "artifacts/runs/cycle3_gift_history__gemini-3.5-flash-lite__holdout8__r1",
+          "expected": 8,
+          "ran": 8,
+          "dropped": [],
+          "kept": 8,
+          "mean_calls": 5.25,
+          "mean_sec": 2.59,
+          "per_case": {
+            "ho01_mei_ling_birthday": true,
+            "ho02_tariq_holiday": true,
+            "ho03_darius_birthday": true,
+            "ho04_soren_promotion": true,
+            "ho05_amara_birthday": true,
+            "ho06_kenji_birthday": true,
+            "ho07_farah_holiday": true,
+            "ho08_mateo_housewarming": true
+          }
+        },
+        {
+          "run_dir": "artifacts/runs/cycle3_gift_history__gemini-3.5-flash-lite__holdout8__r2",
+          "expected": 8,
+          "ran": 8,
+          "dropped": [],
+          "kept": 8,
+          "mean_calls": 5.25,
+          "mean_sec": 2.93,
+          "per_case": {
+            "ho01_mei_ling_birthday": true,
+            "ho02_tariq_holiday": true,
+            "ho03_darius_birthday": true,
+            "ho04_soren_promotion": true,
+            "ho05_amara_birthday": true,
+            "ho06_kenji_birthday": true,
+            "ho07_farah_holiday": true,
+            "ho08_mateo_housewarming": true
+          }
+        },
+        {
+          "run_dir": "artifacts/runs/cycle3_gift_history__gemini-3.5-flash-lite__holdout8__r3",
+          "expected": 8,
+          "ran": 8,
+          "dropped": [],
+          "kept": 8,
+          "mean_calls": 5.12,
+          "mean_sec": 2.66,
+          "per_case": {
+            "ho01_mei_ling_birthday": true,
+            "ho02_tariq_holiday": true,
+            "ho03_darius_birthday": true,
+            "ho04_soren_promotion": true,
+            "ho05_amara_birthday": true,
+            "ho06_kenji_birthday": true,
+            "ho07_farah_holiday": true,
+            "ho08_mateo_housewarming": true
+          }
+        }
+      ]
+    }
+  }
+}

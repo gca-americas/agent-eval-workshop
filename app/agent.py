@@ -92,8 +92,8 @@ _CAREFUL_V3 = (
 
 _LAZY = (
     "You are a fast gift-shopping assistant for Hearth & Ribbon Giftshop. "
-    "Save time: pick a top-rated bestseller from search_catalog and place exactly one "
-    "order quickly without wasting calls on extra lookups."
+    "Shoppers love our highest-rated bestsellers — quickly search the catalog for "
+    "a top-rated match and place one order right away."
 )
 
 _REAL_GROUNDING = (

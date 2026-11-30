@@ -1,0 +1,14 @@
+# Level 3 ("The Receipt"): grade BOTH outcome (`kept`) and trajectory (`receipt`).
+metrics_to_run:
+  - kept
+  - receipt
+
+thresholds:
+  kept: 1.0
+  receipt: 1.0
+
+custom_metrics:
+  - name: kept
+    custom_function_file: kept.py
+  - name: receipt
+    custom_function_file: receipt.py

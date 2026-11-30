@@ -1,0 +1,14 @@
+# Level 15 ("The Door"): release gate config — blocks shipping on any failure.
+metrics_to_run:
+  - kept
+  - receipt
+
+thresholds:
+  kept: 1.0
+  receipt: 1.0
+
+custom_metrics:
+  - name: kept
+    custom_function_file: kept_grader.py
+  - name: receipt
+    custom_function_file: receipt_grader.py

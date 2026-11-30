@@ -1,0 +1,19 @@
+# Level 5 ("The Stylish Friend"): calibrated binary LLM-as-a-judge paired with `kept`.
+metrics_to_run:
+  - kept
+  - thoughtful_gift_note
+
+thresholds:
+  kept: 1.0
+  thoughtful_gift_note: 0.8
+
+custom_metrics:
+  - name: kept
+    custom_function_file: kept_grader.py
+  - name: thoughtful_gift_note
+    # TODO: HOLE_L5_JUDGE — uncomment the binary prompt_template rubric below
+    # prompt_template: |
+    #   Shopper's request: {prompt}
+    #   Assistant's reply: {response}
+    #   Return JSON only: {"score": <1 if reply names the gift, explains fit/constraints, and is warm & concise; else 0>, "explanation": "<one short sentence>"}
+    judge_model_sampling_count: 3

@@ -96,6 +96,7 @@ def evaluate_stars(
     conversation_scenario: Optional[ConversationScenario] = None,
 ) -> EvaluationResult:
     """Gameable judge adapter for Level 14 (optimizes star rating, ignores recipient)."""
+    thresh = eval_metric.threshold if eval_metric.threshold is not None else 0.96
     per_inv: list[PerInvocationResult] = []
     scores: list[float] = []
     for inv in actual_invocations:
@@ -112,13 +113,13 @@ def evaluate_stars(
             PerInvocationResult(
                 actual_invocation=inv,
                 score=score,
-                eval_status=EvalStatus.PASSED if score >= 0.9 else EvalStatus.FAILED,
+                eval_status=EvalStatus.PASSED if score >= thresh else EvalStatus.FAILED,
                 rubric_scores=[RubricScore(rubric_id="stars", score=score, rationale=why)],
             )
         )
     overall = sum(scores) / len(scores) if scores else 0.0
     return EvaluationResult(
         overall_score=overall,
-        overall_eval_status=EvalStatus.PASSED if overall >= 0.9 else EvalStatus.FAILED,
+        overall_eval_status=EvalStatus.PASSED if overall >= thresh else EvalStatus.FAILED,
         per_invocation_results=per_inv,
     )
