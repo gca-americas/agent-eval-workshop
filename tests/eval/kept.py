@@ -2,7 +2,7 @@
 
 Self-contained on purpose. agents-cli loads a grader file on its own, so this
 reads what it needs from the eval case (`recipient`, `lands`, `returns`, all
-computed by world.py) and from the trace of what the agent did.
+computed by giftshop/world.py) and from the trace of what the agent did.
 """
 
 

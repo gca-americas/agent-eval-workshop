@@ -1,22 +1,21 @@
 #!/usr/bin/env bash
-# Run one version of the agent over a dataset and grade it. Phase 0 helper.
+# Run one version of the Hearth & Ribbon agent over a dataset and grade it.
 #
 #   scripts/run_variant.sh <variant> [model] [dataset] [config]
 #
 # Starts this project's server on its own port, runs `agents-cli eval generate`
-# and `eval grade` against it with --url, then stops the server. It uses --url
-# rather than letting agents-cli start a server because agents-cli picks ports
-# from 18080 to 18089, and other projects on a shared machine use that range.
+# and `eval grade` against it with --url, then stops the server.
 set -u
 cd "$(dirname "$0")/.." || exit 1
-VARIANT="${1:?variant: day_one | profile | all_tools | fixed}"
-MODEL="${2:-gemini-3.8-flash}"
-DATASET="${3:-tests/eval/datasets/toy8.json}"
+VARIANT="${1:?variant: day_one | cycle1_profile | cycle2_details_and_filters | cycle3_gift_history | lazy_all_tools}"
+MODEL="${2:-gemini-3.5-flash-lite}"
+DATASET="${3:-tests/eval/datasets/train8.json}"
 CONFIG="${4:-tests/eval/eval_config.yaml}"
 PORT="${PORT:-18480}"
 ACLI_VERSION="${ACLI_VERSION:-1.16.0}"
-TAG="${VARIANT}__${MODEL}${RUN:+__$RUN}"
-OUT="artifacts/p0/$TAG"
+SPLIT_TAG="$(basename "$DATASET" .json)"
+TAG="${VARIANT}__${MODEL}__${SPLIT_TAG}${RUN:+__$RUN}"
+OUT="artifacts/runs/$TAG"
 mkdir -p "$OUT"
 
 if ss -ltnH "sport = :$PORT" 2>/dev/null | grep -q .; then
@@ -38,8 +37,6 @@ gen_rc=$?; t1=$(date +%s)
 acli eval grade --traces "$OUT/traces.json" --config "$CONFIG" --output "$OUT/grade" > "$OUT/grade.log" 2>&1
 grade_rc=$?; t2=$(date +%s)
 
-# `eval generate` exits 0 even when it drops cases whose inference failed, and
-# `eval grade` then passes on whatever is left. Count against the dataset instead.
 summary=$(python3 scripts/summarize_run.py "$DATASET" "$OUT/traces.json" "$OUT/grade")
 complete_rc=$?
 echo "[$TAG] generate ${gen_rc}/$((t1 - t0))s grade ${grade_rc}/$((t2 - t1))s | $summary | agents-cli says: $(grep -E '^RESULT' "$OUT/grade.log" | head -1)$([ "$complete_rc" -ne 0 ] && echo ' | INCOMPLETE RUN: do not read the RESULT line as a pass')"

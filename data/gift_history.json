@@ -1,0 +1,54 @@
+{
+  "hannah": [
+    {
+      "product_id": "hr-029",
+      "product_name": "Sunlit Chamomile & Ginger Tisane Tin",
+      "occasion": "winter holiday",
+      "date": "2025-12-18"
+    }
+  ],
+  "mateo": [],
+  "farah": [
+    {
+      "product_id": "hr-088",
+      "product_name": "Weighted Unscented Linen Eye Pillow",
+      "occasion": "work anniversary",
+      "date": "2026-04-12"
+    }
+  ],
+  "kenji": [
+    {
+      "product_id": "hr-028",
+      "product_name": "Matte Black Gooseneck Pour-Over Kettle",
+      "occasion": "housewarming",
+      "date": "2025-09-05"
+    }
+  ],
+  "claire": [],
+  "tariq": [
+    {
+      "product_id": "hr-148",
+      "product_name": "Walnut Magnetic Knife Strip",
+      "occasion": "birthday",
+      "date": "2025-11-10"
+    }
+  ],
+  "mei_ling": [],
+  "darius": [
+    {
+      "product_id": "hr-128",
+      "product_name": "Brushed Steel Insulated Trail Flask",
+      "occasion": "birthday",
+      "date": "2025-08-22"
+    }
+  ],
+  "soren": [
+    {
+      "product_id": "hr-168",
+      "product_name": "Travel Cedar Roll-Up Chess Set",
+      "occasion": "team offsite",
+      "date": "2026-02-14"
+    }
+  ],
+  "amara": []
+}

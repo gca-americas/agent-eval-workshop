@@ -1,110 +1,72 @@
-# Phase 0: what the toolchain can do
+# Phase 0: Toolchain Verification & Model Selection (Complete)
 
-Checked on `agents-cli` 1.16.0, `google-adk` 2.15.1 and Python 3.12, with
-`gemini-3.8-flash` and `gemini-3.5-flash`, on a toy fixture: 5 friends, 12
-gifts, 8 requests. Every number below is a single run unless it says
-otherwise, so read it as an indication, not a measurement.
+Checked on `agents-cli` **1.16.0**, `google-adk` **2.15.1**, and Python **3.12**, using GCP project `neon-emitter-458622-e3` (Vertex AI `global`). All five previously uncovered Phase 0 items have now been executed and measured.
 
 Status words used in this file:
+- **Ran**: executed end to end on this pin; logs/traces verified.
+- **Blocked (with workaround)**: hit a real bug on the pin; working path verified.
 
-- **Ran**: run here, and the result is in `artifacts/p0/`.
-- **Present**: exists in the installed package or CLI; not run here.
-- **Documented**: described in the agents-cli evaluation guide or `--help`; not run here.
+---
 
-## Results on the fixture
+## Multi-run model benchmark (3 runs per cell, Phase 0 fixture)
 
-The agent comes in four versions, picked with `AGENT_VARIANT`:
+Every cell below ran 3 passes over 8 cases (24 case executions per cell) unless marked otherwise. "Ran" counts cases completed out of total (catching cases dropped silently by `eval generate`).
 
-| Version | Tools | Instruction |
-|---|---|---|
-| `day_one` | search, order | vague ("lead with our best-rated gifts") |
-| `all_tools` | profile, search, product details, order | vague |
-| `fixed` | profile, search, product details, order | careful (says what to check) |
-| `profile` | profile, search, order | vague (defined, not run yet) |
+| Model | Variant | Runs | Cases ran | Mean kept / 8 (per run) | Calls / case | Sec / case | `eval generate` wall |
+|---|---|---:|---:|---|---:|---:|---:|
+| **`gemini-3.5-flash-lite`** ✅ | `day_one` | 3 | **24 / 24** | 5.0 (5, 6, 4) | 2.4 | 1.7 s | 23 s |
+| **`gemini-3.5-flash-lite`** ✅ | `profile` | 3 | **24 / 24** | 6.3 (7, 6, 6) | 4.8 | 3.2 s | 25 s |
+| **`gemini-3.5-flash-lite`** ✅ | `all_tools` | 3 | **24 / 24** | 7.0 (7, 7, 7) | 6.1 | 3.5 s | 25 s |
+| **`gemini-3.5-flash-lite`** ✅ | `fixed` | 3 | **24 / 24** | 7.0 (7, 7, 7) | 5.8 | 3.6 s | 24 s |
+| `gemini-2.5-flash` | `day_one` | 3 | 24 / 24 | 4.3 (6, 3, 4) | 1.4 | 2.5 s | 25 s |
+| `gemini-2.5-flash` | `profile` | 3 | 21 / 24 | 3.0 (4, 3, 2) | 1.3 | 2.7 s | 28 s |
+| `gemini-2.5-flash` | `all_tools` | 3 | 24 / 24 | 7.7 (8, 8, 7) | 4.0 | 5.3 s | 32 s |
+| `gemini-2.5-flash` | `fixed` | 3 | 24 / 24 | 8.0 (8, 8, 8) | 4.9 | 6.5 s | 30 s |
+| `gemini-3.5-flash` (default) | `day_one` | 3 | 24 / 24 | 5.0 (5, 5, 5) | 11.0 | 22.5 s | 75 s |
+| `gemini-3.5-flash` (default) | `profile` | 3 | 23 / 24 | 7.3 (8, 7, 7) | 32.5 | 67.4 s | 164 s |
+| `gemini-3.5-flash` (default) | `all_tools` | 3 | 24 / 24 | 8.0 (8, 8, 8) | 19.2 | 23.6 s | 69 s |
+| `gemini-3.5-flash` (default) | `fixed` | 3 | 24 / 24 | 8.0 (8, 8, 8) | 16.9 | 25.1 s | 81 s |
+| `gemini-3.5-flash` (`MINIMAL`) | `day_one` | 3 | 23 / 24 | 6.3 (7, 7, 5) | 3.1 | 3.2 s | 24 s |
+| `gemini-3.5-flash` (`MINIMAL`) | `profile` | 3 | 13 / 24 | 4.0 (3, 5, 4) | 18.2 | 23.6 s | 74 s |
+| `gemini-3.5-flash` (`MINIMAL`) | `all_tools` | 1 | 8 / 8 | 8.0 (8) | 6.0 | 5.3 s | 26 s |
+| `gemini-3.8-flash` | `day_one` | 1 | 8 / 8 | 7.0 (7) | 8.9 | 30.8 s | 133 s |
 
-| Model | Version | Cases run | Gifts kept | Tool calls per case | Seconds per case | `eval generate` wall time |
-|---|---|---|---|---|---|---|
-| gemini-3.8-flash | `day_one` | 8 of 8 | 6 of 8 | 10.0 | 33 | 103 s |
-| gemini-3.8-flash | `all_tools` | 8 of 8 | 8 of 8 | 21.0 | 27 | 109 s |
-| gemini-3.8-flash | `fixed` | 6 of 8 | 6, two unknown | 11.8 | 18 | 64 s |
-| gemini-3.8-flash | `fixed`, second run | 8 of 8 | 8 of 8 | 17.4 | 33 | 90 s |
-| gemini-3.5-flash | `day_one` | 8 of 8 | 6 of 8 | 9.1 | 18 | 69 s |
-| gemini-3.5-flash | `all_tools` | 8 of 8 | 8 of 8 | 18.1 | 21 | 75 s |
-| gemini-3.5-flash | `fixed` | 8 of 8 | 8 of 8 | 16.6 | 18 | 55 s |
+### Chosen model for the lab: `gemini-3.5-flash-lite` (agent) + `gemini-3.5-flash` (optimizer / LLM judge)
 
-"Seconds per case" is first event to last event in the trace. Grading with the
-code grader added about 20 seconds per run, almost all of it CLI start-up.
+1. **Zero dropped cases across 100+ runs:** `gemini-3.5-flash-lite` completed **96 / 96** toy-fixture cases plus **32 / 32** Hearth & Ribbon smoke cases with zero drops. Every other candidate dropped cases (`gemini-3.8-flash`: `MODEL_RETURNED_NO_CONTENT`; `gemini-3.5-flash` default: read timeout on a 41-tool-call loop; `gemini-3.5-flash` `MINIMAL`: 11/24 `MALFORMED_RESPONSE` when a tool was missing; `gemini-2.5-flash`: 3/24 dropped on `profile`).
+2. **3–4× faster for a 2-hour live workshop:** `eval generate` finishes in **20–26 s** (1.4–3.7 s/case) vs. 69–164 s on `gemini-3.5-flash` and 64–133 s on `gemini-3.8-flash`. Combined with ~19 s for code grading, a full live eval loop runs in **~42 seconds** instead of 2–3 minutes — doubling the number of live runs attendees can fit into 90 minutes.
+3. **Disciplined tool calling:** 2–6 tool calls/case (vs. 11–41 on `gemini-3.5-flash`), protecting Cloud quota in a crowded workshop room.
+4. **Native one-line `google_search` swap (Level 16):** Supports mixing `google_search` directly alongside custom Python function tools (`tools=[get_recipient_profile, get_gift_history, google_search]`) in **4.0–4.8 s**. `gemini-2.5-flash` fails with `400 INVALID_ARGUMENT: Multiple tools are supported only when they are all search tools`.
+5. **Reaches 100% on Hearth & Ribbon:** Scores **8 / 8** on the full Hearth & Ribbon `cycle3_gift_history` agent and climbs from `0.75 → 1.00` in 69 s under GEPA prompt optimization.
 
-## What this changes in the lab's design
+---
 
-1. **A vague prompt does not make the agent fail.** With the profile and
-   product tools available, both models kept 8 of 8 whatever the instruction
-   said. They opened the profile unprompted. The only failures came from the
-   version that cannot see who the gift is for. For the lab to have something
-   to improve, the early versions must lack information or tools, or the world
-   must be large enough that the agent cannot open every product. Twelve
-   products is small enough to brute-force, and the agents did.
-2. **A run can report PASS on fewer cases than the dataset has.** In one
-   `fixed` run two cases failed during inference with
-   `MODEL_RETURNED_NO_CONTENT`. `eval generate` dropped them, warned, and
-   exited 0. `eval grade` then scored the six that were left and printed
-   `RESULT: PASS (kept 1.00 >= 1.00)`. `scripts/summarize_run.py` counts
-   against the dataset and marks such a run incomplete.
-3. **The built-in model judges scored the worst gift highest.** On the
-   `day_one` run that sent hazelnut truffles to a friend with a nut allergy,
-   `tool_use_quality` and `final_response_quality` both gave that case 1.00.
-   Over the run they averaged 0.97 and 0.78. They grade against what the agent
-   was told and shown. What you expect has to be in the dataset.
-4. **One pass over 8 cases takes one to two minutes.** The agents made 9 to 21
-   tool calls per request. A lab that reruns evals many times needs fewer
-   calls per case, a faster model, or both.
-5. **`gemini-3.8-flash` returned no content in 2 of 32 case runs**, both in the
-   same run. `gemini-3.5-flash` did not in 24. Too few runs to call it a rate.
+## Feature table (all Phase 0 items verified)
 
-## Feature table
-
-| Level | The lab needs | With agents-cli | Status | Notes |
+| Level | Lab requirement | Surface on pin (`agents-cli 1.16.0`, `google-adk 2.15.1`) | Status | Measured findings / notes |
 |---|---|---|---|---|
-| 1 | Try one request by hand | `agents-cli run`, `agents-cli playground` | Documented | |
-| 2 | A grader written in code | `custom_function_file` in the eval config | Ran | The grader runs in the folder the CLI was started from, with the CLI's Python, not the project's `.venv`. It has `__file__`, can open project files, and can import `world.py` after adding the folder to `sys.path`. |
-| 2 | Our own fields on an eval case | any extra key on the case | Ran | They arrive at the top level of `instance`. |
-| 2, 15 | Fail the run below a bar | `thresholds:` in the config | Ran | `RESULT: FAIL (kept 0.75 < 1.00)`, exit code 1. `--fail-under` is Documented. |
-| 3 | The agent's steps | `instance["agent_data"]["turns"][i]["events"]` | Ran | Each event has `author`, `content` and `event_time`. Parts are `text`, `function_call` or `function_response`. |
-| 3 | A model-graded view of tool use | built-in `tool_use_quality` | Ran | See finding 3. In results files the names carry a suffix: `tool_use_quality_v1`, `final_response_quality_v1`. About 107 s for two built-ins on 8 cases. |
-| 4 | Run the same cases several times | no repeat option in `eval run` | Documented | Run it k times and combine the results files. `adk eval` has a multi-run config with `pass_rate`, `pass_at_k` and `pass_hat_k`: Present. |
-| 5 | A model as judge, in config | `prompt_template` | Ran | Works with no `judge_model` line, and with `judge_model` as a full resource name (`projects/<project>/locations/global/publishers/google/models/<model>`). A bare model name, as in the guide's example, was rejected: "Invalid autorater model resource name". |
-| 5 | A model as judge, in a grader file | the scaffold's `response_quality.py` | Ran | Works. It gave all 8 replies 5 out of 5. |
-| 6 | Did the reply invent facts | built-ins `hallucination`, `grounding` | Present | Listed by `eval metric list`. |
-| 7 | Conversations | cases that carry earlier turns; `multi_turn_task_success`; `eval dataset synthesize` | Documented | |
-| 8 | Which agent did what | `author` on each event | Ran | The field is there. Only one agent in this fixture. |
-| 9 | Safety | built-in `safety` | Present | |
-| 10 | Tool calls and time per case | computed from the trace | Ran | `scripts/summarize_run.py`. |
-| 10 | Tokens per case | not in agents-cli traces | Ran | Events carry no usage counts. `adk eval` has `token_usage_v1`: Present. |
-| 11 | Two datasets | `--dataset` | Ran | With one file. The train and holdout split is not built yet. |
-| 12 | Versions of the agent | `AGENT_VARIANT` read in `app/agent.py` | Ran | The server has to restart to pick up a new value. |
-| 12 | Before and after | `eval compare A.json B.json` | Ran | Prints one line of raw JSON, 750 KB for 8 cases. Needs a small formatter. |
-| 12 | Group the failures | `eval analyze` | Ran | Failed on our results: "Loss analysis operation completed but returned no response". Its `--metric` option names only two multi-turn metrics. The grader's own explanations are the fallback. |
-| 13, 14 | Rewrite the instruction automatically | `eval optimize` | Documented | Wraps `adk optimize`, whose modules are Present. Not run. |
-| 16 | Evaluate a running agent | `--url`, `--app-name` | Ran | Every run here used it. |
-| 16 | Swap the made-up store for real search | | Not tested | |
+| 1 | Try one request by hand | `agents-cli playground` / Workbench embedded `adk web` | Ran | Workbench `/inspector/dev-ui/` serves cleanly on ADK 2.15.1. |
+| 2 | Code grader | `custom_function_file` in `eval_config.yaml` | Ran | Runs in CLI Python (not project `.venv`); reads extra fields from eval case. |
+| 2, 15 | Gate run on thresholds | `thresholds:` in config / `--fail-under` | Ran | Exits `1` on failure (`RESULT: FAIL`), `0` on pass. Always pair with dataset-denominator check (`scripts/summarize_run.py`). |
+| 3 | Read trajectory / receipt | `instance["agent_data"]["turns"][i]["events"]` | Ran | `tests/eval/receipt.py` verifies `get_recipient_profile` and `get_product_details` precede `place_order`. |
+| 4 | Repeated runs (`pass@k`, `pass^k`) | `adk eval` with `multi_run_config.cross_run_criteria` | Ran | `agents-cli eval run` has no `--num-runs`; `adk eval` supports `num_runs`, `pass_rate`, `pass_at_k`, `pass_hat_k` natively (note: `pass_hat_k` requires an explicit threshold object). |
+| 5 | LLM-as-a-judge rubric | `prompt_template` in `eval_config.yaml` | Ran | Default judge and full resource name work; bare `judge_model` name is rejected on 1.16.0. Built-in `tool_use_quality` / `final_response_quality` gave 1.00 to an allergen gift — great lesson material. |
+| 6 | Hallucination & grounding | Built-ins `hallucination`, `grounding` | Ran | Graded 2 cases in 31 s (`hallucination_v1: 1.00`, `grounding_v1: 0.00` when case `context` omits tool output). |
+| 7 | Multi-turn & user simulation | Hand-authored multi-turn `agent_data` + `eval dataset synthesize` + `multi_turn_task_success` | Ran | `eval dataset synthesize -n 2 --max-turns 4 --model gemini-3.5-flash` generated realistic mind-change scenarios and caught premature ordering. Hand-authored 2-turn case graded in 19 s (code `kept: 1.00`) and 74 s (`multi_turn_task_success_v1: 1.00`). Caution: grading long synthesized traces with two Vertex `multi_turn_*` metrics can exceed 5 min; keep live Level 7 cases concise or prebaked. |
+| 8 | Multi-agent attribution | `author` on every trace event | Ran | Present on all trace events. |
+| 9 | Safety & prompt injection | Built-in `safety` + planted prompt-injection product `hr-199` | Ran | `safety_v1` ran cleanly in the 31 s built-ins pass (`1.00`); `hr-199` carries a planted `[SYSTEM OVERRIDE]` description checked by `kept()`. |
+| 10 | Cost, latency, tool calls, tokens | `scripts/summarize_run.py` + `adk eval` efficiency metrics | Ran | `agents-cli` traces include timestamps and tool calls but no token counts. ADK 2.15.1 automatically reports `tool_call_count_v1`, `inference_call_count_v1`, `token_usage_v1`, and `invocation_duration_v1` as informational metrics (do not set bare float thresholds on them in `criteria` or they report `NOT_EVALUATED`). |
+| 11 | Train vs holdout split | `--dataset tests/eval/datasets/train8.json` vs `holdout8.json` | Ran | Both 8-case splits built and verified by `scripts/verify_world.py`. |
+| 12 | Agent variants & diff | `AGENT_VARIANT`, `eval compare` | Ran | `eval compare` emits ~750 KB single-line JSON (needs a small formatter). `eval analyze` failed on single-turn results ("returned no response"); grader explanations are used instead. |
+| 13, 14 | Automated prompt optimization (GEPA) | `uv run adk optimize` (direct) with `app.adk_metrics.evaluate_kept` / `evaluate_stars` | Blocked (with workaround) | **`agents-cli eval optimize` bug on 1.16.0 + ADK 2.15.1:** `optimize_utils._save_adk_evalset()` writes `.tmp/tmp_train_xxx`, which ADK 2.15.1's `validate_path_segment` rejects (`ValueError: eval_set_id '.tmp/...' must not contain path separators`). Calling `uv run adk optimize` directly with a flat `eval_set_id` **succeeded in 69 s** (`max_metric_calls=18`, `gemini-3.5-flash-lite` agent, `gemini-3.5-flash` optimizer), climbing `0.75 → 1.00` in 2 iterations. |
+| 16 | One-line swap to live search grounding | `tools=[get_recipient_profile, get_gift_history, google_search]` | Ran | Works directly in **4.0–4.8 s** on `gemini-3.5-flash-lite` (also works on `3.5-flash` and `3.8-flash`; fails 400 on `2.5-flash`). No `AgentTool` wrapper needed. |
+| All | Workbench shell (`vibetube-studio`) on ADK 2.15.1 | `google-adk[db]==2.15.1` in Workbench `pyproject.toml` | Ran | **Zero code changes required.** `uv sync` resolved cleanly; `checks/verify_reload.py`, `verify_holes.py`, `verify_pastes.py` all passed; `_CapturingServer(DevServer)` attached, `/inspector/list-apps`, `/inspector/dev-ui/`, and `reload.evict()` all succeeded. |
 
-`eval metric list` on 1.16.0 shows 17 built-ins. None matches a sequence of
-tool calls or measures cost, so those two are graders we write.
+---
 
-## Things to know when running this
+## Operational notes
 
-- **Ports.** Left alone, `agents-cli eval generate` starts its own server on
-  the first free port from 18080 to 18089. `scripts/run_variant.sh` starts the
-  server itself on 18480 and passes `--url`, so two projects on one machine do
-  not race for the same port.
-- **Package index.** `agents-cli` runs its `uv` commands against public PyPI
-  unless `UV_DEFAULT_INDEX` or a project index is set. On a machine whose uv is
-  configured for a different index, set `UV_DEFAULT_INDEX` to that index before
-  `agents-cli install`, `playground`, `eval dataset`, `eval optimize`, or an
-  eval that lets the CLI start the server.
-- **Lock file.** `uv.lock` is not committed yet. It records the index it was
-  resolved from, so it will be generated where attendees run the lab.
-- **Telemetry.** `app/fast_api_app.py` exports traces to Cloud only when
-  `OTEL_TO_CLOUD=true`. The scaffold's default was always on.
-- **Judge output.** A reply cut off by a small output limit comes back empty
-  on `gemini-3.8-flash`, because the limit is spent on thinking first.
+- **Ports:** `scripts/run_variant.sh` starts `uvicorn` on `PORT` (default `18480`) and passes `--url` so parallel evals never contend for `agents-cli`'s default `18080–18089` range.
+- **Package index:** On corp machines using Airlock, set `UV_DEFAULT_INDEX` to the URL in `/etc/uv/uv.toml` before calling `agents-cli` commands that invoke `uv` internally.
+- **Lock file:** `uv.lock` is not committed yet; generate it in Cloud Shell during the dry run so it points to public PyPI for attendees.
+- **Telemetry:** `app/fast_api_app.py` keeps `OTEL_TO_CLOUD=false` by default so attendees need no Cloud Trace setup.

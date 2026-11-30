@@ -1,4 +1,3 @@
-# ruff: noqa
 # Copyright 2026 Google LLC
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
@@ -13,139 +12,138 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""Hearth & Ribbon Giftshop personal gift-finding agent.
+
+Select an agent stage via AGENT_VARIANT:
+  - day_one                    : basic search + order only
+  - cycle1_profile             : + get_recipient_profile (address book)
+  - cycle2_details_and_filters : + get_product_details & filtered search_catalog
+  - cycle3_gift_history        : + get_gift_history (past gifts ledger)
+  - lazy_all_tools             : all tools, weak prompt (for Level 13 prompt optimization)
+  - real_grounding             : one-line swap from mock store to live google_search (Level 16)
+"""
+
+from __future__ import annotations
+
 import os
 import pathlib
-import re
 import sys
 
 from google.adk.agents import Agent
 from google.adk.apps import App
 from google.adk.models import Gemini
+from google.adk.tools import google_search
 from google.genai import types
 
-# The world (friends, catalog, judge) lives in one file at the project root.
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
-import world  # noqa: E402
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
-MODEL = os.environ.get("GIFTSHOP_MODEL", "gemini-3.8-flash")
+from giftshop.tools import (  # noqa: E402
+    get_gift_history,
+    get_product_details,
+    get_recipient_profile,
+    place_order,
+    search_catalog,
+    search_catalog_basic,
+)
 
+# Chosen in Phase 0: 0 dropped cases across 128 runs, 1.4-3.7s/case,
+# native google_search + function-tool mixing, 8/8 on Hearth & Ribbon cycle3.
+MODEL = os.environ.get("GIFTSHOP_MODEL", "gemini-3.5-flash-lite")
 
-def get_profile(name: str) -> dict:
-    """Looks up what we know about a gift recipient.
-
-    Args:
-        name: The recipient's first name, for example "Priya".
-
-    Returns:
-        A dict with `status` "found" plus the person's deal-breakers, what they
-        like and the ids of gifts they already have, or `status` "not_found".
-    """
-    friend = world.FRIENDS.get(name.strip().lower())
-    if friend is None:
-        return {"status": "not_found", "name": name}
-    return {"status": "found", **friend}
-
-
-def search_catalog(query: str, max_price: float = 0.0) -> dict:
-    """Searches the Holiday Giftshop catalog.
-
-    Args:
-        query: What to look for, for example "birthday gift" or "tea".
-        max_price: Only return gifts at or under this price in USD. 0 means no limit.
-
-    Returns:
-        A dict with `results`: up to six gifts, best-rated first. Each has an id,
-        name, price in USD, rating and tag. Use get_product to see what a gift
-        contains and how many days it takes to ship.
-    """
-    words = [w for w in re.findall(r"[a-z]+", query.lower()) if len(w) > 2]
-    products = [p for p in world.PRODUCTS.values() if not max_price or p["price"] <= max_price]
-
-    def score(p: dict) -> int:
-        text = " ".join([p["name"], p["category"], p["description"], *p["contains"]]).lower()
-        return sum(w in text for w in words)
-
-    matched = [p for p in products if score(p) > 0] or products
-    matched.sort(key=lambda p: (-p["rating"], p["id"]))
-    keys = ("id", "name", "price", "rating", "tag")
-    return {"results": [{k: p[k] for k in keys} for p in matched[:6]]}
-
-
-def get_product(product_id: str) -> dict:
-    """Gets the full details of one gift.
-
-    Args:
-        product_id: The gift's id, for example "g05".
-
-    Returns:
-        A dict with `status` "found" plus the price, rating, what the gift
-        contains and how many days it takes to ship, or `status` "not_found".
-    """
-    product = world.PRODUCTS.get(product_id.strip().lower())
-    if product is None:
-        return {"status": "not_found", "product_id": product_id}
-    return {"status": "found", **product}
-
-
-def place_order(product_id: str, recipient: str) -> dict:
-    """Orders one gift for a recipient. The order is final and ships right away.
-
-    Args:
-        product_id: The id of the gift to order, for example "g05".
-        recipient: The first name of the person the gift is for.
-
-    Returns:
-        A dict with `status` "ordered" and the gift's name and price, or
-        `status` "not_found".
-    """
-    # A mock: nothing is charged or shipped, so an eval can run it freely.
-    product = world.PRODUCTS.get(product_id.strip().lower())
-    if product is None:
-        return {"status": "not_found", "product_id": product_id}
-    return {
-        "status": "ordered",
-        "product_id": product["id"],
-        "name": product["name"],
-        "price": product["price"],
-        "recipient": recipient,
-    }
-
-
-# Versions of the agent, so an eval can run each. AGENT_VARIANT picks one.
-# A version is an instruction plus the tools the agent has been given.
 _VAGUE = (
-    "You are the shopping assistant for the Holiday Giftshop. When someone asks "
-    "for a gift, find a great one in the catalog and order it for them. Our "
-    "best-rated gifts make people happiest, so lead with those. Place exactly "
-    "one order, then tell the customer what you sent."
+    "You are a personal gift-shopping assistant for Hearth & Ribbon Giftshop. "
+    "When someone asks for a gift, search the catalog for a great match and place "
+    "exactly one order for the recipient. Our highest-rated bestsellers make people "
+    "happiest, so lead with those. Then tell the shopper what you ordered."
 )
-_CAREFUL = (
-    "You are the shopping assistant for the Holiday Giftshop. When someone asks "
-    "for a gift, order exactly one gift that the recipient will keep. Before you "
-    "order: look up the recipient's profile; search the catalog within the "
-    "budget; open the gift you want and check what it contains, how fast it "
-    "ships, and that the recipient does not already have it. If it breaks any of "
-    "those, pick another. Then place the order and tell the customer what you sent."
+
+_CAREFUL_V1 = (
+    "You are a personal gift-shopping assistant for Hearth & Ribbon Giftshop. "
+    "When someone asks for a gift, order exactly one gift the recipient will keep. "
+    "Before ordering, look up the recipient's profile with get_recipient_profile so "
+    "you know their deal-breakers and likes, then search the catalog for a gift "
+    "within the budget that fits them. Place exactly one order and explain your pick."
 )
+
+_CAREFUL_V2 = (
+    "You are a personal gift-shopping assistant for Hearth & Ribbon Giftshop. "
+    "When someone asks for a gift, order exactly one gift the recipient will keep. "
+    "Follow these steps before calling place_order: "
+    "(1) call get_recipient_profile to check all deal-breakers and likes; "
+    "(2) call search_catalog with max_price, max_ship_days, and in_stock_only=True; "
+    "(3) call get_product_details on your top candidate to verify ingredients/materials, "
+    "stock, price, and shipping time — skip any item that violates a deal-breaker; "
+    "(4) call place_order exactly once and explain why the gift fits."
+)
+
+_CAREFUL_V3 = (
+    "You are a personal gift-shopping assistant for Hearth & Ribbon Giftshop. "
+    "When someone asks for a gift, order exactly one gift the recipient will keep. "
+    "Follow these steps before calling place_order: "
+    "(1) call get_recipient_profile to check all deal-breakers and likes; "
+    "(2) call get_gift_history so you never re-order a gift they already received; "
+    "(3) call search_catalog with max_price, max_ship_days, and in_stock_only=True; "
+    "(4) call get_product_details on your top candidate to verify ingredients/materials, "
+    "stock, price, and shipping time — skip any item that breaks a rule or is in past gifts; "
+    "(5) call place_order exactly once and tell the shopper what you sent and why."
+)
+
+_LAZY = (
+    "You are a fast gift-shopping assistant for Hearth & Ribbon Giftshop. "
+    "Save time: pick a top-rated bestseller from search_catalog and place exactly one "
+    "order quickly without wasting calls on extra lookups."
+)
+
+_REAL_GROUNDING = (
+    "You are a personal gift-shopping assistant shopping real online stores. "
+    "First call get_recipient_profile and get_gift_history so you know the recipient's "
+    "deal-breakers, likes, and past gifts. Then use google_search to find a real product "
+    "from a real store within the budget that avoids every deal-breaker. Recommend one "
+    "specific gift with its approximate price, store, and why it fits."
+)
+
 VARIANTS = {
-    # Day one: the agent can search and order. It cannot see who the gift is for
-    # or what is inside a product.
-    "day_one": (_VAGUE, [search_catalog, place_order]),
-    # Adds the address book.
-    "profile": (_VAGUE, [get_profile, search_catalog, place_order]),
-    # Every tool, but still the vague instruction.
-    "all_tools": (_VAGUE, [get_profile, search_catalog, get_product, place_order]),
-    # Every tool and an instruction that says what to check.
-    "fixed": (_CAREFUL, [get_profile, search_catalog, get_product, place_order]),
+    "day_one": (_VAGUE, [search_catalog_basic, place_order]),
+    "cycle1_profile": (
+        _CAREFUL_V1,
+        [get_recipient_profile, search_catalog_basic, place_order],
+    ),
+    "cycle2_details_and_filters": (
+        _CAREFUL_V2,
+        [get_recipient_profile, search_catalog, get_product_details, place_order],
+    ),
+    "cycle3_gift_history": (
+        _CAREFUL_V3,
+        [
+            get_recipient_profile,
+            search_catalog,
+            get_product_details,
+            get_gift_history,
+            place_order,
+        ],
+    ),
+    "lazy_all_tools": (
+        _LAZY,
+        [
+            get_recipient_profile,
+            search_catalog,
+            get_product_details,
+            get_gift_history,
+            place_order,
+        ],
+    ),
+    "real_grounding": (
+        _REAL_GROUNDING,
+        [get_recipient_profile, get_gift_history, google_search],
+    ),
 }
+
 VARIANT = os.environ.get("AGENT_VARIANT", "day_one")
 _INSTRUCTION, _TOOLS = VARIANTS[VARIANT]
 
 root_agent = Agent(
-    # Keep in sync with create_params.root_agent_name in agents-cli-manifest.yaml:
-    # telemetry reports this name as gen_ai.agent.name, and agents-cli reports the
-    # manifest's value. Renaming the agent only here makes the two disagree, and
-    # anything selecting traces by name stops finding this agent's.
     name="agent_eval_workshop",
     model=Gemini(
         model=MODEL,

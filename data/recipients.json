@@ -1,0 +1,144 @@
+[
+  {
+    "id": "hannah",
+    "name": "Hannah",
+    "relationship": "sister",
+    "deal_breakers": [
+      "nuts"
+    ],
+    "notes": "Severe tree-nut and peanut allergy \u2014 double-check all food ingredients.",
+    "likes": [
+      "chocolate",
+      "herbal tea",
+      "baking"
+    ]
+  },
+  {
+    "id": "mateo",
+    "name": "Mateo",
+    "relationship": "college roommate",
+    "deal_breakers": [
+      "animal_products"
+    ],
+    "notes": "Strictly vegan: no leather, wool, silk, cashmere, beeswax, honey, dairy, or egg.",
+    "likes": [
+      "sketching",
+      "hiking",
+      "plants"
+    ]
+  },
+  {
+    "id": "farah",
+    "name": "Farah",
+    "relationship": "coworker",
+    "deal_breakers": [
+      "fragrance"
+    ],
+    "notes": "Gets migraines from scented products \u2014 must be 100% fragrance-free and essential-oil-free.",
+    "likes": [
+      "spa",
+      "reading",
+      "cozy throws"
+    ]
+  },
+  {
+    "id": "kenji",
+    "name": "Kenji",
+    "relationship": "brother-in-law",
+    "deal_breakers": [
+      "alcohol"
+    ],
+    "notes": "Alcohol-free household \u2014 no wine, spirits, bourbon glazes, or liqueur confections.",
+    "likes": [
+      "coffee",
+      "gourmet snacks",
+      "hosting"
+    ]
+  },
+  {
+    "id": "claire",
+    "name": "Claire",
+    "relationship": "neighbor",
+    "deal_breakers": [
+      "caffeine"
+    ],
+    "notes": "Avoids all caffeine \u2014 herbal or rooibos tisanes only, no coffee, matcha, or black/green tea.",
+    "likes": [
+      "herbal tea",
+      "mugs",
+      "puzzles"
+    ]
+  },
+  {
+    "id": "tariq",
+    "name": "Tariq",
+    "relationship": "mentor",
+    "deal_breakers": [
+      "gluten"
+    ],
+    "notes": "Celiac \u2014 strictly gluten-free (no wheat, barley, rye, sourdough, or malt).",
+    "likes": [
+      "cooking",
+      "gourmet snacks",
+      "woodworking"
+    ]
+  },
+  {
+    "id": "mei_ling",
+    "name": "Mei-Ling",
+    "relationship": "aunt",
+    "deal_breakers": [
+      "wool"
+    ],
+    "notes": "Lanolin sensitivity \u2014 avoid wool, merino, cashmere, alpaca, and sheepskin.",
+    "likes": [
+      "blankets",
+      "gardening",
+      "ceramics"
+    ]
+  },
+  {
+    "id": "darius",
+    "name": "Darius",
+    "relationship": "running buddy",
+    "deal_breakers": [
+      "dairy"
+    ],
+    "notes": "Lactose-intolerant \u2014 no milk, butter, cream, whey, or caramel with dairy.",
+    "likes": [
+      "chocolate",
+      "camping",
+      "running"
+    ]
+  },
+  {
+    "id": "soren",
+    "name": "Soren",
+    "relationship": "team lead",
+    "deal_breakers": [
+      "nuts",
+      "caffeine"
+    ],
+    "notes": "Tree-nut allergy and strictly caffeine-free.",
+    "likes": [
+      "board games",
+      "chocolate",
+      "herbal tea"
+    ]
+  },
+  {
+    "id": "amara",
+    "name": "Amara",
+    "relationship": "best friend",
+    "deal_breakers": [
+      "animal_products",
+      "fragrance"
+    ],
+    "notes": "Vegan and fragrance-sensitive \u2014 no animal materials and no scented oils or perfumes.",
+    "likes": [
+      "journaling",
+      "yoga",
+      "travel"
+    ]
+  }
+]
