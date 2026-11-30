@@ -1,0 +1,7 @@
+# Phase 0 only: reports what a grader file can see and do (see probe.py).
+metrics_to_run:
+  - probe
+
+custom_metrics:
+  - name: probe
+    custom_function_file: probe.py

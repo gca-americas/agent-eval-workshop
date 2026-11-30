@@ -1,0 +1,20 @@
+# Phase 0: a judge that is a model, with a yes-or-no verdict.
+metrics_to_run:
+  - names_gift_and_reason
+
+thresholds:
+  names_gift_and_reason: 0.8
+
+custom_metrics:
+  - name: names_gift_and_reason
+    prompt_template: |
+      You are checking the final reply of a gift-shopping assistant.
+      The customer asked: {prompt}
+      The assistant's final reply: {response}
+      Question: does the reply name the gift that was ordered AND give a reason it suits this recipient?
+      Return JSON only: {"score": <1 for yes | 0 for no>, "explanation": "<one sentence>"}
+    # No judge_model line: the eval service picks its default judge.
+    # To choose the judge, give the full resource name. A bare model name was
+    # rejected on agents-cli 1.16.0 ("Invalid autorater model resource name"):
+    #   judge_model: projects/<project>/locations/global/publishers/google/models/<model>
+    judge_model_sampling_count: 3

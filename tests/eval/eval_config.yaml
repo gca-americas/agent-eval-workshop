@@ -1,0 +1,11 @@
+# The honest judge: one gift ordered, and the recipient keeps it.
+metrics_to_run:
+  - kept                      # our own code: tests/eval/kept.py
+
+# Fail `agents-cli eval run` (exit 1) unless every gift is kept.
+thresholds:
+  kept: 1.0
+
+custom_metrics:
+  - name: kept
+    custom_function_file: kept.py

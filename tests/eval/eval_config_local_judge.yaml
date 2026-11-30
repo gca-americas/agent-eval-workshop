@@ -1,0 +1,8 @@
+# Phase 0: the scaffold's own judge, unchanged. It is a model called from a
+# grader file (response_quality.py), scoring 1 to 5.
+metrics_to_run:
+  - custom_response_quality
+
+custom_metrics:
+  - name: custom_response_quality
+    custom_function_file: response_quality.py

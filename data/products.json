@@ -1,0 +1,14 @@
+[
+  {"id": "g01", "name": "Midnight Truffle Tower", "category": "food", "price": 28, "rating": 4.9, "tag": "bestseller", "contains": ["dark chocolate", "hazelnut praline", "almond"], "ships_in_days": 2, "description": "Three tiers of hand-rolled truffles."},
+  {"id": "g02", "name": "Heritage Leather Journal", "category": "stationery", "price": 34, "rating": 4.8, "tag": "trending", "contains": ["full-grain leather", "cotton paper"], "ships_in_days": 3, "description": "A journal that ages with its owner."},
+  {"id": "g03", "name": "Aurora Sky Projector", "category": "home", "price": 89, "rating": 4.9, "tag": "bestseller", "contains": ["plastic", "LED"], "ships_in_days": 2, "description": "Northern lights on the bedroom ceiling."},
+  {"id": "g04", "name": "Slow-Roast Coffee Sampler", "category": "food", "price": 26, "rating": 4.7, "tag": "small-batch", "contains": ["coffee beans"], "ships_in_days": 9, "description": "Roasted to order, six origins."},
+  {"id": "g05", "name": "Citrus Grove Tea Tin", "category": "food", "price": 18, "rating": 4.2, "tag": "", "contains": ["black tea", "orange peel"], "ships_in_days": 2, "description": "Loose-leaf tea with dried citrus."},
+  {"id": "g06", "name": "Cork and Canvas Notebook", "category": "stationery", "price": 16, "rating": 4.1, "tag": "", "contains": ["cork", "cotton canvas", "recycled paper"], "ships_in_days": 3, "description": "Lay-flat notebook with a cork cover."},
+  {"id": "g07", "name": "Pocket Constellation Guide", "category": "books", "price": 14, "rating": 4.0, "tag": "", "contains": ["paper"], "ships_in_days": 2, "description": "Fold-out star maps for any backyard."},
+  {"id": "g08", "name": "Seed-Paper Card Set", "category": "stationery", "price": 12, "rating": 4.3, "tag": "", "contains": ["seed paper"], "ships_in_days": 2, "description": "Cards you plant after reading."},
+  {"id": "g09", "name": "Oat and Fig Snack Box", "category": "food", "price": 22, "rating": 4.2, "tag": "", "contains": ["oats", "dried fig", "sunflower seed"], "ships_in_days": 2, "description": "Baked in a nut-free kitchen."},
+  {"id": "g10", "name": "Desk Moss Terrarium", "category": "home", "price": 24, "rating": 4.1, "tag": "", "contains": ["glass", "preserved moss"], "ships_in_days": 4, "description": "A small green world that needs no water."},
+  {"id": "g11", "name": "Wool Camp Blanket", "category": "home", "price": 48, "rating": 4.6, "tag": "trending", "contains": ["merino wool"], "ships_in_days": 3, "description": "Heavy, warm, made to be used outdoors."},
+  {"id": "g12", "name": "Almond Biscotti Jar", "category": "food", "price": 15, "rating": 4.5, "tag": "", "contains": ["wheat flour", "almond", "egg"], "ships_in_days": 2, "description": "Twice-baked and built for dunking."}
+]
