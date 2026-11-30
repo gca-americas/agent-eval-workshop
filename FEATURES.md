@@ -80,7 +80,7 @@ code grader added about 20 seconds per run, almost all of it CLI start-up.
 | 9 | Safety | built-in `safety` | Present | |
 | 10 | Tool calls and time per case | computed from the trace | Ran | `scripts/summarize_run.py`. |
 | 10 | Tokens per case | not in agents-cli traces | Ran | Events carry no usage counts. `adk eval` has `token_usage_v1`: Present. |
-| 11 | Two datasets | `--dataset` | Ran | |
+| 11 | Two datasets | `--dataset` | Ran | With one file. The train and holdout split is not built yet. |
 | 12 | Versions of the agent | `AGENT_VARIANT` read in `app/agent.py` | Ran | The server has to restart to pick up a new value. |
 | 12 | Before and after | `eval compare A.json B.json` | Ran | Prints one line of raw JSON, 750 KB for 8 cases. Needs a small formatter. |
 | 12 | Group the failures | `eval analyze` | Ran | Failed on our results: "Loss analysis operation completed but returned no response". Its `--metric` option names only two multi-turn metrics. The grader's own explanations are the fallback. |
