@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+
+  --color-stage: var(--stage);
+  --color-card: var(--card);
+  --color-card-soft: var(--card-soft);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-hairline: var(--hairline);
+
+  --color-kept: var(--kept);
+  --color-returned: var(--returned);
+  --color-gold: var(--gold);
+  --color-sky: var(--sky);
+  --color-violet: var(--violet);
+}
+
+:root {
+  --stage: #0b0a10;
+  --card: #15131d;
+  --card-soft: #1d1a28;
+  --fg: #fbf7f0;
+  --fg-muted: #b6b0c4;
+  --hairline: rgba(255, 248, 240, 0.11);
+
+  --kept: #10b981;
+  --returned: #f43f5e;
+  --gold: #f59e0b;
+  --sky: #38bdf8;
+  --violet: #a855f7;
+  color-scheme: dark;
+}
+
+:root.light {
+  --stage: #faf6ef;
+  --card: #ffffff;
+  --card-soft: #f4eee3;
+  --fg: #1b1714;
+  --fg-muted: #575049;
+  --hairline: rgba(27, 23, 20, 0.11);
+
+  --kept: #047857;
+  --returned: #be123c;
+  --gold: #b45309;
+  --sky: #0369a1;
+  --violet: #7e22ce;
+  color-scheme: light;
+}
+
+html, body, #root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--stage);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.hearth-bg {
+  background-image:
+    radial-gradient(60% 45% at 15% 0%, color-mix(in srgb, var(--returned) 13%, transparent), transparent 65%),
+    radial-gradient(55% 45% at 85% 0%, color-mix(in srgb, var(--gold) 12%, transparent), transparent 65%),
+    radial-gradient(50% 45% at 50% 100%, color-mix(in srgb, var(--kept) 10%, transparent), transparent 70%);
+}
+
+.tok-kw { color: #c084fc; font-weight: 600; }
+.tok-str { color: #34d399; }
+.tok-fn { color: #38bdf8; }
+.tok-cm { color: var(--fg-muted); font-style: italic; }
+
+:root.light .tok-kw { color: #7e22ce; }
+:root.light .tok-str { color: #047857; }
+:root.light .tok-fn { color: #0369a1; }

@@ -3,8 +3,9 @@
 A brand-new hands-on lab on evaluating an agent end to end with `agents-cli eval` and ADK (`google-adk==2.15.1`).
 Your personal shopping agent buys gifts for ten friends and family members from **Hearth & Ribbon**, a made-up 200-item boutique giftshop backed by SQLite FTS5. Every level tells one simple story and asks one question: **how many of the gifts get kept?**
 
-**Status: Phase 0–3 complete (all 16 levels: 11-level 2-hour workshop route + 5 Side Quests 6–10, 3-run measured climb, prebaked GEPA & synthesized multi-turn runs, Workbench hole registry, and `verify.sh`).**
+**Status: Phases 0–4 complete (Visual Workbench on ADK 2.15.1, all 16 levels: 11-level 2-hour workshop route + 5 Side Quests 6–10, 3-run measured climb, prebaked GEPA & synthesized multi-turn runs, Workbench hole registry, and `verify.sh`).**
 
+- Visual Workbench (one server, one port): `scripts/workbench.sh` → `http://localhost:4700` (with mounted ADK Inspector at `/inspector/dev-ui/`)
 - Full 16-level map: [levels/README.md](levels/README.md)
 - 3-run climb measurements (Phase 2): [results/PHASE2_MEASUREMENTS.md](results/PHASE2_MEASUREMENTS.md)
 - Side Quest measurements (Phase 3): [results/phase3_sidequests.json](results/phase3_sidequests.json)
@@ -20,7 +21,8 @@ Your personal shopping agent buys gifts for ten friends and family members from 
 
 | Path | What it is |
 |---|---|
-| `levels/` | 11 visual-first route lessons (`01_day_one` → `16_out_in_the_world`) + prebaked GEPA runs for Levels 13 & 14. |
+| `server/` & `web/` | Visual-first React + FastAPI Workbench (`scripts/workbench.sh`) with big scoreboard, live gift cards, inline hole editor, Side Quests hub, Storefront browser, and mounted ADK 2.15.1 Inspector. |
+| `levels/` | All 16 visual-first lessons (11 route + 5 Side Quests) + prebaked GEPA (L13/L14) & synthesized multi-turn (L7). |
 | `workshop/` & `starter/` | Student-editable sandbox + carved starter files (`checks/holes.py`, `scripts/carve.py`, `scripts/rescue.py`). |
 | `checks/` | Workbench-compatible hole registry (`holes.py`) and byte-for-byte round-trip proof (`verify_holes.py`). |
 | `results/` | Measured 3-run climb across all 4 stages on both `train8` and `holdout8` (`phase2_climb.json`, `PHASE2_MEASUREMENTS.md`). |

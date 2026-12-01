@@ -17,7 +17,7 @@ echo "2/6 · Verifying Workbench hole registry & starter/ sync..."
 "$PY" checks/verify_holes.py
 
 echo ""
-echo "3/6 · Running unit tests (world + Side Quest graders)..."
+echo "3/6 · Running unit & Workbench integration tests (world + Side Quests + Workbench server)..."
 "$PY" -m pytest tests/unit -v
 
 echo ""

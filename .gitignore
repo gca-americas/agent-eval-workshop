@@ -220,6 +220,7 @@ credentials*.json
 # Files `scaffold enhance` moved aside from a repo it adopted.
 /.agents-cli-original/
 
-# The lock file records the package index it was resolved from, which differs
-# between environments. Not committed until it is generated where attendees run.
+# The lock files record the package index they were resolved from, which differs
+# between environments. Not committed until generated where attendees run.
 uv.lock
+package-lock.json
