@@ -1,25 +1,42 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AlertTriangle, CheckCircle2, Clock, Loader2, MessageSquare, Play, Shield, Users, XCircle } from "lucide-react";
 import { api } from "../lib/api";
 import type { EvalRunResult, WorldOverview } from "../lib/types";
 import { GiftGrid } from "../components/GiftGrid";
 import { Scoreboard } from "../components/Scoreboard";
+import { StepHeader } from "../components/shared";
+import { COLORS } from "../steps/colors";
 
 type SQTab = "l06" | "l07" | "l08" | "l09" | "l10";
 
+const PART_TO_TAB: Record<string, SQTab> = {
+  a: "l06",
+  b: "l07",
+  c: "l08",
+  d: "l09",
+  e: "l10",
+};
+
 const TABS: Array<{ id: SQTab; num: string; title: string; emoji: string; color: string }> = [
-  { id: "l06", num: "L6", title: "Confident Liar", emoji: "🤥", color: "var(--gold)" },
-  { id: "l07", num: "L7", title: "Changed Her Mind", emoji: "💬", color: "var(--sky)" },
-  { id: "l08", num: "L8", title: "Who Dropped It?", emoji: "🤝", color: "var(--violet)" },
-  { id: "l09", num: "L9", title: "Poisoned Listing", emoji: "☠️", color: "var(--returned)" },
-  { id: "l10", num: "L10", title: "40 Seconds Later", emoji: "⏱️", color: "var(--kept)" },
+  { id: "l06", num: "L6", title: "Confident Liar", emoji: "🤥", color: "var(--vibe-amber)" },
+  { id: "l07", num: "L7", title: "Changed Her Mind", emoji: "💬", color: "var(--vibe-cyan)" },
+  { id: "l08", num: "L8", title: "Who Dropped It?", emoji: "🤝", color: "var(--vibe-purple)" },
+  { id: "l09", num: "L9", title: "Poisoned Listing", emoji: "☠️", color: "var(--vibe-red)" },
+  { id: "l10", num: "L10", title: "40 Seconds Later", emoji: "⏱️", color: "var(--vibe-green)" },
 ];
 
-export function SideQuestsPage({ overview }: { overview: WorldOverview }) {
-  const [tab, setTab] = useState<SQTab>("l06");
+export function SideQuestsPage({ overview, part }: { overview: WorldOverview; part?: string }) {
+  const [tab, setTab] = useState<SQTab>(part && PART_TO_TAB[part] ? PART_TO_TAB[part] : "l06");
   const [liveRun, setLiveRun] = useState<EvalRunResult | null>(null);
   const [liveExtraKey, setLiveExtraKey] = useState<string | undefined>(undefined);
   const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    if (part && PART_TO_TAB[part]) {
+      setTab(PART_TO_TAB[part]);
+      setLiveRun(null);
+    }
+  }, [part]);
 
   const p3 = overview.phase3_sidequests || {};
 
@@ -35,15 +52,12 @@ export function SideQuestsPage({ overview }: { overview: WorldOverview }) {
 
   return (
     <div className="space-y-8">
-      <div>
-        <span className="inline-flex items-center gap-2 rounded-full bg-violet/20 px-4 py-1.5 text-sm font-black uppercase tracking-[0.2em] text-violet">
-          🧪 Phase 3 · 5 Deep-Dive Side Quests
-        </span>
-        <h1 className="font-display mt-3 text-4xl font-black sm:text-5xl">Side Quests (Levels 6–10)</h1>
-        <p className="mt-2 max-w-3xl text-xl font-semibold text-fg-muted">
-          Grounding, multi-turn pivots, multi-agent blame, prompt injection, and the 22× cost Pareto frontier.
-        </p>
-      </div>
+      <StepHeader
+        kicker="Step 8 · Side quests (Levels 6–10)"
+        color={COLORS.cyan}
+        title="Five real-world eval deep dives."
+        blurb="Grounding, multi-turn pivots, multi-agent blame, prompt injection, and the 22× speed/cost Pareto frontier."
+      />
 
       {/* Big Visual Pill Switcher */}
       <div className="flex flex-wrap gap-3">

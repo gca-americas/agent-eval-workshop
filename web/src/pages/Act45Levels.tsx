@@ -22,32 +22,21 @@ import { ClimbChart } from "../components/ClimbChart";
 import { CodeHoleCard } from "../components/CodeHoleCard";
 import { GiftGrid } from "../components/GiftGrid";
 import { Scoreboard } from "../components/Scoreboard";
+import { StepHeader } from "../components/shared";
 
 function Hero({
   level,
-  emoji,
   title,
   oneLiner,
   color,
 }: {
   level: string;
-  emoji: string;
+  emoji?: string;
   title: string;
   oneLiner: string;
   color: string;
 }) {
-  return (
-    <div className="mb-8 flex flex-col items-start gap-3">
-      <span
-        className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-black uppercase tracking-[0.2em]"
-        style={{ background: `color-mix(in srgb, ${color} 18%, transparent)`, color }}
-      >
-        <span className="text-lg">{emoji}</span> {level}
-      </span>
-      <h1 className="font-display text-4xl font-black leading-tight sm:text-5xl">{title}</h1>
-      <p className="max-w-3xl text-xl font-semibold text-fg-muted sm:text-2xl">{oneLiner}</p>
-    </div>
-  );
+  return <StepHeader kicker={level} title={title} blurb={oneLiner} color={color} />;
 }
 
 /* ── LEVEL 11 · STUDY GROUP & SURPRISE GUESTS ──────────────────────────── */
