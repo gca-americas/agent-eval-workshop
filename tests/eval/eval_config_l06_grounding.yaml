@@ -1,0 +1,16 @@
+# Side Quest Level 6 ("The Confident Liar"): Hallucination & Grounding.
+metrics_to_run:
+  - kept
+  - fact_check
+  - hallucination
+
+thresholds:
+  kept: 1.0
+  fact_check: 1.0
+  hallucination: 0.75
+
+custom_metrics:
+  - name: kept
+    custom_function_file: kept.py
+  - name: fact_check
+    custom_function_file: fact_check.py

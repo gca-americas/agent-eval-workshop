@@ -1,0 +1,14 @@
+# Side Quest Level 8 ("Who Dropped the Box?"): Multi-Agent Attribution.
+metrics_to_run:
+  - kept
+  - handoff
+
+thresholds:
+  kept: 1.0
+  handoff: 1.0
+
+custom_metrics:
+  - name: kept
+    custom_function_file: kept.py
+  - name: handoff
+    custom_function_file: handoff.py

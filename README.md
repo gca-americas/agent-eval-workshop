@@ -3,10 +3,11 @@
 A brand-new hands-on lab on evaluating an agent end to end with `agents-cli eval` and ADK (`google-adk==2.15.1`).
 Your personal shopping agent buys gifts for ten friends and family members from **Hearth & Ribbon**, a made-up 200-item boutique giftshop backed by SQLite FTS5. Every level tells one simple story and asks one question: **how many of the gifts get kept?**
 
-**Status: Phase 0, Phase 1, and Phase 2 (11-level terminal workshop route, 3-run measured climb, prebaked GEPA runs, Workbench hole registry, and `verify.sh`) are complete and green.**
+**Status: Phase 0–3 complete (all 16 levels: 11-level 2-hour workshop route + 5 Side Quests 6–10, 3-run measured climb, prebaked GEPA & synthesized multi-turn runs, Workbench hole registry, and `verify.sh`).**
 
-- Full route map: [levels/README.md](levels/README.md)
-- 3-run climb measurements: [results/PHASE2_MEASUREMENTS.md](results/PHASE2_MEASUREMENTS.md)
+- Full 16-level map: [levels/README.md](levels/README.md)
+- 3-run climb measurements (Phase 2): [results/PHASE2_MEASUREMENTS.md](results/PHASE2_MEASUREMENTS.md)
+- Side Quest measurements (Phase 3): [results/phase3_sidequests.json](results/phase3_sidequests.json)
 - Phase 0 toolchain & model benchmarks: [FEATURES.md](FEATURES.md)
 
 ## Quick Verify

@@ -1,0 +1,12 @@
+# Side Quest Level 7 ("Actually, She Changed Her Mind"): Multi-Turn Evaluation.
+metrics_to_run:
+  - kept
+  - multi_turn_task_success
+
+thresholds:
+  kept: 1.0
+  multi_turn_task_success: 0.8
+
+custom_metrics:
+  - name: kept
+    custom_function_file: kept.py

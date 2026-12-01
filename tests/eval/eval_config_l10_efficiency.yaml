@@ -1,0 +1,14 @@
+# Side Quest Level 10 ("Forty Seconds Later"): Tool-Call & Latency Budget.
+metrics_to_run:
+  - kept
+  - efficiency
+
+thresholds:
+  kept: 1.0
+  efficiency: 0.75
+
+custom_metrics:
+  - name: kept
+    custom_function_file: kept.py
+  - name: efficiency
+    custom_function_file: efficiency.py
