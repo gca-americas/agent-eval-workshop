@@ -17,7 +17,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { api } from "../lib/api";
-import type { EvalRunResult, HoleState, WorldOverview } from "../lib/types";
+import type { EvalCaseResult, EvalRunResult, HoleState, WorldOverview } from "../lib/types";
 import { ClimbChart } from "../components/ClimbChart";
 import { CodeHoleCard } from "../components/CodeHoleCard";
 import { GiftGrid } from "../components/GiftGrid";
@@ -43,19 +43,23 @@ function Hero({
 export function Level11({
   overview,
   onHolesChanged,
+  hideHeader = false,
 }: {
   overview: WorldOverview;
   onHolesChanged: (h: HoleState[]) => void;
+  hideHeader?: boolean;
 }) {
   return (
     <div className="space-y-8">
-      <Hero
-        level="Step 5a · Learning Set vs. Holdout Set"
-        emoji="🫣"
-        title="Study Group & Surprise Guests"
-        oneLiner="Iterate on the Learning Set (`train8`). Keep the Holdout Set (`holdout8`) sealed to prevent overfitting."
-        color="var(--vibe-amber)"
-      />
+      {!hideHeader && (
+        <Hero
+          level="Step 5a · Learning Set vs. Holdout Set"
+          emoji="🫣"
+          title="Study Group & Surprise Guests"
+          oneLiner="Iterate on the Learning Set (`train8`). Keep the Holdout Set (`holdout8`) sealed to prevent overfitting."
+          color="var(--vibe-amber)"
+        />
+      )}
 
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Visible Train8 */}
@@ -114,6 +118,76 @@ export function Level11({
         accent="var(--sky)"
         onChanged={onHolesChanged}
       />
+    </div>
+  );
+}
+
+function FailureBucketStrip({ cases }: { cases: EvalCaseResult[] }) {
+  const failed = cases.filter((c) => (c.kept.score ?? 0) < 1.0);
+  let allergy = 0;
+  let filterDetails = 0;
+  let repeat = 0;
+  let other = 0;
+
+  for (const c of failed) {
+    const why = (c.kept.explanation || "").toLowerCase();
+    if (why.includes("avoids") || why.includes("contains")) {
+      allergy += 1;
+    } else if (why.includes("already received") || why.includes("previously") || why.includes("repeat")) {
+      repeat += 1;
+    } else if (why.includes("exceeds") || why.includes("ships in") || why.includes("out of stock")) {
+      filterDetails += 1;
+    } else {
+      other += 1;
+    }
+  }
+
+  const nextHint =
+    failed.length === 0
+      ? "🎉 0 failure buckets left — 8/8 on Study Group! You are ready to test the sealed Holdout Gate (Step 6b)."
+      : allergy > 0
+        ? `💡 Biggest bucket: ${allergy} Allergy/Deal-Breaker return(s) → Turn ON Cycle 1 (Address Book) + Cycle 2 (Product Details) next!`
+        : filterDetails > 0
+          ? `💡 Biggest bucket: ${filterDetails} Budget/Shipping/Stock return(s) → Turn ON Cycle 2 (Structured Filters + Details) next!`
+          : repeat > 0
+            ? `💡 Remaining bucket: ${repeat} Repeat-Gift return(s) → Turn ON Cycle 3 (Past Gift Ledger) to hit 8/8!`
+            : `💡 ${other} box(es) failed order/theme checks — inspect the tool receipt below to diagnose!`;
+
+  return (
+    <div className="rounded-3xl border border-hairline bg-card/90 p-5 shadow-xl space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="font-mono text-xs font-black uppercase tracking-[0.24em] text-vibe-amber">
+          Live Error-Analysis Buckets ({failed.length} Returned of {cases.length})
+        </p>
+        <span className="font-mono text-xs text-fg-muted">
+          Step 2 of Hill-Climbing: group failures before touching code
+        </span>
+      </div>
+
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {[
+          { label: "🥜 Allergy / Deal-Breaker", count: allergy, color: "var(--vibe-red)" },
+          { label: "🔎 Budget / Ship / Stock", count: filterDetails, color: "var(--vibe-amber)" },
+          { label: "🔁 Repeat Gift", count: repeat, color: "var(--vibe-purple)" },
+          { label: "📦 Other / Theme / None", count: other, color: "var(--fg-muted)" },
+        ].map((b) => (
+          <div
+            key={b.label}
+            className="rounded-2xl border bg-overlay px-4 py-3"
+            style={{
+              borderColor: b.count > 0 ? b.color : "var(--hairline)",
+              opacity: b.count > 0 ? 1 : 0.55,
+            }}
+          >
+            <p className="text-xs font-bold text-fg-muted">{b.label}</p>
+            <p className="font-display mt-1 text-3xl" style={{ color: b.count > 0 ? b.color : "var(--fg-muted)" }}>
+              {b.count}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <p className="rounded-2xl bg-overlay px-4 py-2.5 text-sm font-bold text-fg">{nextHint}</p>
     </div>
   );
 }
@@ -337,6 +411,7 @@ export function Level12({
       {latest && (
         <div className="space-y-6">
           <Scoreboard run={latest} showReceipt />
+          <FailureBucketStrip cases={latest.cases} />
           <GiftGrid cases={latest.cases} showReceiptBadge />
         </div>
       )}

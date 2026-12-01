@@ -147,7 +147,21 @@ export function GiftshopApp({ overview }: { overview: WorldOverview }) {
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl space-y-10 px-4 py-8 md:px-8">
+      <main className="mx-auto max-w-7xl space-y-8 px-4 py-6 md:px-8">
+        {/* Crisp Product-vs-Lab Relationship Banner */}
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-vibe-amber/35 bg-vibe-amber/8 px-5 py-3 text-sm">
+          <p className="font-semibold text-fg">
+            <span className="font-black text-vibe-amber">🎀 You are in the Live Product (`/shop`):</span>{" "}
+            feel how 1 friend’s gift gets bought &amp; unboxed live. Want to auto-grade all 8 friends and hill-climb `0/8 → 8/8`?
+          </p>
+          <Link
+            to="/step/hill-climb/b"
+            className="shrink-0 rounded-full bg-vibe-cyan px-4 py-1.5 text-xs font-black text-black hover:opacity-90"
+          >
+            Jump to Hill-Climbing Lab →
+          </Link>
+        </div>
+
         {/* Top Hero: Personal AI Gift-Finder Sandbox */}
         <section className="rounded-3xl border border-hairline bg-card/90 p-6 md:p-8 shadow-2xl space-y-6">
           <div className="flex flex-wrap items-baseline justify-between gap-2">

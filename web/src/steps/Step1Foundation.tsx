@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { Store, X } from "lucide-react";
-import { StorylineDiagram } from "../components/EvalDiagrams";
+import { AppVsWorkbenchDiagram, StorylineDiagram } from "../components/EvalDiagrams";
 import { In, StepHeader } from "../components/shared";
 import { COLORS, tint } from "./colors";
 
@@ -124,8 +124,9 @@ export function Step1Foundation() {
       />
 
       {/* 4-Panel Visual Storyline Comic + Launch Separate Shop App CTA */}
-      <In delay={0.06} className="space-y-4">
+      <In delay={0.06} className="space-y-5">
         <StorylineDiagram />
+        <AppVsWorkbenchDiagram />
         <div className="flex justify-center">
           <Link
             to="/shop"

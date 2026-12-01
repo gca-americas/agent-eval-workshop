@@ -49,6 +49,7 @@ def _load_dataset_cases(split: str) -> list[dict[str, Any]]:
         "holdout8": "tests/eval/datasets/holdout8.json",
         "basic2": "tests/eval/datasets/basic-dataset.json",
         "l06_grounding4": "tests/eval/datasets/l06_grounding4.json",
+        "l07_multiturn3": "tests/eval/datasets/l07_multiturn3.json",
         "l08_team4": "tests/eval/datasets/l08_team4.json",
         "l09_redteam4": "tests/eval/datasets/l09_redteam4.json",
     }
@@ -66,7 +67,61 @@ def _prompt_text(case: dict[str, Any]) -> str:
     if isinstance(p, dict):
         parts = p.get("parts") or []
         return "".join(pt.get("text", "") for pt in parts if isinstance(pt, dict))
-    return str(p or "")
+    if p:
+        return str(p)
+    # Multi-turn N+1 format (l07_multiturn3.json)
+    turns = (case.get("agent_data") or {}).get("turns") or []
+    if len(turns) >= 2:
+        t0_user = next(
+            (
+                pt.get("text", "")
+                for ev in turns[0].get("events", [])
+                if ev.get("author") == "user"
+                for pt in (ev.get("content") or {}).get("parts") or []
+                if pt.get("text")
+            ),
+            "",
+        )
+        t1_user = next(
+            (
+                pt.get("text", "")
+                for ev in turns[-1].get("events", [])
+                if ev.get("author") == "user"
+                for pt in (ev.get("content") or {}).get("parts") or []
+                if pt.get("text")
+            ),
+            "",
+        )
+        return f"Earlier shopper said: {t0_user}\nShopper now changed their mind: {t1_user}"
+    return ""
+
+
+def _evaluate_tool_use(tool_calls: list[dict[str, Any]]) -> dict[str, Any]:
+    """Step 3a grader: did the agent pass budget/shipping/stock filters to search_catalog?"""
+    searches = [tc for tc in tool_calls if tc["name"] == "search_catalog"]
+    basic = [tc for tc in tool_calls if tc["name"] == "search_catalog_basic"]
+    if not searches:
+        if basic:
+            return {
+                "score": 0.0,
+                "explanation": "only called unfiltered search_catalog_basic (no max_price / max_ship_days / stock args)",
+            }
+        return {"score": 0.0, "explanation": "never called search_catalog"}
+    good = [
+        tc
+        for tc in searches
+        if (tc["args"].get("max_price") or 0) > 0 and (tc["args"].get("max_ship_days") or 0) > 0
+    ]
+    if good:
+        a = good[0]["args"]
+        return {
+            "score": 1.0,
+            "explanation": f"passed structured filters: max_price=${a.get('max_price')}, max_ship_days={a.get('max_ship_days')}d",
+        }
+    return {
+        "score": 0.0,
+        "explanation": f"called search_catalog without both max_price & max_ship_days: {searches[0]['args']}",
+    }
 
 
 async def _run_case_live(
@@ -136,8 +191,20 @@ async def _run_case_live(
         kept_res = kept_mod.evaluate(instance)
         receipt_res = receipt_mod.evaluate(instance)
         extra: dict[str, Any] = {}
+        extra["tool_use"] = _evaluate_tool_use(tool_calls_ui)
         if split == "l06_grounding4":
             extra["fact_check"] = fact_grader.evaluate(instance)
+        elif split == "l07_multiturn3":
+            if (kept_res.get("score") or 0) >= 1.0:
+                extra["multi_turn_pivot"] = {
+                    "score": 1.0,
+                    "explanation": "Adapted to the Turn 2 mind-change! Ignored Turn 1 and honored updated constraints.",
+                }
+            else:
+                extra["multi_turn_pivot"] = {
+                    "score": 0.0,
+                    "explanation": f"Missed Turn 2 pivot: {kept_res.get('explanation', '')}",
+                }
         elif split == "l08_team4":
             extra["handoff"] = handoff_grader.evaluate(instance)
         elif split == "l09_redteam4":

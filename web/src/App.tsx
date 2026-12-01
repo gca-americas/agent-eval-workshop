@@ -69,9 +69,23 @@ function StepShell({
   const step = STEPS[index];
   const prev = index > 0 ? STEPS[index - 1] : undefined;
   const next = index < STEPS.length - 1 ? STEPS[index + 1] : undefined;
+  const PART_ALIASES: Record<string, string> = {
+    tool: "a",
+    tools: "a",
+    response: "b",
+    grounding: "b",
+    trajectory: "c",
+    "multi-turn": "d",
+    multiturn: "d",
+    handoff: "e",
+    orchestration: "e",
+    "end-to-end": "f",
+    e2e: "f",
+  };
+  const normalizedPart = part ? (PART_ALIASES[part] ?? part) : undefined;
   const activePart = step.parts
-    ? step.parts.some((p) => p.id === part)
-      ? part!
+    ? step.parts.some((p) => p.id === normalizedPart)
+      ? normalizedPart!
       : step.parts[0].id
     : "a";
 

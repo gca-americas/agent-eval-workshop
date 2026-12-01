@@ -31,14 +31,16 @@ export const STEPS: StepMeta[] = [
   },
   {
     slug: "dimensions",
-    label: "Eval Dimensions",
+    label: "Eval Dimensions (6)",
     color: "var(--vibe-purple)",
     nextLabel: "Learn metrics & judges",
     parts: [
-      { id: "a", label: "Response & Grounding" },
-      { id: "b", label: "Tools & Trajectory" },
-      { id: "c", label: "Multi-Turn & User Sim" },
-      { id: "d", label: "Multi-Agent Handoff & E2E" },
+      { id: "a", label: "Tool Use" },
+      { id: "b", label: "Agent Response" },
+      { id: "c", label: "Trajectory" },
+      { id: "d", label: "Multi-Turn" },
+      { id: "e", label: "Orchestration Handoff" },
+      { id: "f", label: "End-to-End System" },
     ],
   },
   {
@@ -98,9 +100,23 @@ export function TopNav({
   const activeIndex = STEPS.findIndex((s) => s.slug === activeSlug);
   const active = STEPS[activeIndex];
   const { part } = useParams();
+  const PART_ALIASES: Record<string, string> = {
+    tool: "a",
+    tools: "a",
+    response: "b",
+    grounding: "b",
+    trajectory: "c",
+    "multi-turn": "d",
+    multiturn: "d",
+    handoff: "e",
+    orchestration: "e",
+    "end-to-end": "f",
+    e2e: "f",
+  };
+  const normalizedPart = part ? (PART_ALIASES[part] ?? part) : undefined;
   const activePart = active?.parts
-    ? active.parts.some((p) => p.id === part)
-      ? part
+    ? active.parts.some((p) => p.id === normalizedPart)
+      ? normalizedPart
       : active.parts[0].id
     : undefined;
 
