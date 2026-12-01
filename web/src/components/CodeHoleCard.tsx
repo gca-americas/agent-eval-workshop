@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Check, Loader2, RotateCcw, Save, Sparkles } from "lucide-react";
+import { Check, ChevronDown, ChevronUp, Code2, Loader2, RotateCcw, Save, Sparkles } from "lucide-react";
 import { api } from "../lib/api";
 import type { HoleState } from "../lib/types";
 
@@ -40,15 +40,20 @@ export function CodeHoleCard({
   path,
   holeNames,
   title,
+  summary,
+  defaultCollapsed = false,
   accent = "var(--sky)",
   onChanged,
 }: {
   path: string;
   holeNames: string[];
   title?: string;
+  summary?: string;
+  defaultCollapsed?: boolean;
   accent?: string;
   onChanged?: (holes: HoleState[]) => void;
 }) {
+  const [expanded, setExpanded] = useState(!defaultCollapsed);
   const [content, setContent] = useState("");
   const [holes, setHoles] = useState<HoleState[]>([]);
   const [validation, setValidation] = useState<{ valid: boolean; message: string; import_error?: string } | null>(null);
@@ -127,107 +132,126 @@ export function CodeHoleCard({
     <div className="overflow-hidden rounded-3xl border border-hairline bg-card shadow-xl">
       {/* Header Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline bg-card-soft px-5 py-3.5">
-        <div className="flex items-center gap-3">
-          <span
-            className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-sm font-extrabold"
-            style={{
-              background: allFilled
-                ? "color-mix(in srgb, var(--kept) 20%, transparent)"
-                : `color-mix(in srgb, ${accent} 20%, transparent)`,
-              color: allFilled ? "var(--kept)" : accent,
-            }}
-          >
-            {allFilled ? <Check size={16} strokeWidth={3} /> : <Sparkles size={16} />}
-            {allFilled ? "Edit Complete" : `${openHoles.length} Edit Open`}
-          </span>
-          <span className="font-mono text-base font-bold text-fg">{title || path}</span>
+        <div className="min-w-0 flex-1 space-y-1">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span
+              className="inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 text-xs font-extrabold"
+              style={{
+                background: allFilled
+                  ? "color-mix(in srgb, var(--kept) 20%, transparent)"
+                  : `color-mix(in srgb, ${accent} 20%, transparent)`,
+                color: allFilled ? "var(--kept)" : accent,
+              }}
+            >
+              {allFilled ? <Check size={14} strokeWidth={3} /> : <Sparkles size={14} />}
+              {allFilled ? "Active ✓" : "Needs 1-Click Activate"}
+            </span>
+            <span className="font-mono text-sm font-bold text-fg">{title || path}</span>
+          </div>
+          {summary && <p className="text-sm font-semibold text-fg-muted">{summary}</p>}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2">
           {!allFilled && (
             <button
               onClick={fillAll}
               disabled={busyHole}
-              className="inline-flex items-center gap-2 rounded-2xl px-4 py-2 text-base font-extrabold text-white shadow transition-transform hover:scale-[1.02] disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 rounded-2xl px-4 py-2 text-sm font-extrabold text-white shadow transition-transform hover:scale-[1.02] disabled:opacity-60"
               style={{ background: accent }}
             >
-              {busyHole ? <Loader2 size={18} className="animate-spin" /> : <Sparkles size={18} />}
-              Auto-Fill Edit
+              {busyHole ? <Loader2 size={16} className="animate-spin" /> : <Sparkles size={16} />}
+              Activate (Auto-Fill)
             </button>
           )}
           <button
-            onClick={resetFile}
-            disabled={busyHole}
-            className="inline-flex items-center gap-1.5 rounded-2xl border border-hairline bg-card px-3.5 py-2 text-sm font-bold text-fg-muted hover:text-fg"
-            title="Restore carved starter version"
+            onClick={() => setExpanded((e) => !e)}
+            className="inline-flex items-center gap-1.5 rounded-2xl border border-hairline bg-card px-3.5 py-2 text-sm font-bold text-fg hover:bg-card-hover"
           >
-            <RotateCcw size={16} /> Reset Starter
+            <Code2 size={15} />
+            {expanded ? "Hide Code" : "Peek / Edit Code (Optional)"}
+            {expanded ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
           </button>
-          <button
-            onClick={() => save(content)}
-            className="inline-flex items-center gap-1.5 rounded-2xl border border-hairline bg-card px-3.5 py-2 text-sm font-bold text-fg-muted hover:text-fg"
-          >
-            <Save size={16} /> {saveState === "saving" ? "Saving..." : "Save"}
-          </button>
+          {expanded && (
+            <>
+              <button
+                onClick={resetFile}
+                disabled={busyHole}
+                className="inline-flex items-center gap-1.5 rounded-2xl border border-hairline bg-card px-3 py-2 text-xs font-bold text-fg-muted hover:text-fg"
+                title="Restore starter version"
+              >
+                <RotateCcw size={14} /> Reset
+              </button>
+              <button
+                onClick={() => save(content)}
+                className="inline-flex items-center gap-1.5 rounded-2xl border border-hairline bg-card px-3 py-2 text-xs font-bold text-fg-muted hover:text-fg"
+              >
+                <Save size={14} /> {saveState === "saving" ? "Saving..." : "Save"}
+              </button>
+            </>
+          )}
         </div>
       </div>
 
-      {/* Big 15px Code Editor */}
-      <div className="relative max-h-[430px] overflow-auto bg-stage/60">
-        <pre
-          ref={preRef}
-          aria-hidden
-          className="pointer-events-none m-0 whitespace-pre px-5 py-4 text-fg"
-          style={{ ...METRICS, minHeight: `calc(${Math.max(lines.length, 10)} * 1.65em + 32px)` }}
-        >
-          {lines.map((line, i) => {
-            const isTodo = /TODO:\s*HOLE_/.test(line);
-            return (
-              <div
-                key={i}
-                className="-mx-5 px-5"
-                style={{
-                  height: "1.65em",
-                  ...(isTodo
-                    ? {
-                        background: `color-mix(in srgb, ${accent} 18%, transparent)`,
-                        boxShadow: `inset 4px 0 0 ${accent}`,
-                      }
-                    : {}),
-                }}
-                dangerouslySetInnerHTML={{ __html: highlightLine(line) || " " }}
-              />
-            );
-          })}
-        </pre>
-        <textarea
-          ref={taRef}
-          value={content}
-          onChange={(e) => onChange(e.target.value)}
-          onScroll={syncScroll}
-          spellCheck={false}
-          wrap="off"
-          className="absolute inset-0 m-0 h-full w-full resize-none overflow-hidden whitespace-pre border-0 bg-transparent px-5 py-4 caret-[var(--fg)] outline-none"
-          style={{ ...METRICS, color: "transparent", WebkitTextFillColor: "transparent" }}
-        />
-      </div>
+      {expanded && (
+        <>
+          {/* Big 15px Code Editor */}
+          <div className="relative max-h-[430px] overflow-auto bg-stage/60">
+            <pre
+              ref={preRef}
+              aria-hidden
+              className="pointer-events-none m-0 whitespace-pre px-5 py-4 text-fg"
+              style={{ ...METRICS, minHeight: `calc(${Math.max(lines.length, 10)} * 1.65em + 32px)` }}
+            >
+              {lines.map((line, i) => {
+                const isTodo = /TODO:\s*HOLE_/.test(line);
+                return (
+                  <div
+                    key={i}
+                    className="-mx-5 px-5"
+                    style={{
+                      height: "1.65em",
+                      ...(isTodo
+                        ? {
+                            background: `color-mix(in srgb, ${accent} 18%, transparent)`,
+                            boxShadow: `inset 4px 0 0 ${accent}`,
+                          }
+                        : {}),
+                    }}
+                    dangerouslySetInnerHTML={{ __html: highlightLine(line) || " " }}
+                  />
+                );
+              })}
+            </pre>
+            <textarea
+              ref={taRef}
+              value={content}
+              onChange={(e) => onChange(e.target.value)}
+              onScroll={syncScroll}
+              spellCheck={false}
+              wrap="off"
+              className="absolute inset-0 m-0 h-full w-full resize-none overflow-hidden whitespace-pre border-0 bg-transparent px-5 py-4 caret-[var(--fg)] outline-none"
+              style={{ ...METRICS, color: "transparent", WebkitTextFillColor: "transparent" }}
+            />
+          </div>
 
-      {/* Footer Status */}
-      <div className="flex items-center justify-between border-t border-hairline bg-card-soft px-5 py-2.5 font-mono text-sm">
-        <span
-          className="flex items-center gap-2 font-semibold"
-          style={{ color: validation?.valid === false || validation?.import_error ? "var(--returned)" : "var(--kept)" }}
-        >
-          <span
-            className="h-2.5 w-2.5 rounded-full"
-            style={{ background: validation?.valid === false || validation?.import_error ? "var(--returned)" : "var(--kept)" }}
-          />
-          {validation?.import_error
-            ? `Saved, import error: ${validation.import_error}`
-            : validation?.message || "Ready"}
-        </span>
-        <span className="text-fg-muted">{path}</span>
-      </div>
+          {/* Footer Status */}
+          <div className="flex items-center justify-between border-t border-hairline bg-card-soft px-5 py-2.5 font-mono text-sm">
+            <span
+              className="flex items-center gap-2 font-semibold"
+              style={{ color: validation?.valid === false || validation?.import_error ? "var(--returned)" : "var(--kept)" }}
+            >
+              <span
+                className="h-2.5 w-2.5 rounded-full"
+                style={{ background: validation?.valid === false || validation?.import_error ? "var(--returned)" : "var(--kept)" }}
+              />
+              {validation?.import_error
+                ? `Saved, import error: ${validation.import_error}`
+                : validation?.message || "Ready"}
+            </span>
+            <span className="text-fg-muted">{path}</span>
+          </div>
+        </>
+      )}
     </div>
   );
 }

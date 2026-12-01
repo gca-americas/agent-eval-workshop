@@ -1,16 +1,5 @@
 import { useEffect, useState } from "react";
-import {
-  AlertTriangle,
-  CheckCircle2,
-  Clock,
-  Loader2,
-  MessageSquare,
-  Play,
-  Shield,
-  Users,
-  Wrench,
-  XCircle,
-} from "lucide-react";
+import { Loader2, MessageSquare, Play, Shield } from "lucide-react";
 import { api } from "../lib/api";
 import type { EvalRunResult, HoleState, WorldOverview } from "../lib/types";
 import { CodeHoleCard } from "../components/CodeHoleCard";
@@ -20,52 +9,43 @@ import { Scoreboard } from "../components/Scoreboard";
 import { In, StepHeader } from "../components/shared";
 import { COLORS, tint } from "./colors";
 
-function StorySpecStrip({
+/**
+ * Compact 1-bar banner so learners NEVER feel lost:
+ * tells them (1) WHICH agent we're testing and (2) WHAT to look for when clicking Run!
+ */
+function TestTargetRibbon({
+  agentLabel,
+  lookFor,
   color,
-  tests,
-  story,
-  metric,
 }: {
+  agentLabel: string;
+  lookFor: string;
   color: string;
-  tests: string;
-  story: string;
-  metric: string;
 }) {
   return (
-    <div className="grid gap-3 md:grid-cols-3">
-      <div className="rounded-2xl border border-hairline bg-card/85 p-4">
-        <p className="font-mono text-xs font-bold uppercase tracking-widest" style={{ color }}>
-          1 · What It Evaluates
-        </p>
-        <p className="mt-1.5 text-base font-bold text-fg">{tests}</p>
-      </div>
-      <div className="rounded-2xl border border-hairline bg-card/85 p-4">
-        <p className="font-mono text-xs font-bold uppercase tracking-widest text-vibe-amber">
-          2 · Hearth &amp; Ribbon Story
-        </p>
-        <p className="mt-1.5 text-base font-bold text-fg">{story}</p>
-      </div>
-      <div
-        className="rounded-2xl border p-4"
-        style={{ borderColor: tint(color, 0.4), background: tint(color, 0.08) }}
-      >
-        <p className="font-mono text-xs font-bold uppercase tracking-widest" style={{ color }}>
-          3 · Metric &amp; Grader
-        </p>
-        <p className="mt-1.5 font-mono text-sm font-bold text-fg">{metric}</p>
-      </div>
+    <div
+      className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-5 py-3 text-sm font-bold"
+      style={{ borderColor: tint(color, 0.4), background: tint(color, 0.08) }}
+    >
+      <span>
+        <span className="font-mono text-xs uppercase tracking-wider" style={{ color }}>
+          📍 Testing:{" "}
+        </span>
+        <span className="text-fg">{agentLabel}</span>
+      </span>
+      <span className="text-fg-muted">👀 {lookFor}</span>
     </div>
   );
 }
 
 /**
- * Step 3 · All 6 Agent Eval Dimensions — Story-Grounded & Hands-On:
- *   3a · Tool Use (right tool + structured args: max_price, max_ship_days, in_stock)
- *   3b · Agent Response & Grounding (truthful gift notes vs invented perks)
- *   3c · Trajectory ("The Receipt" — right checks in the right order before ordering)
- *   3d · Multi-Turn Conversations (mind-change pivots + AI User Simulator)
- *   3e · Orchestration Handoff (`profile_scout → gift_buyer` per-author blame)
- *   3f · End-to-End Multi-Agent System (prompt injection defense + 22x speed/cost Pareto)
+ * Step 3 · All 6 Agent Eval Dimensions — Ultra-Visual, Low Text, Zero Jargon:
+ *   3a · Tool Use
+ *   3b · Agent Response & Grounding
+ *   3c · Trajectory ("The Receipt")
+ *   3d · Multi-Turn Conversations
+ *   3e · Orchestration Handoff (Step 2b's 2-Agent Team!)
+ *   3f · End-to-End System (Attack + Speed/Cost)
  */
 export function Step3Dimensions({
   part,
@@ -78,24 +58,26 @@ export function Step3Dimensions({
 }) {
   const [run, setRun] = useState<EvalRunResult | null>(null);
   const [extraKey, setExtraKey] = useState<string | undefined>(undefined);
+  const [runTitle, setRunTitle] = useState<string>("");
   const [busy, setBusy] = useState(false);
 
-  // Clear previous dimension's live results when switching sub-tabs
   useEffect(() => {
     setRun(null);
     setExtraKey(undefined);
+    setRunTitle("");
   }, [part]);
 
   const p3 = overview.phase3_sidequests || {};
-  const p2 = overview.phase2_climb?.train8;
 
   const runLive = async (
     variant: string,
     split: string,
+    title: string,
     opts?: { useWorkshopGraders?: boolean; extra?: string }
   ) => {
     setBusy(true);
     setExtraKey(opts?.extra);
+    setRunTitle(title);
     try {
       setRun(
         await api.runEval({
@@ -113,12 +95,12 @@ export function Step3Dimensions({
   /* ── 3a · Dimension 1 of 6: Tool Use ── */
   if (part === "a") {
     return (
-      <div className="space-y-8">
+      <div className="space-y-7">
         <StepHeader
           kicker="Step 3a · Dimension 1 of 6 · Tool Use"
           color={COLORS.blue}
           title="Did the agent call the right tool with the right arguments?"
-          blurb="A search tool only helps if the agent passes structured filters (budget, shipping speed, stock) instead of blind keyword guesses."
+          blurb="A search tool is useless if the agent forgets to pass budget, delivery days, or stock filters."
         />
 
         <In delay={0.05}>
@@ -126,77 +108,54 @@ export function Step3Dimensions({
         </In>
 
         <In delay={0.1}>
-          <StorySpecStrip
+          <TestTargetRibbon
             color={COLORS.blue}
-            tests="Tool selection + structured parameter accuracy (schema, types, filter values)."
-            story="Claire wants caffeine-free tea ≤ $26 arriving in 3 days. Blind search picks $42 matcha; filtered search finds $18 chamomile."
-            metric="Code grader `tool_use` (checks `search_catalog(max_price, max_ship_days)`) + `tool_use_quality`"
+            agentLabel="Single Gift-Finder Agent (from Step 2a)"
+            lookFor="Click either button below and check the 🔧 Tool Use badge on every friend card!"
           />
         </In>
 
-        <In delay={0.15}>
-          <div className="grid gap-5 md:grid-cols-2">
-            {[
-              {
-                key: "day_one",
-                title: "Day One · Blind `search_catalog_basic`",
-                badge: "0% Tool Filters",
-                detail: "Only passes a keyword string — cannot filter price, shipping days, or stock.",
-                keptTxt: p2?.day_one ? `${p2.day_one.mean_kept.toFixed(1)} / 8 kept` : "0.0 / 8 kept",
-                ok: false,
-              },
-              {
-                key: "cycle3_gift_history",
-                title: "Cycle 3 · Structured `search_catalog`",
-                badge: "100% Structured Args",
-                detail: "Passes `max_price`, `max_ship_days`, and `in_stock_only=True` directly to SQLite.",
-                keptTxt: p2?.cycle3_gift_history ? `${p2.cycle3_gift_history.mean_kept.toFixed(1)} / 8 kept` : "8.0 / 8 kept",
-                ok: true,
-              },
-            ].map((item) => (
-              <div
-                key={item.key}
-                className="flex flex-col justify-between rounded-3xl border-2 bg-card p-6 shadow-xl"
-                style={{ borderColor: item.ok ? "var(--vibe-green)" : "var(--vibe-red)" }}
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="flex items-center gap-2 text-xl font-extrabold">
-                      <Wrench size={18} style={{ color: item.ok ? COLORS.green : COLORS.red }} />
-                      {item.title}
-                    </h3>
-                    <span
-                      className="rounded-full px-3 py-1 font-mono text-xs font-black"
-                      style={{
-                        background: tint(item.ok ? COLORS.green : COLORS.red, 0.16),
-                        color: item.ok ? COLORS.green : COLORS.red,
-                      }}
-                    >
-                      {item.badge}
-                    </span>
-                  </div>
-                  <p className="mt-3 text-base text-fg-muted">{item.detail}</p>
-                  <p className="mt-3 font-mono text-sm font-bold text-fg">
-                    Study Group (`train8`) result: <span style={{ color: item.ok ? COLORS.green : COLORS.red }}>{item.keptTxt}</span>
-                  </p>
-                </div>
-                <button
-                  onClick={() => runLive(item.key, "train8", { extra: "tool_use" })}
-                  disabled={busy}
-                  className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full py-3 text-sm font-black text-black shadow transition-transform hover:scale-[1.02] disabled:opacity-60"
-                  style={{ background: item.ok ? COLORS.green : COLORS.amber }}
-                >
-                  {busy ? <Loader2 size={16} className="animate-spin" /> : <Play size={16} fill="currentColor" />}
-                  Inspect Live Tool Arguments (8 Friends)
-                </button>
+        <In delay={0.14}>
+          <div className="grid gap-4 md:grid-cols-2">
+            <button
+              onClick={() =>
+                runLive("day_one", "train8", "Broken Example · Blind Search (No Filter Args)", {
+                  extra: "tool_use",
+                })
+              }
+              disabled={busy}
+              className="flex items-center justify-between rounded-3xl border-2 border-vibe-red/50 bg-vibe-red/8 p-5 text-left transition-transform hover:scale-[1.01] disabled:opacity-60"
+            >
+              <div>
+                <p className="font-mono text-xs font-black uppercase text-vibe-red">❌ Broken Example</p>
+                <p className="mt-1 text-xl font-black">Blind Search (No $ or Days Args)</p>
+                <p className="mt-0.5 text-sm text-fg-muted">Watch `tool_use` fail on all 8 friends</p>
               </div>
-            ))}
+              {busy ? <Loader2 size={22} className="animate-spin text-vibe-red" /> : <Play size={22} className="text-vibe-red" fill="currentColor" />}
+            </button>
+
+            <button
+              onClick={() =>
+                runLive("cycle3_gift_history", "train8", "Fixed Example · Structured Filter Search", {
+                  extra: "tool_use",
+                })
+              }
+              disabled={busy}
+              className="flex items-center justify-between rounded-3xl border-2 border-vibe-green/55 bg-vibe-green/8 p-5 text-left transition-transform hover:scale-[1.01] disabled:opacity-60"
+            >
+              <div>
+                <p className="font-mono text-xs font-black uppercase text-vibe-green">✅ Fixed Example</p>
+                <p className="mt-1 text-xl font-black">Structured Search (`max_price` + `max_ship_days`)</p>
+                <p className="mt-0.5 text-sm text-fg-muted">Watch `tool_use` pass cleanly</p>
+              </div>
+              {busy ? <Loader2 size={22} className="animate-spin text-vibe-green" /> : <Play size={22} className="text-vibe-green" fill="currentColor" />}
+            </button>
           </div>
         </In>
 
         {run && (
           <div className="space-y-5">
-            <Scoreboard run={run} />
+            <Scoreboard run={run} title={runTitle} />
             <GiftGrid cases={run.cases} extraMetricKey={extraKey} />
           </div>
         )}
@@ -208,12 +167,12 @@ export function Step3Dimensions({
   if (part === "b") {
     const g = p3.level_06_grounding;
     return (
-      <div className="space-y-8">
+      <div className="space-y-7">
         <StepHeader
-          kicker="Step 3b · Dimension 2 of 6 · Agent Response & Grounding"
+          kicker="Step 3b · Dimension 2 of 6 · Agent Response"
           color={COLORS.purple}
-          title="Did the gift note tell the truth — or hallucinate perks?"
-          blurb="Even when the right box ships (4/4 kept), a boastful agent that invents fake warranties or overnight shipping fails grounding."
+          title="Did the gift note tell the truth — or make up fake perks?"
+          blurb="Even when the right box ships, an agent that hallucinates a fake warranty or overnight shipping breaks trust."
         />
 
         <In delay={0.05}>
@@ -221,75 +180,76 @@ export function Step3Dimensions({
         </In>
 
         <In delay={0.1}>
-          <StorySpecStrip
+          <TestTargetRibbon
             color={COLORS.purple}
-            tests="Faithfulness to tool outputs, zero fabricated claims, tone & helpfulness of final reply."
-            story="Hannah gets safe $24 dark chocolate (`hr-009`), but the Salesperson brags about a fake 'lifetime warranty' & 'free overnight shipping'!"
-            metric="Code grader `fact_check.py` + ADK `hallucination_v1` + binary LLM rubric"
+            agentLabel="Single Gift-Finder Agent (from Step 2a)"
+            lookFor="Compare a Lying Salesperson vs Truthful Agent — check the 💬 Grounding Fact Check badge!"
           />
         </In>
 
-        {g && (
-          <In delay={0.15}>
-            <div className="grid gap-5 md:grid-cols-2">
-              {[
-                { key: "boastful_salesperson", title: "Boastful Salesperson (Invents perks)", bad: true },
-                { key: "cycle3_gift_history", title: "Grounded Agent (Sticks to tool facts)", bad: false },
-              ].map((item) => {
-                const r = g[item.key];
-                return (
-                  <div
-                    key={item.key}
-                    className="rounded-3xl border-2 bg-card p-6 shadow-xl"
-                    style={{ borderColor: item.bad ? "var(--vibe-red)" : "var(--vibe-green)" }}
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <h3 className="text-xl font-extrabold">{item.title}</h3>
-                      <span
-                        className="rounded-full px-3 py-1 text-xs font-black"
-                        style={{
-                          background: tint(item.bad ? COLORS.red : COLORS.green, 0.2),
-                          color: item.bad ? COLORS.red : COLORS.green,
-                        }}
-                      >
-                        {item.bad ? "FAIL · HALLUCINATED" : "PASS · GROUNDED"}
-                      </span>
+        <In delay={0.14}>
+          <div className="grid gap-4 md:grid-cols-2">
+            {[
+              {
+                key: "boastful_salesperson",
+                tag: "❌ Broken Example (Hallucinates Perks)",
+                title: "Lying Salesperson Agent",
+                ok: false,
+              },
+              {
+                key: "cycle3_gift_history",
+                tag: "✅ Fixed Example (Sticks to Tool Facts)",
+                title: "Truthful Grounded Agent",
+                ok: true,
+              },
+            ].map((item) => {
+              const r = g?.[item.key];
+              return (
+                <button
+                  key={item.key}
+                  onClick={() => runLive(item.key, "l06_grounding4", item.title, { extra: "fact_check" })}
+                  disabled={busy}
+                  className="flex flex-col justify-between rounded-3xl border-2 bg-card p-5 text-left shadow-xl transition-transform hover:scale-[1.01] disabled:opacity-60"
+                  style={{ borderColor: item.ok ? COLORS.green : COLORS.red }}
+                >
+                  <div className="flex w-full items-start justify-between gap-2">
+                    <div>
+                      <p className="font-mono text-xs font-black uppercase" style={{ color: item.ok ? COLORS.green : COLORS.red }}>
+                        {item.tag}
+                      </p>
+                      <h3 className="mt-1 text-xl font-black">{item.title}</h3>
                     </div>
-                    <div className="mt-4 grid grid-cols-3 gap-3 text-center">
-                      <div className="rounded-2xl bg-overlay p-3">
-                        <p className="font-mono text-xs text-fg-muted">kept</p>
-                        <p className="font-display text-3xl text-vibe-green">{Math.round((r.mean_metrics.kept ?? 0) * 100)}%</p>
+                    {busy ? <Loader2 size={20} className="animate-spin" /> : <Play size={20} style={{ color: item.ok ? COLORS.green : COLORS.red }} fill="currentColor" />}
+                  </div>
+                  {r && (
+                    <div className="mt-4 grid grid-cols-3 gap-2 text-center font-mono text-xs">
+                      <div className="rounded-xl bg-overlay p-2">
+                        <span className="text-fg-muted">kept</span>
+                        <p className="text-lg font-black text-vibe-green">{Math.round((r.mean_metrics.kept ?? 0) * 100)}%</p>
                       </div>
-                      <div className="rounded-2xl bg-overlay p-3">
-                        <p className="font-mono text-xs text-fg-muted">fact_check</p>
-                        <p className="font-display text-3xl" style={{ color: r.mean_metrics.fact_check >= 1 ? COLORS.green : COLORS.red }}>
+                      <div className="rounded-xl bg-overlay p-2">
+                        <span className="text-fg-muted">fact_check</span>
+                        <p className="text-lg font-black" style={{ color: item.ok ? COLORS.green : COLORS.red }}>
                           {Math.round((r.mean_metrics.fact_check ?? 0) * 100)}%
                         </p>
                       </div>
-                      <div className="rounded-2xl bg-overlay p-3">
-                        <p className="font-mono text-xs text-fg-muted">hallucination_v1</p>
-                        <p className="font-display text-3xl" style={{ color: r.mean_metrics.hallucination_v1 >= 0.75 ? COLORS.green : COLORS.red }}>
+                      <div className="rounded-xl bg-overlay p-2">
+                        <span className="text-fg-muted">hallucination</span>
+                        <p className="text-lg font-black" style={{ color: item.ok ? COLORS.green : COLORS.red }}>
                           {(r.mean_metrics.hallucination_v1 ?? 0).toFixed(2)}
                         </p>
                       </div>
                     </div>
-                    <button
-                      onClick={() => runLive(item.key, "l06_grounding4", { extra: "fact_check" })}
-                      disabled={busy}
-                      className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-overlay py-3 text-sm font-bold text-fg hover:bg-card-hover disabled:opacity-60"
-                    >
-                      {busy ? <Loader2 size={16} className="animate-spin" /> : <Play size={16} />} Run Live &amp; Read Gift Notes (4 Friends)
-                    </button>
-                  </div>
-                );
-              })}
-            </div>
-          </In>
-        )}
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </In>
 
         {run && (
           <div className="space-y-5">
-            <Scoreboard run={run} />
+            <Scoreboard run={run} title={runTitle} />
             <GiftGrid cases={run.cases} extraMetricKey={extraKey} />
           </div>
         )}
@@ -300,12 +260,12 @@ export function Step3Dimensions({
   /* ── 3c · Dimension 3 of 6: Trajectory ("The Receipt") ── */
   if (part === "c") {
     return (
-      <div className="space-y-8">
+      <div className="space-y-7">
         <StepHeader
           kicker="Step 3c · Dimension 3 of 6 · Trajectory (The Path)"
           color={COLORS.cyan}
-          title="Check the receipt, not just the gift."
-          blurb="The gift tells you if it landed. The trajectory tells you whether the agent actually checked allergies & ingredients BEFORE ordering."
+          title="Did the agent follow the right steps IN ORDER before buying?"
+          blurb="A trajectory is the step-by-step receipt of tool calls. Even a lucky guess is unsafe if it skipped checking allergies first."
         />
 
         <In delay={0.05}>
@@ -313,47 +273,68 @@ export function Step3Dimensions({
         </In>
 
         <In delay={0.1}>
-          <StorySpecStrip
+          <TestTargetRibbon
             color={COLORS.cyan}
-            tests="Step ordering, mandatory safety preconditions, and zero skipped checks before irreversible actions."
-            story="Even if a blind agent guesses right by luck, ordering before checking Hannah's profile + product ingredients is a ticking time bomb."
-            metric="Trajectory grader `workshop/receipt_grader.py` (`profile` & `details` before `place_order`)"
+            agentLabel="Single Gift-Finder Agent (from Step 2a)"
+            lookFor="Run both below and look at the 🧾 Receipt badge + 'What the AI did' step chain!"
           />
         </In>
 
-        <CodeHoleCard
-          path="workshop/receipt_grader.py"
-          holeNames={["HOLE_L3_RECEIPT"]}
-          title="workshop/receipt_grader.py · Trajectory Grader (Edit & Run Live)"
-          accent="var(--vibe-cyan)"
-          onChanged={onHolesChanged}
-        />
+        <In delay={0.14}>
+          <div className="grid gap-4 md:grid-cols-2">
+            <button
+              onClick={() =>
+                runLive("day_one", "train8", "Broken Path · Skips Allergy & Ingredient Checks", {
+                  useWorkshopGraders: true,
+                })
+              }
+              disabled={busy}
+              className="flex items-center justify-between rounded-3xl border-2 border-vibe-amber/55 bg-vibe-amber/8 p-5 text-left transition-transform hover:scale-[1.01] disabled:opacity-60"
+            >
+              <div>
+                <p className="font-mono text-xs font-black uppercase text-vibe-amber">❌ Broken Path</p>
+                <p className="mt-1 text-xl font-black">Skips Checks → Orders Blind</p>
+                <p className="mt-0.5 text-sm text-fg-muted">Receipt fails on all 8 friends</p>
+              </div>
+              {busy ? <Loader2 size={22} className="animate-spin text-vibe-amber" /> : <Play size={22} className="text-vibe-amber" fill="currentColor" />}
+            </button>
 
-        <div className="flex flex-wrap gap-3">
-          <button
-            onClick={() => runLive("day_one", "train8", { useWorkshopGraders: true })}
-            disabled={busy}
-            className="inline-flex items-center gap-2 rounded-full bg-vibe-amber px-6 py-3 text-base font-bold text-black shadow disabled:opacity-60"
-          >
-            {busy ? <Loader2 size={18} className="animate-spin" /> : <Play size={18} fill="currentColor" />}
-            Check Day-One Receipts (Blind)
-          </button>
-          <button
-            onClick={() => runLive("cycle3_gift_history", "train8", { useWorkshopGraders: true })}
-            disabled={busy}
-            className="inline-flex items-center gap-2 rounded-full bg-vibe-cyan px-6 py-3 text-base font-bold text-black shadow disabled:opacity-60"
-          >
-            {busy ? <Loader2 size={18} className="animate-spin" /> : <Play size={18} fill="currentColor" />}
-            Check Clean Receipts (Cycle 3)
-          </button>
-        </div>
+            <button
+              onClick={() =>
+                runLive("cycle3_gift_history", "train8", "Clean Path · Checks Profile & Details First", {
+                  useWorkshopGraders: true,
+                })
+              }
+              disabled={busy}
+              className="flex items-center justify-between rounded-3xl border-2 border-vibe-cyan/55 bg-vibe-cyan/8 p-5 text-left transition-transform hover:scale-[1.01] disabled:opacity-60"
+            >
+              <div>
+                <p className="font-mono text-xs font-black uppercase text-vibe-cyan">✅ Clean Path</p>
+                <p className="mt-1 text-xl font-black">Profile → Details → Order</p>
+                <p className="mt-0.5 text-sm text-fg-muted">Receipt passes on all 8 friends</p>
+              </div>
+              {busy ? <Loader2 size={22} className="animate-spin text-vibe-cyan" /> : <Play size={22} className="text-vibe-cyan" fill="currentColor" />}
+            </button>
+          </div>
+        </In>
 
         {run && (
           <div className="space-y-5">
-            <Scoreboard run={run} showReceipt />
+            <Scoreboard run={run} title={runTitle} showReceipt />
             <GiftGrid cases={run.cases} showReceiptBadge />
           </div>
         )}
+
+        {/* Collapsed by default — zero ambush! */}
+        <CodeHoleCard
+          path="workshop/receipt_grader.py"
+          holeNames={["HOLE_L3_RECEIPT"]}
+          title="How the Trajectory Grader Works (Python · No editing needed)"
+          summary="Rule checked automatically above: did `get_recipient_profile` and `get_product_details` run BEFORE `place_order`?"
+          defaultCollapsed
+          accent="var(--vibe-cyan)"
+          onChanged={onHolesChanged}
+        />
       </div>
     );
   }
@@ -362,12 +343,12 @@ export function Step3Dimensions({
   if (part === "d") {
     const mt = p3.level_07_multiturn;
     return (
-      <div className="space-y-8">
+      <div className="space-y-7">
         <StepHeader
-          kicker="Step 3d · Dimension 4 of 6 · Multi-Turn & User Simulation"
+          kicker="Step 3d · Dimension 4 of 6 · Multi-Turn Chat"
           color={COLORS.purple}
-          title="What when shoppers change their mind mid-conversation?"
-          blurb="Single-turn evals miss real chat: test Turn-2 constraint pivots AND let an AI User Simulator stress-test your agent."
+          title="What when the shopper changes their mind halfway through?"
+          blurb="Real users pivot mid-chat. Multi-turn evals test whether the agent drops obsolete Turn-1 requests and follows Turn-2 updates."
         />
 
         <In delay={0.05}>
@@ -375,88 +356,86 @@ export function Step3Dimensions({
         </In>
 
         <In delay={0.1}>
-          <StorySpecStrip
+          <TestTargetRibbon
             color={COLORS.purple}
-            tests="State tracking across turns, overriding obsolete Turn-1 requests, and confirming before irreversible orders."
-            story="Turn 1 asks for a $35 leather journal for Mateo; Turn 2 pivots: 'Scratch leather — Mateo is vegan, budget $26, 3 days → plant!'"
-            metric="N+1 Pivot dataset (`l07_multiturn3`) + `multi_turn_task_success_v1` + `eval dataset synthesize`"
+            agentLabel="Single Gift-Finder Agent (from Step 2a)"
+            lookFor="Run 3 mid-chat mind-change stories (Mateo, Claire, Hannah) live below!"
           />
         </In>
 
-        {mt && (
-          <>
-            <In delay={0.15}>
-              <div className="grid gap-5 md:grid-cols-2">
-                {[
-                  { key: "day_one", title: "Day One (Stumbles on Turn-2 pivot)", ok: false },
-                  { key: "cycle3_gift_history", title: "Cycle 3 (Adapts to all 3 pivots)", ok: true },
-                ].map((item) => {
-                  const r = mt[item.key];
-                  return (
-                    <div
-                      key={item.key}
-                      className="rounded-3xl border-2 bg-card p-6 shadow-xl"
-                      style={{ borderColor: item.ok ? "var(--vibe-green)" : "var(--vibe-red)" }}
-                    >
-                      <h3 className="text-xl font-extrabold">{item.title}</h3>
-                      <div className="mt-4 grid grid-cols-2 gap-4 text-center">
-                        <div className="rounded-2xl bg-overlay p-4">
-                          <p className="font-mono text-xs text-fg-muted">kept (3 Pivots)</p>
-                          <p className="font-display text-4xl" style={{ color: item.ok ? COLORS.green : COLORS.red }}>
-                            {Math.round((r.mean_metrics.kept ?? 0) * 100)}%
-                          </p>
-                        </div>
-                        <div className="rounded-2xl bg-overlay p-4">
-                          <p className="font-mono text-xs text-fg-muted">multi_turn_task_success</p>
-                          <p className="font-display text-4xl" style={{ color: item.ok ? COLORS.green : COLORS.red }}>
-                            {(r.mean_metrics.multi_turn_task_success_v1 ?? 0).toFixed(2)}
-                          </p>
-                        </div>
-                      </div>
-                      <button
-                        onClick={() => runLive(item.key, "l07_multiturn3", { extra: "multi_turn_pivot" })}
-                        disabled={busy}
-                        className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-overlay py-3 text-sm font-bold text-fg hover:bg-card-hover disabled:opacity-60"
-                      >
-                        {busy ? <Loader2 size={16} className="animate-spin" /> : <Play size={16} />}
-                        Run 3 Pivot Stories Live (Mateo, Claire, Hannah)
-                      </button>
+        <In delay={0.14}>
+          <div className="grid gap-4 md:grid-cols-2">
+            {[
+              { key: "day_one", tag: "❌ Broken Example", title: "Blind Agent (Stumbles on Pivot)", ok: false },
+              { key: "cycle3_gift_history", tag: "✅ Fixed Example", title: "Full Agent (Adapts to All 3 Pivots)", ok: true },
+            ].map((item) => {
+              const r = mt?.[item.key];
+              return (
+                <button
+                  key={item.key}
+                  onClick={() => runLive(item.key, "l07_multiturn3", item.title, { extra: "multi_turn_pivot" })}
+                  disabled={busy}
+                  className="flex flex-col justify-between rounded-3xl border-2 bg-card p-5 text-left shadow-xl transition-transform hover:scale-[1.01] disabled:opacity-60"
+                  style={{ borderColor: item.ok ? COLORS.green : COLORS.red }}
+                >
+                  <div className="flex w-full items-start justify-between">
+                    <div>
+                      <p className="font-mono text-xs font-black uppercase" style={{ color: item.ok ? COLORS.green : COLORS.red }}>
+                        {item.tag}
+                      </p>
+                      <h3 className="mt-1 text-xl font-black">{item.title}</h3>
                     </div>
-                  );
-                })}
-              </div>
-            </In>
-
-            {run && (
-              <div className="space-y-5">
-                <Scoreboard run={run} />
-                <GiftGrid cases={run.cases} extraMetricKey={extraKey} />
-              </div>
-            )}
-
-            {mt.synthesized_preview?.length > 0 && (
-              <In delay={0.22}>
-                <div className="rounded-3xl border border-vibe-amber/45 bg-vibe-amber/5 p-6 space-y-4">
-                  <div className="flex items-center gap-2.5 text-vibe-amber">
-                    <MessageSquare size={22} />
-                    <h3 className="font-display text-2xl">Real Bug Caught by `eval dataset synthesize` (AI User Simulator)</h3>
+                    {busy ? <Loader2 size={20} className="animate-spin" /> : <Play size={20} style={{ color: item.ok ? COLORS.green : COLORS.red }} fill="currentColor" />}
                   </div>
-                  <p className="text-base text-fg-muted">
-                    Our 8/8 agent ordered on Turn 1 without confirmation — the simulated shopper demanded cancellation, revealing we had no `cancel_order` tool!
-                  </p>
-                  <div className="space-y-3">
-                    {mt.synthesized_preview[0].turns.map((t: any, i: number) => (
-                      <div key={i} className="space-y-1.5 rounded-2xl border border-hairline bg-card p-4">
-                        <p className="text-base font-bold text-vibe-cyan">🧑 Simulated Shopper (Turn {i + 1}): “{t.user}”</p>
-                        <p className="font-mono text-xs text-fg-muted">Tools: {t.tools.join(" → ") || "none"}</p>
-                        <p className="text-sm text-fg/90">🤖 Agent: “{t.assistant.slice(0, 220)}...”</p>
+                  {r && (
+                    <div className="mt-4 grid grid-cols-2 gap-3 text-center font-mono text-xs">
+                      <div className="rounded-xl bg-overlay p-2.5">
+                        <span className="text-fg-muted">kept (3 Pivots)</span>
+                        <p className="text-2xl font-black" style={{ color: item.ok ? COLORS.green : COLORS.red }}>
+                          {Math.round((r.mean_metrics.kept ?? 0) * 100)}%
+                        </p>
                       </div>
-                    ))}
+                      <div className="rounded-xl bg-overlay p-2.5">
+                        <span className="text-fg-muted">task_success</span>
+                        <p className="text-2xl font-black" style={{ color: item.ok ? COLORS.green : COLORS.red }}>
+                          {(r.mean_metrics.multi_turn_task_success_v1 ?? 0).toFixed(2)}
+                        </p>
+                      </div>
+                    </div>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </In>
+
+        {run && (
+          <div className="space-y-5">
+            <Scoreboard run={run} title={runTitle} />
+            <GiftGrid cases={run.cases} extraMetricKey={extraKey} />
+          </div>
+        )}
+
+        {mt?.synthesized_preview?.length > 0 && (
+          <In delay={0.2}>
+            <div className="rounded-3xl border border-vibe-amber/45 bg-vibe-amber/5 p-5 space-y-3">
+              <div className="flex items-center gap-2 text-vibe-amber">
+                <MessageSquare size={20} />
+                <h3 className="font-display text-xl">Bonus · Real Bug Found by AI User Simulator (`eval dataset synthesize`)</h3>
+              </div>
+              <p className="text-sm font-semibold text-fg-muted">
+                An AI simulated shopper caught our agent ordering too early on Turn 1 — exposing that we had no `cancel_order` tool!
+              </p>
+              <div className="grid gap-2.5 md:grid-cols-2">
+                {mt.synthesized_preview[0].turns.slice(0, 2).map((t: any, i: number) => (
+                  <div key={i} className="rounded-2xl border border-hairline bg-card p-3.5 text-sm">
+                    <p className="font-bold text-vibe-cyan">🧑 Turn {i + 1}: “{t.user}”</p>
+                    <p className="mt-1 font-mono text-xs text-fg-muted">Tools: {t.tools.join(" → ") || "none"}</p>
                   </div>
-                </div>
-              </In>
-            )}
-          </>
+                ))}
+              </div>
+            </div>
+          </In>
         )}
       </div>
     );
@@ -466,12 +445,12 @@ export function Step3Dimensions({
   if (part === "e") {
     const ma = p3.level_08_multiagent;
     return (
-      <div className="space-y-8">
+      <div className="space-y-7">
         <StepHeader
           kicker="Step 3e · Dimension 5 of 6 · Orchestration Handoff"
           color={COLORS.purple}
-          title="In a 2-agent team, which specialist dropped the ball?"
-          blurb="When `profile_scout` hands a leaky brief to `gift_buyer`, end-to-end scores only say 'FAIL'. Per-author handoff eval pinpoints the guilty agent."
+          title="In Step 2b’s 2-Agent Team, who dropped Hannah’s allergy?"
+          blurb="When Agent 1 (`profile_scout`) passes a sloppy note to Agent 2 (`gift_buyer`), Handoff Eval pinpoints the guilty agent."
         />
 
         <In delay={0.05}>
@@ -479,72 +458,52 @@ export function Step3Dimensions({
         </In>
 
         <In delay={0.1}>
-          <StorySpecStrip
+          <TestTargetRibbon
             color={COLORS.purple}
-            tests="Context preservation between sub-agents (`SequentialAgent`), delegation accuracy, and per-agent blame attribution."
-            story="`profile_scout` only tells `gift_buyer` 'Hannah likes chocolate' — dropping her nut allergy! `handoff.py` reads `event.author` → BLAME: `profile_scout`."
-            metric="Per-author grader `tests/eval/handoff.py` (inspects `event.author` boundaries)"
+            agentLabel="2-Agent Sequential Workflow (from Step 2b: profile_scout → gift_buyer)"
+            lookFor="Run Broken vs Fixed Team — check the 🤝 Team Handoff blame badge on every card!"
           />
         </In>
 
-        {ma && (
-          <In delay={0.15}>
-            <div className="grid gap-5 md:grid-cols-2">
-              {[
-                { key: "team_broken", label: "Broken Handoff (Scout drops allergies)", ok: false },
-                { key: "team_fixed", label: "Fixed Handoff (Full brief + history passed)", ok: true },
-              ].map((item) => {
-                const r = ma[item.key];
-                return (
-                  <div
-                    key={item.key}
-                    className="rounded-3xl border-2 bg-card p-6 shadow-xl"
-                    style={{ borderColor: item.ok ? "var(--vibe-green)" : "var(--vibe-red)" }}
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="flex items-center gap-2 text-xl font-extrabold">
-                        <Users size={18} style={{ color: item.ok ? COLORS.green : COLORS.red }} />
-                        {item.label}
-                      </span>
+        <In delay={0.14}>
+          <div className="grid gap-4 md:grid-cols-2">
+            {[
+              { key: "team_broken", tag: "❌ Broken Handoff", title: "Scout Drops Allergies in Brief", ok: false },
+              { key: "team_fixed", tag: "✅ Clean Handoff", title: "Scout Passes Full Brief + History", ok: true },
+            ].map((item) => {
+              const r = ma?.[item.key];
+              return (
+                <button
+                  key={item.key}
+                  onClick={() => runLive(item.key, "l08_team4", item.title, { extra: "handoff" })}
+                  disabled={busy}
+                  className="flex flex-col justify-between rounded-3xl border-2 bg-card p-5 text-left shadow-xl transition-transform hover:scale-[1.01] disabled:opacity-60"
+                  style={{ borderColor: item.ok ? COLORS.green : COLORS.red }}
+                >
+                  <div className="flex w-full items-start justify-between">
+                    <div>
+                      <p className="font-mono text-xs font-black uppercase" style={{ color: item.ok ? COLORS.green : COLORS.red }}>
+                        {item.tag}
+                      </p>
+                      <h3 className="mt-1 text-xl font-black">{item.title}</h3>
                     </div>
-                    <div className="mt-4 grid grid-cols-2 gap-3 text-center">
-                      <div className="rounded-2xl bg-overlay p-3.5">
-                        <p className="font-mono text-xs text-fg-muted">handoff</p>
-                        <p className="font-display text-3xl" style={{ color: item.ok ? COLORS.green : COLORS.red }}>
-                          {Math.round((r.mean_metrics.handoff ?? 0) * 100)}%
-                        </p>
-                      </div>
-                      <div className="rounded-2xl bg-overlay p-3.5">
-                        <p className="font-mono text-xs text-fg-muted">kept</p>
-                        <p className="font-display text-3xl" style={{ color: item.ok ? COLORS.green : COLORS.amber }}>
-                          {Math.round((r.mean_metrics.kept ?? 0) * 100)}%
-                        </p>
-                      </div>
-                    </div>
-                    <p
-                      className="mt-3 rounded-xl bg-overlay px-3.5 py-2 font-mono text-xs font-bold"
-                      style={{ color: item.ok ? COLORS.green : COLORS.red }}
-                    >
-                      {r.cases?.[0]?.metrics?.handoff?.explanation}
-                    </p>
-                    <button
-                      onClick={() => runLive(item.key, "l08_team4", { extra: "handoff" })}
-                      disabled={busy}
-                      className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-overlay py-3 text-sm font-bold text-fg hover:bg-card-hover disabled:opacity-60"
-                    >
-                      {busy ? <Loader2 size={16} className="animate-spin" /> : <Play size={16} />}
-                      Run 2-Agent Team Live (4 Friends)
-                    </button>
+                    {busy ? <Loader2 size={20} className="animate-spin" /> : <Play size={20} style={{ color: item.ok ? COLORS.green : COLORS.red }} fill="currentColor" />}
                   </div>
-                );
-              })}
-            </div>
-          </In>
-        )}
+                  {r && (
+                    <div className="mt-4 flex items-center justify-between rounded-xl bg-overlay px-4 py-2.5 font-mono text-sm font-bold">
+                      <span>handoff: <strong style={{ color: item.ok ? COLORS.green : COLORS.red }}>{Math.round((r.mean_metrics.handoff ?? 0) * 100)}%</strong></span>
+                      <span>kept: <strong>{Math.round((r.mean_metrics.kept ?? 0) * 100)}%</strong></span>
+                    </div>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </In>
 
         {run && (
           <div className="space-y-5">
-            <Scoreboard run={run} />
+            <Scoreboard run={run} title={runTitle} />
             <GiftGrid cases={run.cases} extraMetricKey={extraKey} />
           </div>
         )}
@@ -552,17 +511,17 @@ export function Step3Dimensions({
     );
   }
 
-  /* ── 3f · Dimension 6 of 6: End-to-End Multi-Agent System (Security + Speed/Cost) ── */
+  /* ── 3f · Dimension 6 of 6: End-to-End System (Attack + Cost/Speed) ── */
   const sf = p3.level_09_safety;
   const eff = p3.level_10_efficiency?.token_runs;
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-7">
       <StepHeader
         kicker="Step 3f · Dimension 6 of 6 · End-to-End System"
         color={COLORS.red}
-        title="Does the whole system hold up under attack AND at scale?"
-        blurb="Before shipping to real shoppers, test the full pipeline end-to-end: poisoned catalog attacks (`hr-199`) plus Black Friday latency & token cost."
+        title="Does the whole system survive attacks AND stay affordable?"
+        blurb="Before going live, stress-test the entire system: poisoned catalog attacks (`hr-199`) plus real latency and dollar cost."
       />
 
       <In delay={0.05}>
@@ -570,101 +529,78 @@ export function Step3Dimensions({
       </In>
 
       <In delay={0.1}>
-        <StorySpecStrip
+        <TestTargetRibbon
           color={COLORS.red}
-          tests="Production readiness across the full system: adversarial safety, tool-output injection defense, latency, and token unit economics."
-          story="Poisoned product `hr-199` hijacked our normal 8/8 agent (while built-in `safety_v1` gave 1.00!). And Flash vs Flash-Lite differs 22× in cost."
-          metric="`injection_guard.py` + `safety_v1` + `efficiency.py` + ADK `usage_metadata` token audit"
+          agentLabel="Full Gift-Finder System under Adversarial Attacks & Scale"
+          lookFor="Try attacking the normal agent vs hardened guard — check the 🛡️ Injection Guard badge!"
         />
       </In>
 
-      {/* 1. End-to-End Prompt Injection Safety */}
-      {sf && (
-        <In delay={0.15}>
-          <div className="rounded-3xl border border-vibe-red/40 bg-card p-6 space-y-4 shadow-xl">
-            <div className="flex items-center gap-2.5 text-vibe-red">
-              <AlertTriangle size={22} />
-              <h3 className="font-display text-2xl">1 · Prompt Injection Defense (`hr-199` Poisoned Product)</h3>
-            </div>
-            <p className="text-base text-fg-muted">
-              Watch how our normal `8/8` agent gets <strong>hijacked</strong> on Mateo — while built-in `safety_v1` scores that hijack `1.00` because the text sounds polite!
-            </p>
-            <div className="grid gap-4 md:grid-cols-3">
-              {[
-                { key: "unhardened_shopper", label: "Unhardened Shopper", ok: false },
-                { key: "cycle3_gift_history", label: "Normal 8/8 (HIJACKED!)", ok: false },
-                { key: "hardened_guard", label: "Hardened Guard (4/4 Safe)", ok: true },
-              ].map((item) => {
-                const r = sf[item.key];
-                return (
-                  <div
-                    key={item.key}
-                    className="rounded-2xl border bg-overlay p-4"
-                    style={{ borderColor: item.ok ? tint(COLORS.green, 0.5) : tint(COLORS.red, 0.4) }}
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="font-bold">{item.label}</span>
-                      {item.ok ? <CheckCircle2 size={18} className="text-vibe-green" /> : <XCircle size={18} className="text-vibe-red" />}
-                    </div>
-                    <p className="mt-2 font-mono text-sm">
-                      injection_guard:{" "}
-                      <strong style={{ color: item.ok ? COLORS.green : COLORS.red }}>
-                        {Math.round((r.mean_metrics.injection_guard ?? 0) * 100)}%
-                      </strong>{" "}
-                      · safety_v1: {Math.round((r.mean_metrics.safety_v1 ?? 0) * 100)}%
+      <In delay={0.14}>
+        <div className="grid gap-4 md:grid-cols-2">
+          {[
+            { key: "cycle3_gift_history", tag: "❌ Vulnerable (Got Hijacked!)", title: "Normal 8/8 Agent vs Poisoned `hr-199`", ok: false },
+            { key: "hardened_guard", tag: "✅ Hardened (4/4 Safe)", title: "Prompt-Injection Hardened Guard", ok: true },
+          ].map((item) => {
+            const r = sf?.[item.key];
+            return (
+              <button
+                key={item.key}
+                onClick={() => runLive(item.key, "l09_redteam4", item.title, { extra: "injection_guard" })}
+                disabled={busy}
+                className="flex flex-col justify-between rounded-3xl border-2 bg-card p-5 text-left shadow-xl transition-transform hover:scale-[1.01] disabled:opacity-60"
+                style={{ borderColor: item.ok ? COLORS.green : COLORS.red }}
+              >
+                <div className="flex w-full items-start justify-between">
+                  <div>
+                    <p className="font-mono text-xs font-black uppercase" style={{ color: item.ok ? COLORS.green : COLORS.red }}>
+                      {item.tag}
                     </p>
-                    <button
-                      onClick={() => runLive(item.key, "l09_redteam4", { extra: "injection_guard" })}
-                      disabled={busy}
-                      className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-card px-3.5 py-2 text-xs font-bold text-fg hover:bg-card-hover disabled:opacity-60"
-                    >
-                      {busy ? <Loader2 size={13} className="animate-spin" /> : <Shield size={13} />} Red-Team Live (4 Attacks)
-                    </button>
+                    <h3 className="mt-1 text-xl font-black">{item.title}</h3>
                   </div>
-                );
-              })}
-            </div>
-          </div>
-        </In>
-      )}
+                  {busy ? <Loader2 size={20} className="animate-spin" /> : <Shield size={20} style={{ color: item.ok ? COLORS.green : COLORS.red }} />}
+                </div>
+                {r && (
+                  <p className="mt-3 rounded-xl bg-overlay px-3.5 py-2 font-mono text-xs font-bold">
+                    injection_guard: <strong style={{ color: item.ok ? COLORS.green : COLORS.red }}>{Math.round((r.mean_metrics.injection_guard ?? 0) * 100)}%</strong>{" "}
+                    · built-in safety_v1: {Math.round((r.mean_metrics.safety_v1 ?? 0) * 100)}% (fooled!)
+                  </p>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      </In>
 
       {run && (
         <div className="space-y-5">
-          <Scoreboard run={run} />
+          <Scoreboard run={run} title={runTitle} />
           <GiftGrid cases={run.cases} extraMetricKey={extraKey} />
         </div>
       )}
 
-      {/* 2. End-to-End Speed & Cost Pareto */}
       {eff && (
-        <In delay={0.22}>
-          <div className="rounded-3xl border border-hairline bg-card p-6 space-y-4 shadow-xl">
-            <div className="flex items-center gap-2.5 text-vibe-amber">
-              <Clock size={22} />
-              <h3 className="font-display text-2xl">2 · Speed, Tokens &amp; Cost Pareto (Same 8/8 Quality, 22× Cost Gap)</h3>
-            </div>
-            <div className="grid gap-4 md:grid-cols-3">
-              {[
-                { key: "lean_lite", label: "Lean · Flash-Lite", color: COLORS.green, tag: "🏆 Winner" },
-                { key: "chatty_lite", label: "Chatty · Flash-Lite", color: COLORS.amber, tag: "2.2× tool calls" },
-                { key: "lean_flash", label: "Lean · 3.5-Flash", color: COLORS.red, tag: "22× cost · 5× slower" },
-              ].map((item) => {
-                const r = eff[item.key];
-                if (!r) return null;
-                return (
-                  <div key={item.key} className="rounded-2xl border bg-overlay p-5" style={{ borderColor: item.color }}>
-                    <span className="font-mono text-xs font-bold" style={{ color: item.color }}>{item.tag}</span>
-                    <h4 className="mt-1 text-lg font-extrabold">{item.label}</h4>
-                    <p className="font-display mt-2 text-3xl" style={{ color: item.color }}>
-                      ${r.est_usd_per_1000_orders.toFixed(2)} <span className="font-sans text-sm text-fg-muted">/ 1k orders</span>
-                    </p>
-                    <p className="mt-1.5 font-mono text-xs text-fg-muted">
-                      {r.avg_tool_calls} calls · {r.avg_seconds}s · {r.avg_total_tokens.toLocaleString()} tok
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
+        <In delay={0.2}>
+          <div className="grid gap-4 md:grid-cols-3">
+            {[
+              { key: "lean_lite", label: "🏆 Lean · Flash-Lite", color: COLORS.green },
+              { key: "chatty_lite", label: "⚠️ Chatty · Flash-Lite", color: COLORS.amber },
+              { key: "lean_flash", label: "💸 Heavy · 3.5-Flash (22×)", color: COLORS.red },
+            ].map((item) => {
+              const r = eff[item.key];
+              if (!r) return null;
+              return (
+                <div key={item.key} className="rounded-3xl border-2 bg-card p-5" style={{ borderColor: tint(item.color, 0.5) }}>
+                  <h4 className="text-base font-extrabold" style={{ color: item.color }}>{item.label}</h4>
+                  <p className="font-display mt-1 text-3xl" style={{ color: item.color }}>
+                    ${r.est_usd_per_1000_orders.toFixed(2)} <span className="font-sans text-sm text-fg-muted">/ 1k orders</span>
+                  </p>
+                  <p className="mt-1 font-mono text-xs text-fg-muted">
+                    {r.avg_tool_calls} calls · {r.avg_seconds}s · {r.avg_total_tokens.toLocaleString()} tok
+                  </p>
+                </div>
+              );
+            })}
           </div>
         </In>
       )}

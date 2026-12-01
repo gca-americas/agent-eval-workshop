@@ -148,28 +148,35 @@ export function Level02({ onHolesChanged }: { onHolesChanged: (h: HoleState[]) =
       <CodeHoleCard
         path="workshop/kept_grader.py"
         holeNames={["HOLE_L2_KEPT"]}
-        title="workshop/kept_grader.py · HOLE_L2_KEPT"
+        title="How the Code Judge Works (`kept_grader.py` · No editing needed)"
+        summary="Checks 5 hard facts automatically: no allergens, under budget, arrives on time, in stock, and not a repeat gift."
+        defaultCollapsed
         accent="var(--kept)"
         onChanged={onHolesChanged}
       />
 
-      <div className="flex flex-wrap gap-4">
-        <button
-          onClick={() => runWithJudge("day_one")}
-          disabled={busy}
-          className="inline-flex items-center gap-3 rounded-2xl bg-returned px-6 py-4 text-lg font-black text-white shadow-lg transition-transform hover:scale-[1.02] disabled:opacity-60"
-        >
-          {busy ? <Loader2 size={22} className="animate-spin" /> : <Play size={22} fill="currentColor" />}
-          Grade Day One (8 Cases)
-        </button>
-        <button
-          onClick={() => runWithJudge("cycle3_gift_history")}
-          disabled={busy}
-          className="inline-flex items-center gap-3 rounded-2xl bg-kept px-6 py-4 text-lg font-black text-white shadow-lg transition-transform hover:scale-[1.02] disabled:opacity-60"
-        >
-          {busy ? <Loader2 size={22} className="animate-spin" /> : <Play size={22} fill="currentColor" />}
-          Test Judge on Good Agent (8 Cases)
-        </button>
+      <div className="rounded-3xl border border-hairline bg-card p-5 space-y-4">
+        <p className="text-sm font-bold text-fg-muted">
+          🧪 <strong>Verify your ruler!</strong> A good judge must FAIL a bad agent (~0/8) AND PASS a good agent (8/8):
+        </p>
+        <div className="flex flex-wrap gap-4">
+          <button
+            onClick={() => runWithJudge("day_one")}
+            disabled={busy}
+            className="inline-flex items-center gap-3 rounded-2xl bg-returned px-6 py-3.5 text-base font-black text-white shadow-lg transition-transform hover:scale-[1.02] disabled:opacity-60"
+          >
+            {busy ? <Loader2 size={20} className="animate-spin" /> : <Play size={20} fill="currentColor" />}
+            ❌ Test Judge on Blind Starter Agent (Expect ~0/8)
+          </button>
+          <button
+            onClick={() => runWithJudge("cycle3_gift_history")}
+            disabled={busy}
+            className="inline-flex items-center gap-3 rounded-2xl bg-kept px-6 py-3.5 text-base font-black text-white shadow-lg transition-transform hover:scale-[1.02] disabled:opacity-60"
+          >
+            {busy ? <Loader2 size={20} className="animate-spin" /> : <Play size={20} fill="currentColor" />}
+            ✅ Test Judge on Good Reference Agent (Expect 8/8)
+          </button>
+        </div>
       </div>
 
       {run && (
@@ -282,19 +289,19 @@ export function Level04({ overview }: { overview: WorldOverview }) {
   const stats = train?.[stage];
 
   const STAGE_BTNS = [
-    { key: "day_one", label: "Day One (0.0/8)" },
-    { key: "cycle1_profile", label: "Cycle 1 · Flaky! (3.7/8)" },
-    { key: "cycle2_details_and_filters", label: "Cycle 2 (5.7/8)" },
-    { key: "cycle3_gift_history", label: "Cycle 3 · Rock Solid (8.0/8)" },
+    { key: "day_one", label: "Blind Starter (0/8)" },
+    { key: "cycle1_profile", label: "Half-Built Agent · Flaky! (3.7/8)" },
+    { key: "cycle2_details_and_filters", label: "Almost Ready (5.7/8)" },
+    { key: "cycle3_gift_history", label: "Full Agent · Rock Solid (8/8)" },
   ];
 
   return (
     <div className="space-y-8">
       <Hero
-        level="Step 4c · Reliability Metrics (`pass@k` vs `pass^k`)"
+        level="Step 4c · Reliability Across k Runs (`pass@k` vs `pass^k`)"
         emoji="🎲"
-        title="Ask Twice"
-        oneLiner="A friend on time 3 days out of 5 is not punctual — run k times."
+        title="Ask 3 Times — Catch Flaky Luck!"
+        oneLiner="Below are 3 real repeated runs of our Step 2a Gift Agent on the exact same 8 friends. Click the Half-Built Agent to see flaky yellow rows!"
         color="var(--vibe-amber)"
       />
 
@@ -469,7 +476,9 @@ export function Level05({ onHolesChanged }: { onHolesChanged: (h: HoleState[]) =
       <CodeHoleCard
         path="workshop/judge_config.yaml"
         holeNames={["HOLE_L5_JUDGE"]}
-        title="workshop/judge_config.yaml · HOLE_L5_JUDGE"
+        title="How the LLM Tone Judge Works (`judge_config.yaml` · No editing needed)"
+        summary="Binary 0/1 rubric: scores 1 ONLY if the gift note is warm, specific, and respects friend allergies."
+        defaultCollapsed
         accent="var(--violet)"
         onChanged={onHolesChanged}
       />

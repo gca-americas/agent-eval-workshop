@@ -114,7 +114,9 @@ export function Level11({
       <CodeHoleCard
         path="workshop/split_config.py"
         holeNames={["HOLE_L11_SPLIT"]}
-        title="workshop/split_config.py · HOLE_L11_SPLIT"
+        title="How the Split Works (`split_config.py` · No editing needed)"
+        summary="Separates our 16 friend requests into 8 Homework Friends (`train8`) and 8 Sealed Final-Exam Friends (`holdout8`)."
+        defaultCollapsed
         accent="var(--sky)"
         onChanged={onHolesChanged}
       />
@@ -212,31 +214,31 @@ export function Level12({
   const LEVERS = [
     {
       hole: "HOLE_L12_CYCLE1_PROFILE",
-      num: "Cycle 1",
+      num: "Fix #1",
       lever: "Context",
       emoji: "📒",
-      title: "Address Book",
-      desc: "Adds `get_recipient_profile`",
+      title: "Add Address Book",
+      desc: "Gives agent `get_recipient_profile` (allergies!)",
       jump: "0.0 → 3.7 / 8",
       color: "var(--sky)",
     },
     {
       hole: "HOLE_L12_CYCLE2_DETAILS_FILTERS",
-      num: "Cycle 2",
+      num: "Fix #2",
       lever: "Tools",
       emoji: "🔎",
-      title: "Details + Filters",
-      desc: "Adds `get_product_details` + price/ship filters",
+      title: "Add Details + Filters",
+      desc: "Gives agent `get_product_details` + $ / day filters",
       jump: "3.7 → 5.7 / 8",
       color: "var(--gold)",
     },
     {
       hole: "HOLE_L12_CYCLE3_HISTORY",
-      num: "Cycle 3",
+      num: "Fix #3",
       lever: "Memory",
       emoji: "📜",
-      title: "Past Gift Ledger",
-      desc: "Adds `get_gift_history` (no repeats)",
+      title: "Add Past Gift History",
+      desc: "Gives agent `get_gift_history` (stops repeats!)",
       jump: "5.7 → 8.0 / 8",
       color: "var(--kept)",
     },
@@ -684,7 +686,9 @@ export function Level15({ onHolesChanged }: { onHolesChanged: (h: HoleState[]) =
       <CodeHoleCard
         path="workshop/gate_config.yaml"
         holeNames={["HOLE_L15_GATE"]}
-        title="workshop/gate_config.yaml · HOLE_L15_GATE"
+        title="Release Gate Thresholds (`gate_config.yaml`)"
+        summary="Requires kept >= 1.00 & receipt >= 1.00 on the 8 sealed Final-Exam friends (`holdout8`). Click Activate if not yet active."
+        defaultCollapsed
         accent="var(--kept)"
         onChanged={onHolesChanged}
       />
@@ -795,7 +799,9 @@ export function Level16({
       <CodeHoleCard
         path="workshop/live_agent.py"
         holeNames={["HOLE_L16_GROUNDING"]}
-        title="workshop/live_agent.py · HOLE_L16_GROUNDING (1-Line Swap!)"
+        title="1-Line Swap Config (`workshop/live_agent.py`)"
+        summary="Swaps STORE_SEARCH_TOOL from local SQLite sandbox → live `google_search` while keeping your exact Address Book & prompt!"
+        defaultCollapsed
         accent="var(--sky)"
         onChanged={onHolesChanged}
       />
