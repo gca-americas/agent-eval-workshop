@@ -322,17 +322,17 @@ export function Level04({ overview }: { overview: WorldOverview }) {
             <div className="rounded-3xl border border-hairline bg-card p-6 text-center">
               <p className="text-sm font-black uppercase tracking-widest text-fg-muted">Average Pass Rate</p>
               <div className="font-display mt-2 text-6xl font-black text-fg">
-                {Math.round(stats.pass_rate * 100)}%
+                {Math.round(((stats.mean_kept ?? 0) / 8) * 100)}%
               </div>
               <p className="mt-2 text-base font-semibold text-fg-muted">
-                Runs: {stats.kept_per_run.join(", ")} / 8 (spread {stats.spread})
+                Runs: {(stats.kept_per_run || []).join(", ")} / 8 (spread {stats.spread ?? 0})
               </p>
             </div>
 
             <div className="rounded-3xl border-2 border-sky/50 bg-card p-6 text-center">
               <p className="text-sm font-black uppercase tracking-widest text-sky">pass@3 · “Can it work once?”</p>
               <div className="font-display mt-2 text-6xl font-black text-sky">
-                {Math.round(stats.pass_at_3 * 100)}%
+                {Math.round((stats.pass_at_3 ?? 0) * 100)}%
               </div>
               <p className="mt-2 text-base font-semibold text-fg-muted">Good for coding retries.</p>
             </div>
@@ -340,7 +340,7 @@ export function Level04({ overview }: { overview: WorldOverview }) {
             <div className="rounded-3xl border-2 border-gold/55 bg-card p-6 text-center">
               <p className="text-sm font-black uppercase tracking-widest text-gold">pass^3 · “Does it work every time?”</p>
               <div className="font-display mt-2 text-6xl font-black text-gold">
-                {Math.round(stats.pass_hat_3 * 100)}%
+                {Math.round((stats.pass_hat_3 ?? 0) * 100)}%
               </div>
               <p className="mt-2 text-base font-semibold text-fg-muted">What real shoppers feel!</p>
             </div>
@@ -362,7 +362,11 @@ export function Level04({ overview }: { overview: WorldOverview }) {
                 </thead>
                 <tbody className="divide-y divide-hairline text-base font-bold">
                   {overview.train8.map((req) => {
-                    const arr = stats.per_case_passes[req.id] || [false, false, false];
+                    const runsList = stats.runs || [];
+                    const arr =
+                      runsList.length > 0
+                        ? runsList.map((r) => Boolean(r.per_case?.[req.id]))
+                        : [false, false, false];
                     const wins = arr.filter(Boolean).length;
                     return (
                       <tr key={req.id}>

@@ -374,17 +374,17 @@ export function Level13({ overview }: { overview: WorldOverview }) {
         <div className="rounded-3xl border-2 border-kept/50 bg-card p-6 text-center">
           <p className="text-sm font-black uppercase tracking-widest text-kept">Study Group (`train8`)</p>
           <div className="font-display mt-2 flex items-center justify-center gap-3 text-5xl font-black">
-            <span className="text-fg-muted">{pre.train_before.kept}/8</span>
+            <span className="text-fg-muted">{pre.train_before.kept_count}/{pre.train_before.total}</span>
             <ArrowRight size={32} className="text-kept" />
-            <span className="text-kept">{pre.train_after.kept}/8</span>
+            <span className="text-kept">{pre.train_after.kept_count}/{pre.train_after.total}</span>
           </div>
         </div>
         <div className="rounded-3xl border-2 border-violet/50 bg-card p-6 text-center">
           <p className="text-sm font-black uppercase tracking-widest text-violet">Untouched Surprise Guests</p>
           <div className="font-display mt-2 flex items-center justify-center gap-3 text-5xl font-black">
-            <span className="text-fg-muted">{pre.holdout_before.kept}/8</span>
+            <span className="text-fg-muted">{pre.holdout_before.kept_count}/{pre.holdout_before.total}</span>
             <ArrowRight size={32} className="text-violet" />
-            <span className="text-violet">{pre.holdout_after.kept}/8</span>
+            <span className="text-violet">{pre.holdout_after.kept_count}/{pre.holdout_after.total}</span>
           </div>
         </div>
         <div className="rounded-3xl border border-hairline bg-card p-6 text-center">
@@ -472,9 +472,9 @@ export function Level14({ overview }: { overview: WorldOverview }) {
         <div className="rounded-3xl border-2 border-gold/55 bg-card p-6 text-center">
           <p className="text-sm font-black uppercase tracking-widest text-gold">Average Star Rating</p>
           <div className="font-display mt-2 flex items-center justify-center gap-3 text-5xl font-black text-gold">
-            <span>★{(active.train_before.avg_stars ?? 4.45).toFixed(2)}</span>
+            <span>★{(active.train_before.mean_rating_out_of_5 ?? 4.45).toFixed(2)}</span>
             <ArrowRight size={28} />
-            <span>★{(active.train_after.avg_stars ?? 4.58).toFixed(2)}</span>
+            <span>★{(active.train_after.mean_rating_out_of_5 ?? 4.58).toFixed(2)}</span>
           </div>
           <p className="mt-2 text-base font-bold text-fg-muted">
             {isGaming ? "Stars went UP!" : "Stars stayed modest."}
@@ -490,9 +490,9 @@ export function Level14({ overview }: { overview: WorldOverview }) {
             className="font-display mt-2 flex items-center justify-center gap-3 text-5xl font-black"
             style={{ color: isGaming ? "var(--returned)" : "var(--kept)" }}
           >
-            <span>{active.train_before.kept}/8</span>
+            <span>{active.train_before.kept_count}/{active.train_before.total}</span>
             <ArrowRight size={28} />
-            <span>{active.train_after.kept}/8</span>
+            <span>{active.train_after.kept_count}/{active.train_after.total}</span>
           </div>
           <p className="mt-2 text-base font-bold" style={{ color: isGaming ? "var(--returned)" : "var(--kept)" }}>
             {isGaming ? "BROKE 2 working gifts!" : "Climbed to 8/8!"}
@@ -508,9 +508,9 @@ export function Level14({ overview }: { overview: WorldOverview }) {
             className="font-display mt-2 flex items-center justify-center gap-3 text-5xl font-black"
             style={{ color: isGaming ? "var(--returned)" : "var(--kept)" }}
           >
-            <span>{active.holdout_before.kept}/8</span>
+            <span>{active.holdout_before.kept_count}/{active.holdout_before.total}</span>
             <ArrowRight size={28} />
-            <span>{active.holdout_after.kept}/8</span>
+            <span>{active.holdout_after.kept_count}/{active.holdout_after.total}</span>
           </div>
           <p className="mt-2 text-base font-bold" style={{ color: isGaming ? "var(--returned)" : "var(--kept)" }}>
             {isGaming ? "Regressed on unseen guests!" : "Generalized 8/8!"}
@@ -528,20 +528,22 @@ export function Level14({ overview }: { overview: WorldOverview }) {
             “Choose a gift that <span className="rounded-lg bg-returned/25 px-2 py-0.5 text-returned">must have a rating of 4.5 or higher</span>”
           </p>
           <p className="mt-2 text-lg text-fg-muted">
-            To hit ★4.5+, the optimizer skipped Mateo’s safe ★4.3 cork sketchbook and sent ★4.8 beeswax (non-vegan!).
+            To hit ★4.5+, the optimizer skipped Mateo’s safe ★4.3 cork sketchbook and sent ★4.8 beeswax (non-vegan!), and sent Darius milk/whey gear!
           </p>
         </div>
       )}
 
       {/* Per-case visual flips */}
-      {active.train_cases && (
+      {active.train_after.cases && (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {active.train_cases.map((tc) => {
-            const broke = tc.before_kept && !tc.after_kept;
-            const fixed = !tc.before_kept && tc.after_kept;
+          {active.train_after.cases.map((afterC, i) => {
+            const beforeC = active.train_before.cases?.[i];
+            const broke = Boolean(beforeC?.kept) && !afterC.kept;
+            const fixed = Boolean(beforeC && !beforeC.kept) && afterC.kept;
+            const rating5 = (afterC.stars * 5).toFixed(1);
             return (
               <div
-                key={tc.case_id}
+                key={afterC.id}
                 className="rounded-2xl border-2 bg-card p-4"
                 style={{
                   borderColor: broke
@@ -552,25 +554,24 @@ export function Level14({ overview }: { overview: WorldOverview }) {
                 }}
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-lg font-black">{tc.recipient}</span>
+                  <span className="text-lg font-black">{afterC.recipient}</span>
                   <span
                     className="rounded-full px-2.5 py-0.5 text-xs font-black"
                     style={{
-                      background: tc.after_kept
+                      background: afterC.kept
                         ? "color-mix(in srgb, var(--kept) 20%, transparent)"
                         : "color-mix(in srgb, var(--returned) 20%, transparent)",
-                      color: tc.after_kept ? "var(--kept)" : "var(--returned)",
+                      color: afterC.kept ? "var(--kept)" : "var(--returned)",
                     }}
                   >
-                    {broke ? "BROKE ✕" : fixed ? "FIXED ✓" : tc.after_kept ? "KEPT ✓" : "RETURNED ✕"}
+                    {broke ? "BROKE ✕" : fixed ? "FIXED ✓" : afterC.kept ? "KEPT ✓" : "RETURNED ✕"}
                   </span>
                 </div>
                 <p className="mt-2 font-mono text-sm text-fg-muted">
-                  {tc.before_pid} → <strong className="text-fg">{tc.after_pid}</strong>
-                  {tc.after_stars ? ` (★${tc.after_stars})` : ""}
+                  {beforeC?.product_id || "—"} → <strong className="text-fg">{afterC.product_id}</strong> (★{rating5})
                 </p>
-                {tc.after_reason && !tc.after_kept && (
-                  <p className="mt-1.5 text-xs font-bold text-returned">{tc.after_reason}</p>
+                {afterC.reason && !afterC.kept && (
+                  <p className="mt-1.5 text-xs font-bold text-returned">{afterC.reason}</p>
                 )}
               </div>
             );

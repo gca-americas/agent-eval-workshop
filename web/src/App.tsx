@@ -1,6 +1,36 @@
-import { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { Link, Navigate, Route, Routes, useLocation, useNavigate, useParams } from "react-router-dom";
 import { Loader2 } from "lucide-react";
+
+class ErrorBoundary extends React.Component<
+  { children: React.ReactNode },
+  { err: Error | null }
+> {
+  state: { err: Error | null } = { err: null };
+  static getDerivedStateFromError(err: Error) {
+    return { err };
+  }
+  render() {
+    if (this.state.err) {
+      return (
+        <div className="mx-auto my-20 max-w-xl rounded-3xl border-2 border-vibe-red bg-card p-8 text-center">
+          <h2 className="font-display text-3xl text-vibe-red">Something went wrong on this step</h2>
+          <p className="mt-3 font-mono text-sm text-fg-muted">{this.state.err.message}</p>
+          <button
+            onClick={() => {
+              this.setState({ err: null });
+              window.location.href = "/step/foundation";
+            }}
+            className="mt-6 rounded-full bg-vibe-cyan px-6 py-2.5 text-sm font-bold text-black"
+          >
+            Back to Step 1
+          </button>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
 import { api } from "./lib/api";
 import type { HoleState, WorldOverview } from "./lib/types";
 import { Ambience } from "./components/Ambience";
@@ -275,7 +305,9 @@ function onHolesChangedSafe(setter: React.Dispatch<React.SetStateAction<HoleStat
 export default function App() {
   return (
     <ThemeProvider>
-      <WorkbenchRoot />
+      <ErrorBoundary>
+        <WorkbenchRoot />
+      </ErrorBoundary>
     </ThemeProvider>
   );
 }
