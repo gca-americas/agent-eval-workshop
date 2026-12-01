@@ -13,61 +13,76 @@ export interface StepMeta {
 }
 
 export const STEPS: StepMeta[] = [
-  { slug: "story", label: "The story", color: "var(--vibe-cyan)", nextLabel: "See the roadmap" },
-  { slug: "overview", label: "What you build", color: "var(--vibe-purple)", nextLabel: "Build your judges" },
   {
-    slug: "judges",
-    label: "Build judges",
-    color: "var(--vibe-green)",
-    nextLabel: "Split your tests",
-    parts: [
-      { id: "a", label: "Code judge (kept)" },
-      { id: "b", label: "The receipt" },
-      { id: "c", label: "Ask twice" },
-      { id: "d", label: "LLM judge" },
-    ],
-  },
-  { slug: "split", label: "Study vs. Exam", color: "var(--vibe-blue)", nextLabel: "Fix one thing" },
-  { slug: "climb", label: "Fix one thing", color: "var(--vibe-amber)", nextLabel: "Auto-optimize" },
-  {
-    slug: "optimize",
-    label: "Autopilot & trap",
-    color: "var(--vibe-purple)",
-    nextLabel: "Lock the door",
-    parts: [
-      { id: "a", label: "Let the loop drive" },
-      { id: "b", label: "5-star trap (Goodhart)" },
-    ],
-  },
-  {
-    slug: "ship",
-    label: "Ship & go live",
-    color: "var(--vibe-green)",
-    nextLabel: "Explore side quests",
-    parts: [
-      { id: "a", label: "The release door" },
-      { id: "b", label: "Live Google Search" },
-    ],
-  },
-  {
-    slug: "side-quests",
-    label: "Side quests",
+    slug: "foundation",
+    label: "What is Eval?",
     color: "var(--vibe-cyan)",
-    nextLabel: "Wrap up",
+    nextLabel: "Build the gift agent",
+  },
+  {
+    slug: "build",
+    label: "Build Agent",
+    color: "var(--vibe-blue)",
+    nextLabel: "Explore eval dimensions",
     parts: [
-      { id: "a", label: "Grounding" },
-      { id: "b", label: "Multi-turn" },
-      { id: "c", label: "Multi-agent" },
-      { id: "d", label: "Prompt injection" },
-      { id: "e", label: "Speed & cost" },
+      { id: "a", label: "Personal Gift-Finder & SQLite DB" },
+      { id: "b", label: "Orchestration & Multi-Agent Workflow" },
     ],
   },
-  { slug: "summary", label: "Summary", color: "var(--vibe-purple)" },
+  {
+    slug: "dimensions",
+    label: "Eval Dimensions",
+    color: "var(--vibe-purple)",
+    nextLabel: "Learn metrics & judges",
+    parts: [
+      { id: "a", label: "Response & Grounding" },
+      { id: "b", label: "Tools & Trajectory" },
+      { id: "c", label: "Multi-Turn & User Sim" },
+      { id: "d", label: "Multi-Agent Handoff & E2E" },
+    ],
+  },
+  {
+    slug: "metrics",
+    label: "Metrics & Judges",
+    color: "var(--vibe-green)",
+    nextLabel: "Hill-climbing lab",
+    parts: [
+      { id: "a", label: "Deterministic & Code Judges" },
+      { id: "b", label: "LLM-as-a-Judge" },
+      { id: "c", label: "Reliability (pass@k vs pass^k)" },
+    ],
+  },
+  {
+    slug: "hill-climb",
+    label: "Hill-Climbing",
+    color: "var(--vibe-amber)",
+    nextLabel: "Self-improvement & gate",
+    parts: [
+      { id: "a", label: "Learning vs. Holdout Split" },
+      { id: "b", label: "3-Cycle Climb (0/8 → 8/8)" },
+      { id: "c", label: "1-Line Swap → Google Search" },
+    ],
+  },
+  {
+    slug: "self-heal",
+    label: "Self-Improve",
+    color: "var(--vibe-cyan)",
+    nextLabel: "Summary",
+    parts: [
+      { id: "a", label: "Auto-Optimize (GEPA) & Trap" },
+      { id: "b", label: "Eval Gate & Self-Healing Loop" },
+    ],
+  },
+  {
+    slug: "summary",
+    label: "Summary",
+    color: "var(--vibe-purple)",
+  },
 ];
 
 /**
  * Exact VibeStudio floating 2-row (+ sub-part chips) header:
- * Brand bar on top, numbered circle roadmap in the middle, sub-part chips when present.
+ * Brand bar on top, numbered circle roadmap in the middle, sub-part chips below.
  */
 export function TopNav({
   activeSlug,
@@ -97,7 +112,7 @@ export function TopNav({
     <nav className="sticky top-0 z-50 border-b border-hairline bg-card/45 backdrop-blur-xl">
       {/* Row 1: Brand + compact utilities */}
       <div className="mx-auto flex h-15 max-w-7xl items-center justify-between px-4 md:px-8">
-        <Link to="/step/story" className="flex items-center gap-2.5" aria-label="EvalStudio home">
+        <Link to="/step/foundation" className="flex items-center gap-2.5" aria-label="EvalStudio home">
           <span className="font-display text-2xl tracking-tight">
             Eval<span className="holo-text">Studio</span>
           </span>
@@ -136,7 +151,7 @@ export function TopNav({
         </div>
       </div>
 
-      {/* Row 2: VibeStudio numbered circle roadmap */}
+      {/* Row 2: Exact VibeStudio numbered circle roadmap (1 -> 7) */}
       <div className="border-t border-hairline bg-card/25 px-4 py-2.5 backdrop-blur-md md:px-8">
         <ol className="mx-auto flex max-w-7xl items-center justify-center gap-1.5 overflow-x-auto py-0.5 [scrollbar-width:none]">
           {STEPS.map((s, i) => {
@@ -180,7 +195,7 @@ export function TopNav({
         </ol>
       </div>
 
-      {/* Row 3: Sub-step chips (only on multi-part steps) */}
+      {/* Row 3: Sub-step chips */}
       {active?.parts && (
         <div className="border-t border-hairline bg-card/20 px-4 py-2 backdrop-blur-md md:px-8">
           <ol className="mx-auto flex max-w-7xl items-center justify-center gap-2 overflow-x-auto [scrollbar-width:none]">

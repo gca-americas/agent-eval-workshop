@@ -8,12 +8,13 @@ import { InspectorModal } from "./components/InspectorModal";
 import { StorefrontDrawer } from "./components/StorefrontDrawer";
 import { ThemeProvider } from "./components/ThemeContext";
 import { STEPS, TopNav } from "./components/TopNav";
-import { Story } from "./steps/Story";
-import { Overview } from "./steps/Overview";
+import { Step1Foundation } from "./steps/Step1Foundation";
+import { Step2BuildAgent } from "./steps/Step2BuildAgent";
+import { Step3Dimensions } from "./steps/Step3Dimensions";
+import { Step4Metrics } from "./steps/Step4Metrics";
+import { Step5HillClimbing } from "./steps/Step5HillClimbing";
+import { Step6SelfHealing } from "./steps/Step6SelfHealing";
 import { Summary } from "./steps/Summary";
-import { Level02, Level03, Level04, Level05 } from "./pages/Act12Levels";
-import { Level11, Level12, Level13, Level14, Level15, Level16 } from "./pages/Act45Levels";
-import { SideQuestsPage } from "./pages/SideQuestsPage";
 
 function StepShell({
   overview,
@@ -39,9 +40,9 @@ function StepShell({
   const next = index < STEPS.length - 1 ? STEPS[index + 1] : undefined;
   const activePart = step.parts
     ? step.parts.some((p) => p.id === part)
-      ? part
+      ? part!
       : step.parts[0].id
-    : undefined;
+    : "a";
 
   useEffect(() => {
     window.scrollTo({ top: 0 });
@@ -60,36 +61,58 @@ function StepShell({
 
   const renderContent = () => {
     switch (step.slug) {
-      case "story":
-        return <Story />;
-      case "overview":
-        return <Overview overview={overview} holes={holes} onHolesChanged={onHolesChanged} />;
-      case "judges":
-        if (activePart === "b") return <Level03 onHolesChanged={onHolesChanged} />;
-        if (activePart === "c") return <Level04 overview={overview} />;
-        if (activePart === "d") return <Level05 onHolesChanged={onHolesChanged} />;
-        return <Level02 onHolesChanged={onHolesChanged} />;
-      case "split":
-        return <Level11 overview={overview} onHolesChanged={onHolesChanged} />;
-      case "climb":
-        return <Level12 overview={overview} holes={holes} onHolesChanged={onHolesChanged} />;
-      case "optimize":
-        if (activePart === "b") return <Level14 overview={overview} />;
-        return <Level13 overview={overview} />;
-      case "ship":
-        if (activePart === "b") return <Level16 overview={overview} onHolesChanged={onHolesChanged} />;
-        return <Level15 onHolesChanged={onHolesChanged} />;
-      case "side-quests":
-        return <SideQuestsPage overview={overview} part={activePart} />;
+      case "foundation":
+        return <Step1Foundation />;
+      case "build":
+        return (
+          <Step2BuildAgent
+            part={activePart}
+            overview={overview}
+            holes={holes}
+            onHolesChanged={onHolesChanged}
+          />
+        );
+      case "dimensions":
+        return (
+          <Step3Dimensions
+            part={activePart}
+            overview={overview}
+            onHolesChanged={onHolesChanged}
+          />
+        );
+      case "metrics":
+        return (
+          <Step4Metrics
+            part={activePart}
+            overview={overview}
+            onHolesChanged={onHolesChanged}
+          />
+        );
+      case "hill-climb":
+        return (
+          <Step5HillClimbing
+            part={activePart}
+            overview={overview}
+            holes={holes}
+            onHolesChanged={onHolesChanged}
+          />
+        );
+      case "self-heal":
+        return (
+          <Step6SelfHealing
+            part={activePart}
+            overview={overview}
+            onHolesChanged={onHolesChanged}
+          />
+        );
       case "summary":
         return <Summary />;
       default:
-        return <Story />;
+        return <Step1Foundation />;
     }
   };
 
-  // Sub-part prev/next links when a step has multiple parts
-  const partIdx = step.parts && activePart ? step.parts.findIndex((p) => p.id === activePart) : -1;
+  const partIdx = step.parts ? step.parts.findIndex((p) => p.id === activePart) : -1;
   const nextPart = step.parts && partIdx >= 0 && partIdx < step.parts.length - 1 ? step.parts[partIdx + 1] : null;
   const prevPart = step.parts && partIdx > 0 ? step.parts[partIdx - 1] : null;
 
@@ -200,7 +223,7 @@ function WorkbenchRoot() {
           </div>
         ) : (
           <Routes location={location}>
-            <Route path="/" element={<Navigate to="/step/story" replace />} />
+            <Route path="/" element={<Navigate to="/step/foundation" replace />} />
             <Route
               path="/step/:slug"
               element={
@@ -219,13 +242,13 @@ function WorkbenchRoot() {
                 <StepShell
                   overview={overview}
                   holes={holes}
-                  onHolesChanged={setHoles}
+                  onHolesChanged={onHolesChangedSafe(setHoles)}
                   onOpenStore={() => setStoreOpen(true)}
                   onOpenInspector={() => setInspectorOpen(true)}
                 />
               }
             />
-            <Route path="*" element={<Navigate to="/step/story" replace />} />
+            <Route path="*" element={<Navigate to="/step/foundation" replace />} />
           </Routes>
         )}
       </div>
@@ -241,6 +264,10 @@ function WorkbenchRoot() {
       <InspectorModal open={inspectorOpen} onClose={() => setInspectorOpen(false)} />
     </div>
   );
+}
+
+function onHolesChangedSafe(setter: React.Dispatch<React.SetStateAction<HoleState[]>>) {
+  return (h: HoleState[]) => setter(h);
 }
 
 export default function App() {

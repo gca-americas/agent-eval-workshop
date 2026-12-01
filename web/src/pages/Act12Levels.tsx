@@ -123,11 +123,11 @@ export function Level02({ onHolesChanged }: { onHolesChanged: (h: HoleState[]) =
   return (
     <div className="space-y-8">
       <Hero
-        level="Level 2 · Act 1"
+        level="Step 4a · Deterministic & Custom Code Judge"
         emoji="⚖️"
-        title="The First Judge"
-        oneLiner="The allergy list has no opinions — grade facts with plain code first."
-        color="var(--kept)"
+        title="The First Judge (`kept`)"
+        oneLiner="The allergy list has no opinions — grade objective rules with plain code first."
+        color="var(--vibe-green)"
       />
 
       {/* Visual 5-Rule Strip */}
@@ -291,11 +291,11 @@ export function Level04({ overview }: { overview: WorldOverview }) {
   return (
     <div className="space-y-8">
       <Hero
-        level="Level 4 · Act 2"
+        level="Step 4c · Reliability Metrics (`pass@k` vs `pass^k`)"
         emoji="🎲"
         title="Ask Twice"
         oneLiner="A friend on time 3 days out of 5 is not punctual — run k times."
-        color="var(--gold)"
+        color="var(--vibe-amber)"
       />
 
       {/* Stage Selector Pills */}
@@ -433,11 +433,11 @@ export function Level05({ onHolesChanged }: { onHolesChanged: (h: HoleState[]) =
   return (
     <div className="space-y-8">
       <Hero
-        level="Level 5 · Act 2"
+        level="Step 4b · LLM-as-a-Judge & Calibration"
         emoji="🎭"
         title="The Stylish Friend"
         oneLiner="Before trusting an LLM judge’s taste, calibrate it against your labels."
-        color="var(--violet)"
+        color="var(--vibe-purple)"
       />
 
       {/* Dramatic Phase 0 Finding Cards */}

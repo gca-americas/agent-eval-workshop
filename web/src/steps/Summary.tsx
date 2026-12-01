@@ -1,48 +1,48 @@
 import { In, StepHeader } from "../components/shared";
 import { COLORS, tint } from "./colors";
 
-const RULES = [
+const PILLARS = [
   {
-    num: "01",
-    color: COLORS.green,
-    title: "Grade actions, not polite chat.",
-    line: "Check what `place_order` actually bought — allergens, budget, stock, shipping, repeats.",
-    visual: "🎁 Box → ✓ KEPT / ✕ RETURNED",
-  },
-  {
-    num: "02",
+    step: "STEP 1",
     color: COLORS.cyan,
-    title: "Read the tool receipt.",
-    line: "Outcome tells you if it landed; trajectory tells you why (and which sub-agent broke it).",
-    visual: "👤 Profile → 📋 Details → 🎁 Order",
+    title: "Agent Eval Foundation",
+    line: "Evaluate outcomes, tool calls, trajectories, multi-turn pivots, multi-agent handoffs, safety, and cost.",
+    visual: "3 Layers · 8 Eval Dimensions",
   },
   {
-    num: "03",
-    color: COLORS.amber,
-    title: "Ask twice (pass^k, not pass@k).",
-    line: "A 62% lucky pass@3 can still be a flaky 25% pass^3 for real shoppers.",
-    visual: "✓ ✓ ✕  →  pass^3 exposes flakiness",
-  },
-  {
-    num: "04",
+    step: "STEP 2",
     color: COLORS.blue,
-    title: "Capabilities beat prompt begging.",
-    line: "One lever per cycle: Context (Address Book) → Tools (Filters) → Memory (History).",
-    visual: "0.0 → 3.7 → 5.7 → 8.0 / 8",
+    title: "Build & Orchestrate First",
+    line: "Personal gift-finder backed by a real 200-item SQLite FTS5 store + 2-agent `SequentialAgent` workflow.",
+    visual: "profile_scout → gift_buyer → SQLite",
   },
   {
-    num: "05",
-    color: COLORS.red,
-    title: "Optimizers will game weak metrics.",
-    line: "Optimize ★ stars and GEPA invents `rating >= 4.5` — breaking working gifts!",
-    visual: "★4.45 → ★4.58 · Kept 8/8 → 6/8",
-  },
-  {
-    num: "06",
+    step: "STEP 3",
     color: COLORS.purple,
-    title: "Lock the door & harvest returns.",
-    line: "Gate CI on unseen Surprise Guests (`holdout8`), and turn production returns into free tests.",
-    visual: "🚪 EXIT 0 · SHIP IT  →  🌍 Live Web",
+    title: "Test Every Dimension",
+    line: "Catch hallucinations (`fact_check`), skipped receipts, pivot bugs, `event.author` blame, `hr-199` hijacks, and 22× cost gaps.",
+    visual: "Response · Path · Turns · Handoff · Safety",
+  },
+  {
+    step: "STEP 4",
+    color: COLORS.green,
+    title: "Pick the Right Metric Tool",
+    line: "Deterministic code judges first (`kept`), calibrated binary LLM rubrics for tone, and `pass^k` for reliability.",
+    visual: "Code ($0) + Binary LLM + pass^3",
+  },
+  {
+    step: "STEP 5",
+    color: COLORS.amber,
+    title: "Hill-Climb + 1-Line Web Swap",
+    line: "Iterate on Learning Set (`0/8 → 8/8` via Context → Tools → Memory), keep Holdout untouched, swap 1 line to Google Search.",
+    visual: "0.0 → 3.7 → 5.7 → 8.0 · google_search",
+  },
+  {
+    step: "STEP 6",
+    color: COLORS.cyan,
+    title: "Self-Improve & Self-Heal",
+    line: "Automate with GEPA (beware the ★5 Goodhart trap), lock the CI release gate, and harvest production returns into new tests.",
+    visual: "Gate → Production → Harvest → Re-Eval",
   },
 ];
 
@@ -50,26 +50,26 @@ export function Summary() {
   return (
     <div className="space-y-10">
       <StepHeader
-        kicker="Step 9 · Summary"
+        kicker="Step 7 · Summary"
         color={COLORS.purple}
-        title="Six rules of agent evaluation."
-        blurb="Everything you proved live on Hearth & Ribbon — on one screen."
+        title="The complete Agent Eval playbook."
+        blurb="From building your personal gift-finder to hill-climbing, gating, and self-healing — on one screen."
       />
 
       <In delay={0.12}>
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {RULES.map((r) => (
+          {PILLARS.map((r) => (
             <div
-              key={r.num}
+              key={r.step}
               className="flex flex-col justify-between rounded-3xl border bg-card p-6 shadow-xl"
-              style={{ borderColor: tint(r.color, 0.32) }}
+              style={{ borderColor: tint(r.color, 0.34) }}
             >
               <div>
                 <span
                   className="inline-block rounded-full px-3 py-1 font-mono text-xs font-bold"
                   style={{ background: tint(r.color, 0.14), color: r.color }}
                 >
-                  RULE {r.num}
+                  {r.step}
                 </span>
                 <h2 className="font-display mt-3 text-2xl leading-snug">{r.title}</h2>
                 <p className="mt-2 text-base text-fg-muted">{r.line}</p>

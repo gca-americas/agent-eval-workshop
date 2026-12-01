@@ -50,11 +50,11 @@ export function Level11({
   return (
     <div className="space-y-8">
       <Hero
-        level="Level 11 · Act 4"
+        level="Step 5a · Learning Set vs. Holdout Set"
         emoji="🫣"
         title="Study Group & Surprise Guests"
-        oneLiner="Practice on the Study Group. Lock Surprise Guests away for the exam."
-        color="var(--sky)"
+        oneLiner="Iterate on the Learning Set (`train8`). Keep the Holdout Set (`holdout8`) sealed to prevent overfitting."
+        color="var(--vibe-amber)"
       />
 
       <div className="grid gap-6 lg:grid-cols-2">
@@ -205,11 +205,11 @@ export function Level12({
   return (
     <div className="space-y-8">
       <Hero
-        level="Level 12 · Act 4 (Heart of the Lab)"
+        level="Step 5b · Hill-Climbing Cycles (Make 3 Real Improvements)"
         emoji="🪜"
-        title="Fix One Thing"
-        oneLiner="Toggle one lever at a time, run the Study Group, and watch the scoreboard climb."
-        color="var(--kept)"
+        title="Fix One Thing (0/8 → 8/8)"
+        oneLiner="Toggle one capability per cycle (Context → Tools → Memory), run live against SQLite, and diff."
+        color="var(--vibe-amber)"
       />
 
       {/* 3 Giant Interactive Capability Levers */}
@@ -598,11 +598,11 @@ export function Level15({ onHolesChanged }: { onHolesChanged: (h: HoleState[]) =
   return (
     <div className="space-y-8">
       <Hero
-        level="Level 15 · Act 5"
+        level="Step 6b · Eval Gate & Self-Healing Release Door"
         emoji="🚪"
-        title="The Door"
-        oneLiner="Hill-climbing gets you up. The release gate keeps broken PRs out."
-        color="var(--kept)"
+        title="Lock the Release Door (`holdout8`)"
+        oneLiner="Hill-climbing gets you up. The CI gate blocks regressions on unseen guests before shipping."
+        color="var(--vibe-green)"
       />
 
       <CodeHoleCard
@@ -709,11 +709,11 @@ export function Level16({
   return (
     <div className="space-y-8">
       <Hero
-        level="Level 16 · Act 5"
+        level="Step 5c · 1-Line Swap to Live Google Shopping Grounding"
         emoji="🌍"
-        title="Out in the World"
-        oneLiner="Swap 1 line for live Google Search — and turn every return into a free test case."
-        color="var(--sky)"
+        title="Fake Store → Live Google Search"
+        oneLiner="Swap 1 line (`STORE_SEARCH_TOOL = google_search`) to ground your personal gift-finder on the live web."
+        color="var(--vibe-cyan)"
       />
 
       <CodeHoleCard
