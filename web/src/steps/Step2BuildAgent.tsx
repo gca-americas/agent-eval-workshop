@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Database, Loader2, Play, RotateCcw, Search, Sparkles, Users } from "lucide-react";
 import { api } from "../lib/api";
 import type { EvalRunResult, HoleState, Product, WorldOverview } from "../lib/types";
+import { AgentArchitectureDiagram } from "../components/EvalDiagrams";
 import { GiftGrid } from "../components/GiftGrid";
 import { Scoreboard } from "../components/Scoreboard";
 import { In, StepHeader } from "../components/shared";
@@ -202,6 +203,11 @@ export function Step2BuildAgent({
         title="How our personal gift-finder agent works."
         blurb="Not a store chatbot — your personal assistant with your address book, past gifts, and a 200-item SQLite FTS5 catalog (swappable in 1 line to Google Search)."
       />
+
+      {/* Visual Architecture Diagram FIRST */}
+      <In delay={0.06}>
+        <AgentArchitectureDiagram multiAgent={false} />
+      </In>
 
       {/* Agent Anatomy: Architecture + Exact ADK Code */}
       <In delay={0.1}>

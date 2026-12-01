@@ -1,6 +1,8 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { X } from "lucide-react";
+import { Store, X } from "lucide-react";
+import { StorylineDiagram } from "../components/EvalDiagrams";
 import { In, StepHeader } from "../components/shared";
 import { COLORS, tint } from "./colors";
 
@@ -115,11 +117,24 @@ export function Step1Foundation() {
   return (
     <div className="space-y-10">
       <StepHeader
-        kicker="Step 1 · Foundation"
+        kicker="Step 1 · Story & Eval Foundation"
         color={COLORS.cyan}
-        title="What is Agent Eval — and what do we measure?"
-        blurb="Normal code always gives the same answer. An AI agent thinks, calls tools, and acts — so we evaluate outcomes, trajectories, and system behavior."
+        title="The Holiday Gift Crisis — and What Agent Eval Is."
+        blurb="One simple story guides the whole workshop: your AI buys gifts for 8 friends. How many actually get kept?"
       />
+
+      {/* 4-Panel Visual Storyline Comic + Launch Separate Shop App CTA */}
+      <In delay={0.06} className="space-y-4">
+        <StorylineDiagram />
+        <div className="flex justify-center">
+          <Link
+            to="/shop"
+            className="inline-flex items-center gap-2.5 rounded-full border-2 border-vibe-amber/60 bg-vibe-amber/12 px-6 py-3 text-base font-extrabold text-vibe-amber transition-transform hover:scale-[1.03]"
+          >
+            <Store size={20} /> Try the Separate Hearth &amp; Ribbon Giftshop App (200 Items + Live AI) →
+          </Link>
+        </div>
+      </In>
 
       {/* Visual Contrast: Traditional Code vs AI Agent */}
       <In delay={0.1}>

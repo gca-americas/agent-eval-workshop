@@ -15,6 +15,7 @@ import { Step4Metrics } from "./steps/Step4Metrics";
 import { Step5HillClimbing } from "./steps/Step5HillClimbing";
 import { Step6SelfHealing } from "./steps/Step6SelfHealing";
 import { Summary } from "./steps/Summary";
+import { GiftshopApp } from "./pages/GiftshopApp";
 
 function StepShell({
   overview,
@@ -224,6 +225,7 @@ function WorkbenchRoot() {
         ) : (
           <Routes location={location}>
             <Route path="/" element={<Navigate to="/step/foundation" replace />} />
+            <Route path="/shop" element={<GiftshopApp overview={overview} />} />
             <Route
               path="/step/:slug"
               element={

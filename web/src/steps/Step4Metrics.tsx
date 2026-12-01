@@ -1,3 +1,4 @@
+import { ReliabilityDiagram, ThreeJudgesDiagram } from "../components/EvalDiagrams";
 import { In } from "../components/shared";
 import type { HoleState, WorldOverview } from "../lib/types";
 import { Level02, Level04, Level05 } from "../pages/Act12Levels";
@@ -21,6 +22,7 @@ export function Step4Metrics({
   if (part === "b") {
     return (
       <div className="space-y-8">
+        <ThreeJudgesDiagram />
         <Level05 onHolesChanged={onHolesChanged} />
       </div>
     );
@@ -28,15 +30,20 @@ export function Step4Metrics({
   if (part === "c") {
     return (
       <div className="space-y-8">
+        <ReliabilityDiagram />
         <Level04 overview={overview} />
       </div>
     );
   }
 
-  /* 4a: Metric Toolkit Matrix + Interactive Custom Code Judge (`HOLE_L2_KEPT`) */
+  /* 4a: Big Visual 3-Judge Diagram + Metric Toolkit + Custom Code Judge */
   return (
     <div className="space-y-10">
       <In>
+        <ThreeJudgesDiagram />
+      </In>
+
+      <In delay={0.08}>
         <div className="mx-auto max-w-5xl rounded-3xl border border-hairline bg-card p-6 shadow-xl">
           <p className="font-mono text-xs font-bold uppercase tracking-[0.28em] text-vibe-green">
             The 3 Metric Families (Choose the cheapest honest judge!)

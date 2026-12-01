@@ -465,3 +465,75 @@ async def run_live_web(body: LiveWebRequest):
         "reply": reply_parts[-1] if reply_parts else "",
         "seconds": round(time.perf_counter() - t0, 2),
     }
+
+
+class ShopOneRequest(BaseModel):
+    recipient_id: str = "hannah"
+    theme: str = "chocolate or sweet treat"
+    budget: int = 30
+    within_days: int = 4
+    variant: str = "day_one"
+
+
+@router.post("/shop-one")
+async def shop_one(body: ShopOneRequest):
+    """Separate Giftshop App endpoint: ask one agent variant to buy a gift for one friend live."""
+    rid = world.resolve_recipient_id(body.recipient_id) or "hannah"
+    rec = world.RECIPIENTS[rid]
+    prompt = (
+        f"Please buy a birthday {body.theme} gift for {rec['name']}. "
+        f"My budget is ${body.budget} and it needs to arrive within {body.within_days} days."
+    )
+
+    agent, label, _ = _resolve_agent("variant", body.variant)
+    runner = InMemoryRunner(agent=agent, app_name="giftshop_app")
+    session = await runner.session_service.create_session(app_name="giftshop_app", user_id="shopper")
+    msg = types.Content(role="user", parts=[types.Part.from_text(text=prompt)])
+
+    t0 = time.perf_counter()
+    tool_calls = []
+    reply_parts = []
+    ordered_pid = None
+    web_sources = []
+
+    async for event in runner.run_async(user_id="shopper", session_id=session.id, new_message=msg):
+        author = getattr(event, "author", "agent") or "agent"
+        for fc in event.get_function_calls() or []:
+            args = dict(fc.args or {})
+            tool_calls.append({"name": fc.name, "args": args, "author": author})
+            if fc.name == "place_order":
+                ordered_pid = str(args.get("product_id", "")).strip().lower()
+        gm = getattr(event, "grounding_metadata", None)
+        if gm and getattr(gm, "grounding_chunks", None):
+            for ch in gm.grounding_chunks:
+                web = getattr(ch, "web", None)
+                if web and getattr(web, "uri", None):
+                    web_sources.append({"title": getattr(web, "title", web.uri), "url": web.uri})
+        content = getattr(event, "content", None)
+        for pt in (getattr(content, "parts", None) or []):
+            if getattr(pt, "text", None) and author != "user":
+                reply_parts.append(pt.text)
+
+    prod = world.PRODUCTS.get(ordered_pid) if ordered_pid else None
+    is_kept = None
+    reasons: list[str] = []
+    if body.variant != "real_grounding":
+        if ordered_pid:
+            is_kept, reasons = world.kept(rid, ordered_pid, body.budget, body.within_days)
+        else:
+            is_kept = False
+            reasons = ["Agent did not call place_order"]
+
+    return {
+        "variant": body.variant,
+        "label": label,
+        "prompt": prompt,
+        "recipient": {**rec, "avatar": RECIPIENT_AVATARS.get(rid, "🎁")},
+        "ordered_product": prod,
+        "is_kept": is_kept,
+        "reasons": reasons,
+        "tool_calls": tool_calls,
+        "web_sources": web_sources[:5],
+        "reply": reply_parts[-1] if reply_parts else "",
+        "seconds": round(time.perf_counter() - t0, 2),
+    }

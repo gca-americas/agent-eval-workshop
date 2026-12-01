@@ -122,13 +122,13 @@ export function TopNav({
         </Link>
 
         <div className="flex items-center gap-2.5">
-          <button
-            onClick={onOpenStore}
-            className="inline-flex items-center gap-2 rounded-xl border border-hairline bg-overlay px-3.5 py-2 text-sm font-semibold text-fg transition-colors hover:bg-card-hover"
+          <Link
+            to="/shop"
+            className="inline-flex items-center gap-2 rounded-xl border border-vibe-amber/45 bg-vibe-amber/12 px-3.5 py-2 text-sm font-bold text-vibe-amber transition-colors hover:bg-vibe-amber/20"
           >
-            <Store size={16} className="text-vibe-amber" />
-            <span className="hidden sm:inline">Giftshop &amp; Friends</span>
-          </button>
+            <Store size={16} />
+            <span className="hidden sm:inline">Open Giftshop App</span>
+          </Link>
           <button
             onClick={onOpenInspector}
             className="inline-flex items-center gap-2 rounded-xl border border-hairline bg-overlay px-3.5 py-2 text-sm font-semibold text-fg transition-colors hover:bg-card-hover"
