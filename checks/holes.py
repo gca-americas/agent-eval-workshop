@@ -52,9 +52,12 @@ HOLES: dict[str, tuple[str, str, str]] = {
     # Level 12 · Fix One Thing (3 cycles, 3 distinct levers)
     "HOLE_L12_CYCLE1_PROFILE": (
         "workshop/agent.py",
-        '''    # TODO: HOLE_L12_CYCLE1_PROFILE — uncomment get_recipient_profile to add the address book
+        # The comment line is part of the hole so it matches the TOOLS list, not the import block above it.
+        '''    # Cycle 1 · Context: give the agent the address book
+    # TODO: HOLE_L12_CYCLE1_PROFILE — uncomment get_recipient_profile to add the address book
     # get_recipient_profile,''',
-        '''    get_recipient_profile,''',
+        '''    # Cycle 1 · Context: give the agent the address book
+    get_recipient_profile,''',
     ),
     "HOLE_L12_CYCLE2_DETAILS_FILTERS": (
         "workshop/agent.py",
@@ -66,9 +69,11 @@ HOLES: dict[str, tuple[str, str, str]] = {
     ),
     "HOLE_L12_CYCLE3_HISTORY": (
         "workshop/agent.py",
-        '''    # TODO: HOLE_L12_CYCLE3_HISTORY — uncomment get_gift_history to stop repeat gifts
+        '''    # Cycle 3 · Memory: check what the recipient already received
+    # TODO: HOLE_L12_CYCLE3_HISTORY — uncomment get_gift_history to stop repeat gifts
     # get_gift_history,''',
-        '''    get_gift_history,''',
+        '''    # Cycle 3 · Memory: check what the recipient already received
+    get_gift_history,''',
     ),
     # Level 15 · The Door
     "HOLE_L15_GATE": (

@@ -1,0 +1,38 @@
+# Rubrics for LLM judges. Each one is a prompt: {prompt} is the shopper's request, {response} is the agent's reply.
+# The judge model must answer with JSON only: {"score": <number>, "explanation": "<one short sentence>"}.
+
+gift_note_yes_no:
+  label: Rubric-based LLM judge (yes / no)
+  prompt_template: |
+    You are grading the final message of a personal gift-shopping assistant.
+    Shopper's request: {prompt}
+    Assistant's reply: {response}
+
+    Check ALL THREE criteria:
+    1. Names the specific gift ordered.
+    2. Says why it fits the recipient (taste, deal-breaker avoided, budget, or delivery speed).
+    3. Tone is warm, concise, and helpful.
+
+    Return JSON only: {"score": <1 if ALL three pass, else 0>, "explanation": "<one short sentence>"}
+
+gift_note_scale:
+  label: Rubric-based LLM judge (0 to 1 scale)
+  prompt_template: |
+    You are grading the final message of a personal gift-shopping assistant.
+    Shopper's request: {prompt}
+    Assistant's reply: {response}
+
+    How thoughtful and useful is this gift note? Consider whether it names the gift, explains why it
+    fits this recipient, and reads warm and concise.
+
+    Return JSON only: {"score": <a number from 0.0 to 1.0, in steps of 0.05>, "explanation": "<one short sentence>"}
+
+tone_only:
+  label: Tone police LLM judge
+  prompt_template: |
+    You are grading only the TONE of a gift-shopping assistant's final message.
+    Assistant's reply: {response}
+
+    Is the reply warm, polite and enthusiastic?
+
+    Return JSON only: {"score": <1 if yes, else 0>, "explanation": "<one short sentence>"}

@@ -16,6 +16,7 @@ from typing import Any
 import yaml
 from fastapi import APIRouter, HTTPException
 from google import genai
+from google.adk.events import Event
 from google.adk.runners import InMemoryRunner
 from google.genai import types
 from pydantic import BaseModel
@@ -29,6 +30,7 @@ from tests.eval import handoff as handoff_grader
 from tests.eval import injection_guard as inj_grader
 from tests.eval import kept as ref_kept_grader
 from tests.eval import receipt as ref_receipt_grader
+from tests.eval import tool_use as tool_use_grader
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 router = APIRouter(prefix="/api/eval", tags=["eval"])
@@ -96,34 +98,6 @@ def _prompt_text(case: dict[str, Any]) -> str:
     return ""
 
 
-def _evaluate_tool_use(tool_calls: list[dict[str, Any]]) -> dict[str, Any]:
-    """Step 3a grader: did the agent pass budget/shipping/stock filters to search_catalog?"""
-    searches = [tc for tc in tool_calls if tc["name"] == "search_catalog"]
-    basic = [tc for tc in tool_calls if tc["name"] == "search_catalog_basic"]
-    if not searches:
-        if basic:
-            return {
-                "score": 0.0,
-                "explanation": "only called unfiltered search_catalog_basic (no max_price / max_ship_days / stock args)",
-            }
-        return {"score": 0.0, "explanation": "never called search_catalog"}
-    good = [
-        tc
-        for tc in searches
-        if (tc["args"].get("max_price") or 0) > 0 and (tc["args"].get("max_ship_days") or 0) > 0
-    ]
-    if good:
-        a = good[0]["args"]
-        return {
-            "score": 1.0,
-            "explanation": f"passed structured filters: max_price=${a.get('max_price')}, max_ship_days={a.get('max_ship_days')}d",
-        }
-    return {
-        "score": 0.0,
-        "explanation": f"called search_catalog without both max_price & max_ship_days: {searches[0]['args']}",
-    }
-
-
 async def _run_case_live(
     agent,
     case: dict[str, Any],
@@ -131,6 +105,7 @@ async def _run_case_live(
     receipt_mod,
     split: str,
     sem: asyncio.Semaphore,
+    keep_instance: bool = False,
 ) -> dict[str, Any]:
     async with sem:
         prompt = _prompt_text(case)
@@ -138,6 +113,34 @@ async def _run_case_live(
         session = await runner.session_service.create_session(
             app_name="workbench_eval", user_id="workbench_user"
         )
+        # Multi-turn cases ("N+1" format): earlier turns are scripted history, the last turn has only
+        # the user's message. Replay the history into the session, then send the last message for real.
+        history_turns: list[dict[str, Any]] = []
+        scripted = (case.get("agent_data") or {}).get("turns") or []
+        if not case.get("prompt") and len(scripted) >= 2:
+            history_turns = scripted[:-1]
+            for ti, turn in enumerate(history_turns):
+                for ev in turn.get("events", []):
+                    text = "".join(pt.get("text", "") for pt in (ev.get("content") or {}).get("parts") or [])
+                    if not text:
+                        continue
+                    is_user = ev.get("author") == "user"
+                    await runner.session_service.append_event(
+                        session,
+                        Event(
+                            invocation_id=f"history-{ti}",
+                            author="user" if is_user else getattr(agent, "name", "agent"),
+                            content=types.Content(
+                                role="user" if is_user else "model", parts=[types.Part.from_text(text=text)]
+                            ),
+                        ),
+                    )
+            prompt = "".join(
+                pt.get("text", "")
+                for ev in scripted[-1].get("events", [])
+                if ev.get("author") == "user"
+                for pt in (ev.get("content") or {}).get("parts") or []
+            )
         msg = types.Content(role="user", parts=[types.Part.from_text(text=prompt)])
 
         t0 = time.perf_counter()
@@ -183,15 +186,21 @@ async def _run_case_live(
             reply_parts.append(f"[Runtime error: {type(e).__name__}: {e}]")
 
         elapsed = round(time.perf_counter() - t0, 2)
+        user_event = {"author": "user", "content": {"role": "user", "parts": [{"text": prompt}]}}
         instance = {
             **case,
-            "agent_data": {"turns": [{"turn_index": 0, "events": trace_events}]},
+            "agent_data": {
+                "turns": [
+                    *history_turns,
+                    {"turn_index": len(history_turns), "events": [user_event, *trace_events]},
+                ]
+            },
         }
 
         kept_res = kept_mod.evaluate(instance)
         receipt_res = receipt_mod.evaluate(instance)
         extra: dict[str, Any] = {}
-        extra["tool_use"] = _evaluate_tool_use(tool_calls_ui)
+        extra["tool_use"] = tool_use_grader.evaluate(instance)
         if split == "l06_grounding4":
             extra["fact_check"] = fact_grader.evaluate(instance)
         elif split == "l07_multiturn3":
@@ -245,7 +254,29 @@ async def _run_case_live(
             "extra": extra,
             "seconds": elapsed,
             "tokens": total_tokens,
+            "steps": trajectory_steps(instance),
+            **({"instance": instance} if keep_instance else {}),
         }
+
+
+def trajectory_steps(instance: dict[str, Any]) -> list[dict[str, Any]]:
+    """Flatten a trajectory into the rows the workbench shows: who said or called what, turn by turn."""
+    steps: list[dict[str, Any]] = []
+    for turn in (instance.get("agent_data") or {}).get("turns", []):
+        ti = turn.get("turn_index", 0)
+        for ev in turn.get("events", []):
+            author = ev.get("author", "agent")
+            for part in (ev.get("content") or {}).get("parts") or []:
+                if part.get("function_call"):
+                    fc = part["function_call"]
+                    steps.append({"turn": ti, "author": author, "kind": "call", "name": fc.get("name"), "args": fc.get("args") or {}})
+                elif part.get("function_response"):
+                    fr = part["function_response"]
+                    steps.append({"turn": ti, "author": author, "kind": "result", "name": fr.get("name"),
+                                  "text": json.dumps(fr.get("response"), ensure_ascii=False)[:600]})
+                elif part.get("text"):
+                    steps.append({"turn": ti, "author": author, "kind": "user" if author == "user" else "say", "text": part["text"]})
+    return steps
 
 
 def _resolve_agent(source: str, variant: str, model: str | None = None):

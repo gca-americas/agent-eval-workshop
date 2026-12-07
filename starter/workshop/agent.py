@@ -23,11 +23,9 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from giftshop.tools import (  # noqa: E402, F401
-    # TODO: HOLE_L12_CYCLE3_HISTORY — uncomment get_gift_history to stop repeat gifts
-    # get_gift_history,
+    get_gift_history,
     get_product_details,
-    # TODO: HOLE_L12_CYCLE1_PROFILE — uncomment get_recipient_profile to add the address book
-    # get_recipient_profile,
+    get_recipient_profile,
     place_order,
     search_catalog,
     search_catalog_basic,
@@ -47,13 +45,15 @@ INSTRUCTION = (
 TOOLS = [
     place_order,
     # Cycle 1 · Context: give the agent the address book
-    get_recipient_profile,
+    # TODO: HOLE_L12_CYCLE1_PROFILE — uncomment get_recipient_profile to add the address book
+    # get_recipient_profile,
     # Cycle 2 · Tools: inspect product details + filter search by budget, shipping, stock
     search_catalog_basic,  # TODO: HOLE_L12_CYCLE2_DETAILS_FILTERS — swap to filtered search_catalog + get_product_details
     # search_catalog,
     # get_product_details,
     # Cycle 3 · Memory: check what the recipient already received
-    get_gift_history,
+    # TODO: HOLE_L12_CYCLE3_HISTORY — uncomment get_gift_history to stop repeat gifts
+    # get_gift_history,
 ]
 
 root_agent = Agent(

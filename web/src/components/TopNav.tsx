@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { Moon, Store, Sun, TerminalSquare } from "lucide-react";
 import { tint } from "../steps/colors";
 import { useTheme } from "./ThemeContext";
+import { PreflightChip } from "../steps/Parts";
 
 export interface StepMeta {
   slug: string;
@@ -14,72 +15,56 @@ export interface StepMeta {
 
 export const STEPS: StepMeta[] = [
   {
-    slug: "foundation",
-    label: "What is Eval?",
-    color: "var(--vibe-cyan)",
-    nextLabel: "Build the gift agent",
-  },
-  {
-    slug: "build",
-    label: "Build Agent",
-    color: "var(--vibe-blue)",
-    nextLabel: "Explore eval dimensions",
+    slug: "foundation", label: "Story", color: "var(--vibe-green)", nextLabel: "Build",
     parts: [
-      { id: "a", label: "Personal Gift-Finder & SQLite DB" },
-      { id: "b", label: "Orchestration & Multi-Agent Workflow" },
+      { id: "a", label: "Gift crisis" },
+      { id: "b", label: "Eval vs unit test" },
+      { id: "c", label: "Three layers" },
     ],
   },
   {
-    slug: "dimensions",
-    label: "Eval Dimensions (6)",
-    color: "var(--vibe-purple)",
-    nextLabel: "Learn metrics & judges",
+    slug: "build", label: "Build", color: "var(--vibe-amber)", nextLabel: "Dimensions",
     parts: [
-      { id: "a", label: "Tool Use" },
-      { id: "b", label: "Agent Response" },
+      { id: "a", label: "One agent" },
+      { id: "b", label: "Two-agent team" },
+    ],
+  },
+  {
+    slug: "dimensions", label: "Dimensions", color: "var(--vibe-red)", nextLabel: "Judges",
+    parts: [
+      { id: "a", label: "Tool use" },
+      { id: "b", label: "Grounded response" },
       { id: "c", label: "Trajectory" },
-      { id: "d", label: "Multi-Turn" },
-      { id: "e", label: "Orchestration Handoff" },
-      { id: "f", label: "End-to-End System" },
+      { id: "d", label: "Multi-turn" },
+      { id: "e", label: "Handoff" },
+      { id: "f", label: "End to end" },
     ],
   },
   {
-    slug: "metrics",
-    label: "Metrics & Judges",
-    color: "var(--vibe-green)",
-    nextLabel: "Hill-climbing lab",
+    slug: "metrics", label: "Judges", color: "var(--vibe-cyan)", nextLabel: "Hill-climbing",
     parts: [
-      { id: "a", label: "Deterministic & Code Judges" },
-      { id: "b", label: "LLM-as-a-Judge" },
-      { id: "c", label: "Reliability (pass@k vs pass^k)" },
+      { id: "a", label: "Multiple judges" },
+      { id: "b", label: "Repeat the LLM judge" },
+      { id: "c", label: "Code first" },
+      { id: "d", label: "Reliability" },
     ],
   },
   {
-    slug: "hill-climb",
-    label: "Hill-Climbing",
-    color: "var(--vibe-amber)",
-    nextLabel: "Self-improvement & gate",
+    slug: "hill-climb", label: "Hill-climbing", color: "var(--vibe-blue)", nextLabel: "Self-healing",
     parts: [
-      { id: "a", label: "Learning vs. Holdout Split" },
-      { id: "b", label: "3-Cycle Climb (0/8 → 8/8)" },
-      { id: "c", label: "1-Line Swap → Google Search" },
+      { id: "a", label: "The climb" },
+      { id: "b", label: "Homework vs exam" },
+      { id: "c", label: "Go live" },
     ],
   },
   {
-    slug: "self-heal",
-    label: "Self-Improve",
-    color: "var(--vibe-cyan)",
-    nextLabel: "Summary",
+    slug: "self-heal", label: "Self-healing", color: "var(--vibe-purple)", nextLabel: "Summary",
     parts: [
-      { id: "a", label: "Auto-Optimize (GEPA) & Trap" },
-      { id: "b", label: "Eval Gate & Self-Healing Loop" },
+      { id: "a", label: "Auto-tune" },
+      { id: "b", label: "Eval gate" },
     ],
   },
-  {
-    slug: "summary",
-    label: "Summary",
-    color: "var(--vibe-purple)",
-  },
+  { slug: "summary", label: "Summary", color: "var(--vibe-green)" },
 ];
 
 /**
@@ -132,25 +117,23 @@ export function TopNav({
           <span className="font-display text-2xl tracking-tight">
             Eval<span className="holo-text">Studio</span>
           </span>
-          <span className="hidden font-mono text-xs uppercase tracking-widest text-fg-muted sm:inline">
-            · Hearth &amp; Ribbon · Agent Eval with ADK
-          </span>
         </Link>
 
         <div className="flex items-center gap-2.5">
+          <PreflightChip />
           <Link
             to="/shop"
             className="inline-flex items-center gap-2 rounded-xl border border-vibe-amber/45 bg-vibe-amber/12 px-3.5 py-2 text-sm font-bold text-vibe-amber transition-colors hover:bg-vibe-amber/20"
           >
             <Store size={16} />
-            <span className="hidden sm:inline">Open Giftshop App</span>
+            <span className="hidden sm:inline">Giftshop</span>
           </Link>
           <button
             onClick={onOpenInspector}
             className="inline-flex items-center gap-2 rounded-xl border border-hairline bg-overlay px-3.5 py-2 text-sm font-semibold text-fg transition-colors hover:bg-card-hover"
           >
             <TerminalSquare size={16} className="text-vibe-cyan" />
-            <span className="hidden sm:inline">ADK Inspector</span>
+            <span className="hidden sm:inline">adk web</span>
           </button>
           <button
             onClick={toggle}
@@ -183,8 +166,8 @@ export function TopNav({
                   aria-current={isActive ? "step" : undefined}
                   className={`flex items-center justify-center gap-2 border transition-all ${
                     isActive
-                      ? "rounded-xl px-3.5 py-1.5 text-sm font-semibold"
-                      : "h-8 w-8 rounded-full border-hairline bg-overlay/70 font-mono text-xs font-semibold text-fg-muted hover:scale-105 hover:bg-hairline hover:text-fg"
+                      ? "rounded-xl px-4 py-1.5 text-base font-bold"
+                      : "rounded-xl border-hairline px-4 py-1.5 text-base font-semibold text-fg-muted hover:bg-hairline hover:text-fg"
                   }`}
                   style={
                     isActive
@@ -203,7 +186,7 @@ export function TopNav({
                   >
                     {done && !isActive ? "✓" : i + 1}
                   </span>
-                  {isActive && <span className="whitespace-nowrap">{s.label}</span>}
+                  <span className="whitespace-nowrap">{s.label}</span>
                 </Link>
               </li>
             );
@@ -223,7 +206,7 @@ export function TopNav({
                   <Link
                     to={`/step/${active.slug}/${p.id}`}
                     aria-current={on ? "page" : undefined}
-                    className={`flex items-center gap-2 rounded-full border px-4 py-1.5 text-sm transition-all ${
+                    className={`flex items-center gap-2 rounded-full border px-4 py-1.5 text-base transition-all ${
                       on ? "font-semibold" : "text-fg-muted hover:text-fg"
                     }`}
                     style={

@@ -34,23 +34,10 @@ export function Kicker({ children, color = "var(--color-vibe-cyan)" }: { childre
   );
 }
 
-/** Centered step header (VibeStudio layout, bigger text, 1-sentence max blurb). */
-export function StepHeader({
-  kicker,
-  title,
-  blurb,
-  color,
-}: {
-  kicker: string;
-  title: string;
-  blurb?: ReactNode;
-  color?: string;
-}) {
-  return (
-    <In className="mx-auto max-w-3xl text-center">
-      <Kicker color={color}>{kicker}</Kicker>
-      <h1 className="font-display text-balance mt-3 text-4xl leading-tight md:text-5xl">{title}</h1>
-      {blurb && <p className="mx-auto mt-4 max-w-2xl text-balance text-lg text-fg-muted md:text-xl">{blurb}</p>}
-    </In>
-  );
+/**
+ * Legacy step header. Pages now take their one title from the paired slide (PageTitle),
+ * so the old kicker / title / blurb block renders nothing.
+ */
+export function StepHeader(_props: { kicker: string; title: string; blurb?: ReactNode; color?: string }) {
+  return null;
 }

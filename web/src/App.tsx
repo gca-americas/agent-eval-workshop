@@ -38,14 +38,10 @@ import { InspectorModal } from "./components/InspectorModal";
 import { StorefrontDrawer } from "./components/StorefrontDrawer";
 import { ThemeProvider } from "./components/ThemeContext";
 import { STEPS, TopNav } from "./components/TopNav";
-import { Step1Foundation } from "./steps/Step1Foundation";
-import { Step2BuildAgent } from "./steps/Step2BuildAgent";
-import { Step3Dimensions } from "./steps/Step3Dimensions";
 import { Step4Metrics } from "./steps/Step4Metrics";
-import { Step5HillClimbing } from "./steps/Step5HillClimbing";
-import { Step6SelfHealing } from "./steps/Step6SelfHealing";
-import { Summary } from "./steps/Summary";
+import { Part1, Part2, Part3, Part5, Part6, PartSummary } from "./steps/Parts";
 import { GiftshopApp } from "./pages/GiftshopApp";
+import { SlideGallery } from "./pages/SlideGallery";
 
 function StepShell({
   overview,
@@ -106,54 +102,20 @@ function StepShell({
 
   const renderContent = () => {
     switch (step.slug) {
-      case "foundation":
-        return <Step1Foundation />;
       case "build":
-        return (
-          <Step2BuildAgent
-            part={activePart}
-            overview={overview}
-            holes={holes}
-            onHolesChanged={onHolesChanged}
-          />
-        );
+        return <Part2 part={activePart} />;
       case "dimensions":
-        return (
-          <Step3Dimensions
-            part={activePart}
-            overview={overview}
-            onHolesChanged={onHolesChanged}
-          />
-        );
+        return <Part3 part={activePart} />;
       case "metrics":
-        return (
-          <Step4Metrics
-            part={activePart}
-            overview={overview}
-            onHolesChanged={onHolesChanged}
-          />
-        );
+        return <Step4Metrics part={activePart} />;
       case "hill-climb":
-        return (
-          <Step5HillClimbing
-            part={activePart}
-            overview={overview}
-            holes={holes}
-            onHolesChanged={onHolesChanged}
-          />
-        );
+        return <Part5 part={activePart} overview={overview} holes={holes} onHolesChanged={onHolesChanged} />;
       case "self-heal":
-        return (
-          <Step6SelfHealing
-            part={activePart}
-            overview={overview}
-            onHolesChanged={onHolesChanged}
-          />
-        );
+        return <Part6 part={activePart} overview={overview} onHolesChanged={onHolesChanged} />;
       case "summary":
-        return <Summary />;
+        return <PartSummary />;
       default:
-        return <Step1Foundation />;
+        return <Part1 part={activePart} />;
     }
   };
 
@@ -195,13 +157,13 @@ function StepShell({
           )}
 
           <span className="min-w-28 text-center font-mono text-xs text-fg-muted">
-            Step {index + 1} of {STEPS.length}
+            {index + 1} / {STEPS.length}
           </span>
 
           {nextPart ? (
             <Link
               to={`/step/${step.slug}/${nextPart.id}`}
-              className="group flex items-center gap-2 rounded-full px-7 py-3 text-sm font-semibold uppercase tracking-widest text-white shadow-lg"
+              className="group flex items-center gap-2 rounded-full px-7 py-3 text-sm font-semibold text-white shadow-lg"
               style={{ background: step.color }}
             >
               {index + 1}{nextPart.id} · {nextPart.label}
@@ -210,7 +172,7 @@ function StepShell({
           ) : next ? (
             <Link
               to={`/step/${next.slug}`}
-              className="group flex items-center gap-2 rounded-full px-7 py-3 text-sm font-semibold uppercase tracking-widest text-white shadow-lg"
+              className="group flex items-center gap-2 rounded-full px-7 py-3 text-sm font-semibold text-white shadow-lg"
               style={{ background: step.color }}
             >
               {step.nextLabel ?? "Next"}
@@ -270,6 +232,8 @@ function WorkbenchRoot() {
           <Routes location={location}>
             <Route path="/" element={<Navigate to="/step/foundation" replace />} />
             <Route path="/shop" element={<GiftshopApp overview={overview} />} />
+            <Route path="/slides" element={<SlideGallery />} />
+            <Route path="/slides/:only" element={<SlideGallery />} />
             <Route
               path="/step/:slug"
               element={

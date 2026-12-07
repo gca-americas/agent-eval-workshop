@@ -1,0 +1,14 @@
+# Dimension 1 (tool use): grade the outcome (`kept`) and the search call's arguments (`tool_use`).
+metrics_to_run:
+  - kept
+  - tool_use
+
+thresholds:
+  kept: 1.0
+  tool_use: 1.0
+
+custom_metrics:
+  - name: kept
+    custom_function_file: kept.py
+  - name: tool_use
+    custom_function_file: tool_use.py

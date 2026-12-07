@@ -94,6 +94,7 @@
   color-scheme: light;
 }
 
+html { font-size: 18px; }
 html, body, #root { height: 100%; }
 
 body {
@@ -101,8 +102,8 @@ body {
   background-color: var(--stage);
   color: var(--fg);
   font-family: var(--font-sans);
-  font-size: 17px;
-  line-height: 1.55;
+  font-size: 1.05rem;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }

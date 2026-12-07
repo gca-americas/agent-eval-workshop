@@ -5,6 +5,7 @@ Your personal shopping agent buys gifts for ten friends and family members from 
 
 **Status: Phases 0–4 complete (Visual Workbench on ADK 2.15.1, all 16 levels: 11-level 2-hour workshop route + 5 Side Quests 6–10, 3-run measured climb, prebaked GEPA & synthesized multi-turn runs, Workbench hole registry, and `verify.sh`).**
 
+- Codelab (the text that goes with the workbench, session by session): [codelab/instructions.lab.md](codelab/instructions.lab.md)
 - Visual Workbench (one server, one port): `scripts/workbench.sh` → `http://localhost:4700` (with mounted ADK Inspector at `/inspector/dev-ui/`)
 - Full 16-level map: [levels/README.md](levels/README.md)
 - 3-run climb measurements (Phase 2): [results/PHASE2_MEASUREMENTS.md](results/PHASE2_MEASUREMENTS.md)
