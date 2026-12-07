@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import collections
 import datetime
 import importlib
 import json
@@ -14,7 +15,7 @@ import uuid
 from typing import Any
 
 import yaml
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request
 from google import genai
 from google.adk.events import Event
 from google.adk.runners import InMemoryRunner
@@ -23,6 +24,7 @@ from pydantic import BaseModel
 
 from giftshop import world
 from server.api.world import RECIPIENT_AVATARS
+from server.services import recorded
 from server.services import reload as agent_reload
 from tests.eval import efficiency as eff_grader
 from tests.eval import fact_check as fact_grader
@@ -98,6 +100,79 @@ def _prompt_text(case: dict[str, Any]) -> str:
     return ""
 
 
+# The real ADK events of recent runs, kept in memory so one can be opened in adk web on request.
+_TRACES: collections.OrderedDict[str, dict[str, Any]] = collections.OrderedDict()
+_MAX_TRACES = 240
+
+
+def adk_app_for(source: str, variant: str) -> str | None:
+    """The adk web app that shows runs of this agent: `workshop`, or `versions.<variant>`."""
+    if source == "workshop":
+        return "workshop"
+    return f"versions.{variant}" if (ROOT / "versions" / variant / "agent.py").is_file() else None
+
+
+def stash_trace(adk_app: str | None, events: list[Event]) -> str | None:
+    if not adk_app or not events:
+        return None
+    trace_id = uuid.uuid4().hex[:12]
+    _TRACES[trace_id] = {"app": adk_app, "events": events}
+    while len(_TRACES) > _MAX_TRACES:
+        _TRACES.popitem(last=False)
+    return trace_id
+
+
+async def drive(runner, user_id: str, session_id: str, msg: types.Content) -> dict[str, Any]:
+    """Send one message and collect what came back: trace events, tool calls, reply, tokens, error."""
+    trace_events: list[dict[str, Any]] = []
+    tool_calls_ui: list[dict[str, Any]] = []
+    reply_parts: list[str] = []
+    total_tokens = 0
+    ordered_pid: str | None = None
+    error: str | None = None
+    try:
+        async for event in runner.run_async(user_id=user_id, session_id=session_id, new_message=msg):
+            now_iso = datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z")
+            author = getattr(event, "author", "agent") or "agent"
+            um = getattr(event, "usage_metadata", None)
+            if um is not None:
+                total_tokens += getattr(um, "total_token_count", 0) or 0
+
+            ev_parts: list[dict[str, Any]] = []
+            for fc in event.get_function_calls() or []:
+                args = dict(fc.args or {})
+                ev_parts.append({"function_call": {"name": fc.name, "args": args}})
+                tool_calls_ui.append({"name": fc.name, "args": args, "author": author})
+                if fc.name == "place_order":
+                    ordered_pid = str(args.get("product_id", "")).strip().lower()
+            for fr in event.get_function_responses() or []:
+                ev_parts.append({"function_response": {"name": fr.name, "response": fr.response}})
+            content = getattr(event, "content", None)
+            for pt in (getattr(content, "parts", None) or []):
+                txt = getattr(pt, "text", None)
+                if txt:
+                    ev_parts.append({"text": txt})
+                    if author != "user":
+                        reply_parts.append(txt)
+            if ev_parts:
+                trace_events.append({
+                    "author": author,
+                    "event_time": now_iso,
+                    "content": {"role": "model", "parts": ev_parts},
+                })
+    except Exception as e:
+        error = f"{type(e).__name__}: {e}"[:400]
+        reply_parts.append(f"[Runtime error: {error}]")
+    return {
+        "trace_events": trace_events,
+        "tool_calls_ui": tool_calls_ui,
+        "reply_parts": reply_parts,
+        "total_tokens": total_tokens,
+        "ordered_pid": ordered_pid,
+        "error": error,
+    }
+
+
 async def _run_case_live(
     agent,
     case: dict[str, Any],
@@ -106,6 +181,7 @@ async def _run_case_live(
     split: str,
     sem: asyncio.Semaphore,
     keep_instance: bool = False,
+    adk_app: str | None = None,
 ) -> dict[str, Any]:
     async with sem:
         prompt = _prompt_text(case)
@@ -144,46 +220,20 @@ async def _run_case_live(
         msg = types.Content(role="user", parts=[types.Part.from_text(text=prompt)])
 
         t0 = time.perf_counter()
-        trace_events: list[dict[str, Any]] = []
-        tool_calls_ui: list[dict[str, Any]] = []
-        reply_parts: list[str] = []
-        total_tokens = 0
-        ordered_pid: str | None = None
+        driven = await drive(runner, "workbench_user", session.id, msg)
+        trace_events = driven["trace_events"]
+        tool_calls_ui = driven["tool_calls_ui"]
+        reply_parts = driven["reply_parts"]
+        total_tokens = driven["total_tokens"]
+        ordered_pid = driven["ordered_pid"]
+        error = driven["error"]
 
-        try:
-            async for event in runner.run_async(
-                user_id="workbench_user", session_id=session.id, new_message=msg
-            ):
-                now_iso = datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z")
-                author = getattr(event, "author", "agent") or "agent"
-                um = getattr(event, "usage_metadata", None)
-                if um is not None:
-                    total_tokens += getattr(um, "total_token_count", 0) or 0
-
-                ev_parts: list[dict[str, Any]] = []
-                for fc in event.get_function_calls() or []:
-                    args = dict(fc.args or {})
-                    ev_parts.append({"function_call": {"name": fc.name, "args": args}})
-                    tool_calls_ui.append({"name": fc.name, "args": args, "author": author})
-                    if fc.name == "place_order":
-                        ordered_pid = str(args.get("product_id", "")).strip().lower()
-                for fr in event.get_function_responses() or []:
-                    ev_parts.append({"function_response": {"name": fr.name, "response": fr.response}})
-                content = getattr(event, "content", None)
-                for pt in (getattr(content, "parts", None) or []):
-                    txt = getattr(pt, "text", None)
-                    if txt:
-                        ev_parts.append({"text": txt})
-                        if author != "user":
-                            reply_parts.append(txt)
-                if ev_parts:
-                    trace_events.append({
-                        "author": author,
-                        "event_time": now_iso,
-                        "content": {"role": "model", "parts": ev_parts},
-                    })
-        except Exception as e:
-            reply_parts.append(f"[Runtime error: {type(e).__name__}: {e}]")
+        trace_id = None
+        if adk_app and not error:
+            done = await runner.session_service.get_session(
+                app_name="workbench_eval", user_id="workbench_user", session_id=session.id
+            )
+            trace_id = stash_trace(adk_app, list(done.events) if done else [])
 
         elapsed = round(time.perf_counter() - t0, 2)
         user_event = {"author": "user", "content": {"role": "user", "parts": [{"text": prompt}]}}
@@ -255,6 +305,8 @@ async def _run_case_live(
             "seconds": elapsed,
             "tokens": total_tokens,
             "steps": trajectory_steps(instance),
+            "error": error,
+            "trace_id": trace_id,
             **({"instance": instance} if keep_instance else {}),
         }
 
@@ -310,12 +362,17 @@ async def _execute_eval(req: EvalRunRequest) -> dict[str, Any]:
 
     t0 = time.perf_counter()
     sem = asyncio.Semaphore(4)
+    adk_app = adk_app_for(req.source, req.variant)
     results = await asyncio.gather(
-        *[_run_case_live(agent, c, kept_mod, receipt_mod, req.split, sem) for c in cases]
+        *[_run_case_live(agent, c, kept_mod, receipt_mod, req.split, sem, adk_app=adk_app) for c in cases]
     )
     wall = round(time.perf_counter() - t0, 2)
 
     n = len(results)
+    errors = [r["error"] for r in results if r.get("error")]
+    if n and len(errors) == n:
+        # Every case died before the agent could act. A table of zeros would read as "the agent failed".
+        raise recorded.RunFailed(errors[0])
     kept_pass = sum(1 for r in results if (r["kept"].get("score") or 0) >= 1.0)
     receipt_pass = sum(1 for r in results if (r["receipt"].get("score") or 0) >= 1.0)
     avg_calls = round(sum(len(r["tool_calls"]) for r in results) / n, 1) if n else 0.0
@@ -349,9 +406,25 @@ async def _execute_eval(req: EvalRunRequest) -> dict[str, Any]:
     return run_record
 
 
+def _workshop_tools_key() -> str:
+    try:
+        _, _, tools = _resolve_agent("workshop", "", None)
+    except Exception:
+        return "workshop-broken"
+    return "workshop-" + "+".join(sorted(tools))
+
+
+def _run_key(req: EvalRunRequest) -> str | None:
+    """Which recorded run stands in for this request. None: nothing recorded can stand in."""
+    if req.model or req.use_workshop_graders:
+        return None
+    who = _workshop_tools_key() if req.source == "workshop" else req.variant
+    return f"run__{who}__{req.split}"
+
+
 @router.post("/run")
-async def run_eval(req: EvalRunRequest):
-    return await _execute_eval(req)
+async def run_eval(req: EvalRunRequest, request: Request):
+    return await recorded.serve(_run_key(req), request, lambda: _execute_eval(req))
 
 
 @router.get("/history")
@@ -462,8 +535,19 @@ class GateRequest(BaseModel):
     variant: str = "cycle3_gift_history"
 
 
+def _gate_has_thresholds() -> bool:
+    cfg = yaml.safe_load((ROOT / "workshop" / "gate_config.yaml").read_text()) or {}
+    return bool(cfg.get("thresholds"))
+
+
 @router.post("/gate")
-async def run_gate(body: GateRequest):
+async def run_gate(body: GateRequest, request: Request):
+    who = _workshop_tools_key() if body.source == "workshop" else body.variant
+    key = f"gate__{'locked' if _gate_has_thresholds() else 'open'}__{who}"
+    return await recorded.serve(key, request, lambda: _run_gate_live(body))
+
+
+async def _run_gate_live(body: GateRequest):
     """Level 15: Run the release gate against Surprise Guests (holdout8) using workshop/gate_config.yaml."""
     cfg_path = ROOT / "workshop" / "gate_config.yaml"
     cfg = yaml.safe_load(cfg_path.read_text()) or {}
@@ -518,8 +602,21 @@ class LiveWebRequest(BaseModel):
     budget: int = 30
 
 
+def _live_web_mode() -> str:
+    tool_obj = getattr(_load_fresh_module("workshop.live_agent"), "STORE_SEARCH_TOOL", None)
+    tool_name = getattr(tool_obj, "name", getattr(tool_obj, "__name__", str(tool_obj)))
+    live = "google_search" in str(tool_name).lower() or "googlesearch" in type(tool_obj).__name__.lower()
+    return "google_search" if live else "mock_catalog"
+
+
 @router.post("/live-web")
-async def run_live_web(body: LiveWebRequest):
+async def run_live_web(body: LiveWebRequest, request: Request):
+    # Only the page's default request has a recorded run; anything typed in needs the live model.
+    key = f"live__{_live_web_mode()}" if body == LiveWebRequest() else None
+    return await recorded.serve(key, request, lambda: _run_live_web_live(body))
+
+
+async def _run_live_web_live(body: LiveWebRequest):
     """Level 16: Run `workshop/live_agent.py` (either mock store or live google_search)."""
     mod = _load_fresh_module("workshop.live_agent")
     tool_obj = getattr(mod, "STORE_SEARCH_TOOL", None)

@@ -20,6 +20,8 @@ import { api } from "../lib/api";
 import type { EvalCaseResult, EvalRunResult, HoleState, WorldOverview } from "../lib/types";
 import { ClimbChart } from "../components/ClimbChart";
 import { CodeHoleCard } from "../components/CodeHoleCard";
+import { RecordedChip } from "../components/lab";
+import type { Recorded } from "../lib/mode";
 import { GiftGrid } from "../components/GiftGrid";
 import { Scoreboard } from "../components/Scoreboard";
 import { StepHeader } from "../components/shared";
@@ -412,6 +414,7 @@ export function Level12({
 
       {latest && (
         <div className="space-y-6">
+          <RecordedChip of={latest} />
           <Scoreboard run={latest} showReceipt />
           <FailureBucketStrip cases={latest.cases} />
           <GiftGrid cases={latest.cases} showReceiptBadge />
@@ -714,6 +717,7 @@ export function Level15({ onHolesChanged }: { onHolesChanged: (h: HoleState[]) =
 
       {res && (
         <div className="space-y-6">
+          <RecordedChip of={res as Recorded} />
           <div
             className="flex flex-col items-center justify-between gap-4 rounded-3xl border-4 p-7 md:flex-row"
             style={{
@@ -858,6 +862,7 @@ export function Level16({
 
         {liveRes && (
           <div className="rounded-2xl border border-hairline bg-card-soft p-5 space-y-3">
+            <RecordedChip of={liveRes as Recorded} />
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span
                 className="inline-flex items-center gap-2 rounded-full px-4 py-1 text-sm font-black"

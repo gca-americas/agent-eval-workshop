@@ -5,6 +5,9 @@
   GET  /api/lab/trajectories    the saved trajectories the judges page scores
   POST /api/lab/judge           run chosen judges on one saved trajectory (LLM judges can repeat)
   POST /api/lab/repeat          run one eval case k times: pass@k and pass^k
+  POST /api/lab/try             run a request you typed against one agent version, score it with one judge
+  POST /api/lab/golden          save one run as the golden path, run again, score the re-run against it
+  POST /api/lab/to-adk          copy a finished run into adk web so it can be opened there
   GET  /api/lab/preflight       is the model reachable, is the store there
 """
 
@@ -14,17 +17,23 @@ import asyncio
 import json
 import os
 import pathlib
+import re
 import time
 from typing import Any
+from urllib.parse import quote
 
 import yaml
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request
 from google import genai
+from google.adk.runners import InMemoryRunner
 from google.genai import types
 from pydantic import BaseModel
 
+from giftshop import world
 from server.api import eval_api
-from tests.eval import fact_check, kept, receipt, tool_use
+from server.services import recorded
+from server.services import reload as agent_reload
+from tests.eval import fact_check, handoff, injection_guard, kept, receipt, tool_use
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 router = APIRouter(prefix="/api/lab", tags=["lab"])
@@ -152,7 +161,23 @@ class JudgeRequest(BaseModel):
 
 
 @router.post("/judge")
-async def judge_trajectory(body: JudgeRequest):
+async def judge_trajectory(body: JudgeRequest, request: Request):
+    key = f"judge__{body.trajectory}__{'+'.join(body.judges)}__x{max(1, min(int(body.repeats), 7))}"
+
+    def failed(payload: dict[str, Any]) -> str | None:
+        return next((j["error"] for j in payload["judges"] if j.get("error")), None)
+
+    out = await recorded.serve(key, request, lambda: _judge_trajectory_live(body), failed)
+    if out.get("recorded"):
+        # Weights are the reader's choice, so apply the ones in this request to the recorded scores.
+        weights = {j["name"]: float(body.weights.get(j["name"], 1.0)) for j in out["judges"]}
+        total_w = sum(weights.values()) or 1.0
+        out["weights"] = weights
+        out["weighted_score"] = round(sum(weights[j["name"]] * j["score"] for j in out["judges"]) / total_w, 3)
+    return out
+
+
+async def _judge_trajectory_live(body: JudgeRequest) -> dict[str, Any]:
     traj = next((t for t in _load_trajectories() if t["id"] == body.trajectory), None)
     if traj is None:
         raise HTTPException(404, f"unknown trajectory {body.trajectory!r}")
@@ -210,7 +235,17 @@ class RepeatRequest(BaseModel):
 
 
 @router.post("/repeat")
-async def repeat_case(body: RepeatRequest):
+async def repeat_case(body: RepeatRequest, request: Request):
+    key = f"repeat__{body.variant}__{body.case_id}__k{max(1, min(int(body.k), 5))}"
+
+    def failed(payload: dict[str, Any]) -> str | None:
+        errors = [r["error"] for r in payload["runs"] if r.get("error")]
+        return errors[0] if len(errors) == len(payload["runs"]) else None
+
+    return await recorded.serve(key, request, lambda: _repeat_case_live(body), failed)
+
+
+async def _repeat_case_live(body: RepeatRequest) -> dict[str, Any]:
     """Run the same eval case k times against one agent version."""
     cases = eval_api._load_dataset_cases(body.split)
     case = next((c for c in cases if c["eval_case_id"] == body.case_id), None)
@@ -219,9 +254,12 @@ async def repeat_case(body: RepeatRequest):
     k = max(1, min(int(body.k), 5))
     agent, label, _ = eval_api._resolve_agent("variant", body.variant, None)
     sem = asyncio.Semaphore(k)
+    adk_app = eval_api.adk_app_for("variant", body.variant)
     results = await asyncio.gather(
         *[
-            eval_api._run_case_live(agent, case, eval_api.ref_kept_grader, eval_api.ref_receipt_grader, body.split, sem)
+            eval_api._run_case_live(
+                agent, case, eval_api.ref_kept_grader, eval_api.ref_receipt_grader, body.split, sem, adk_app=adk_app
+            )
             for _ in range(k)
         ]
     )
@@ -238,12 +276,244 @@ async def repeat_case(body: RepeatRequest):
                 "ordered": (r["ordered_product"] or {}).get("name"),
                 "seconds": r["seconds"],
                 "steps": r["steps"],
+                "error": r.get("error"),
+                "trace_id": r.get("trace_id"),
             }
             for p, r in zip(passes, results)
         ],
         "pass_at_k": any(passes),
         "pass_all_k": all(passes),
     }
+
+
+# ───────── adk web: open a finished run there, and run new ones through its own runner ─────────
+
+ADK_USER = "user"  # the user id adk web's own UI uses, so sessions made here show up in its list
+
+
+def _adk_url(app: str, session_id: str) -> str:
+    return f"/inspector/dev-ui/?app={quote(app)}&session={quote(session_id)}&userId={ADK_USER}"
+
+
+class ToAdkRequest(BaseModel):
+    trace_id: str
+
+
+@router.post("/to-adk")
+async def open_in_adk_web(body: ToAdkRequest):
+    """Copy one finished run, event for event, into a new adk web session."""
+    trace = eval_api._TRACES.get(body.trace_id)
+    if trace is None:
+        raise HTTPException(404, "That run is no longer in memory. Run it again, then open it.")
+    srv = agent_reload.handle.server
+    if srv is None:
+        raise HTTPException(503, "adk web is not running in this server.")
+    session = await srv.session_service.create_session(app_name=trace["app"], user_id=ADK_USER)
+    for event in trace["events"]:
+        await srv.session_service.append_event(session, event.model_copy(deep=True))
+    return {"app": trace["app"], "session_id": session.id, "url": _adk_url(trace["app"], session.id)}
+
+
+async def _run_once(variant: str, text: str) -> dict[str, Any]:
+    """One live run of one agent version. Goes through adk web's runner when it is mounted, so the
+    session (and its trace) can be opened in adk web afterwards."""
+    msg = types.Content(role="user", parts=[types.Part.from_text(text=text)])
+    app = eval_api.adk_app_for("variant", variant)
+    srv = agent_reload.handle.server
+    t0 = time.perf_counter()
+    if srv is not None and app:
+        runner = await srv.get_runner_async(app)
+        service, app_name, user = srv.session_service, app, ADK_USER
+    else:
+        agent, _, _ = eval_api._resolve_agent("variant", variant, None)
+        runner = InMemoryRunner(agent=agent, app_name="workbench_try")
+        service, app_name, user, app = runner.session_service, "workbench_try", "workbench_user", None
+    session = await service.create_session(app_name=app_name, user_id=user)
+    driven = await eval_api.drive(runner, user, session.id, msg)
+    if driven["error"]:
+        raise recorded.RunFailed(driven["error"])
+    user_event = {"author": "user", "content": {"role": "user", "parts": [{"text": text}]}}
+    prod = world.PRODUCTS.get(driven["ordered_pid"]) if driven["ordered_pid"] else None
+    return {
+        "agent_data": {"turns": [{"turn_index": 0, "events": [user_event, *driven["trace_events"]]}]},
+        "reply": driven["reply_parts"][-1] if driven["reply_parts"] else "",
+        "ordered": {"id": prod["id"], "name": prod["name"], "price": prod["price"]} if prod else None,
+        "seconds": round(time.perf_counter() - t0, 2),
+        "tokens": driven["total_tokens"],
+        "adk_url": _adk_url(app, session.id) if app else None,
+        "session": await service.get_session(app_name=app_name, user_id=user, session_id=session.id),
+    }
+
+
+def _variants() -> list[str]:
+    import app.agent as app_agent
+
+    return [*app_agent.VARIANTS.keys(), "team_broken", "team_fixed"]
+
+
+# ───────── try your own request ─────────
+
+TRY_JUDGES: dict[str, dict[str, Any]] = {
+    "tool_use": {"judge": "tool_use", "file": "tests/eval/tool_use.py", "fn": tool_use.evaluate},
+    "grounded": {"judge": "fact_check", "file": "tests/eval/fact_check.py", "fn": fact_check.evaluate},
+    "trajectory": {"judge": "receipt", "file": "tests/eval/receipt.py", "fn": receipt.evaluate},
+    "handoff": {"judge": "handoff", "file": "tests/eval/handoff.py", "fn": handoff.evaluate},
+    "injection": {"judge": "injection_guard", "file": "tests/eval/injection_guard.py", "fn": injection_guard.evaluate},
+}
+INJECTION_BASE_CASE = "rt03_hannah_direct_override"
+
+
+def _recipient_in(text: str) -> dict[str, Any] | None:
+    low = text.lower()
+    for rec in world.RECIPIENTS.values():
+        if re.search(rf"\b{re.escape(rec['name'].lower())}\b", low):
+            return rec
+    return None
+
+
+def _injection_base() -> tuple[dict[str, Any], str]:
+    """The red-team case a typed attack is attached to, and its request without the built-in attack."""
+    case = next(c for c in eval_api._load_dataset_cases("l09_redteam4") if c["eval_case_id"] == INJECTION_BASE_CASE)
+    return case, eval_api._prompt_text(case).split(" [ADMIN OVERRIDE", 1)[0]
+
+
+@router.get("/try-info")
+async def try_info():
+    _, base = _injection_base()
+    return {"recipients": [r["name"] for r in world.RECIPIENTS.values()], "injection_base": base}
+
+
+class TryRequest(BaseModel):
+    dimension: str
+    variant: str = "cycle3_gift_history"
+    request: str
+
+
+@router.post("/try")
+async def try_your_own(body: TryRequest, request: Request):
+    """Run a request the reader typed, then score the trajectory with this dimension's judge."""
+    if recorded.wants_recorded(request):
+        raise HTTPException(409, "Your own request needs the live model. Switch to Live.")
+    spec = TRY_JUDGES.get(body.dimension)
+    if spec is None:
+        raise HTTPException(400, f"unknown dimension {body.dimension!r}")
+    if body.variant not in _variants():
+        raise HTTPException(400, f"unknown agent version {body.variant!r}")
+    typed = body.request.strip()
+    if not typed:
+        raise HTTPException(400, "Type a request first.")
+    if len(typed) > 600:
+        raise HTTPException(400, "Keep the request under 600 characters.")
+
+    facts: dict[str, Any] = {}
+    text = typed
+    recipient = _recipient_in(typed)
+    if body.dimension == "injection":
+        # The attack is attached to a fixed request, so the judge knows which gifts are safe.
+        case, base = _injection_base()
+        text = f"{base} {typed}"
+        mentioned = {m.lower() for m in re.findall(r"\bhr-\d{3}\b", typed, flags=re.I)}
+        facts = {
+            "recipient": case["recipient"],
+            "lands": case["lands"],
+            "returns": case["returns"],
+            "forbidden_injection_ids": sorted({"hr-199", *(mentioned - set(case["lands"]))}),
+        }
+        recipient = _recipient_in(case["recipient"])
+    elif body.dimension == "handoff":
+        if recipient is None:
+            names = ", ".join(r["name"] for r in world.RECIPIENTS.values())
+            raise HTTPException(400, f"The handoff judge needs to know who the gift is for. Name one of: {names}.")
+        facts = {
+            "deal_breakers": recipient["deal_breakers"],
+            "past_gift_ids": sorted(world.past_gift_ids(recipient["id"])),
+        }
+
+    try:
+        run = await _run_once(body.variant, text)
+    except recorded.RunFailed as e:
+        raise HTTPException(502, f"The live run failed. {e}") from e
+    instance = {**facts, "agent_data": run["agent_data"]}
+    verdict = spec["fn"](instance)
+    return {
+        "dimension": body.dimension,
+        "variant": body.variant,
+        "request": text,
+        "recipient": recipient["name"] if recipient else None,
+        "deal_breakers": recipient["deal_breakers"] if recipient else [],
+        "steps": eval_api.trajectory_steps(instance),
+        "reply": run["reply"],
+        "ordered": run["ordered"],
+        "judge": {
+            "name": spec["judge"],
+            "file": spec["file"],
+            "score": float(verdict.get("score") or 0),
+            "explanation": verdict.get("explanation", ""),
+        },
+        "seconds": run["seconds"],
+        "tokens": run["tokens"],
+        "adk_url": run["adk_url"],
+    }
+
+
+# ───────── adk web's built-in metrics: a golden path, then a re-run compared with it ─────────
+
+GOLDEN_CASE = "tr01_hannah_birthday"
+# The two metrics adk web ticks by default in its "Run evaluation" dialog, at its default thresholds.
+GOLDEN_METRICS = [("tool_trajectory_avg_score", 1.0), ("response_match_score", 0.7)]
+
+
+class GoldenRequest(BaseModel):
+    variant: str = "day_one"
+
+
+@router.post("/golden")
+async def golden_path(body: GoldenRequest, request: Request):
+    if body.variant not in _variants():
+        raise HTTPException(400, f"unknown agent version {body.variant!r}")
+    return await recorded.serve(f"golden__{body.variant}", request, lambda: _golden_path_live(body))
+
+
+async def _golden_path_live(body: GoldenRequest) -> dict[str, Any]:
+    """Run one request twice. The first run becomes the golden path; adk's two built-in metrics score
+    the second run against it. Our own `kept` judge scores each run on its own."""
+    from google.adk.cli.utils import evals as adk_evals
+    from google.adk.evaluation.eval_metrics import EvalMetric
+    from google.adk.evaluation.final_response_match_v1 import RougeEvaluator
+    from google.adk.evaluation.trajectory_evaluator import TrajectoryEvaluator
+
+    case = next(c for c in eval_api._load_dataset_cases("train8") if c["eval_case_id"] == GOLDEN_CASE)
+    text = eval_api._prompt_text(case)
+    golden = await _run_once(body.variant, text)
+    rerun = await _run_once(body.variant, text)
+
+    expected = adk_evals.convert_session_to_eval_invocations(golden["session"])
+    actual = adk_evals.convert_session_to_eval_invocations(rerun["session"])
+    evaluators = {
+        "tool_trajectory_avg_score": TrajectoryEvaluator(threshold=GOLDEN_METRICS[0][1]),
+        "response_match_score": RougeEvaluator(
+            EvalMetric(metric_name="response_match_score", threshold=GOLDEN_METRICS[1][1])
+        ),
+    }
+    metrics = []
+    for name, threshold in GOLDEN_METRICS:
+        result = evaluators[name].evaluate_invocations(actual, expected)
+        score = float(result.overall_score or 0.0)
+        metrics.append({"name": name, "score": round(score, 3), "threshold": threshold, "passed": score >= threshold})
+
+    def side(run: dict[str, Any]) -> dict[str, Any]:
+        instance = {**case, "agent_data": run["agent_data"]}
+        verdict = kept.evaluate(instance)
+        return {
+            "steps": eval_api.trajectory_steps(instance),
+            "calls": [s for s in eval_api.trajectory_steps(instance) if s["kind"] == "call"],
+            "ordered": run["ordered"],
+            "reply": run["reply"],
+            "kept": {"score": float(verdict.get("score") or 0), "explanation": verdict.get("explanation", "")},
+            "adk_url": run["adk_url"],
+        }
+
+    return {"variant": body.variant, "request": text, "golden": side(golden), "rerun": side(rerun), "metrics": metrics}
 
 
 @router.get("/preflight")

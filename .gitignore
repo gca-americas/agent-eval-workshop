@@ -224,3 +224,7 @@ credentials*.json
 # between environments. Not committed until generated where attendees run.
 uv.lock
 package-lock.json
+
+# Eval sets and eval history that adk web's Evals tab writes next to an agent
+*.evalset.json
+/versions.*/

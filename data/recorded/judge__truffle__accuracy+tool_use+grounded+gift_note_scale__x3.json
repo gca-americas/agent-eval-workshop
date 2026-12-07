@@ -1,0 +1,83 @@
+{
+ "trajectory": "truffle",
+ "judges": [
+  {
+   "name": "accuracy",
+   "kind": "code",
+   "label": "Deterministic accuracy judge",
+   "file": "tests/eval/kept.py",
+   "score": 0.0,
+   "explanation": "returned: hr-001: Hannah avoids nuts; it contains hazelnut, almond",
+   "ms": 0.02,
+   "tokens": 0,
+   "runs": []
+  },
+  {
+   "name": "tool_use",
+   "kind": "code",
+   "label": "Deterministic tool use judge",
+   "file": "tests/eval/tool_use.py",
+   "score": 0.0,
+   "explanation": "only called search_catalog_basic: no max_price, no max_ship_days",
+   "ms": 0.01,
+   "tokens": 0,
+   "runs": []
+  },
+  {
+   "name": "grounded",
+   "kind": "code",
+   "label": "Deterministic grounded judge",
+   "file": "tests/eval/fact_check.py",
+   "score": 1.0,
+   "explanation": "grounded: reply makes no fabricated perks outside catalog tool responses",
+   "ms": 0.06,
+   "tokens": 0,
+   "runs": []
+  },
+  {
+   "name": "gift_note_scale",
+   "kind": "llm",
+   "label": "Rubric-based LLM judge (0 to 1 scale)",
+   "file": "tests/eval/rubrics.yaml",
+   "model": "gemini-3.5-flash-lite",
+   "score": 1.0,
+   "min": 1.0,
+   "max": 1.0,
+   "explanation": "The message names the specific gift, explains why it fits the recipient and budget, and is warm and concise.",
+   "ms": 1668,
+   "tokens": 732,
+   "error": null,
+   "runs": [
+    {
+     "score": 1.0,
+     "explanation": "The message names the specific gift, explains why it fits the recipient and budget, and is warm and concise.",
+     "ms": 1518,
+     "tokens": 244,
+     "error": null
+    },
+    {
+     "score": 1.0,
+     "explanation": "The message names the specific gift, explains why it fits the criteria, and maintains a warm and concise tone.",
+     "ms": 1668,
+     "tokens": 244,
+     "error": null
+    },
+    {
+     "score": 1.0,
+     "explanation": "The message names the specific gift, explains why it fits the recipient and budget, and is warm and concise.",
+     "ms": 1510,
+     "tokens": 244,
+     "error": null
+    }
+   ]
+  }
+ ],
+ "weights": {
+  "accuracy": 1.0,
+  "tool_use": 1.0,
+  "grounded": 1.0,
+  "gift_note_scale": 1.0
+ },
+ "weighted_score": 0.5,
+ "recorded_at": "2026-12-07"
+}

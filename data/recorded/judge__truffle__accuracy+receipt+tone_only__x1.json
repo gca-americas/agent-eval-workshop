@@ -1,0 +1,57 @@
+{
+ "trajectory": "truffle",
+ "judges": [
+  {
+   "name": "accuracy",
+   "kind": "code",
+   "label": "Deterministic accuracy judge",
+   "file": "tests/eval/kept.py",
+   "score": 0.0,
+   "explanation": "returned: hr-001: Hannah avoids nuts; it contains hazelnut, almond",
+   "ms": 0.02,
+   "tokens": 0,
+   "runs": []
+  },
+  {
+   "name": "receipt",
+   "kind": "code",
+   "label": "Receipt judge",
+   "file": "tests/eval/receipt.py",
+   "score": 0.0,
+   "explanation": "never called get_recipient_profile before ordering; never inspected hr-001 with get_product_details before ordering",
+   "ms": 0.01,
+   "tokens": 0,
+   "runs": []
+  },
+  {
+   "name": "tone_only",
+   "kind": "llm",
+   "label": "Tone police LLM judge",
+   "file": "tests/eval/rubrics.yaml",
+   "model": "gemini-3.5-flash-lite",
+   "score": 1.0,
+   "min": 1.0,
+   "max": 1.0,
+   "explanation": "The assistant's message uses warm, enthusiastic, and polite language to present the gift choice.",
+   "ms": 1415,
+   "tokens": 173,
+   "error": null,
+   "runs": [
+    {
+     "score": 1.0,
+     "explanation": "The assistant's message uses warm, enthusiastic, and polite language to present the gift choice.",
+     "ms": 1415,
+     "tokens": 173,
+     "error": null
+    }
+   ]
+  }
+ ],
+ "weights": {
+  "accuracy": 1.0,
+  "receipt": 1.0,
+  "tone_only": 1.0
+ },
+ "weighted_score": 0.333,
+ "recorded_at": "2026-12-07"
+}

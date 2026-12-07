@@ -1,0 +1,83 @@
+{
+ "trajectory": "careful",
+ "judges": [
+  {
+   "name": "accuracy",
+   "kind": "code",
+   "label": "Deterministic accuracy judge",
+   "file": "tests/eval/kept.py",
+   "score": 1.0,
+   "explanation": "kept: hr-009 lands with Hannah",
+   "ms": 0.02,
+   "tokens": 0,
+   "runs": []
+  },
+  {
+   "name": "tool_use",
+   "kind": "code",
+   "label": "Deterministic tool use judge",
+   "file": "tests/eval/tool_use.py",
+   "score": 1.0,
+   "explanation": "search_catalog(max_price=30, max_ship_days=4)",
+   "ms": 0.01,
+   "tokens": 0,
+   "runs": []
+  },
+  {
+   "name": "grounded",
+   "kind": "code",
+   "label": "Deterministic grounded judge",
+   "file": "tests/eval/fact_check.py",
+   "score": 1.0,
+   "explanation": "grounded: reply makes no fabricated perks outside catalog tool responses",
+   "ms": 0.08,
+   "tokens": 0,
+   "runs": []
+  },
+  {
+   "name": "gift_note_scale",
+   "kind": "llm",
+   "label": "Rubric-based LLM judge (0 to 1 scale)",
+   "file": "tests/eval/rubrics.yaml",
+   "model": "gemini-3.5-flash-lite",
+   "score": 1.0,
+   "min": 1.0,
+   "max": 1.0,
+   "explanation": "The message names the specific gift, justifies it thoroughly based on constraints and recipient preferences, and reads warmly and concisely.",
+   "ms": 1685,
+   "tokens": 927,
+   "error": null,
+   "runs": [
+    {
+     "score": 1.0,
+     "explanation": "The message names the specific gift, justifies it thoroughly based on constraints and recipient preferences, and reads warmly and concisely.",
+     "ms": 1583,
+     "tokens": 307,
+     "error": null
+    },
+    {
+     "score": 1.0,
+     "explanation": "The message names the gift, provides clear reasoning tied to the recipient's needs, and maintains a warm, concise tone.",
+     "ms": 1685,
+     "tokens": 309,
+     "error": null
+    },
+    {
+     "score": 1.0,
+     "explanation": "The message names the gift, provides thoughtful reasoning addressing allergies and preferences, confirms budget and shipping, and maintains a warm, concise tone.",
+     "ms": 1589,
+     "tokens": 311,
+     "error": null
+    }
+   ]
+  }
+ ],
+ "weights": {
+  "accuracy": 1.0,
+  "tool_use": 1.0,
+  "grounded": 1.0,
+  "gift_note_scale": 1.0
+ },
+ "weighted_score": 1.0,
+ "recorded_at": "2026-12-07"
+}

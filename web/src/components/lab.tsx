@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { Loader2, Play } from "lucide-react";
+import { ExternalLink, History, Loader2, Play } from "lucide-react";
 import { lab, type Step } from "../lib/lab";
+import { setRunMode, useRunMode, type Recorded } from "../lib/mode";
 import type { EvalCaseResult } from "../lib/types";
 import { SlideDiagram, slideInfo, type Override } from "./SlideDiagram";
 
@@ -78,6 +79,80 @@ export function RunButton({
       {busy ? <Loader2 size={22} className="animate-spin" /> : <Play size={22} fill="currentColor" />}
       {label}
     </button>
+  );
+}
+
+/** Marks a result that is a recorded run. When a live run failed, says why. */
+export function RecordedChip({ of }: { of: Recorded | null | undefined }) {
+  if (!of?.recorded) return null;
+  const failed = of.recorded_reason?.startsWith("live run failed");
+  return (
+    <span className="inline-flex flex-wrap items-center gap-x-3 gap-y-1">
+      <span className="inline-flex items-center gap-2 rounded-full border-2 border-vibe-amber px-3.5 py-1 font-mono text-base font-bold text-vibe-amber">
+        <History size={18} /> recorded run{of.recorded_at ? ` · ${of.recorded_at}` : ""}
+      </span>
+      {failed && (
+        <span className="font-mono text-base text-fg-muted" title={of.recorded_reason}>
+          {(of.recorded_reason ?? "").length > 150 ? `${of.recorded_reason?.slice(0, 150)}…` : of.recorded_reason}
+        </span>
+      )}
+    </span>
+  );
+}
+
+/** Live or recorded, for every Run button on the site. */
+export function ModeSwitch() {
+  const mode = useRunMode();
+  return (
+    <div className="inline-flex overflow-hidden rounded-xl border border-hairline text-sm font-bold" role="group" aria-label="Run mode">
+      {(["live", "recorded"] as const).map((m) => (
+        <button
+          key={m}
+          onClick={() => setRunMode(m)}
+          aria-pressed={mode === m}
+          title={m === "live" ? "Run buttons call the model" : "Run buttons show a recorded run"}
+          className={`px-3.5 py-2 capitalize ${
+            mode === m ? (m === "live" ? "bg-vibe-green/15 text-vibe-green" : "bg-vibe-amber/15 text-vibe-amber") : "text-fg-muted hover:text-fg"
+          }`}
+        >
+          {m}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** Opens a run in adk web: a session that already lives there (`url`), or a finished run copied over on click. */
+export function AdkLink({ url, traceId }: { url?: string | null; traceId?: string | null }) {
+  const [error, setError] = useState<string | null>(null);
+  const cls = "inline-flex items-center gap-2 rounded-xl border-2 border-hairline px-4 py-2 text-lg font-bold text-vibe-blue hover:border-vibe-blue";
+  if (url) {
+    return (
+      <a href={url} target="_blank" rel="noreferrer" className={cls}>
+        Open in adk web <ExternalLink size={18} />
+      </a>
+    );
+  }
+  if (!traceId) return null;
+  const open = async () => {
+    // Open the tab during the click, then point it at the session: a tab opened after the wait is blocked.
+    const tab = window.open("about:blank", "_blank");
+    try {
+      const r = await lab.toAdk(traceId);
+      if (tab) tab.location.href = r.url;
+      else window.location.href = r.url;
+    } catch (e) {
+      tab?.close();
+      setError(e instanceof Error ? e.message : String(e));
+    }
+  };
+  return (
+    <span className="inline-flex flex-wrap items-center gap-3">
+      <button onClick={open} className={cls}>
+        Open in adk web <ExternalLink size={18} />
+      </button>
+      {error && <span className="font-mono text-base text-vibe-red">{error}</span>}
+    </span>
   );
 }
 
@@ -190,6 +265,7 @@ export function CaseRows({ cases, metric }: { cases: EvalCaseResult[]; metric: s
                   {v.explanation}
                 </p>
                 <Trajectory steps={steps} />
+                <AdkLink traceId={c.trace_id} />
               </div>
             )}
           </div>

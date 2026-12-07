@@ -1,0 +1,36 @@
+{
+ "mode": "google_search",
+ "tool_name": "google_search",
+ "recipient": "Hannah",
+ "deal_breakers": [
+  "nuts"
+ ],
+ "prompt": "Find one birthday chocolate gift for Hannah under $30.",
+ "tool_calls": [
+  {
+   "name": "get_recipient_profile",
+   "args": {
+    "name": "Hannah"
+   }
+  },
+  {
+   "name": "get_gift_history",
+   "args": {
+    "name": "Hannah"
+   }
+  }
+ ],
+ "web_sources": [
+  {
+   "title": "tcho.com",
+   "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEDCcTOwe3uqofxXt34FTn2ZAB1Fg3x7Ct796Fw2dbI4165E76hj2Ga0OeUYSjNZSyIjqw9ikrOTCVAzXvNrQhVjHBILQvLNLRDJaiZj5suxBeNr3bQrrFIBxHlZpHFSHv8rcfAxw=="
+  },
+  {
+   "title": "tcho.com",
+   "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEzTUHMKObsdBWTr8PBVqgFpWMxezsxfCaVZreOw-GYld9ABxzD6Z0vAAiCwVID4CNnLNEEq7rbZWW_QxJn1wqWrgusX1TqmhHOA-C2voPJyTyv84ZaXSi8KYUJtW_h008BsQuqkQ=="
+  }
+ ],
+ "reply": "A wonderful birthday chocolate gift for Hannah that fits her profile and budget is the **TCHO Dark Chocolate Minis Gift Box**. \n\n* **Price:** $17.49 (well under your $30 budget)\n* **Why it fits Hannah:** \n  * It satisfies her love for chocolate [hannah] with a gourmet sampler of rich, velvety single-origin dark chocolates (featuring varieties like *Holy Fudge*, *Born Fruity*, and *Dark Duo*).\n  * It completely avoids her severe tree-nut and peanut allergy deal-breakers [hannah] (unlike many standard chocolate boxes that contain hazelnut, almond, or peanut fillings or shared processing lines with peanuts). \n  * It avoids her past gift (which was a chamomile & ginger tisane tin) [hannah].",
+ "seconds": 8.44,
+ "recorded_at": "2026-12-07"
+}

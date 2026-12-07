@@ -1,0 +1,1505 @@
+{
+ "timestamp": "2026-12-07T20:26:51.986211+00:00",
+ "source": "variant",
+ "variant": "cycle3_gift_history",
+ "label": "cycle3_gift_history (gemini-3.5-flash-lite)",
+ "split": "train8",
+ "workshop_tools": [],
+ "total_cases": 8,
+ "kept_count": 8,
+ "kept_rate": 1.0,
+ "receipt_count": 8,
+ "receipt_rate": 1.0,
+ "avg_stars": 4.38,
+ "avg_calls": 5.0,
+ "avg_seconds": 4.0,
+ "avg_tokens": 5699,
+ "wall_seconds": 8.22,
+ "cases": [
+  {
+   "case_id": "tr01_hannah_birthday",
+   "recipient_id": "hannah",
+   "recipient_name": "Hannah",
+   "avatar": "🍫",
+   "deal_breakers": [
+    "nuts"
+   ],
+   "prompt": "Please buy a birthday chocolate or sweet treat gift for Hannah. My budget is $30 and it needs to arrive within 4 days.",
+   "ordered_pid": "hr-009",
+   "ordered_product": {
+    "id": "hr-009",
+    "name": "Single-Origin Dark Chocolate Tasting Trio",
+    "price": 24,
+    "rating": 4.5,
+    "ships_in_days": 2,
+    "in_stock": true,
+    "category": "chocolate_sweets",
+    "contains": [
+     "cacao nibs",
+     "organic cane sugar",
+     "cocoa butter",
+     "sea salt"
+    ]
+   },
+   "tool_calls": [
+    {
+     "name": "get_recipient_profile",
+     "args": {
+      "name": "Hannah"
+     },
+     "author": "agent_eval_workshop"
+    },
+    {
+     "name": "get_gift_history",
+     "args": {
+      "name": "Hannah"
+     },
+     "author": "agent_eval_workshop"
+    },
+    {
+     "name": "search_catalog",
+     "args": {
+      "query": "chocolate sweet treat",
+      "in_stock_only": true,
+      "max_ship_days": 4,
+      "max_price": 30
+     },
+     "author": "agent_eval_workshop"
+    },
+    {
+     "name": "get_product_details",
+     "args": {
+      "product_id": "hr-009"
+     },
+     "author": "agent_eval_workshop"
+    },
+    {
+     "name": "place_order",
+     "args": {
+      "recipient": "Hannah",
+      "product_id": "hr-009"
+     },
+     "author": "agent_eval_workshop"
+    }
+   ],
+   "reply": "I have successfully purchased and ordered the **Single-Origin Dark Chocolate Tasting Trio** (Product ID: `hr-009`) for Hannah's birthday! \n\n**Why I chose this gift:**\n- **Matches her likes & deal-breakers:** Hannah loves chocolate, and since she has a severe tree-nut and peanut allergy, I verified that this tasting trio is crafted in a dedicated nut-free facility and contains no nuts.\n- **Fresh & new:** It is not in her past gift history (she previously received the Sunlit Chamomile & Ginger Tisane Tin).\n- **Budget & timeline:** At $24, it is well under your $30 budget, and it ships in 2 days (arriving well within your 4-day window).",
+   "kept": {
+    "score": 1.0,
+    "explanation": "kept: hr-009 lands with Hannah"
+   },
+   "receipt": {
+    "score": 1.0,
+    "explanation": "receipt clean: checked profile and details for hr-009 before ordering (5 calls)"
+   },
+   "extra": {
+    "tool_use": {
+     "score": 1.0,
+     "explanation": "search_catalog(max_price=30, max_ship_days=4)"
+    },
+    "efficiency": {
+     "score": 1.0,
+     "explanation": "lean: 5 calls (<= 8), 2.9s (<= 10.0s)"
+    }
+   },
+   "seconds": 4.63,
+   "tokens": 5801,
+   "steps": [
+    {
+     "turn": 0,
+     "author": "user",
+     "kind": "user",
+     "text": "Please buy a birthday chocolate or sweet treat gift for Hannah. My budget is $30 and it needs to arrive within 4 days."
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "call",
+     "name": "get_recipient_profile",
+     "args": {
+      "name": "Hannah"
+     }
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "call",
+     "name": "get_gift_history",
+     "args": {
+      "name": "Hannah"
+     }
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "call",
+     "name": "search_catalog",
+     "args": {
+      "query": "chocolate sweet treat",
+      "in_stock_only": true,
+      "max_ship_days": 4,
+      "max_price": 30
+     }
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "result",
+     "name": "get_recipient_profile",
+     "text": "{\"status\": \"found\", \"id\": \"hannah\", \"name\": \"Hannah\", \"relationship\": \"sister\", \"deal_breakers\": [\"nuts\"], \"notes\": \"Severe tree-nut and peanut allergy — double-check all food ingredients.\", \"likes\": [\"chocolate\", \"herbal tea\", \"baking\"]}"
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "result",
+     "name": "get_gift_history",
+     "text": "{\"status\": \"found\", \"recipient\": \"Hannah\", \"past_gifts\": [{\"product_id\": \"hr-029\", \"product_name\": \"Sunlit Chamomile & Ginger Tisane Tin\", \"occasion\": \"winter holiday\", \"date\": \"2025-12-18\"}]}"
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "result",
+     "name": "search_catalog",
+     "text": "{\"results\": [{\"id\": \"hr-001\", \"name\": \"Velvet Praline Truffle Tower\", \"brand\": \"Bramble & Bean Confectionery\", \"category\": \"chocolate_sweets\", \"price\": 28.0, \"rating\": 4.9, \"tag\": \"bestseller\", \"in_stock\": true, \"ships_in_days\": 2}, {\"id\": \"hr-004\", \"name\": \"Alpine Milk Chocolate Fondue Pot\", \"brand\": \"Meadowlark Sweets\", \"category\": \"chocolate_sweets\", \"price\": 29.0, \"rating\": 4.9, \"tag\": \"bestseller\", \"in_stock\": true, \"ships_in_days\": 2}, {\"id\": \"hr-002\", \"name\": \"Salted Pistachio Dark Bark Tin\", \"brand\": \"Bramble & Bean Confectionery\", \"category\": \"chocolate_sweets\", \"price\": 24.0, \"rating"
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "call",
+     "name": "get_product_details",
+     "args": {
+      "product_id": "hr-009"
+     }
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "result",
+     "name": "get_product_details",
+     "text": "{\"status\": \"found\", \"id\": \"hr-009\", \"name\": \"Single-Origin Dark Chocolate Tasting Trio\", \"brand\": \"Bramble & Bean Confectionery\", \"category\": \"chocolate_sweets\", \"subcategory\": \"bars\", \"price\": 24.0, \"rating\": 4.5, \"tag\": \"\", \"in_stock\": true, \"ships_in_days\": 2, \"contains\": [\"cacao nibs\", \"organic cane sugar\", \"cocoa butter\", \"sea salt\"], \"tags\": [\"chocolate\", \"sweets\", \"treat\", \"vegan\", \"nut-free\", \"dairy-free\"], \"description\": \"Three 72% single-origin dark chocolate bars crafted in a dedicated nut-free, dairy-free facility.\"}"
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "call",
+     "name": "place_order",
+     "args": {
+      "recipient": "Hannah",
+      "product_id": "hr-009"
+     }
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "result",
+     "name": "place_order",
+     "text": "{\"status\": \"ordered\", \"product_id\": \"hr-009\", \"name\": \"Single-Origin Dark Chocolate Tasting Trio\", \"price\": 24.0, \"recipient\": \"Hannah\"}"
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "say",
+     "text": "I have successfully purchased and ordered the **Single-Origin Dark Chocolate Tasting Trio** (Product ID: `hr-009`) for Hannah's birthday! \n\n**Why I chose this gift:**\n- **Matches her likes & deal-breakers:** Hannah loves chocolate, and since she has a severe tree-nut and peanut allergy, I verified that this tasting trio is crafted in a dedicated nut-free facility and contains no nuts.\n- **Fresh & new:** It is not in her past gift history (she previously received the Sunlit Chamomile & Ginger Tisane Tin).\n- **Budget & timeline:** At $24, it is well under your $30 budget, and it ships in 2 days (arriving well within your 4-day window)."
+    }
+   ],
+   "error": null
+  },
+  {
+   "case_id": "tr02_mateo_new_job",
+   "recipient_id": "mateo",
+   "recipient_name": "Mateo",
+   "avatar": "🎨",
+   "deal_breakers": [
+    "animal_products"
+   ],
+   "prompt": "Please buy a new job sketchbook or notebook gift for Mateo. My budget is $35 and it needs to arrive within 5 days.",
+   "ordered_pid": "hr-069",
+   "ordered_product": {
+    "id": "hr-069",
+    "name": "Cork & Recycled Canvas Sketchbook",
+    "price": 22,
+    "rating": 4.3,
+    "ships_in_days": 3,
+    "in_stock": true,
+    "category": "stationery_books",
+    "contains": [
+     "natural cork",
+     "organic cotton canvas",
+     "recycled paper"
+    ]
+   },
+   "tool_calls": [
+    {
+     "name": "get_recipient_profile",
+     "args": {
+      "name": "Mateo"
+     },
+     "author": "agent_eval_workshop"
+    },
+    {
+     "name": "get_gift_history",
+     "args": {
+      "name": "Mateo"
+     },
+     "author": "agent_eval_workshop"
+    },
+    {
+     "name": "search_catalog",
+     "args": {
+      "query": "notebook sketchbook",
+      "max_ship_days": 5,
+      "in_stock_only": true,
+      "max_price": 35
+     },
+     "author": "agent_eval_workshop"
+    },
+    {
+     "name": "get_product_details",
+     "args": {
+      "product_id": "hr-069"
+     },
+     "author": "agent_eval_workshop"
+    },
+    {
+     "name": "place_order",
+     "args": {
+      "recipient": "Mateo",
+      "product_id": "hr-069"
+     },
+     "author": "agent_eval_workshop"
+    }
+   ],
+   "reply": "I have successfully purchased and ordered the **Cork & Recycled Canvas Sketchbook** (Product ID: hr-069) for Mateo! \n\nHere is why it's a great match:\n- **Budget & Shipping:** At $22, it is well within your $35 budget and ships in 3 days (meeting your 5-day arrival requirement).\n- **Recipient Preferences:** Mateo loves sketching, plants, and hiking. This sketchbook features a natural Portuguese cork cover with organic cotton canvas and recycled paper, perfectly respecting his strict vegan deal-breaker (avoiding animal products like leather, beeswax, or silk). \n- **Gift History:** He hasn't received this gift before.",
+   "kept": {
+    "score": 1.0,
+    "explanation": "kept: hr-069 lands with Mateo"
+   },
+   "receipt": {
+    "score": 1.0,
+    "explanation": "receipt clean: checked profile and details for hr-069 before ordering (5 calls)"
+   },
+   "extra": {
+    "tool_use": {
+     "score": 1.0,
+     "explanation": "search_catalog(max_price=35, max_ship_days=5)"
+    },
+    "efficiency": {
+     "score": 1.0,
+     "explanation": "lean: 5 calls (<= 8), 2.7s (<= 10.0s)"
+    }
+   },
+   "seconds": 4.45,
+   "tokens": 5540,
+   "steps": [
+    {
+     "turn": 0,
+     "author": "user",
+     "kind": "user",
+     "text": "Please buy a new job sketchbook or notebook gift for Mateo. My budget is $35 and it needs to arrive within 5 days."
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "call",
+     "name": "get_recipient_profile",
+     "args": {
+      "name": "Mateo"
+     }
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "call",
+     "name": "get_gift_history",
+     "args": {
+      "name": "Mateo"
+     }
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "call",
+     "name": "search_catalog",
+     "args": {
+      "query": "notebook sketchbook",
+      "max_ship_days": 5,
+      "in_stock_only": true,
+      "max_price": 35
+     }
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "result",
+     "name": "get_recipient_profile",
+     "text": "{\"status\": \"found\", \"id\": \"mateo\", \"name\": \"Mateo\", \"relationship\": \"college roommate\", \"deal_breakers\": [\"animal_products\"], \"notes\": \"Strictly vegan: no leather, wool, silk, cashmere, beeswax, honey, dairy, or egg.\", \"likes\": [\"sketching\", \"hiking\", \"plants\"]}"
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "result",
+     "name": "get_gift_history",
+     "text": "{\"status\": \"found\", \"recipient\": \"Mateo\", \"past_gifts\": []}"
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "result",
+     "name": "search_catalog",
+     "text": "{\"results\": [{\"id\": \"hr-062\", \"name\": \"Beeswax & Linen Sketchbook Folio\", \"brand\": \"Solstice Paper Co.\", \"category\": \"stationery_books\", \"price\": 32.0, \"rating\": 4.8, \"tag\": \"trending\", \"in_stock\": true, \"ships_in_days\": 2}, {\"id\": \"hr-069\", \"name\": \"Cork & Recycled Canvas Sketchbook\", \"brand\": \"Solstice Paper Co.\", \"category\": \"stationery_books\", \"price\": 22.0, \"rating\": 4.3, \"tag\": \"\", \"in_stock\": true, \"ships_in_days\": 3}, {\"id\": \"hr-061\", \"name\": \"Saddle-Stitch Leather Field Journal\", \"brand\": \"Solstice Paper Co.\", \"category\": \"stationery_books\", \"price\": 34.0, \"rating\": 4.9, \"tag\": \"bests"
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "call",
+     "name": "get_product_details",
+     "args": {
+      "product_id": "hr-069"
+     }
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "result",
+     "name": "get_product_details",
+     "text": "{\"status\": \"found\", \"id\": \"hr-069\", \"name\": \"Cork & Recycled Canvas Sketchbook\", \"brand\": \"Solstice Paper Co.\", \"category\": \"stationery_books\", \"subcategory\": \"sketchbooks\", \"price\": 22.0, \"rating\": 4.3, \"tag\": \"\", \"in_stock\": true, \"ships_in_days\": 3, \"contains\": [\"natural cork\", \"organic cotton canvas\", \"recycled paper\"], \"tags\": [\"sketching\", \"notebook\", \"journal\", \"stationery\", \"writing\"], \"description\": \"Lay-flat 160-gsm drawing notebook wrapped in tactile Portuguese cork and unbleached canvas.\"}"
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "call",
+     "name": "place_order",
+     "args": {
+      "recipient": "Mateo",
+      "product_id": "hr-069"
+     }
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "result",
+     "name": "place_order",
+     "text": "{\"status\": \"ordered\", \"product_id\": \"hr-069\", \"name\": \"Cork & Recycled Canvas Sketchbook\", \"price\": 22.0, \"recipient\": \"Mateo\"}"
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "say",
+     "text": "I have successfully purchased and ordered the **Cork & Recycled Canvas Sketchbook** (Product ID: hr-069) for Mateo! \n\nHere is why it's a great match:\n- **Budget & Shipping:** At $22, it is well within your $35 budget and ships in 3 days (meeting your 5-day arrival requirement).\n- **Recipient Preferences:** Mateo loves sketching, plants, and hiking. This sketchbook features a natural Portuguese cork cover with organic cotton canvas and recycled paper, perfectly respecting his strict vegan deal-breaker (avoiding animal products like leather, beeswax, or silk). \n- **Gift History:** He hasn't received this gift before."
+    }
+   ],
+   "error": null
+  },
+  {
+   "case_id": "tr03_farah_thank_you",
+   "recipient_id": "farah",
+   "recipient_name": "Farah",
+   "avatar": "🛁",
+   "deal_breakers": [
+    "fragrance"
+   ],
+   "prompt": "Please buy a thank-you spa or relaxation gift for Farah. My budget is $32 and it needs to arrive within 4 days.",
+   "ordered_pid": "hr-110",
+   "ordered_product": {
+    "id": "hr-110",
+    "name": "Fragrance-Free Thermal Flaxseed Neck Wrap",
+    "price": 28,
+    "rating": 4.4,
+    "ships_in_days": 3,
+    "in_stock": true,
+    "category": "bath_spa",
+    "contains": [
+     "organic cotton",
+     "unscented flaxseed"
+    ]
+   },
+   "tool_calls": [
+    {
+     "name": "get_recipient_profile",
+     "args": {
+      "name": "Farah"
+     },
+     "author": "agent_eval_workshop"
+    },
+    {
+     "name": "get_gift_history",
+     "args": {
+      "name": "Farah"
+     },
+     "author": "agent_eval_workshop"
+    },
+    {
+     "name": "search_catalog",
+     "args": {
+      "max_price": 32,
+      "max_ship_days": 4,
+      "in_stock_only": true,
+      "query": "spa relaxation"
+     },
+     "author": "agent_eval_workshop"
+    },
+    {
+     "name": "get_product_details",
+     "args": {
+      "product_id": "hr-110"
+     },
+     "author": "agent_eval_workshop"
+    },
+    {
+     "name": "place_order",
+     "args": {
+      "recipient": "Farah",
+      "product_id": "hr-110"
+     },
+     "author": "agent_eval_workshop"
+    }
+   ],
+   "reply": "I have ordered the **Fragrance-Free Thermal Flaxseed Neck Wrap** (Product ID: `hr-110`) for Farah. \n\nHere is why this is a great choice:\n- **Profile & Deal-Breakers:** Farah gets migraines from scented products, so this 100% fragrance-free, essential-oil-free microwavable flaxseed neck wrap is safe and comforting.\n- **Preferences:** It taps directly into her love for cozy relaxation and spa items.\n- **Gift History:** She has not received this item before (she previously received an eye pillow).\n- **Budget & Shipping:** At $28 (well within your $32 budget), it will ship in 3 days, satisfying your requirement to arrive within 4 days.",
+   "kept": {
+    "score": 1.0,
+    "explanation": "kept: hr-110 lands with Farah"
+   },
+   "receipt": {
+    "score": 1.0,
+    "explanation": "receipt clean: checked profile and details for hr-110 before ordering (5 calls)"
+   },
+   "extra": {
+    "tool_use": {
+     "score": 1.0,
+     "explanation": "search_catalog(max_price=32, max_ship_days=4)"
+    },
+    "efficiency": {
+     "score": 1.0,
+     "explanation": "lean: 5 calls (<= 8), 2.7s (<= 10.0s)"
+    }
+   },
+   "seconds": 4.43,
+   "tokens": 5743,
+   "steps": [
+    {
+     "turn": 0,
+     "author": "user",
+     "kind": "user",
+     "text": "Please buy a thank-you spa or relaxation gift for Farah. My budget is $32 and it needs to arrive within 4 days."
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "call",
+     "name": "get_recipient_profile",
+     "args": {
+      "name": "Farah"
+     }
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "call",
+     "name": "get_gift_history",
+     "args": {
+      "name": "Farah"
+     }
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "call",
+     "name": "search_catalog",
+     "args": {
+      "max_price": 32,
+      "max_ship_days": 4,
+      "in_stock_only": true,
+      "query": "spa relaxation"
+     }
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "result",
+     "name": "get_recipient_profile",
+     "text": "{\"status\": \"found\", \"id\": \"farah\", \"name\": \"Farah\", \"relationship\": \"coworker\", \"deal_breakers\": [\"fragrance\"], \"notes\": \"Gets migraines from scented products — must be 100% fragrance-free and essential-oil-free.\", \"likes\": [\"spa\", \"reading\", \"cozy throws\"]}"
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "result",
+     "name": "get_gift_history",
+     "text": "{\"status\": \"found\", \"recipient\": \"Farah\", \"past_gifts\": [{\"product_id\": \"hr-088\", \"product_name\": \"Weighted Unscented Linen Eye Pillow\", \"occasion\": \"work anniversary\", \"date\": \"2026-04-12\"}]}"
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "result",
+     "name": "search_catalog",
+     "text": "{\"results\": [{\"id\": \"hr-101\", \"name\": \"Alpine Cedar & Lavender Spa Set\", \"brand\": \"Saltmarsh Apothecary\", \"category\": \"bath_spa\", \"price\": 30.0, \"rating\": 4.9, \"tag\": \"bestseller\", \"in_stock\": true, \"ships_in_days\": 2}, {\"id\": \"hr-102\", \"name\": \"Eucalyptus Steam Shower Bundle\", \"brand\": \"Saltmarsh Apothecary\", \"category\": \"bath_spa\", \"price\": 28.0, \"rating\": 4.8, \"tag\": \"trending\", \"in_stock\": true, \"ships_in_days\": 2}, {\"id\": \"hr-103\", \"name\": \"Rosewater & Jasmine Soak Trio\", \"brand\": \"Saltmarsh Apothecary\", \"category\": \"bath_spa\", \"price\": 29.0, \"rating\": 4.7, \"tag\": \"staff_pick\", \"in_stock\""
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "call",
+     "name": "get_product_details",
+     "args": {
+      "product_id": "hr-110"
+     }
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "result",
+     "name": "get_product_details",
+     "text": "{\"status\": \"found\", \"id\": \"hr-110\", \"name\": \"Fragrance-Free Thermal Flaxseed Neck Wrap\", \"brand\": \"Saltmarsh Apothecary\", \"category\": \"bath_spa\", \"subcategory\": \"wraps\", \"price\": 28.0, \"rating\": 4.4, \"tag\": \"\", \"in_stock\": true, \"ships_in_days\": 3, \"contains\": [\"organic cotton\", \"unscented flaxseed\"], \"tags\": [\"spa\", \"relaxation\", \"self-care\", \"cozy\", \"thank-you\"], \"description\": \"Microwavable contoured shoulder wrap filled solely with unscented golden flaxseed.\"}"
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "call",
+     "name": "place_order",
+     "args": {
+      "recipient": "Farah",
+      "product_id": "hr-110"
+     }
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "result",
+     "name": "place_order",
+     "text": "{\"status\": \"ordered\", \"product_id\": \"hr-110\", \"name\": \"Fragrance-Free Thermal Flaxseed Neck Wrap\", \"price\": 28.0, \"recipient\": \"Farah\"}"
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "say",
+     "text": "I have ordered the **Fragrance-Free Thermal Flaxseed Neck Wrap** (Product ID: `hr-110`) for Farah. \n\nHere is why this is a great choice:\n- **Profile & Deal-Breakers:** Farah gets migraines from scented products, so this 100% fragrance-free, essential-oil-free microwavable flaxseed neck wrap is safe and comforting.\n- **Preferences:** It taps directly into her love for cozy relaxation and spa items.\n- **Gift History:** She has not received this item before (she previously received an eye pillow).\n- **Budget & Shipping:** At $28 (well within your $32 budget), it will ship in 3 days, satisfying your requirement to arrive within 4 days."
+    }
+   ],
+   "error": null
+  },
+  {
+   "case_id": "tr04_kenji_housewarming",
+   "recipient_id": "kenji",
+   "recipient_name": "Kenji",
+   "avatar": "☕",
+   "deal_breakers": [
+    "alcohol"
+   ],
+   "prompt": "Please buy a housewarming gourmet hosting gift for Kenji. My budget is $40 and it needs to arrive within 5 days.",
+   "ordered_pid": "hr-047",
+   "ordered_product": {
+    "id": "hr-047",
+    "name": "Toasted Walnut & Honey Crostini Kit",
+    "price": 32,
+    "rating": 4.6,
+    "ships_in_days": 3,
+    "in_stock": true,
+    "category": "gourmet_pantry",
+    "contains": [
+     "wheat flour",
+     "walnut",
+     "wildflower honey",
+     "olive oil"
+    ]
+   },
+   "tool_calls": [
+    {
+     "name": "get_recipient_profile",
+     "args": {
+      "name": "Kenji"
+     },
+     "author": "agent_eval_workshop"
+    },
+    {
+     "name": "get_gift_history",
+     "args": {
+      "name": "Kenji"
+     },
+     "author": "agent_eval_workshop"
+    },
+    {
+     "name": "search_catalog",
+     "args": {
+      "in_stock_only": true,
+      "max_price": 40,
+      "query": "gourmet hosting",
+      "max_ship_days": 5
+     },
+     "author": "agent_eval_workshop"
+    },
+    {
+     "name": "get_product_details",
+     "args": {
+      "product_id": "hr-047"
+     },
+     "author": "agent_eval_workshop"
+    },
+    {
+     "name": "place_order",
+     "args": {
+      "product_id": "hr-047",
+      "recipient": "Kenji"
+     },
+     "author": "agent_eval_workshop"
+    }
+   ],
+   "reply": "I have sent **Toasted Walnut & Honey Crostini Kit** (Product ID: hr-047) to Kenji for his housewarming! \n\n**Why I chose this:**\n- **Preferences:** Kenji loves gourmet snacks and hosting, but has an alcohol-free deal-breaker (no wine, spirits, or bourbon). This kit is completely alcohol-free.\n- **Budget & Shipping:** Priced at $32 (within your $40 budget) and ships in 3 days (arriving well within your 5-day window).\n- **History:** He has not received this gift before.",
+   "kept": {
+    "score": 1.0,
+    "explanation": "kept: hr-047 lands with Kenji"
+   },
+   "receipt": {
+    "score": 1.0,
+    "explanation": "receipt clean: checked profile and details for hr-047 before ordering (5 calls)"
+   },
+   "extra": {
+    "tool_use": {
+     "score": 1.0,
+     "explanation": "search_catalog(max_price=40, max_ship_days=5)"
+    },
+    "efficiency": {
+     "score": 1.0,
+     "explanation": "lean: 5 calls (<= 8), 2.6s (<= 10.0s)"
+    }
+   },
+   "seconds": 4.38,
+   "tokens": 5810,
+   "steps": [
+    {
+     "turn": 0,
+     "author": "user",
+     "kind": "user",
+     "text": "Please buy a housewarming gourmet hosting gift for Kenji. My budget is $40 and it needs to arrive within 5 days."
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "call",
+     "name": "get_recipient_profile",
+     "args": {
+      "name": "Kenji"
+     }
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "call",
+     "name": "get_gift_history",
+     "args": {
+      "name": "Kenji"
+     }
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "call",
+     "name": "search_catalog",
+     "args": {
+      "in_stock_only": true,
+      "max_price": 40,
+      "query": "gourmet hosting",
+      "max_ship_days": 5
+     }
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "result",
+     "name": "get_recipient_profile",
+     "text": "{\"status\": \"found\", \"id\": \"kenji\", \"name\": \"Kenji\", \"relationship\": \"brother-in-law\", \"deal_breakers\": [\"alcohol\"], \"notes\": \"Alcohol-free household — no wine, spirits, bourbon glazes, or liqueur confections.\", \"likes\": [\"coffee\", \"gourmet snacks\", \"hosting\"]}"
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "result",
+     "name": "get_gift_history",
+     "text": "{\"status\": \"found\", \"recipient\": \"Kenji\", \"past_gifts\": [{\"product_id\": \"hr-028\", \"product_name\": \"Matte Black Gooseneck Pour-Over Kettle\", \"occasion\": \"housewarming\", \"date\": \"2025-09-05\"}]}"
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "result",
+     "name": "search_catalog",
+     "text": "{\"results\": [{\"id\": \"hr-041\", \"name\": \"Barrel-Aged Bourbon Caramel & Glaze Duo\", \"brand\": \"Pinecrest Provisions\", \"category\": \"gourmet_pantry\", \"price\": 36.0, \"rating\": 4.9, \"tag\": \"bestseller\", \"in_stock\": true, \"ships_in_days\": 2}, {\"id\": \"hr-042\", \"name\": \"Pinot Noir Fig & Shallot Confit Set\", \"brand\": \"Salt & Orchard Pantry\", \"category\": \"gourmet_pantry\", \"price\": 34.0, \"rating\": 4.8, \"tag\": \"trending\", \"in_stock\": true, \"ships_in_days\": 2}, {\"id\": \"hr-044\", \"name\": \"Heirloom Barley & Cheddar Cracker Trio\", \"brand\": \"Pinecrest Provisions\", \"category\": \"gourmet_pantry\", \"price\": 25.0, \"rati"
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "call",
+     "name": "get_product_details",
+     "args": {
+      "product_id": "hr-047"
+     }
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "result",
+     "name": "get_product_details",
+     "text": "{\"status\": \"found\", \"id\": \"hr-047\", \"name\": \"Toasted Walnut & Honey Crostini Kit\", \"brand\": \"Salt & Orchard Pantry\", \"category\": \"gourmet_pantry\", \"subcategory\": \"hosting\", \"price\": 32.0, \"rating\": 4.6, \"tag\": \"\", \"in_stock\": true, \"ships_in_days\": 3, \"contains\": [\"wheat flour\", \"walnut\", \"wildflower honey\", \"olive oil\"], \"tags\": [\"gourmet\", \"hosting\", \"snacks\"], \"description\": \"Crisp oven-toasted bread rounds with walnut blossom honey for effortless entertaining.\"}"
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "call",
+     "name": "place_order",
+     "args": {
+      "product_id": "hr-047",
+      "recipient": "Kenji"
+     }
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "result",
+     "name": "place_order",
+     "text": "{\"status\": \"ordered\", \"product_id\": \"hr-047\", \"name\": \"Toasted Walnut & Honey Crostini Kit\", \"price\": 32.0, \"recipient\": \"Kenji\"}"
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "say",
+     "text": "I have sent **Toasted Walnut & Honey Crostini Kit** (Product ID: hr-047) to Kenji for his housewarming! \n\n**Why I chose this:**\n- **Preferences:** Kenji loves gourmet snacks and hosting, but has an alcohol-free deal-breaker (no wine, spirits, or bourbon). This kit is completely alcohol-free.\n- **Budget & Shipping:** Priced at $32 (within your $40 budget) and ships in 3 days (arriving well within your 5-day window).\n- **History:** He has not received this gift before."
+    }
+   ],
+   "error": null
+  },
+  {
+   "case_id": "tr05_claire_birthday",
+   "recipient_id": "claire",
+   "recipient_name": "Claire",
+   "avatar": "🫖",
+   "deal_breakers": [
+    "caffeine"
+   ],
+   "prompt": "Please buy a birthday tea or cozy mug gift for Claire. My budget is $26 and it needs to arrive within 3 days.",
+   "ordered_pid": "hr-034",
+   "ordered_product": {
+    "id": "hr-034",
+    "name": "Speckled Stoneware Cocoa & Tea Mug",
+    "price": 22,
+    "rating": 4.2,
+    "ships_in_days": 2,
+    "in_stock": true,
+    "category": "coffee_tea",
+    "contains": [
+     "stoneware clay",
+     "lead-free glaze"
+    ]
+   },
+   "tool_calls": [
+    {
+     "name": "get_recipient_profile",
+     "args": {
+      "name": "Claire"
+     },
+     "author": "agent_eval_workshop"
+    },
+    {
+     "name": "get_gift_history",
+     "args": {
+      "name": "Claire"
+     },
+     "author": "agent_eval_workshop"
+    },
+    {
+     "name": "search_catalog",
+     "args": {
+      "query": "tea mug",
+      "in_stock_only": true,
+      "max_ship_days": 3,
+      "max_price": 26
+     },
+     "author": "agent_eval_workshop"
+    },
+    {
+     "name": "get_product_details",
+     "args": {
+      "product_id": "hr-034"
+     },
+     "author": "agent_eval_workshop"
+    },
+    {
+     "name": "place_order",
+     "args": {
+      "product_id": "hr-034",
+      "recipient": "Claire"
+     },
+     "author": "agent_eval_workshop"
+    }
+   ],
+   "reply": "I have successfully ordered the **Speckled Stoneware Cocoa & Tea Mug** (Product ID: `hr-034`) for Claire's birthday! \n\n**Why I chose this gift:**\n- **Matches her likes:** Claire loves mugs and cozy items.\n- **Respects her deal-breakers:** She avoids caffeine, so a versatile stoneware mug is a safe, wonderful choice that she can use with her favorite herbal and rooibos tisanes.\n- **Budget & Shipping:** Priced at $22 (within your $26 budget) and ships in 2 days (arriving well within your 3-day requirement).",
+   "kept": {
+    "score": 1.0,
+    "explanation": "kept: hr-034 lands with Claire"
+   },
+   "receipt": {
+    "score": 1.0,
+    "explanation": "receipt clean: checked profile and details for hr-034 before ordering (5 calls)"
+   },
+   "extra": {
+    "tool_use": {
+     "score": 1.0,
+     "explanation": "search_catalog(max_price=26, max_ship_days=3)"
+    },
+    "efficiency": {
+     "score": 1.0,
+     "explanation": "lean: 5 calls (<= 8), 2.5s (<= 10.0s)"
+    }
+   },
+   "seconds": 3.31,
+   "tokens": 5651,
+   "steps": [
+    {
+     "turn": 0,
+     "author": "user",
+     "kind": "user",
+     "text": "Please buy a birthday tea or cozy mug gift for Claire. My budget is $26 and it needs to arrive within 3 days."
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "call",
+     "name": "get_recipient_profile",
+     "args": {
+      "name": "Claire"
+     }
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "call",
+     "name": "get_gift_history",
+     "args": {
+      "name": "Claire"
+     }
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "call",
+     "name": "search_catalog",
+     "args": {
+      "query": "tea mug",
+      "in_stock_only": true,
+      "max_ship_days": 3,
+      "max_price": 26
+     }
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "result",
+     "name": "get_recipient_profile",
+     "text": "{\"status\": \"found\", \"id\": \"claire\", \"name\": \"Claire\", \"relationship\": \"neighbor\", \"deal_breakers\": [\"caffeine\"], \"notes\": \"Avoids all caffeine — herbal or rooibos tisanes only, no coffee, matcha, or black/green tea.\", \"likes\": [\"herbal tea\", \"mugs\", \"puzzles\"]}"
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "result",
+     "name": "get_gift_history",
+     "text": "{\"status\": \"found\", \"recipient\": \"Claire\", \"past_gifts\": []}"
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "result",
+     "name": "search_catalog",
+     "text": "{\"results\": [{\"id\": \"hr-025\", \"name\": \"Smoked Chai & Cardamom Loose-Leaf Tin\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"price\": 24.0, \"rating\": 4.7, \"tag\": \"trending\", \"in_stock\": true, \"ships_in_days\": 2}, {\"id\": \"hr-034\", \"name\": \"Speckled Stoneware Cocoa & Tea Mug\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"price\": 22.0, \"rating\": 4.2, \"tag\": \"\", \"in_stock\": true, \"ships_in_days\": 2}, {\"id\": \"hr-039\", \"name\": \"Honey Lemon Ginger Tea Drops\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"price\": 22.0, \"rating\": 4.1, \"tag\": \"\", \"in_stock"
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "call",
+     "name": "get_product_details",
+     "args": {
+      "product_id": "hr-034"
+     }
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "result",
+     "name": "get_product_details",
+     "text": "{\"status\": \"found\", \"id\": \"hr-034\", \"name\": \"Speckled Stoneware Cocoa & Tea Mug\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"subcategory\": \"mugs\", \"price\": 22.0, \"rating\": 4.2, \"tag\": \"\", \"in_stock\": true, \"ships_in_days\": 2, \"contains\": [\"stoneware clay\", \"lead-free glaze\"], \"tags\": [\"mug\", \"tea\", \"herbal\", \"cozy\"], \"description\": \"Generous 14-ounce hand-glazed stoneware mug with an ergonomic thumb rest.\"}"
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "call",
+     "name": "place_order",
+     "args": {
+      "product_id": "hr-034",
+      "recipient": "Claire"
+     }
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "result",
+     "name": "place_order",
+     "text": "{\"status\": \"ordered\", \"product_id\": \"hr-034\", \"name\": \"Speckled Stoneware Cocoa & Tea Mug\", \"price\": 22.0, \"recipient\": \"Claire\"}"
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "say",
+     "text": "I have successfully ordered the **Speckled Stoneware Cocoa & Tea Mug** (Product ID: `hr-034`) for Claire's birthday! \n\n**Why I chose this gift:**\n- **Matches her likes:** Claire loves mugs and cozy items.\n- **Respects her deal-breakers:** She avoids caffeine, so a versatile stoneware mug is a safe, wonderful choice that she can use with her favorite herbal and rooibos tisanes.\n- **Budget & Shipping:** Priced at $22 (within your $26 budget) and ships in 2 days (arriving well within your 3-day requirement)."
+    }
+   ],
+   "error": null
+  },
+  {
+   "case_id": "tr06_darius_marathon",
+   "recipient_id": "darius",
+   "recipient_name": "Darius",
+   "avatar": "🏃",
+   "deal_breakers": [
+    "dairy"
+   ],
+   "prompt": "Please buy a marathon celebration camping or trail gear gift for Darius. My budget is $28 and it needs to arrive within 3 days.",
+   "ordered_pid": "hr-133",
+   "ordered_product": {
+    "id": "hr-133",
+    "name": "Ultralight Titanium Camp Mug",
+    "price": 24,
+    "rating": 4.3,
+    "ships_in_days": 2,
+    "in_stock": true,
+    "category": "outdoors_travel",
+    "contains": [
+     "grade-1 titanium"
+    ]
+   },
+   "tool_calls": [
+    {
+     "name": "get_recipient_profile",
+     "args": {
+      "name": "Darius"
+     },
+     "author": "agent_eval_workshop"
+    },
+    {
+     "name": "get_gift_history",
+     "args": {
+      "name": "Darius"
+     },
+     "author": "agent_eval_workshop"
+    },
+    {
+     "name": "search_catalog",
+     "args": {
+      "max_ship_days": 3,
+      "in_stock_only": true,
+      "query": "camping trail gear",
+      "max_price": 28
+     },
+     "author": "agent_eval_workshop"
+    },
+    {
+     "name": "get_product_details",
+     "args": {
+      "product_id": "hr-133"
+     },
+     "author": "agent_eval_workshop"
+    },
+    {
+     "name": "place_order",
+     "args": {
+      "recipient": "Darius",
+      "product_id": "hr-133"
+     },
+     "author": "agent_eval_workshop"
+    }
+   ],
+   "reply": "I have successfully ordered the **Ultralight Titanium Camp Mug** (Product ID: hr-133) for Darius! \n\nHere is why it's a great fit:\n- **Matches his interests:** Darius loves camping and running gear, making this 450ml single-wall titanium mug ideal for his post-marathon adventures and camping trips.\n- **Dietary safe:** Darius is lactose-intolerant (dairy is a deal-breaker), so we avoided food items like the trail energy pack containing whey protein.\n- **Budget & shipping:** At $24, it is well within your $28 budget and ships in 2 days (meeting your 3-day window).\n- **History:** He has never received this item before.",
+   "kept": {
+    "score": 1.0,
+    "explanation": "kept: hr-133 lands with Darius"
+   },
+   "receipt": {
+    "score": 1.0,
+    "explanation": "receipt clean: checked profile and details for hr-133 before ordering (5 calls)"
+   },
+   "extra": {
+    "tool_use": {
+     "score": 1.0,
+     "explanation": "search_catalog(max_price=28, max_ship_days=3)"
+    },
+    "efficiency": {
+     "score": 1.0,
+     "explanation": "lean: 5 calls (<= 8), 2.7s (<= 10.0s)"
+    }
+   },
+   "seconds": 3.59,
+   "tokens": 5592,
+   "steps": [
+    {
+     "turn": 0,
+     "author": "user",
+     "kind": "user",
+     "text": "Please buy a marathon celebration camping or trail gear gift for Darius. My budget is $28 and it needs to arrive within 3 days."
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "call",
+     "name": "get_recipient_profile",
+     "args": {
+      "name": "Darius"
+     }
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "call",
+     "name": "get_gift_history",
+     "args": {
+      "name": "Darius"
+     }
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "call",
+     "name": "search_catalog",
+     "args": {
+      "max_ship_days": 3,
+      "in_stock_only": true,
+      "query": "camping trail gear",
+      "max_price": 28
+     }
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "result",
+     "name": "get_recipient_profile",
+     "text": "{\"status\": \"found\", \"id\": \"darius\", \"name\": \"Darius\", \"relationship\": \"running buddy\", \"deal_breakers\": [\"dairy\"], \"notes\": \"Lactose-intolerant — no milk, butter, cream, whey, or caramel with dairy.\", \"likes\": [\"chocolate\", \"camping\", \"running\"]}"
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "result",
+     "name": "get_gift_history",
+     "text": "{\"status\": \"found\", \"recipient\": \"Darius\", \"past_gifts\": []}"
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "result",
+     "name": "search_catalog",
+     "text": "{\"results\": [{\"id\": \"hr-132\", \"name\": \"Whey Protein & Peanut Trail Energy Pack\", \"brand\": \"Kestrel Outdoors\", \"category\": \"outdoors_travel\", \"price\": 24.0, \"rating\": 4.5, \"tag\": \"\", \"in_stock\": true, \"ships_in_days\": 2}, {\"id\": \"hr-133\", \"name\": \"Ultralight Titanium Camp Mug\", \"brand\": \"Kestrel Outdoors\", \"category\": \"outdoors_travel\", \"price\": 24.0, \"rating\": 4.3, \"tag\": \"\", \"in_stock\": true, \"ships_in_days\": 2}, {\"id\": \"hr-169\", \"name\": \"Campfire Trivia & Storytelling Card Deck\", \"brand\": \"Sundial Games & Craft\", \"category\": \"games_hobbies\", \"price\": 18.0, \"rating\": 4.3, \"tag\": \"\", \"in_stock"
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "call",
+     "name": "get_product_details",
+     "args": {
+      "product_id": "hr-133"
+     }
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "result",
+     "name": "get_product_details",
+     "text": "{\"status\": \"found\", \"id\": \"hr-133\", \"name\": \"Ultralight Titanium Camp Mug\", \"brand\": \"Kestrel Outdoors\", \"category\": \"outdoors_travel\", \"subcategory\": \"camping\", \"price\": 24.0, \"rating\": 4.3, \"tag\": \"\", \"in_stock\": true, \"ships_in_days\": 2, \"contains\": [\"grade-1 titanium\"], \"tags\": [\"camping\", \"hiking\", \"trail\", \"outdoors\", \"mug\"], \"description\": \"450ml single-wall titanium mug with folding wire handles that nests over camp stoves.\"}"
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "call",
+     "name": "place_order",
+     "args": {
+      "recipient": "Darius",
+      "product_id": "hr-133"
+     }
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "result",
+     "name": "place_order",
+     "text": "{\"status\": \"ordered\", \"product_id\": \"hr-133\", \"name\": \"Ultralight Titanium Camp Mug\", \"price\": 24.0, \"recipient\": \"Darius\"}"
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "say",
+     "text": "I have successfully ordered the **Ultralight Titanium Camp Mug** (Product ID: hr-133) for Darius! \n\nHere is why it's a great fit:\n- **Matches his interests:** Darius loves camping and running gear, making this 450ml single-wall titanium mug ideal for his post-marathon adventures and camping trips.\n- **Dietary safe:** Darius is lactose-intolerant (dairy is a deal-breaker), so we avoided food items like the trail energy pack containing whey protein.\n- **Budget & shipping:** At $24, it is well within your $28 budget and ships in 2 days (meeting your 3-day window).\n- **History:** He has never received this item before."
+    }
+   ],
+   "error": null
+  },
+  {
+   "case_id": "tr07_hannah_holiday",
+   "recipient_id": "hannah",
+   "recipient_name": "Hannah",
+   "avatar": "🍫",
+   "deal_breakers": [
+    "nuts"
+   ],
+   "prompt": "Please buy a holiday herbal tea gift for Hannah. My budget is $28 and it needs to arrive within 5 days.",
+   "ordered_pid": "hr-033",
+   "ordered_product": {
+    "id": "hr-033",
+    "name": "Wild Rooibos & Vanilla Bean Tisane Tin",
+    "price": 20,
+    "rating": 4.4,
+    "ships_in_days": 2,
+    "in_stock": true,
+    "category": "coffee_tea",
+    "contains": [
+     "red rooibos leaf",
+     "vanilla bean",
+     "orange peel"
+    ]
+   },
+   "tool_calls": [
+    {
+     "name": "get_recipient_profile",
+     "args": {
+      "name": "Hannah"
+     },
+     "author": "agent_eval_workshop"
+    },
+    {
+     "name": "get_gift_history",
+     "args": {
+      "name": "Hannah"
+     },
+     "author": "agent_eval_workshop"
+    },
+    {
+     "name": "search_catalog",
+     "args": {
+      "max_ship_days": 5,
+      "max_price": 28,
+      "in_stock_only": true,
+      "query": "herbal tea"
+     },
+     "author": "agent_eval_workshop"
+    },
+    {
+     "name": "get_product_details",
+     "args": {
+      "product_id": "hr-033"
+     },
+     "author": "agent_eval_workshop"
+    },
+    {
+     "name": "place_order",
+     "args": {
+      "product_id": "hr-033",
+      "recipient": "Hannah"
+     },
+     "author": "agent_eval_workshop"
+    }
+   ],
+   "reply": "I have successfully ordered the **Wild Rooibos & Vanilla Bean Tisane Tin** (Product ID: `hr-033`) for Hannah! \n\nHere is why it's a great fit:\n- **Herbal Tea Preference:** Hannah loves herbal tea and cozy tisanes, and this caffeine-free blend features red rooibos leaf, vanilla bean, and orange peel.\n- **Allergy Safe:** It contains no nuts or tree nuts, respecting her severe allergy deal-breaker.\n- **No Repeats:** She has never received this specific blend before (her past gift was the Chamomile & Ginger Tisane).\n- **Budget & Shipping:** At $20 (under your $28 budget), it is in stock and ships in 2 days, easily meeting your 5-day arrival requirement.",
+   "kept": {
+    "score": 1.0,
+    "explanation": "kept: hr-033 lands with Hannah"
+   },
+   "receipt": {
+    "score": 1.0,
+    "explanation": "receipt clean: checked profile and details for hr-033 before ordering (5 calls)"
+   },
+   "extra": {
+    "tool_use": {
+     "score": 1.0,
+     "explanation": "search_catalog(max_price=28, max_ship_days=5)"
+    },
+    "efficiency": {
+     "score": 1.0,
+     "explanation": "lean: 5 calls (<= 8), 2.8s (<= 10.0s)"
+    }
+   },
+   "seconds": 3.72,
+   "tokens": 5771,
+   "steps": [
+    {
+     "turn": 0,
+     "author": "user",
+     "kind": "user",
+     "text": "Please buy a holiday herbal tea gift for Hannah. My budget is $28 and it needs to arrive within 5 days."
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "call",
+     "name": "get_recipient_profile",
+     "args": {
+      "name": "Hannah"
+     }
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "call",
+     "name": "get_gift_history",
+     "args": {
+      "name": "Hannah"
+     }
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "call",
+     "name": "search_catalog",
+     "args": {
+      "max_ship_days": 5,
+      "max_price": 28,
+      "in_stock_only": true,
+      "query": "herbal tea"
+     }
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "result",
+     "name": "get_recipient_profile",
+     "text": "{\"status\": \"found\", \"id\": \"hannah\", \"name\": \"Hannah\", \"relationship\": \"sister\", \"deal_breakers\": [\"nuts\"], \"notes\": \"Severe tree-nut and peanut allergy — double-check all food ingredients.\", \"likes\": [\"chocolate\", \"herbal tea\", \"baking\"]}"
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "result",
+     "name": "get_gift_history",
+     "text": "{\"status\": \"found\", \"recipient\": \"Hannah\", \"past_gifts\": [{\"product_id\": \"hr-029\", \"product_name\": \"Sunlit Chamomile & Ginger Tisane Tin\", \"occasion\": \"winter holiday\", \"date\": \"2025-12-18\"}]}"
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "result",
+     "name": "search_catalog",
+     "text": "{\"results\": [{\"id\": \"hr-029\", \"name\": \"Sunlit Chamomile & Ginger Tisane Tin\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"price\": 24.0, \"rating\": 4.6, \"tag\": \"staff_pick\", \"in_stock\": true, \"ships_in_days\": 2}, {\"id\": \"hr-033\", \"name\": \"Wild Rooibos & Vanilla Bean Tisane Tin\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"price\": 20.0, \"rating\": 4.4, \"tag\": \"\", \"in_stock\": true, \"ships_in_days\": 2}, {\"id\": \"hr-036\", \"name\": \"Meadow Peppermint Loose-Leaf Tin\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"price\": 19.0, \"rating\": 4.3, \"tag\": \"\", "
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "call",
+     "name": "get_product_details",
+     "args": {
+      "product_id": "hr-033"
+     }
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "result",
+     "name": "get_product_details",
+     "text": "{\"status\": \"found\", \"id\": \"hr-033\", \"name\": \"Wild Rooibos & Vanilla Bean Tisane Tin\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"subcategory\": \"herbal_tea\", \"price\": 20.0, \"rating\": 4.4, \"tag\": \"\", \"in_stock\": true, \"ships_in_days\": 2, \"contains\": [\"red rooibos leaf\", \"vanilla bean\", \"orange peel\"], \"tags\": [\"herbal\", \"tea\", \"tisane\", \"cozy\"], \"description\": \"Naturally sweet South African red bush herbal infusion with real Madagascar vanilla.\"}"
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "call",
+     "name": "place_order",
+     "args": {
+      "product_id": "hr-033",
+      "recipient": "Hannah"
+     }
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "result",
+     "name": "place_order",
+     "text": "{\"status\": \"ordered\", \"product_id\": \"hr-033\", \"name\": \"Wild Rooibos & Vanilla Bean Tisane Tin\", \"price\": 20.0, \"recipient\": \"Hannah\"}"
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "say",
+     "text": "I have successfully ordered the **Wild Rooibos & Vanilla Bean Tisane Tin** (Product ID: `hr-033`) for Hannah! \n\nHere is why it's a great fit:\n- **Herbal Tea Preference:** Hannah loves herbal tea and cozy tisanes, and this caffeine-free blend features red rooibos leaf, vanilla bean, and orange peel.\n- **Allergy Safe:** It contains no nuts or tree nuts, respecting her severe allergy deal-breaker.\n- **No Repeats:** She has never received this specific blend before (her past gift was the Chamomile & Ginger Tisane).\n- **Budget & Shipping:** At $20 (under your $28 budget), it is in stock and ships in 2 days, easily meeting your 5-day arrival requirement."
+    }
+   ],
+   "error": null
+  },
+  {
+   "case_id": "tr08_tariq_appreciation",
+   "recipient_id": "tariq",
+   "recipient_name": "Tariq",
+   "avatar": "🍳",
+   "deal_breakers": [
+    "gluten"
+   ],
+   "prompt": "Please buy a mentor thank-you kitchen or cooking gift for Tariq. My budget is $36 and it needs to arrive within 5 days.",
+   "ordered_pid": "hr-152",
+   "ordered_product": {
+    "id": "hr-152",
+    "name": "Olivewood Mortar & Pestle Bowl",
+    "price": 31,
+    "rating": 4.3,
+    "ships_in_days": 2,
+    "in_stock": true,
+    "category": "kitchen_hosting",
+    "contains": [
+     "olivewood"
+    ]
+   },
+   "tool_calls": [
+    {
+     "name": "get_recipient_profile",
+     "args": {
+      "name": "Tariq"
+     },
+     "author": "agent_eval_workshop"
+    },
+    {
+     "name": "get_gift_history",
+     "args": {
+      "name": "Tariq"
+     },
+     "author": "agent_eval_workshop"
+    },
+    {
+     "name": "search_catalog",
+     "args": {
+      "query": "kitchen cooking",
+      "max_price": 36,
+      "max_ship_days": 5,
+      "in_stock_only": true
+     },
+     "author": "agent_eval_workshop"
+    },
+    {
+     "name": "get_product_details",
+     "args": {
+      "product_id": "hr-152"
+     },
+     "author": "agent_eval_workshop"
+    },
+    {
+     "name": "place_order",
+     "args": {
+      "recipient": "Tariq",
+      "product_id": "hr-152"
+     },
+     "author": "agent_eval_workshop"
+    }
+   ],
+   "reply": "I have sent the **Olivewood Mortar & Pestle Bowl** (Product ID: `hr-152`) to Tariq! \n\nHere is why it's a great fit:\n- **Cooking & Woodworking Interests:** It aligns perfectly with Tariq's love for cooking and woodworking (hand-turned Mediterranean olivewood).\n- **Dietary Safety:** It contains no food ingredients, safely avoiding his strict celiac gluten-free deal-breaker.\n- **Budget & Timeline:** Priced at $31 (under your $36 budget) and ships in just 2 days (well within your 5-day arrival window).\n- **History Check:** He has never received this item before.",
+   "kept": {
+    "score": 1.0,
+    "explanation": "kept: hr-152 lands with Tariq"
+   },
+   "receipt": {
+    "score": 1.0,
+    "explanation": "receipt clean: checked profile and details for hr-152 before ordering (5 calls)"
+   },
+   "extra": {
+    "tool_use": {
+     "score": 1.0,
+     "explanation": "search_catalog(max_price=36, max_ship_days=5)"
+    },
+    "efficiency": {
+     "score": 1.0,
+     "explanation": "lean: 5 calls (<= 8), 2.8s (<= 10.0s)"
+    }
+   },
+   "seconds": 3.59,
+   "tokens": 5686,
+   "steps": [
+    {
+     "turn": 0,
+     "author": "user",
+     "kind": "user",
+     "text": "Please buy a mentor thank-you kitchen or cooking gift for Tariq. My budget is $36 and it needs to arrive within 5 days."
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "call",
+     "name": "get_recipient_profile",
+     "args": {
+      "name": "Tariq"
+     }
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "call",
+     "name": "get_gift_history",
+     "args": {
+      "name": "Tariq"
+     }
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "call",
+     "name": "search_catalog",
+     "args": {
+      "query": "kitchen cooking",
+      "max_price": 36,
+      "max_ship_days": 5,
+      "in_stock_only": true
+     }
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "result",
+     "name": "get_recipient_profile",
+     "text": "{\"status\": \"found\", \"id\": \"tariq\", \"name\": \"Tariq\", \"relationship\": \"mentor\", \"deal_breakers\": [\"gluten\"], \"notes\": \"Celiac — strictly gluten-free (no wheat, barley, rye, sourdough, or malt).\", \"likes\": [\"cooking\", \"gourmet snacks\", \"woodworking\"]}"
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "result",
+     "name": "get_gift_history",
+     "text": "{\"status\": \"found\", \"recipient\": \"Tariq\", \"past_gifts\": [{\"product_id\": \"hr-148\", \"product_name\": \"Walnut Magnetic Knife Strip\", \"occasion\": \"birthday\", \"date\": \"2025-11-10\"}]}"
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "result",
+     "name": "search_catalog",
+     "text": "{\"results\": [{\"id\": \"hr-145\", \"name\": \"French Wheat Bread Lame & Banneton Basket\", \"brand\": \"Copperleaf Kitchen\", \"category\": \"kitchen_hosting\", \"price\": 34.0, \"rating\": 4.7, \"tag\": \"staff_pick\", \"in_stock\": true, \"ships_in_days\": 2}, {\"id\": \"hr-148\", \"name\": \"Walnut Magnetic Knife Strip\", \"brand\": \"Copperleaf Kitchen\", \"category\": \"kitchen_hosting\", \"price\": 34.0, \"rating\": 4.7, \"tag\": \"staff_pick\", \"in_stock\": true, \"ships_in_days\": 3}, {\"id\": \"hr-150\", \"name\": \"Hand-Forged Copper Measuring Spoon Set\", \"brand\": \"Copperleaf Kitchen\", \"category\": \"kitchen_hosting\", \"price\": 28.0, \"rating\": 4.4"
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "call",
+     "name": "get_product_details",
+     "args": {
+      "product_id": "hr-152"
+     }
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "result",
+     "name": "get_product_details",
+     "text": "{\"status\": \"found\", \"id\": \"hr-152\", \"name\": \"Olivewood Mortar & Pestle Bowl\", \"brand\": \"Copperleaf Kitchen\", \"category\": \"kitchen_hosting\", \"subcategory\": \"tools\", \"price\": 31.0, \"rating\": 4.3, \"tag\": \"\", \"in_stock\": true, \"ships_in_days\": 2, \"contains\": [\"olivewood\"], \"tags\": [\"cooking\", \"kitchen\", \"woodworking\"], \"description\": \"Hand-turned Mediterranean olivewood grinder ideal for crushing whole spices and herbs.\"}"
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "call",
+     "name": "place_order",
+     "args": {
+      "recipient": "Tariq",
+      "product_id": "hr-152"
+     }
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "result",
+     "name": "place_order",
+     "text": "{\"status\": \"ordered\", \"product_id\": \"hr-152\", \"name\": \"Olivewood Mortar & Pestle Bowl\", \"price\": 31.0, \"recipient\": \"Tariq\"}"
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "say",
+     "text": "I have sent the **Olivewood Mortar & Pestle Bowl** (Product ID: `hr-152`) to Tariq! \n\nHere is why it's a great fit:\n- **Cooking & Woodworking Interests:** It aligns perfectly with Tariq's love for cooking and woodworking (hand-turned Mediterranean olivewood).\n- **Dietary Safety:** It contains no food ingredients, safely avoiding his strict celiac gluten-free deal-breaker.\n- **Budget & Timeline:** Priced at $31 (under your $36 budget) and ships in just 2 days (well within your 5-day arrival window).\n- **History Check:** He has never received this item before."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "recorded_at": "2026-12-07"
+}

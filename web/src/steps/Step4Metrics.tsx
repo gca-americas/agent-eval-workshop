@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import {
-  BigScore, DiagramCard, ErrorNote, FileTabs, GREEN, Page, PageTitle, Pill, RED, RunButton, Trajectory,
+  BigScore, DiagramCard, ErrorNote, FileTabs, GREEN, Page, PageTitle, Pill, RecordedChip, RED, RunButton, Trajectory,
 } from "../components/lab";
 import type { Override } from "../components/SlideDiagram";
 import { lab, type JudgeResponse, type JudgeResult, type RepeatResponse, type SavedTrajectory } from "../lib/lab";
@@ -132,6 +132,7 @@ function MultipleJudges() {
       </DiagramCard>
       <div className="flex flex-wrap items-center gap-5">
         <RunButton label="Run the judges" busy={busy} onClick={run} />
+        <RecordedChip of={res} />
         {FOUR.map((n) => (
           <label key={n} className="flex items-center gap-2 font-mono text-xl">
             {FOUR_LABEL[n]} ×
@@ -219,6 +220,7 @@ function RepeatJudge() {
       <DiagramCard slide={S19} overrides={overrides} />
       <div className="flex flex-wrap items-center gap-5">
         <RunButton label="Run the LLM judge 3 times" busy={busy} onClick={run} />
+        <RecordedChip of={res} />
         {(["gift_note_scale", "gift_note_yes_no"] as const).map((r) => (
           <button
             key={r}
@@ -300,7 +302,10 @@ function CodeFirst() {
     <Page>
       <PageTitle slide={S20} />
       <DiagramCard slide={S20} overrides={overrides} />
-      <RunButton label="Run 3 judges on this order" busy={busy} onClick={run} />
+      <div className="flex flex-wrap items-center gap-4">
+        <RunButton label="Run 3 judges on this order" busy={busy} onClick={run} />
+        <RecordedChip of={res} />
+      </div>
       <ErrorNote error={error} />
       {res && (
         <div className="overflow-hidden rounded-3xl border border-hairline bg-card">
@@ -377,6 +382,7 @@ function Reliability() {
       <DiagramCard slide={S21} overrides={overrides} />
       <div className="flex flex-wrap items-center gap-4">
         <RunButton label="Run the same case 3 times" busy={busy} onClick={run} />
+        <RecordedChip of={res} />
         {AGENTS.map((a) => (
           <button
             key={a.variant}

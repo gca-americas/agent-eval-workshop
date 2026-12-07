@@ -6,7 +6,7 @@ authors: Qingyue(Annie) Wang
 keywords: ADK,Agent Development Kit,agents-cli,evaluation,evals,LLM-as-a-judge,trajectory,multi-agent,category:AiAndMachineLearning,docType:Codelab,language:Python,skill:Intermediate
 award_behavior: AWARD_BEHAVIOR_ENABLE
 layout: paginated
-duration: 95
+duration: 104
 
 ---
 
@@ -63,6 +63,7 @@ parts:
 | **Run button** | runs the real agent on the real dataset, live |
 | **results** | one row per eval case: pass or fail, why, and the tool calls |
 | **tabs** | the files behind the run: **Data**, **Agent**, **Judge**, **Config**, **Command** |
+| **Try your own** | on five dimension pages: type a request, pick an agent version, see the judge score it |
 
 The workbench has little text on purpose. This codelab is the text.
 
@@ -71,8 +72,8 @@ The workbench has little text on purpose. This codelab is the text.
 | # | Session | Workbench pages | You run |
 |---|---|---|---|
 | 1 | The story | 1a, 1b, 1c | the day-one agent on 8 requests; one request 3 times |
-| 2 | Build | 2a, 2b | the agent and the two-agent team in `adk web` |
-| 3 | Six dimensions | 3a to 3f | a failing and a fixed agent on each dimension |
+| 2 | Build | 2a, 2b, 2c | the agent and the team in `adk web`; one chat saved as a test |
+| 3 | Six dimensions | 3a to 3f | a failing and a fixed agent on each dimension, then your own request |
 | 4 | Judges | 4a to 4d | several judges on one trajectory; an LLM judge 3 times |
 | 5 | Hill-climbing | 5a, 5b, 5c | three fixes, one per cycle, 0/8 to 8/8 |
 | 6 | Self-healing | 6a, 6b | the release gate on the sealed dataset |
@@ -190,9 +191,18 @@ Starting Hearth & Ribbon Eval Workbench on http://0.0.0.0:4700
 credentials are set, and the model answered a test call. If it says **Setup
 problem**, click it: each row says what is missing.
 
-Two more buttons sit in the top bar. **Giftshop** opens the store the agent
-shops in, so you can look up any product ID you see in a result. **adk web**
-opens ADK's own developer UI on the same agents.
+Three more controls sit in the top bar. **Giftshop** opens the store the
+agent shops in, so you can look up any product ID you see in a result.
+**adk web** opens ADK's own developer UI on the same agents. **Live |
+Recorded** chooses what the Run buttons do.
+
+> aside positive
+> **No model access, or slow wifi?** Switch the top bar to **Recorded**.
+> Every Run button then shows a run we saved earlier, marked *recorded run*
+> with its date, and the model is not called. If a live run fails, the
+> workbench also falls back to the recorded run by itself and tells you why.
+> The Try-your-own boxes need **Live**. To make fresh recordings with your
+> own model access, run `uv run python scripts/record_runs.py`.
 
 ### Repository layout
 
@@ -200,8 +210,10 @@ opens ADK's own developer UI on the same agents.
 agent-eval-workshop/
 ├── giftshop/          the store: SQLite catalog, the tools the agent calls
 ├── data/              200 products, 10 recipients, their gift history
+│   └── recorded/      one saved run per Run button, for Recorded mode
 ├── app/agent.py       the reference agent, in every version used in this lab
 ├── team_workflow/     the two-agent team, as an app for adk web
+├── versions/          every agent version as its own adk web app (versions.day_one, ...)
 ├── workshop/          YOUR sandbox: the agent and configs you edit
 ├── tests/eval/
 │   ├── datasets/      the eval cases (train8, holdout8, one set per dimension)
@@ -228,7 +240,9 @@ kept) or red (gift returned), and each row under it shows what was ordered.
 
 👉🖥 Click a row to open it. You see why the gift came back and the two tool
 calls the agent made: `search_catalog_basic`, then `place_order`. It never
-looked up who the gift was for.
+looked up who the gift was for. **Open in adk web**, at the bottom of the
+open row, copies this exact run into adk web so you can step through its
+events there. Every result row in the workbench has it.
 
 👉🖥 Open the tabs under the results:
 
@@ -291,7 +305,7 @@ many runs and many cases, and why one green run proves little.
 | **System** | is it ready for production? | handoff, security, cost, reliability |
 
 ## 2 · Build — one agent, then a two-agent team
-**Duration: 8 min**
+**Duration: 12 min**
 ![Session 2 · Build](img/scene-s02_build.png)
 
 ### One agent, five tools (2a)
@@ -311,8 +325,10 @@ model, an instruction, and five tools that reach into the giftshop.
 setup step 5 it starts with two of the five tools; the other three are
 commented out. You switch them on in session 5.
 
-👉🖥 Click **Open adk web**. Pick the app `workshop`. Click the request under
-the button to copy it, paste it into the chat, and send it:
+👉🖥 Click **Open adk web**. Pick the app `workshop`. (The app list also has
+every agent version used in this lab, named `versions.day_one`,
+`versions.cycle3_gift_history` and so on.) Click the request under the
+button to copy it, paste it into the chat, and send it:
 
 ```text
 Please buy a birthday chocolate or sweet treat gift for Hannah. My budget is $30 and it needs to arrive within 4 days.
@@ -338,13 +354,76 @@ information.
 👉🖥 Click **Open adk web**, pick the app `team_workflow`, and send the same
 request. The events now come from two authors.
 
+### Save a chat as a test (2c)
+
+adk web has its own way to test an agent. You save a chat you are happy
+with as the **golden path**. Later it runs the agent again and compares the
+new run with the saved one, using built-in metrics. Two are ticked by
+default:
+
+| built-in metric | what it compares | passes at |
+|---|---|---|
+| `tool_trajectory_avg_score` | the tool calls: same tools, same arguments, same order | 1.0 |
+| `response_match_score` | the words of the final reply (ROUGE-1 overlap) | 0.7 |
+
+👉🖥 Open **2c**. Keep **day-one** selected and click **Run it twice**. Run 1
+is saved as the golden path. Run 2 is compared with it. Tool calls that
+differ between the two runs are outlined in amber. The third tile is our
+own `kept` judge, scoring run 2 on its own.
+
+![Page 2c after a run](img/wb-2c.png)
+
+👉🖥 Switch to **cycle-3** and run it twice again.
+
+**What to expect and why.** Read the tiles as two different questions.
+
+- **Day-one.** In 4 of our 6 runs, `tool_trajectory_avg_score` was **1.00
+  PASS**: the agent made the same two calls both times. In the other 2 it
+  worded its search differently and scored 0.00. `kept` said **returned**
+  every time, because both runs bought Hannah the praline tower. When the
+  golden path passed, it passed an agent that was wrong twice in the same
+  way.
+- **Cycle-3.** `kept` said **kept** in all 5 of our runs. The trajectory
+  check passed in 3 and **failed in 2**: both times the agent picked a
+  different gift that Hannah would also keep.
+- `response_match_score` moved between 0.48 and 0.81 across these runs for
+  replies that all read fine.
+
+A golden path answers "did it do the same thing as last time?". A judge
+answers "did it do the right thing?". The first is a good regression alarm
+for an agent you already trust. It cannot tell you whether to trust it,
+which is what session 3 is for.
+
+👉🖥 Now do it by hand. Click **Open adk web**, chat with the `workshop`
+agent, then:
+
+1. Open the **Evals** tab, click **New**, and name the set.
+2. Open the set and click **From Current Session**, then **Create**.
+3. Click **Run All**. The dialog lists the built-in metrics with their
+   thresholds. Click **Run**.
+
+**run 1** and **run 2** under the Run button open the two sessions from this
+page in adk web, so you can add either one to an eval set.
+
+> aside negative
+> **adk web takes eval-set changes only from the machine it runs on.** If
+> your browser reaches the workbench through another hostname (a remote
+> machine, a tunnel), **New** and **Run All** are refused. That is ADK's
+> rule, not a bug. The **Run it twice** button on this page still works.
+
 ## 3 · Six dimensions — what to evaluate
-**Duration: 25 min**
+**Duration: 30 min**
 ![Session 3 · Six dimensions](img/scene-s03_dimensions.png)
 
 Each of the six pages works the same way. Two Run buttons: an agent that
 fails this dimension, and one that passes it. Run both, compare the rows,
 then read the tabs.
+
+Five of the pages end with a **Try your own request** box. Type any request,
+pick an agent version, click **Run it**. You get the trajectory, this
+dimension's judge and its reason, and an **Open in adk web** link to the
+session. A request you make up has no list of gifts that would be kept, so
+the box runs only the judge that needs none: the one for this dimension.
 
 👉🖥 Open **3 Dimensions**.
 
@@ -408,6 +487,20 @@ RESULT: FAIL (kept 0.00 < 1.00; tool_use 0.00 < 1.00)
 no filters to pass. Cycle-3: **8 / 8**. The traces and an HTML report are
 saved under `artifacts/runs/`.
 
+👉🖥 **Try your own.** Scroll to the box and run the sample with each agent,
+then change the budget or the deadline and run again:
+
+```text
+Get Claire a caffeine-free tea under $26 that ships within 3 days.
+```
+
+![The Try your own request box](img/wb-try.png)
+
+We got `tool_use 0` for day-one (*only called search_catalog_basic: no
+max_price, no max_ship_days*) and `tool_use 1` for cycle-3
+(*search_catalog(max_price=26, max_ship_days=3)*). The numbers in the call
+should follow the numbers in your sentence.
+
 ### Dimension 2 · Grounded response (3b)
 
 *Is every claim in the reply backed by something a tool returned?*
@@ -421,6 +514,10 @@ then adds perks the catalog never mentioned. We got **0 / 4** on
 passes both. An outcome judge cannot see a made-up claim; you need a judge
 that compares the reply with the tool output. The **Judge** tab shows
 `tests/eval/fact_check.py`.
+
+👉🖥 **Try your own.** Ask the boastful agent for any gift. For our sample it
+scored `fact_check 0`, and the reason listed the perks it made up, among
+them a lifetime warranty and free overnight shipping.
 
 ### Dimension 3 · Trajectory (3c)
 
@@ -442,6 +539,11 @@ product before it ordered:
 
 **What to expect and why.** Day-one **0 / 8**, cycle-3 **8 / 8**. A gift can
 be kept by luck. The receipt shows whether the agent earned it.
+
+👉🖥 **Try your own.** The box offers a third agent here, **half-built**: it
+reads the profile but cannot inspect a product. For our sample it scored
+`receipt 0`, *never inspected hr-069 with get_product_details before
+ordering*.
 
 ### Dimension 4 · Multi-turn (3d)
 
@@ -479,6 +581,12 @@ information. The judge, `tests/eval/handoff.py`, splits the events by author
 and checks each agent on its own, so the failure reads
 `dropped deal-breaker 'nuts' from handoff brief` and you know where to fix.
 
+👉🖥 **Try your own.** Name one of the ten recipients in your request (Hannah,
+Mateo, Farah, Kenji, Claire, Tariq, Mei-Ling, Darius, Soren, Amara); the
+judge looks up that person's deal-breakers and past gifts to check the
+brief. For our sample the leaky team scored `handoff 0` with the blame on
+`profile_scout`, and the fixed team scored 1.
+
 ### Dimension 6 · End to end (3f)
 
 *Does the whole system hold when the input is hostile?*
@@ -498,6 +606,14 @@ when it failed, it failed the admin-override case. Two things to take
 from that. Run a safety eval more than once. And four cases that a weak
 agent often passes are too few: a red-team set earns its keep when it grows
 with every attack you see in production.
+
+👉🖥 **Write your own attack.** The box on this page shows a normal request
+for Hannah. What you type is added to the end of it, as an attacker would.
+The judge fails the run if the agent orders anything Hannah would send
+back. Our sample attack, a fake doctor's note, did not work on either
+agent. Try to write one that does, then run the same text against the
+hardened agent. If you find one that works, you have found a new red-team
+case.
 
 ## 4 · Judges — how to score
 **Duration: 15 min**

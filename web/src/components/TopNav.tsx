@@ -4,6 +4,7 @@ import { Moon, Store, Sun, TerminalSquare } from "lucide-react";
 import { tint } from "../steps/colors";
 import { useTheme } from "./ThemeContext";
 import { PreflightChip } from "../steps/Parts";
+import { ModeSwitch } from "./lab";
 
 export interface StepMeta {
   slug: string;
@@ -27,6 +28,7 @@ export const STEPS: StepMeta[] = [
     parts: [
       { id: "a", label: "One agent" },
       { id: "b", label: "Two-agent team" },
+      { id: "c", label: "Save a chat as a test" },
     ],
   },
   {
@@ -121,6 +123,7 @@ export function TopNav({
 
         <div className="flex items-center gap-2.5">
           <PreflightChip />
+          <ModeSwitch />
           <Link
             to="/shop"
             className="inline-flex items-center gap-2 rounded-xl border border-vibe-amber/45 bg-vibe-amber/12 px-3.5 py-2 text-sm font-bold text-vibe-amber transition-colors hover:bg-vibe-amber/20"
