@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { Moon, Sun, TerminalSquare } from "lucide-react";
 import { tint } from "../steps/colors";
 import { useTheme } from "./ThemeContext";
+import { GiftDockButton } from "./GiftDock";
 import { PreflightChip } from "../steps/Parts";
 
 export interface StepMeta {
@@ -121,6 +122,7 @@ export function TopNav({
 
         <div className="flex items-center gap-2.5">
           <PreflightChip />
+          <GiftDockButton />
           <button
             onClick={onOpenInspector}
             className="inline-flex items-center gap-2 rounded-xl border border-hairline bg-overlay px-3.5 py-2 text-sm font-semibold text-fg transition-colors hover:bg-card-hover"

@@ -235,3 +235,8 @@ package-lock.json
 # Runtime state of the self-healing page: the season's orders and the cases harvested from them
 /data/production/
 /tests/eval/datasets/harvested.json
+
+# GiftStudio Cloud Run deploy state, logs, and build bundle
+/runs/
+/giftstudio/_bundle/
+/workshop/.carved

@@ -1,4 +1,5 @@
 import { In } from "../components/shared";
+import { useGiftDock } from "../components/GiftDock";
 import { Hero } from "../components/gift";
 import { COLORS, tint } from "./colors";
 
@@ -48,6 +49,7 @@ const PILLARS = [
 ];
 
 export function Summary() {
+  const { setOpen } = useGiftDock();
   return (
     <div className="space-y-10">
       <Hero
@@ -85,6 +87,35 @@ export function Summary() {
               </div>
             </div>
           ))}
+        </div>
+      </In>
+
+      <In delay={0.2}>
+        <div
+          className="flex flex-col items-start justify-between gap-4 rounded-3xl border-2 border-dashed bg-card p-6 shadow-xl sm:flex-row sm:items-center"
+          style={{ borderColor: tint(COLORS.amber, 0.55) }}
+        >
+          <div>
+            <span
+              className="inline-block rounded-full px-3 py-1 font-mono text-xs font-bold"
+              style={{ background: tint(COLORS.amber, 0.16), color: COLORS.amber }}
+            >
+              🎄 FINALE · RIBBON VILLAGE
+            </span>
+            <h2 className="font-display mt-2 text-2xl">Drop a holiday gift under the shared 3D tree</h2>
+            <p className="mt-1 text-base text-fg-muted">
+              Open <strong className="text-fg">Send a gift</strong> to let your Cloud Run GiftStudio agent pick from 200 items, write a holiday card, and place it live on the village screen.
+            </p>
+          </div>
+          <div className="flex shrink-0 items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setOpen(true)}
+              className="rounded-2xl bg-vibe-green px-6 py-3 text-sm font-bold text-white shadow-lg transition-opacity hover:opacity-90"
+            >
+              🎁 Send a gift →
+            </button>
+          </div>
         </div>
       </In>
     </div>
