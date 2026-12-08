@@ -316,8 +316,8 @@ export function Part2({ part, overview, onHolesChanged }: { part: string; overvi
       <CodeHoleCard
         path="workshop/agent.py"
         holeNames={[]}
-        title="Your agent · workshop/agent.py"
-        summary="This is the exact agent you will evaluate in Parts 3–6. Edit its instruction or tool list and save: adk web and every eval reload it live."
+        title="2a · Single Agent (workshop/agent.py)"
+        summary="This single shopping agent is evaluated in 3a–3d, 3f, 5a, 5b, and 6a. Edit its instruction or tool list and save: adk web and every eval reload it live."
         accent="var(--vibe-cyan)"
         onChanged={onHolesChanged}
       />
@@ -622,7 +622,10 @@ function DimensionPage({ dim, overview }: { dim: Dim; overview: WorldOverview })
   }, [dim.n, dim.primarySource, dim.split]);
 
   const source = dim.primarySource;
-  const shortAgentLabel = source === "team_workflow" ? "team_workflow/agent.py" : "workshop/agent.py";
+  const agentFile = source === "team_workflow" ? "team_workflow/agent.py" : "workshop/agent.py";
+  const agentName = source === "team_workflow" ? "2b Team Workflow" : "2a Single Agent";
+  const buildLink = source === "team_workflow" ? "/step/build/b" : "/step/build/a";
+  const shortAgentLabel = `${agentName} (${agentFile})`;
   const cliCmd = commandText(source, "", dim.dataset, dim.config);
 
   const execute = async () => {
@@ -669,11 +672,15 @@ function DimensionPage({ dim, overview }: { dim: Dim; overview: WorldOverview })
           <span className="rounded-full bg-vibe-cyan/15 px-3 py-1 font-mono text-xs font-extrabold uppercase tracking-wider text-vibe-cyan">
             Step 1 · Target
           </span>
-          <span className="font-bold text-fg">
-            {source === "team_workflow" ? "Your workflow" : "Your agent"}
-          </span>
-          <code className="rounded-lg border border-hairline bg-overlay px-2 py-0.5 font-mono text-xs text-vibe-cyan">
-            {shortAgentLabel}
+          <Link
+            to={buildLink}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-vibe-amber/40 bg-vibe-amber/10 px-2.5 py-0.5 font-bold text-vibe-amber transition-colors hover:bg-vibe-amber/20"
+            title={`Built in ${source === "team_workflow" ? "2b" : "2a"} — click to open`}
+          >
+            {agentName}
+          </Link>
+          <code className="rounded-lg border border-hairline bg-overlay px-2 py-0.5 font-mono text-xs text-fg-muted">
+            {agentFile}
           </code>
           {info && (
             <span className="font-mono text-xs text-fg-muted">
@@ -691,7 +698,7 @@ function DimensionPage({ dim, overview }: { dim: Dim; overview: WorldOverview })
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <RunButton label={`Run eval on ${shortAgentLabel} (ADK SDK)`} busy={busy} onClick={execute} />
+          <RunButton label={`Run eval on ${agentName} (ADK SDK)`} busy={busy} onClick={execute} />
           <button
             onClick={() => setShowCli((v) => !v)}
             className="inline-flex items-center gap-2 rounded-2xl border-2 border-hairline bg-overlay px-4 py-3.5 font-mono text-sm font-bold text-fg-muted transition-colors hover:border-vibe-cyan hover:text-fg"

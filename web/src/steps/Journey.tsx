@@ -353,7 +353,7 @@ function Climb({
         <CodeHoleCard
           path="workshop/agent.py"
           holeNames={[...CLIMB_HOLES]}
-          title="Your agent · workshop/agent.py"
+          title="2a · Single Agent (workshop/agent.py)"
           summary="Uncomment one tool per cycle yourself, or use the guided button above."
           accent="var(--vibe-blue)"
           onChanged={(h) => {
@@ -367,7 +367,7 @@ function Climb({
         people={trainPeople(overview)}
         cases={latest?.cases}
         busy={busy}
-        label={latest ? <>workshop/agent.py · {latest.workshop_tools.length} tools on train8</> : <>workshop/agent.py · train8 (8 study requests)</>}
+        label={latest ? <>2a Single Agent (workshop/agent.py) · {latest.workshop_tools.length} tools on train8</> : <>2a Single Agent (workshop/agent.py) · train8 (8 study requests)</>}
       />
       <Learn tool="workshop/agent.py">When an agent fails, bucket the errors and add missing tools/context before rewriting the prompt.</Learn>
     </Page>
@@ -463,11 +463,11 @@ function FinalExam({
         <DiagramCard slide="s22_holdout_live" crop={[20, 68, 336, 276]} overrides={overrides} busy={busy} />
       </div>
       <div className="flex flex-wrap items-center gap-4">
-        <RunButton label="Run workshop/agent.py on the 8 sealed requests" busy={busy} onClick={open} />
+        <RunButton label="Run 2a Single Agent on the 8 sealed requests" busy={busy} onClick={open} />
         <RecordedChip of={run} />
       </div>
       <ErrorNote error={error} />
-      <GiftRun people={trainPeople(overview, "holdout8")} cases={run?.cases} busy={busy} label="holdout8 · 8 unseen requests for workshop/agent.py" />
+      <GiftRun people={trainPeople(overview, "holdout8")} cases={run?.cases} busy={busy} label="holdout8 · 8 unseen requests for 2a Single Agent (workshop/agent.py)" />
       <Learn tool="tests/eval/datasets/holdout8.json">Keep one dataset sealed. After tuning on train8, holdout8 is the only honest check that your fixes generalize.</Learn>
     </Page>
   );
@@ -576,20 +576,20 @@ function Gate({
         onChanged={onHolesChanged}
       />
       <div className="flex flex-wrap items-center gap-4">
-        <RunButton label="Test gate: broken baseline (day_one) → your workshop/agent.py" busy={busy !== null} onClick={run} />
+        <RunButton label="Test gate: 2-tool baseline → your 2a Single Agent" busy={busy !== null} onClick={run} />
         <RecordedChip of={(mine ?? bad) as never} />
       </div>
       <ErrorNote error={error} />
       {(bad || busy === "bad") && (
         <>
-          {bad && banner("baseline day_one (app/agent.py)", bad)}
+          {bad && banner("baseline day_one (2 tools)", bad)}
           <GiftRun people={trainPeople(overview, "holdout8")} cases={bad?.run.cases} busy={busy === "bad"} label="baseline day_one (2 tools) at the gate" />
         </>
       )}
       {(mine || busy === "mine") && (
         <>
-          {mine && banner("your workshop/agent.py", mine)}
-          <GiftRun people={trainPeople(overview, "holdout8")} cases={mine?.run.cases} busy={busy === "mine"} label="your workshop/agent.py at the gate" />
+          {mine && banner("your 2a Single Agent (workshop/agent.py)", mine)}
+          <GiftRun people={trainPeople(overview, "holdout8")} cases={mine?.run.cases} busy={busy === "mine"} label="your 2a Single Agent (workshop/agent.py) at the gate" />
         </>
       )}
       <Learn tool="scripts/gate.sh">A release gate is an eval with thresholds and an exit code. Put it in CI.</Learn>

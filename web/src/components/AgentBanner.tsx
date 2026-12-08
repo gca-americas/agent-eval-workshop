@@ -83,7 +83,9 @@ export function AgentIdentityBar({
               >
                 {isBroken ? "test fixture · broken agent" : "evaluating"}
               </span>
-              <span className="text-xl font-bold text-fg">{info?.label ?? (source === "workshop" ? "Your agent" : variant)}</span>
+              <span className="text-xl font-bold text-fg">
+                {info?.label ?? (source === "workshop" ? "2a · Single Agent" : source === "team_workflow" ? "2b · Team Workflow (4 nodes)" : variant)}
+              </span>
               {info?.file && (
                 <code className="rounded-lg bg-overlay px-2.5 py-0.5 font-mono text-sm text-vibe-cyan">{info.file}</code>
               )}
