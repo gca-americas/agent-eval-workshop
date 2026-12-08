@@ -89,8 +89,8 @@ HOLES: dict[str, tuple[str, str, str]] = {
     # Self-healing · the fix that production taught us
     "HOLE_HEAL_LEDGER": (
         "workshop/agent.py",
-        '''# TODO: HOLE_HEAL_LEDGER — uncomment to read this season's orders too
-# from giftshop.ledger import get_gift_history  # noqa: E402, F811''',
+        # The TODO must not contain the answer line word for word: fill and reset match on these strings.
+        '''# TODO: HOLE_HEAL_LEDGER — take get_gift_history from giftshop.ledger instead: it also reads this season's orders''',
         '''from giftshop.ledger import get_gift_history  # noqa: E402, F811''',
     ),
 }

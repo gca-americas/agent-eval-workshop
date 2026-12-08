@@ -29,6 +29,9 @@ def main() -> int:
     for rel, items in sorted(by_file.items()):
         live = (ROOT / rel).read_text()
         for name, anchor, snippet in items:
+            if snippet in anchor or anchor in snippet:
+                print(f"  ✗ {name}: the TODO text and the answer overlap, so fill and reset cannot tell them apart")
+                fails.append(name)
             if anchor not in live and snippet not in live:
                 print(f"  ✗ {name}: neither snippet nor anchor found in {rel}")
                 fails.append(name)

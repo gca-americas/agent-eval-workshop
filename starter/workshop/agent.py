@@ -33,8 +33,7 @@ from giftshop.tools import (  # noqa: E402, F401
 )
 
 # Heal · Production: the address book plus this season's orders, so last week's gift is not sent again
-# TODO: HOLE_HEAL_LEDGER — uncomment to read this season's orders too
-# from giftshop.ledger import get_gift_history  # noqa: E402, F811
+# TODO: HOLE_HEAL_LEDGER — take get_gift_history from giftshop.ledger instead: it also reads this season's orders
 
 MODEL = os.environ.get("GIFTSHOP_MODEL", "gemini-3.5-flash-lite")
 
