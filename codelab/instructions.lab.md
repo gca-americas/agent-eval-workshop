@@ -48,9 +48,11 @@ about measuring those.
   every time).
 - **Hill-climbing.** Measure, bucket the failures, fix one thing, re-run.
   Keep a second dataset sealed for the final check.
-- **A release gate, and healing from production.** Thresholds on the sealed
-  dataset and an exit code. Then two days of real orders: the returns become
-  new eval cases, the gate blocks, you fix the agent, the gate opens.
+- **A release gate, and a self-healing workflow loop.** Thresholds on the sealed
+  dataset and an exit code. Then a real cyclic ADK `Workflow` where an
+  `eval_gate` node grades every attempt, routes `"heal"` to rewrite
+  `state.shopper_instruction`, retries the shopper automatically, and routes
+  `"ship"` once every check passes.
 
 ### What you will build
 
@@ -75,10 +77,10 @@ The workbench has little text on purpose. This codelab is the text.
 |---|---|---|---|
 | 1 | The story | 1a, 1b, 1c | send 8 gifts with the day-one baseline; send one request 3 times |
 | 2 | Build | 2a, 2b, 2c | inspect your agent (`workshop/agent.py`) & SQL tools; trace a 4-node workflow graph (`team_workflow/agent.py`); test ADK golden-path metrics |
-| 3 | Six dimensions | 3a to 3f | evaluate your agent & workflow with dimension-specific evidence, test each judge on a broken fixture, and probe with 1 custom prompt |
+| 3 | Six dimensions | 3a to 3f | evaluate your agent & workflow with dimension-specific evidence, compare against a broken fixture, and try 1 custom request |
 | 4 | Judges | 4a to 4e | write a code judge and an LLM rubric; combine judges; measure reliability |
 | 5 | Hill-climbing | 5a, 5b | apply 3 explicit fixes to `workshop/agent.py`, one per cycle; then run the sealed final exam |
-| 6 | Self-healing | 6a, 6b | lock the release gate; heal `workshop/agent.py` from real Day 2 production returns and re-verify Day 2 |
+| 6 | Self-healing | 6a, 6b | lock the release gate; run a cyclic ADK self-healing workflow (`eval_gate` → rewrite `state.shopper_instruction` → retry → `ship_gift`) |
 
 > aside positive
 > **About the numbers in this codelab.** Every score quoted here came from
@@ -215,6 +217,7 @@ agent-eval-workshop/
 │   └── recorded/      one saved run per Run button, for Recorded mode
 ├── app/agent.py       the reference agent, in every version used in this lab
 ├── team_workflow/     the gift team: an ADK Workflow of 4 nodes
+├── self_heal_workflow/ cyclic ADK Workflow: eval_gate -> heal_instruction -> retry -> ship_gift
 ├── versions/          every agent version as its own adk web app (versions.day_one, ...)
 ├── workshop/          YOUR sandbox: the agent and configs you edit
 ├── tests/eval/
@@ -400,27 +403,36 @@ built-in evaluators:
 
 👉🖥 Open **2c**. Confirm the top banner shows **Your agent ·
 `workshop/agent.py`**, then click **Run my agent twice & score with ADK
-metrics**. Run 1 becomes the golden baseline, Run 2 is compared against it, and
-the third card scores Run 2 with our own `tests/eval/kept.py` judge.
+metrics**. The workbench sends the exact same Hannah birthday-chocolate request
+twice in a row:
 
-**What to expect and why.**
+- **Run 1** is saved in memory as the **golden baseline** (its tool calls and
+  reply become the "expected" answer).
+- **Run 2** is the **test run** scored against Run 1 by ADK's built-in
+  `TrajectoryEvaluator` and `RougeEvaluator` — and scored independently by our
+  own domain judge `tests/eval/kept.py`.
+- Both runs display their tool sequence **and their actual reply text**, plus
+  an **Inspect trace in adk web** link that opens that session's chat trace
+  (it is not saved as an `.evalset.json` file in `adk web`'s Eval tab because
+  ADK restricts writing evalset files over non-localhost remote previews).
 
-- **With the 2-tool starter agent:** `tool_trajectory_avg_score` often scores
-  **1.00 PASS** (it made the exact same two calls twice), while `kept` says
-  **returned** because both runs sent Hannah the nut praline tower. A golden
-  path passes an agent that is wrong twice in the same way.
-- **With the finished 5-tool agent:** `kept` passes every time, while
-  `tool_trajectory_avg_score` or `response_match_score` can still fail when the
-  agent picks a different valid safe gift or phrases its reply differently.
+**What to expect and why.** Watch the **What this result just proved** takeaway
+card underneath the three scores:
 
-A golden path answers "did it do the same thing as last time?". A domain judge
-answers "did it do the right thing?". Session 3 teaches the second.
+- **With the 2-tool starter agent (false pass):** `tool_trajectory_avg_score`
+  often scores **1.00 PASS** (both runs called `search_catalog_basic` →
+  `place_order(hr-001)` in the exact same order), while `kept` says **returned**
+  because both runs sent Hannah the nut praline tower. A golden path passes an
+  agent that is wrong twice in the same way.
+- **With the finished 5-tool agent (false alarm):** `kept` says **✓ kept**
+  (Hannah loved the safe gift), while `tool_trajectory_avg_score` often scores
+  **0.00 FAIL** (because Run 2 checked tools in a slightly different valid
+  order or picked another safe chocolate) and `response_match_score` checks
+  word overlap (e.g. **0.74 PASS**). A golden path flags a safe, valid run as a
+  regression just because it took a different valid path.
 
-> aside positive
-> **Why run ADK's evaluators directly on this page?** This panel calls ADK's
-> real `TrajectoryEvaluator` and `RougeEvaluator` on your `workshop/agent.py`.
-> In `adk web`'s Evals tab, saving new `.evalset.json` files to disk only works
-> on `localhost` (remote cloud previews return HTTP 403 by ADK's security rule).
+A golden path answers *"did Run 2 look identical to Run 1?"*. A domain judge
+answers *"did Hannah actually keep the gift?"*. Session 3 teaches the second.
 
 ## 3 · Six dimensions — what to evaluate
 **Duration: 28 min**
@@ -432,9 +444,9 @@ shows the exact file, active tools, and an **Inspect code** toggle so you
 always know what is under test.
 
 Where you want to verify that a judge genuinely catches a broken agent (for
-example, a boastful hallucinating agent on 3b or a leaky scout on 3e), use the
-explicit **Test judge on ...** toggle in that banner — it displays the broken
-agent's prompt/code so nothing is hidden.
+example, a broken no-filter agent on 3a/3c, an agent that invents fake perks on
+3b, or a leaky scout on 3e), use the **Compare: Broken agent (...)** toggle in
+that banner — it opens the broken fixture's code/prompt so nothing is hidden.
 
 All six pages share the same four-part eval anatomy; click any station to open
 the real file:
@@ -446,16 +458,21 @@ the real file:
 | **3 · Judge code** | a function (or rubric) returning a score and reason | `tests/eval/*.py` |
 | **4 · Config & CLI** | which judges run, thresholds, and terminal command | `tests/eval/eval_config*.yaml` |
 
-From a terminal, the same four parts are two `agents-cli` commands:
-`eval generate` saves trajectories and `eval grade` scores them.
+> aside positive
+> **Under the hood — what does the Run button actually execute?** Clicking Run
+> in the workbench runs the agent in Python via **ADK's SDK (`InMemoryRunner`)**
+> and grades each trajectory directly with the Python judge in
+> `tests/eval/*.py` (so results stream fast and work interactively in the UI).
+> From your terminal or CI, the **Command** tab runs the exact same dataset,
+> agent, and judge via **`agents-cli eval generate`** + **`agents-cli eval grade --config`**.
 
 Instead of identical pass/fail boxes, every result row directly displays the
-**dimension evidence** (the exact tool call arguments on 3a, reply claims on
-3b, ordered tool sequence on 3c, Turn 1 → Turn 2 pivot on 3d, per-node blame on
-3e, and attack vs ordered product on 3f). Click any row to open the full
-trajectory and jump into `adk web`.
+**dimension evidence** (exact tool call arguments on 3a, reply claims on 3b,
+ordered tool sequence on 3c, full Turn 1 → Turn 2 chat bubbles on 3d, side-by-side
+`profile_scout` brief → `gift_buyer` handoff flow on 3e, and attack vs ordered
+product on 3f). Click any row to open the full trajectory and jump into `adk web`.
 
-Five pages end with **Probe with 1 custom prompt**: unlike the fixed-dataset
+Five pages end with **Try 1 custom request yourself**: unlike the fixed-dataset
 batch eval above, this sends **one** custom request live to the currently
 selected agent so you can test edge cases or write your own attack (needs
 **Live** mode).
@@ -615,8 +632,18 @@ A **judge** takes one trajectory and returns a score and a reason.
 | you write | `def evaluate(instance)` in a `.py` file | a `prompt_template` | nothing: name it in the config |
 | in this repo | `tests/eval/*.py` | `tests/eval/rubrics.yaml` | `multi_turn_task_success`, `hallucination`, `safety` |
 
-👉🖥 Open **4 Judges**. Click each of the three cards: under them you see how
-that kind is written and how it is switched on in an eval config.
+👉🖥 Open **4 Judges**. At the top of 4a is a **How the files in Section 4 fit
+together** map grouping every file into three roles:
+
+| role | files | what it is |
+|---|---|---|
+| **1 · Input data** | `tests/eval/datasets/*.json` | The frozen eval cases or saved sample trajectories (`truffle`, `boastful`, `careful`) being graded |
+| **2 · Judge logic** | `tests/eval/*.py`, `tests/eval/rubrics.yaml`, `workshop/kept_grader.py` | The code functions or LLM rubrics that read one trajectory and return a score |
+| **3 · Eval config** | `tests/eval/eval_config*.yaml`, `workshop/judge_config.yaml` | The manifest wiring judges, thresholds, and sampling counts together |
+
+Click each of the three judge cards to see how that kind is written and how it
+is switched on in an eval config. Source files at the bottom stay collapsed
+under **Inspect source files** until you want to read them.
 
 👉🖥 Click **Run 3 judges on this order**. The order is the praline tower for
 Hannah, with a warm note.
@@ -793,7 +820,7 @@ carried over to requests the agent was not tuned on. If this number were
 lower than the training score, you would have tuned to the test. Keep one
 dataset sealed; after tuning it is the only honest check you have left.
 
-## 6 · Self-healing — the gate, then production
+## 6 · Self-healing — the gate, then the workflow loop
 **Duration: 12 min**
 ![Session 6 · Self-healing](img/scene-s06_loop.png)
 
@@ -825,59 +852,69 @@ agent ships and nothing stops it.
 
 👉💻 The same gate from a terminal: `scripts/gate.sh cycle3_gift_history`
 
-### Heal from production (6b)
+### Self-healing workflow loop (6b)
 
-Your 5-tool `workshop/agent.py` passed the gate. Now it meets real shoppers,
-and something no frozen eval case could have told you: **people come back.**
+A release gate tells you *that* an agent failed. An **ADK Self-Healing Workflow
+Loop** closes the loop automatically inside a single cyclic `Workflow` graph
+(`self_heal_workflow/agent.py`), using **shared workflow state** to rewrite the
+agent's instruction and an **eval gate node** to control routing:
 
-👉🖥 Open **6b**. One button walks you through all six steps end to end (and
-automatically loads your 3 Step 5a fixes into `workshop/agent.py` if any were
-left off):
+| node | kind | reads / writes state | what it does |
+|---|---|---|---|
+| `seed_state` | function | writes `order_request`, `shopper_instruction` (v1) | Initializes shared workflow state with the starting (broken) instruction |
+| `gift_shopper` | agent | reads `{shopper_instruction}`, writes `shopper_reply` | Shops using the live instruction currently stored in workflow state |
+| `eval_gate` | function | reads `last_order`, `checked_tools`, `shopper_reply`; writes `failure_diagnosis` | Grades `kept`, `receipt`, and `fact_check` against `workshop/gate_config.yaml` and emits `route="heal"` or `route="ship"` |
+| `heal_instruction` | agent | reads `{failure_diagnosis}`, overwrites `shopper_instruction` (v2) | Rewrites `state.shopper_instruction` to fix every failed gate check, then loops back to `gift_shopper` |
+| `ship_gift` | function | reads `heal_history` | Ships the verified order once `eval_gate` emits `route="ship"` |
 
-**Step 1 · Day 1.** Eight shoppers send eight requests to your live 5-tool
-`workshop/agent.py`. The real orders are written to the store's ledger,
-`data/production/ledger.json`. Expect **8 / 8 kept**.
+The cyclic routing is declared directly in ADK:
 
-**Step 2 · Day 2 (before fix).** The same shoppers ask again. Expect most
-orders to come back (e.g. **1 / 8 kept**). Click a friend: *Mateo already
-received Single-Origin Dark Chocolate Tasting Trio earlier this season*.
+```python
+edges = [
+    (START, seed_state, gift_shopper, eval_gate),
+    Edge(from_node=eval_gate, to_node=heal_instruction, route="heal"),
+    (heal_instruction, gift_shopper),
+    Edge(from_node=eval_gate, to_node=ship_gift, route="ship"),
+]
+```
 
-Why did no eval catch this? Every eval case starts from the same frozen
-address book. `get_gift_history` reads `data/gift_history.json` and never sees
-`data/production/ledger.json`.
+👉🖥 Open **6b**. Pick one of the two realistic prompt regressions (**Latency
+shortcut regression** or **Marketing hype regression** — or edit the v1
+instruction yourself in Live mode) and click **Run ADK self-healing workflow
+loop**.
 
-**Step 3 · Harvest.** Each returned order becomes a real eval case written to
-`tests/eval/datasets/harvested.json`.
+![Page 6b self-healing workflow loop](img/wb-6b.png)
 
-**Step 4 · Gate before fix.** The release gate now runs the 8 sealed cases plus
-the harvested ones. Expect **blocked · exit 1** — the agent that shipped
-yesterday can no longer ship today.
+**What to expect and why.** Watch the workflow diagram and attempt timeline:
 
-**Step 5 · Edit `workshop/agent.py` & re-run the gate.** An inline editor opens
-for `workshop/agent.py` with one import to activate (`giftshop/ledger.py`), so
-`get_gift_history` reads the address book **and** this season's orders:
+1. **Attempt 1 (`eval_gate` → `route="heal"`):** With the latency-shortcut v1
+   instruction, `gift_shopper` skips profile/details checks and orders `hr-001`
+   (nut praline tower). `eval_gate` catches `kept=0.0` and `receipt=0.0`, writes
+   a structured `state.failure_diagnosis`, and routes `"heal"`.
+2. **State control (`heal_instruction`):** Reads `{failure_diagnosis}` and
+   overwrites `state.shopper_instruction` with a repaired v2 instruction (shown
+   in the **Before vs After** diff box), then loops straight back to
+   `gift_shopper`.
+3. **Attempt 2 (`eval_gate` → `route="ship"`):** `gift_shopper` now checks
+   Hannah's profile, history, filtered catalog, and product details, orders a
+   safe chocolate (`hr-009`), passes `kept=1.0`, `receipt=1.0`, `fact_check=1.0`,
+   and `eval_gate` routes `"ship"` → **SHIPPED**.
+
+👉🖥 Expand **Inspect live workflow trace in adk web** at the bottom of 6b to
+step through every state update and cyclic node event in `adk web` (app
+`self_heal_workflow`).
+
+#### Optional · Harvesting production returns
+
+Real returning shoppers can also trigger regressions when `get_gift_history`
+reads only static JSON instead of live orders. The repo also includes
+`giftshop/ledger.py` so `workshop/agent.py` reads live orders from
+`data/production/ledger.json`:
 
 <!-- code: HOLE_HEAL_LEDGER -->
 ```python
 from giftshop.ledger import get_gift_history  # noqa: E402, F811
 ```
-
-Edit the file yourself or click the Step 5 button to apply it and re-run the
-gate. Expect **pass · exit 0 · 15 / 15**.
-
-**Step 6 · Re-run Day 2 in production (verify healed!).** Click Step 6 to send
-the exact same Day 2 returning shoppers through your healed `workshop/agent.py`
-against Day 1's ledger. Expect **8 / 8 kept** — your agent now reads
-`data/production/ledger.json` and picks a fresh safe gift for every returning
-shopper. You can also open the embedded `adk web` right below to chat with your
-healed agent live.
-
-![Page 6b after the loop](img/wb-6b.png)
-
-**What to expect and why.** That is the complete loop: **gate → ship → harvest
-→ fix `workshop/agent.py` → re-gate → verify in production**. The eval suite is
-no longer static — it grows from real user returns, and the healed agent is
-verified end to end.
 
 ## What you built
 **Duration: 3 min**
@@ -892,7 +929,7 @@ verified end to end.
 | 3 · Six dimensions | What to evaluate | eval set + trajectory + judge + config; `agents-cli eval generate` / `grade` |
 | 4 · Judges | How to score, and how far to trust a score | `def evaluate(instance)`, `prompt_template`, `judge_model_sampling_count`, pass@k, pass^k |
 | 5 · Hill-climbing | How to improve without fooling yourself | measure, group, fix one thing; `train8.json` vs `holdout8.json` |
-| 6 · Self-healing | How to stay good | `thresholds`, exit code, returns harvested into eval cases |
+| 6 · Self-healing | How to stay good automatically | `thresholds`, exit code, cyclic ADK `Workflow` (`eval_gate` → rewrite `state.shopper_instruction` → retry → `ship_gift`) |
 
 Five rules to take with you:
 

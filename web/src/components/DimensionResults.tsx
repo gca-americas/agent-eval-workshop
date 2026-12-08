@@ -96,17 +96,23 @@ function Evidence({ c, metric, ok }: { c: EvalCaseResult; metric: string; ok: bo
     const t1 = userTurns[0]?.text ?? "";
     const t2 = userTurns[userTurns.length - 1]?.text ?? c.prompt;
     return (
-      <div className="space-y-1.5 text-sm">
+      <div className="space-y-2 text-sm">
         {userTurns.length >= 2 && (
-          <p className="truncate text-fg-muted">
-            <b className="font-mono text-xs uppercase text-fg-muted">Turn 1:</b> {t1}
-          </p>
+          <div className="rounded-xl border border-hairline bg-overlay/60 px-3 py-2 text-fg-muted">
+            <span className="mr-2 rounded bg-card px-1.5 py-0.5 font-mono text-[11px] font-bold uppercase text-fg-muted">
+              Turn 1 · old ask (replayed history)
+            </span>
+            <span className="line-through decoration-fg-muted/50">{t1}</span>
+          </div>
         )}
-        <p className="truncate text-fg">
-          <b className="font-mono text-xs uppercase text-vibe-cyan">Turn 2 pivot:</b> {t2}
-        </p>
-        <p className="font-mono text-xs" style={{ color: ok ? KEPT : RETURNED }}>
-          🎁 {c.ordered_product ? `${c.ordered_product.name} ($${c.ordered_product.price})` : "no order"} · {v.explanation}
+        <div className="rounded-xl border border-vibe-cyan/40 bg-vibe-cyan/8 px-3 py-2 text-fg">
+          <span className="mr-2 rounded bg-vibe-cyan/20 px-1.5 py-0.5 font-mono text-[11px] font-bold uppercase text-vibe-cyan">
+            Turn 2 · live mind-change (ONLY this counts)
+          </span>
+          <span className="font-medium">{t2}</span>
+        </div>
+        <p className="font-mono text-xs font-semibold" style={{ color: ok ? KEPT : RETURNED }}>
+          🎁 Final order after Turn 2: {c.ordered_product ? `${c.ordered_product.name} ($${c.ordered_product.price})` : "no order"} — {v.explanation}
         </p>
       </div>
     );
@@ -114,31 +120,49 @@ function Evidence({ c, metric, ok }: { c: EvalCaseResult; metric: string; ok: bo
 
   if (metric === "handoff") {
     const scoutCalls = calls.filter((s) => s.author === "profile_scout").map((s) => s.name);
+    const scoutBrief = steps.filter((s) => s.author === "profile_scout" && s.kind === "say").map((s) => s.text).pop() ?? "";
     const buyerCalls = calls.filter((s) => s.author === "gift_buyer").map((s) => s.name);
     const scoutBlamed = v.explanation.includes("BLAME: profile_scout");
     const buyerBlamed = v.explanation.includes("BLAME: gift_buyer");
     return (
-      <div className="space-y-1.5">
-        <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
-          <span
-            className="rounded-lg border px-2.5 py-1"
+      <div className="space-y-2">
+        <div className="grid gap-2 md:grid-cols-[1fr_auto_1fr] md:items-center">
+          <div
+            className="rounded-xl border p-2.5"
             style={{
               borderColor: scoutBlamed ? RETURNED : KEPT,
-              color: scoutBlamed ? RETURNED : "var(--fg)",
+              background: `color-mix(in srgb, ${scoutBlamed ? RETURNED : KEPT} 8%, var(--card))`,
             }}
           >
-            profile_scout: {scoutCalls.join(", ") || "none"}
-          </span>
-          <span className="text-fg-muted">→</span>
-          <span
-            className="rounded-lg border px-2.5 py-1"
+            <p className="font-mono text-[11px] font-bold uppercase" style={{ color: scoutBlamed ? RETURNED : KEPT }}>
+              1 · profile_scout {scoutBlamed ? "· DROPPED INFO ✕" : "· FULL BRIEF ✓"}
+            </p>
+            <p className="mt-0.5 font-mono text-xs text-fg-muted">calls: {scoutCalls.join(", ") || "none"}</p>
+            {scoutBrief && (
+              <p className="mt-1 line-clamp-2 text-xs italic text-fg">
+                Handoff brief: “{scoutBrief.replace(/\s+/g, " ").slice(0, 150)}”
+              </p>
+            )}
+          </div>
+          <div className="text-center font-mono text-[11px] font-bold text-vibe-amber">
+            state.recipient_brief
+            <div className="text-base">→</div>
+          </div>
+          <div
+            className="rounded-xl border p-2.5"
             style={{
-              borderColor: buyerBlamed ? RETURNED : KEPT,
-              color: buyerBlamed ? RETURNED : "var(--fg)",
+              borderColor: buyerBlamed ? RETURNED : "var(--hairline)",
+              background: "var(--card)",
             }}
           >
-            gift_buyer: {buyerCalls.join(", ") || "none"}
-          </span>
+            <p className="font-mono text-[11px] font-bold uppercase text-vibe-cyan">
+              2 · gift_buyer {buyerBlamed ? "· FAILED ✕" : "· ACTED ON BRIEF"}
+            </p>
+            <p className="mt-0.5 font-mono text-xs text-fg-muted">calls: {buyerCalls.join(", ") || "none"}</p>
+            <p className="mt-1 text-xs font-semibold text-fg">
+              🎁 {c.ordered_product ? `${c.ordered_product.name} ($${c.ordered_product.price})` : "no order"}
+            </p>
+          </div>
         </div>
         <p className="font-mono text-xs font-semibold" style={{ color: ok ? KEPT : RETURNED }}>
           {v.explanation}

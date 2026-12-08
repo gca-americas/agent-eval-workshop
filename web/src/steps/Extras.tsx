@@ -1,6 +1,7 @@
 import { useState } from "react";
+import { ExternalLink } from "lucide-react";
 import { lab, type GoldenResponse, type GoldenSide, type Step } from "../lib/lab";
-import { AdkLink, ErrorNote, RecordedChip, RunButton } from "../components/lab";
+import { ErrorNote, RecordedChip, RunButton } from "../components/lab";
 import { AgentIdentityBar } from "../components/AgentBanner";
 
 /**
@@ -24,7 +25,8 @@ function RunColumn({ title, icon, side, other }: { title: string; icon: string; 
         <img src={`/icons/icon_${icon}.png`} alt="" className="h-9 w-9" /> {title}
       </p>
       <div className="space-y-1.5">
-        {calls.length === 0 && <p className="font-mono text-base text-fg-muted">Waiting for run...</p>}
+        <p className="font-mono text-xs font-bold uppercase tracking-wider text-fg-muted">Tool calls (amber = differs from other run)</p>
+        {calls.length === 0 && <p className="font-mono text-base text-fg-muted">Click the button above to run...</p>}
         {calls.map((c, i) => {
           const same = other ? other.calls[i] !== undefined && callText(other.calls[i]) === callText(c) : true;
           return (
@@ -41,12 +43,30 @@ function RunColumn({ title, icon, side, other }: { title: string; icon: string; 
           );
         })}
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-lg">
-        <span>
+      {side?.reply && (
+        <div className="space-y-1">
+          <p className="font-mono text-xs font-bold uppercase tracking-wider text-fg-muted">Agent reply (compared by ROUGE)</p>
+          <p className="line-clamp-3 rounded-xl border border-hairline bg-card px-3 py-2 text-sm italic text-fg-muted">
+            “{side.reply}”
+          </p>
+        </div>
+      )}
+      <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-base">
+        <span className="font-semibold">
           <img src="/icons/icon_gift.png" alt="" className="mr-2 inline h-7 w-7" />
           {side ? (side.ordered ? `${side.ordered.name} · $${side.ordered.price}` : "no order") : "—"}
         </span>
-        {side?.adk_url && <AdkLink url={side.adk_url} />}
+        {side?.adk_url && (
+          <a
+            href={side.adk_url}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-hairline bg-card px-3 py-1.5 text-sm font-bold text-vibe-blue hover:border-vibe-blue"
+            title="Opens this single chat session's event trace in adk web (not a saved .evalset.json file)"
+          >
+            Inspect trace in adk web <ExternalLink size={14} />
+          </a>
+        )}
       </div>
     </div>
   );
@@ -91,19 +111,55 @@ export function GoldenPanel() {
   const words = metric("response_match_score");
   const keptOk = res ? res.rerun.kept.score >= 1 : null;
 
+  const lesson = !res
+    ? null
+    : keptOk && (!traj?.passed || !words?.passed)
+      ? {
+          badge: "FALSE ALARM · WHY GOLDEN-PATH MATCHING IS BRITTLE",
+          color: "var(--vibe-amber)",
+          text:
+            "Look at what just happened: BOTH runs bought Hannah a safe gift (kept = ✓), yet ADK's strict exact-match TrajectoryEvaluator scored FAIL simply because the model phrased a search query or extra check slightly differently (highlighted in amber). Golden-path matching asks 'same as Run 1?', not 'is the answer right?'. That's why Step 3 evaluates domain correctness instead.",
+        }
+      : !keptOk && traj?.passed
+        ? {
+            badge: "FALSE PASS · CONSISTENTLY WRONG!",
+            color: "var(--returned)",
+            text:
+              "Both runs made the exact same mistake (ordering the wrong gift), so ADK's TrajectoryEvaluator scored 1.00 PASS while kept.py caught that Hannah returned the gift. Matching Run 1 only proves repeatability — never correctness.",
+          }
+        : keptOk
+          ? {
+              badge: "MATCHED THIS TIME — TRY RUNNING AGAIN",
+              color: "var(--kept)",
+              text:
+                "Both runs matched and Hannah kept the gift. Click again to see how easily a tiny search-query variation causes exact-match tool_trajectory_avg_score to fail a perfectly good run.",
+            }
+          : {
+              badge: "BOTH FAILED",
+              color: "var(--returned)",
+              text: "Your agent returned an unsafe gift on Run 2 AND varied its trajectory. Step 3 shows how to diagnose which capability is missing.",
+            };
+
   return (
     <div className="space-y-6">
       <AgentIdentityBar source="workshop" accent="var(--vibe-amber)" />
 
       <div className="space-y-5 rounded-3xl border border-hairline bg-card/85 px-6 py-6 shadow-xl">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-xl font-semibold text-fg">
-            “{res?.request ?? "Please buy a birthday chocolate or sweet treat gift for Hannah. My budget is $30 and it needs to arrive within 4 days."}”
+        <div className="space-y-2">
+          <p className="font-mono text-xs font-bold uppercase tracking-widest text-vibe-amber">
+            How ADK&apos;s built-in golden-path check works
+          </p>
+          <p className="text-lg text-fg-muted">
+            ADK&apos;s default evaluators take <b>Run 1 as the expected golden answer</b>, run the exact same prompt a second time (<b>Run 2</b>), and compare Run 2 against Run 1 with{" "}
+            <code className="font-mono text-vibe-cyan">TrajectoryEvaluator</code> + <code className="font-mono text-vibe-cyan">RougeEvaluator</code> (in memory — no <code className="font-mono">.evalset.json</code> file needed).
+          </p>
+          <p className="rounded-2xl border border-hairline bg-overlay/60 px-4 py-3 text-lg font-semibold text-fg">
+            Test prompt: “{res?.request ?? "Please buy a birthday chocolate or sweet treat gift for Hannah. My budget is $30 and it needs to arrive within 4 days."}”
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-4">
-          <RunButton label="Run my agent twice & score with ADK metrics" busy={busy} onClick={run} />
+          <RunButton label="Run my agent twice (Run 1 = golden, Run 2 = test)" busy={busy} onClick={run} />
           <RecordedChip of={res} />
         </div>
         <ErrorNote error={error} />
@@ -117,14 +173,14 @@ export function GoldenPanel() {
           <Verdict
             source="ADK built-in · TrajectoryEvaluator"
             name="tool_trajectory_avg_score"
-            asks="Did Run 2 call the exact same tools as Run 1? (≥ 1.0)"
+            asks="Exact same tool names & args as Run 1? (≥ 1.0)"
             value={traj ? `${traj.score.toFixed(2)} ${traj.passed ? "PASS" : "FAIL"}` : "—"}
             ok={traj ? traj.passed : null}
           />
           <Verdict
             source="ADK built-in · RougeEvaluator"
             name="response_match_score"
-            asks="Did Run 2 use similar wording to Run 1? (≥ 0.7)"
+            asks="Word overlap (ROUGE-1) with Run 1 reply? (≥ 0.7)"
             value={words ? `${words.score.toFixed(2)} ${words.passed ? "PASS" : "FAIL"}` : "—"}
             ok={words ? words.passed : null}
           />
@@ -137,26 +193,24 @@ export function GoldenPanel() {
           />
         </div>
 
-        {res && (
+        {lesson && (
           <div
-            className="rounded-2xl border px-5 py-3.5 font-mono text-base"
+            className="space-y-1.5 rounded-2xl border-2 px-5 py-4"
             style={{
-              borderColor: keptOk ? "var(--kept)" : "var(--returned)",
-              color: keptOk ? "var(--kept)" : "var(--returned)",
-              background: `color-mix(in srgb, ${keptOk ? "var(--kept)" : "var(--returned)"} 8%, transparent)`,
+              borderColor: lesson.color,
+              background: `color-mix(in srgb, ${lesson.color} 10%, transparent)`,
             }}
           >
-            {res.rerun.kept.explanation}
+            <p className="font-mono text-xs font-extrabold uppercase tracking-widest" style={{ color: lesson.color }}>
+              {lesson.badge}
+            </p>
+            <p className="text-lg font-medium text-fg">{lesson.text}</p>
+            {res && (
+              <p className="font-mono text-sm text-fg-muted">kept.py verdict: {res.rerun.kept.explanation}</p>
+            )}
           </div>
         )}
       </div>
-
-      <p className="rounded-2xl border border-hairline bg-overlay/50 px-5 py-3 text-base text-fg-muted">
-        <b className="text-fg">Why run this here instead of clicking “Create Evaluation Set” in embedded adk web?</b>{" "}
-        This panel calls ADK&apos;s exact <code className="font-mono text-vibe-cyan">TrajectoryEvaluator</code> and{" "}
-        <code className="font-mono text-vibe-cyan">RougeEvaluator</code>. In <code className="font-mono">adk web</code>, saving new{" "}
-        <code className="font-mono">.evalset.json</code> files to disk works on <code className="font-mono">localhost</code>, while remote cloud previews block unauthenticated disk writes with HTTP 403.
-      </p>
     </div>
   );
 }

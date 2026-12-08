@@ -1,4 +1,5 @@
-import { In, StepHeader } from "../components/shared";
+import { In } from "../components/shared";
+import { Hero } from "../components/gift";
 import { COLORS, tint } from "./colors";
 
 const PILLARS = [
@@ -13,47 +14,49 @@ const PILLARS = [
     step: "STEP 2",
     color: COLORS.blue,
     title: "Build & Orchestrate First",
-    line: "Personal gift-finder backed by a real 200-item SQLite FTS5 store, then a 4-node ADK `Workflow` team.",
+    line: "Personal gift-finder backed by a real 200-item SQLite FTS5 store, then a 4-node ADK Workflow team.",
     visual: "profile_scout → gift_buyer → SQLite",
   },
   {
     step: "STEP 3",
     color: COLORS.purple,
     title: "Test Every Dimension",
-    line: "Catch hallucinations (`fact_check`), skipped receipts, pivot bugs, `event.author` blame, `hr-199` hijacks, and 22× cost gaps.",
+    line: "Catch hallucinations (fact_check), skipped receipts, pivot bugs, event.author blame, hr-199 hijacks, and 22× cost gaps.",
     visual: "Response · Path · Turns · Handoff · Safety",
   },
   {
     step: "STEP 4",
     color: COLORS.green,
     title: "Pick the Right Metric Tool",
-    line: "Deterministic code judges first (`kept`), calibrated binary LLM rubrics for tone, and `pass^k` for reliability.",
+    line: "Deterministic code judges first (kept), calibrated binary LLM rubrics for tone, and pass^k for reliability.",
     visual: "Code ($0) + Binary LLM + pass^3",
   },
   {
     step: "STEP 5",
     color: COLORS.amber,
     title: "Hill-Climb, One Fix per Cycle",
-    line: "Iterate on the training evals (`0/8 → 8/8` via Context → Tools → Memory) and keep the sealed set untouched until the end.",
+    line: "Iterate on the training evals (0/8 → 8/8 via Context → Tools → Memory) and keep the sealed set untouched until the end.",
     visual: "0 → 8 / 8 · one fix per cycle",
   },
   {
     step: "STEP 6",
     color: COLORS.cyan,
-    title: "Gate & Self-Heal in Production",
-    line: "Lock the CI release gate on sealed cases, harvest real Day 2 returns into new tests, fix workshop/agent.py, and re-verify in production.",
-    visual: "Gate → Ship → Harvest → Fix → Re-Verify",
+    title: "Gate & Self-Healing Workflow",
+    line: "Lock workshop/gate_config.yaml, then wire eval_gate into a cyclic ADK Workflow that patches state.shopper_instruction until it passes.",
+    visual: "Shopper → Eval Gate → Heal State ↺ → Ship",
   },
 ];
 
 export function Summary() {
   return (
     <div className="space-y-10">
-      <StepHeader
+      <Hero
+        scene="summary"
         kicker="Step 7 · Summary"
-        color={COLORS.purple}
+        color={COLORS.green}
         title="The complete Agent Eval playbook."
-        blurb="From building your personal gift-finder to hill-climbing, gating, and self-healing — on one screen."
+        line="From building your personal gift-finder to 6 eval dimensions, honest judges, hill-climbing, and state-controlled self-healing workflows."
+        compact
       />
 
       <In delay={0.12}>

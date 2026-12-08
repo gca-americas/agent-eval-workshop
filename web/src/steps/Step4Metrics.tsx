@@ -1,9 +1,28 @@
 import { useEffect, useState } from "react";
+import { ChevronDown, ChevronUp, FileCode2 } from "lucide-react";
 import {
-  BigScore, DiagramCard, ErrorNote, FileTabs, GREEN, Pill, RecordedChip, RED, RunButton, Trajectory,
+  BigScore, DiagramCard, ErrorNote, FileTabs, GREEN, Pill, RecordedChip, RED, RunButton, Trajectory, type FileTab,
 } from "../components/lab";
 import type { Override } from "../components/SlideDiagram";
 import { lab, type JudgeResponse, type JudgeResult, type RepeatResponse, type SavedTrajectory } from "../lib/lab";
+
+/** Collapsible file drawer so raw .py / .yaml files stay out of the way until the reader asks for them. */
+function CollapsibleFiles({ label, tabs }: { label: string; tabs: FileTab[] }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="space-y-3">
+      <button
+        onClick={() => setOpen((v) => !v)}
+        className="inline-flex items-center gap-2 rounded-2xl border border-hairline bg-overlay px-4 py-2.5 font-mono text-sm font-bold text-fg-muted hover:border-vibe-cyan hover:text-fg"
+      >
+        <FileCode2 size={16} />
+        {open ? "Hide underlying files" : `${label} (${tabs.length} files)`}
+        {open ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+      </button>
+      {open && <FileTabs tabs={tabs} />}
+    </div>
+  );
+}
 
 /**
  * Part 04 · Judges, metrics and reliability. One page per slide (18 to 21):
@@ -38,18 +57,23 @@ function useTrajectories() {
 
 function TrajectoryPicker({ list, value, onChange }: { list: SavedTrajectory[]; value: string; onChange: (id: string) => void }) {
   return (
-    <div className="flex flex-wrap gap-3">
-      {list.map((t) => (
-        <button
-          key={t.id}
-          onClick={() => onChange(t.id)}
-          className={`rounded-2xl border-2 px-5 py-3 text-xl font-bold ${
-            t.id === value ? "border-vibe-cyan bg-vibe-cyan/10 text-vibe-cyan" : "border-hairline text-fg-muted hover:text-fg"
-          }`}
-        >
-          {t.label}
-        </button>
-      ))}
+    <div className="space-y-2">
+      <p className="font-mono text-xs font-bold uppercase tracking-wider text-fg-muted">
+        Frozen sample agent run (trajectory) being graded:
+      </p>
+      <div className="flex flex-wrap gap-3">
+        {list.map((t) => (
+          <button
+            key={t.id}
+            onClick={() => onChange(t.id)}
+            className={`rounded-2xl border-2 px-5 py-3 text-xl font-bold ${
+              t.id === value ? "border-vibe-cyan bg-vibe-cyan/10 text-vibe-cyan" : "border-hairline text-fg-muted hover:text-fg"
+            }`}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }
@@ -161,7 +185,8 @@ export function MultipleJudges() {
           <Trajectory steps={current.steps} />
         </div>
       )}
-      <FileTabs
+      <CollapsibleFiles
+        label="Inspect judge & config files"
         tabs={[
           { label: "Config", text: configYaml(weights), caption: "eval config for these judges (weights are applied by the workbench)" },
           { label: "kept.py", path: "tests/eval/kept.py" },
@@ -245,7 +270,10 @@ export function RepeatJudge() {
           </div>
         </div>
       )}
-      <FileTabs tabs={[{ label: "Rubric", path: "tests/eval/rubrics.yaml" }, { label: "Config", path: "tests/eval/eval_config_judge.yaml" }]} />
+      <CollapsibleFiles
+        label="Inspect rubric & eval config files"
+        tabs={[{ label: "Rubric", path: "tests/eval/rubrics.yaml" }, { label: "Config", path: "tests/eval/eval_config_judge.yaml" }]}
+      />
     </div>
   );
 }
@@ -318,7 +346,8 @@ export function CodeFirst() {
           <Trajectory steps={truffle.steps} />
         </div>
       )}
-      <FileTabs
+      <CollapsibleFiles
+        label="Inspect underlying judge & rubric files"
         tabs={[
           { label: "kept.py", path: "tests/eval/kept.py" },
           { label: "receipt.py", path: "tests/eval/receipt.py" },
@@ -404,7 +433,8 @@ export function Reliability() {
           ))}
         </div>
       )}
-      <FileTabs
+      <CollapsibleFiles
+        label="Inspect dataset, judge & multi-run CLI files"
         tabs={[
           { label: "Data", split: "train8" },
           { label: "Judge", path: "tests/eval/kept.py" },

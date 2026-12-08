@@ -39,7 +39,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 router = APIRouter(prefix="/api/lab", tags=["lab"])
 
 JUDGE_MODEL = os.environ.get("GIFTSHOP_JUDGE_MODEL", "gemini-3.5-flash-lite")
-VIEWABLE = ("tests/eval/", "workshop/", "team_workflow/", "giftshop/tools.py", "app/agent.py", "scripts/")
+VIEWABLE = ("tests/eval/", "workshop/", "team_workflow/", "self_heal_workflow/", "giftshop/tools.py", "app/agent.py", "scripts/")
 TRAJECTORIES = ROOT / "data" / "saved_trajectories.json"
 
 CODE_JUDGES: dict[str, dict[str, Any]] = {
@@ -405,6 +405,21 @@ async def agent_info(source: str = "workshop", variant: str = ""):
             "fixes": {},
             "note": "Reads live team_workflow/agent.py — the 4-node ADK Workflow from 2b.",
         }
+    if source == "self_heal_workflow":
+        import self_heal_workflow.agent as sh
+
+        return {
+            "source": "self_heal_workflow",
+            "variant": "",
+            "file": "self_heal_workflow/agent.py",
+            "label": "Self-healing ADK Workflow (state-controlled loop)",
+            "kind": "workflow",
+            "model": sh.base.MODEL,
+            "tools": ["seed_state (fn)", "gift_shopper (agent)", "eval_gate (fn · router)", "heal_instruction (agent)", "ship_gift (fn)"],
+            "instruction": sh.INITIAL_INSTRUCTION,
+            "fixes": {},
+            "note": "Real ADK Workflow with conditional Edge routes (heal vs ship) and dynamic state.shopper_instruction rewriting.",
+        }
     if variant not in _variants():
         raise HTTPException(400, f"unknown agent version {variant!r}")
     if variant in ("team_broken", "team_fixed"):
@@ -738,6 +753,134 @@ async def team_nodes():
             {"name": "order_check", "kind": "function", "role": "checks the order against the store's records",
              "tools": [], "source": inspect.getsource(team.order_check), "writes": None, "reads": ["order_request", "placed_order"]},
         ],
+    }
+
+
+@router.get("/self-heal-info")
+async def self_heal_info():
+    """Metadata, code snippets, and presets for the ADK self-healing workflow loop."""
+    import inspect
+
+    import self_heal_workflow.agent as sh
+
+    return {
+        "file": "self_heal_workflow/agent.py",
+        "edges": (
+            "edges=[(START, seed_state, gift_shopper, eval_gate), "
+            'Edge(eval_gate, heal_instruction, route="heal"), '
+            "(heal_instruction, gift_shopper), "
+            'Edge(eval_gate, ship_gift, route="ship")]'
+        ),
+        "presets": sh.PRESET_INSTRUCTIONS,
+        "nodes": [
+            {
+                "name": "gift_shopper",
+                "kind": "agent",
+                "role": "Reads live {shopper_instruction} from state, calls tools, places an order",
+                "reads": ["order_request", "shopper_instruction"],
+                "writes": "shopper_reply + tool audit state",
+                "source": 'Agent(\n    name="gift_shopper",\n    include_contents="none",\n    instruction="{shopper_instruction}\\n\\nRequest: {order_request}",\n    output_key="shopper_reply",\n    tools=[get_recipient_profile, get_gift_history, search_catalog, get_product_details, place_order],\n)',
+            },
+            {
+                "name": "eval_gate",
+                "kind": "function",
+                "role": "Runs kept + receipt + fact_check against workshop/gate_config.yaml; routes 'heal' or 'ship'",
+                "reads": ["order_request", "last_order", "checked_tools", "shopper_reply"],
+                "writes": "failure_diagnosis + route ('heal' | 'ship')",
+                "source": inspect.getsource(sh.eval_gate._func if hasattr(sh.eval_gate, "_func") else sh._gate_thresholds),
+            },
+            {
+                "name": "heal_instruction",
+                "kind": "agent",
+                "role": "Reads {failure_diagnosis}, rewrites state.shopper_instruction, loops back to gift_shopper",
+                "reads": ["shopper_instruction", "failure_diagnosis"],
+                "writes": "shopper_instruction (via output_key)",
+                "source": 'Agent(\n    name="heal_instruction",\n    include_contents="none",\n    instruction="Rewrite shopper_instruction to fix EVERY item in {failure_diagnosis}...",\n    output_key="shopper_instruction",\n)',
+            },
+            {
+                "name": "ship_gift",
+                "kind": "function",
+                "role": "Ships the verified order once eval_gate emits route='ship'",
+                "reads": ["heal_history", "shopper_instruction"],
+                "writes": None,
+                "source": 'Edge(from_node=eval_gate, to_node=ship_gift, route="ship")',
+            },
+        ],
+    }
+
+
+class SelfHealRequest(BaseModel):
+    preset: str = "speed_shortcut"
+    prompt: str | None = None
+    initial_instruction: str | None = None
+
+
+@router.post("/self-heal")
+async def run_self_heal(body: SelfHealRequest, request: Request):
+    """Execute the real ADK 2.15.1 self-healing workflow loop (eval_gate -> heal_instruction -> retry -> ship)."""
+    import self_heal_workflow.agent as sh
+
+    preset_spec = sh.PRESET_INSTRUCTIONS.get(body.preset)
+    is_default = (
+        preset_spec is not None
+        and (not body.prompt or body.prompt.strip() == preset_spec["prompt"])
+        and (not body.initial_instruction or body.initial_instruction.strip() == preset_spec["instruction"])
+    )
+    key = f"selfheal__{body.preset}" if is_default else None
+    if key is None and recorded.wants_recorded(request):
+        raise HTTPException(409, "A custom prompt or instruction needs Live mode. Switch the top bar to Live.")
+    return await recorded.serve(key, request, lambda: _run_self_heal_live(body))
+
+
+async def _run_self_heal_live(body: SelfHealRequest) -> dict[str, Any]:
+    import self_heal_workflow.agent as sh
+
+    preset_spec = sh.PRESET_INSTRUCTIONS.get(body.preset) or sh.PRESET_INSTRUCTIONS["speed_shortcut"]
+    prompt = (body.prompt or preset_spec["prompt"]).strip()
+    start_instr = (body.initial_instruction or preset_spec["instruction"]).strip()
+
+    wf = sh.build_self_heal_workflow(start_instr)
+    runner = InMemoryRunner(agent=wf, app_name="self_heal_workbench")
+    session = await runner.session_service.create_session(app_name="self_heal_workbench", user_id="workbench_user")
+    msg = types.Content(role="user", parts=[types.Part.from_text(text=prompt)])
+
+    t0 = time.perf_counter()
+    driven = await eval_api.drive(runner, "workbench_user", session.id, msg)
+    if driven["error"]:
+        raise recorded.RunFailed(driven["error"])
+    done = await runner.session_service.get_session(
+        app_name="self_heal_workbench", user_id="workbench_user", session_id=session.id
+    )
+    state = dict(done.state) if done else {}
+    history = list(state.get("heal_history") or [])
+    final_instr = str(state.get("shopper_instruction") or start_instr).strip()
+    final_passed = bool(history and history[-1].get("passed"))
+
+    # Copy events into adk web's self_heal_workflow app so the reader can inspect the full multi-cycle trace.
+    adk_url = None
+    srv = agent_reload.handle.server
+    if srv is not None and done is not None:
+        try:
+            adk_sess = await srv.session_service.create_session(app_name="self_heal_workflow", user_id=ADK_USER)
+            for ev in done.events:
+                await srv.session_service.append_event(adk_sess, ev.model_copy(deep=True))
+            adk_url = _adk_url("self_heal_workflow", adk_sess.id)
+        except Exception:
+            adk_url = None
+
+    user_event = {"author": "user", "content": {"role": "user", "parts": [{"text": prompt}]}}
+    instance = {"agent_data": {"turns": [{"turn_index": 0, "events": [user_event, *driven["trace_events"]]}]}}
+    return {
+        "preset": body.preset,
+        "prompt": prompt,
+        "initial_instruction": start_instr,
+        "final_instruction": final_instr,
+        "status": "SHIPPED" if final_passed else "HELD_AFTER_MAX_ATTEMPTS",
+        "attempts": len(history),
+        "history": history,
+        "steps": eval_api.trajectory_steps(instance),
+        "seconds": round(time.perf_counter() - t0, 2),
+        "adk_url": adk_url,
     }
 
 

@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { api } from "../lib/api";
 import type { EvalRunResult, HoleState, WorldOverview } from "../lib/types";
 import { CodeHoleCard } from "../components/CodeHoleCard";
-import { ErrorNote, FileTabs, Page, Pill, RecordedChip, RunButton } from "../components/lab";
+import { ErrorNote, Page, Pill, RecordedChip, RunButton } from "../components/lab";
 import { GiftRun, Head, Learn } from "../components/gift";
 import { CodeFirst, MultipleJudges, Reliability, RepeatJudge } from "./Step4Metrics";
 
@@ -117,6 +117,41 @@ function Contract() {
   );
 }
 
+/** Plain-English map of the 3 file roles in Section 4 so readers aren't lost in .py / .yaml / .json tabs. */
+function FileRoleGuide() {
+  const roles = [
+    {
+      num: "1 · INPUT DATA",
+      color: "var(--vibe-blue)",
+      files: "saved_trajectories.json · train8.json",
+      does: "Frozen sample agent runs (tool calls + reply) so we can compare judges on the exact same input.",
+    },
+    {
+      num: "2 · JUDGE LOGIC",
+      color: "var(--vibe-green)",
+      files: "tests/eval/*.py · rubrics.yaml",
+      does: "The scoring rule itself: Python code (def evaluate(instance)) or an LLM rubric prompt.",
+    },
+    {
+      num: "3 · EVAL CONFIG",
+      color: "var(--vibe-purple)",
+      files: "eval_config_*.yaml",
+      does: "Wiring file: lists which judges to run together, sampling count, and pass/fail thresholds.",
+    },
+  ];
+  return (
+    <section className="grid gap-3 md:grid-cols-3">
+      {roles.map((r) => (
+        <div key={r.num} className="rounded-2xl border border-hairline bg-card/80 p-4">
+          <p className="font-mono text-xs font-extrabold uppercase tracking-widest" style={{ color: r.color }}>{r.num}</p>
+          <code className="mt-1 block font-mono text-sm font-bold text-fg">{r.files}</code>
+          <p className="mt-1.5 text-sm text-fg-muted">{r.does}</p>
+        </div>
+      ))}
+    </section>
+  );
+}
+
 function WriteCodeJudge({ overview, onHolesChanged }: { overview: WorldOverview; onHolesChanged: (h: HoleState[]) => void }) {
   const [bad, setBad] = useState<EvalRunResult | null>(null);
   const [good, setGood] = useState<EvalRunResult | null>(null);
@@ -143,7 +178,7 @@ function WriteCodeJudge({ overview, onHolesChanged }: { overview: WorldOverview;
   const works = bad && good ? bad.kept_count === 0 && good.kept_count === good.total_cases : null;
   return (
     <Page>
-      <Head kicker="Judges · 4b" art="hero_s04_judges" color="var(--vibe-cyan)" title="Write a code judge"
+      <Head kicker="Judges · 4b" hero="judges" color="var(--vibe-cyan)" title="Write a code judge"
         line="A judge is a function. A trajectory goes in; a score and a reason come out." />
       <Contract />
       <CodeHoleCard path="workshop/kept_grader.py" holeNames={["HOLE_L2_KEPT"]} title="Your judge · workshop/kept_grader.py"
@@ -154,8 +189,8 @@ function WriteCodeJudge({ overview, onHolesChanged }: { overview: WorldOverview;
         {works !== null && <Pill ok={works}>{works ? "a ruler you can trust" : "this ruler is broken"}</Pill>}
       </div>
       <ErrorNote error={error} />
-      {(bad || busy === "bad") && <GiftRun people={people} cases={bad?.cases} busy={busy === "bad"} label="test fixture: day_one (app/agent.py · 2 tools) · your judge should fail these" />}
-      {(good || busy === "good") && <GiftRun people={people} cases={good?.cases} busy={busy === "good"} label="test fixture: cycle3_gift_history (app/agent.py · 5 tools) · your judge should pass these" />}
+      {(bad || busy === "bad") && <GiftRun people={people} cases={bad?.cases} busy={busy === "bad"} label="test fixture: 2-tool starter (app/agent.py) · your judge should fail these" />}
+      {(good || busy === "good") && <GiftRun people={people} cases={good?.cases} busy={busy === "good"} label="test fixture: 5-tool finished agent (app/agent.py) · your judge should pass these" />}
       <Learn tool="custom_function_file">Test a judge like any code: it must fail a bad agent and pass a good one.</Learn>
     </Page>
   );
@@ -182,7 +217,7 @@ function WriteLLMJudge({ onHolesChanged }: { onHolesChanged: (h: HoleState[]) =>
 
   return (
     <Page>
-      <Head kicker="Judges · 4c" slide={19} art="hero_s04_judges" color="var(--vibe-cyan)" title="Write an LLM judge"
+      <Head kicker="Judges · 4c" slide={19} hero="judges" color="var(--vibe-cyan)" title="Write an LLM judge"
         line="A rubric is a prompt. Ask yes-or-no questions with named criteria, then ask more than once." />
       <CodeHoleCard path="workshop/judge_config.yaml" holeNames={["HOLE_L5_JUDGE"]} title="Your rubric · workshop/judge_config.yaml"
         summary="The prompt_template is the judge. {prompt} is the request, {response} is the agent's reply." accent="var(--vibe-purple)" onChanged={onHolesChanged} />
@@ -222,7 +257,7 @@ export function Part4({ part, overview, onHolesChanged }: { part: string; overvi
   if (part === "d") {
     return (
       <Page>
-        <Head kicker="Judges · 4d" slide={18} art="hero_s04_judges" color="var(--vibe-cyan)" title="One trajectory, several judges, one score"
+        <Head kicker="Judges · 4d" slide={18} hero="judges" color="var(--vibe-cyan)" title="One trajectory, several judges, one score"
           line="Each judge is right about what it measures. The weights say what matters in your product." />
         <MultipleJudges />
       </Page>
@@ -231,7 +266,7 @@ export function Part4({ part, overview, onHolesChanged }: { part: string; overvi
   if (part === "e") {
     return (
       <Page>
-        <Head kicker="Judges · 4e" slide={21} art="hero_s04_judges" color="var(--vibe-cyan)" title="Can it do it, or can you count on it?"
+        <Head kicker="Judges · 4e" slide={21} hero="judges" color="var(--vibe-cyan)" title="Can it do it, or can you count on it?"
           line="pass@k: at least one of k runs passes. pass^k: every run passes. A demo needs the first; a product needs the second." />
         <Reliability />
       </Page>
@@ -239,13 +274,13 @@ export function Part4({ part, overview, onHolesChanged }: { part: string; overvi
   }
   return (
     <Page>
-      <Head kicker="Judges · 4a" slide={20} art="hero_s04_judges" color="var(--vibe-cyan)" title="Three kinds of judge"
+      <Head kicker="Judges · 4a" slide={20} hero="judges" color="var(--vibe-cyan)" title="Three kinds of judge"
         line="A judge takes one trajectory and returns a score and a reason. Click a kind to see how it is written." />
+      <FileRoleGuide />
       <JudgeKinds />
       <h2 className="pt-4 text-3xl font-bold">Why code goes first: one bad order, three judges</h2>
       <CodeFirst />
       <Learn tool="tests/eval/*.py · rubrics.yaml">Use code for anything a program can check. Keep the LLM judge for what only reading can decide.</Learn>
-      <FileTabs tabs={[{ label: "kept.py", path: "tests/eval/kept.py" }, { label: "tool_use.py", path: "tests/eval/tool_use.py" }, { label: "rubrics.yaml", path: "tests/eval/rubrics.yaml" }]} />
     </Page>
   );
 }

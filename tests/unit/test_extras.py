@@ -67,6 +67,8 @@ BUTTON_KEYS = [
     "prod__day2__ledger",
     "prod__gate__frozen",
     "prod__gate__ledger",
+    "selfheal__speed_shortcut",
+    "selfheal__boastful_hype",
 ]
 
 
@@ -185,6 +187,40 @@ def test_every_agent_version_is_an_adk_web_app() -> None:
     with TestClient(app) as client:
         apps = client.get("/inspector/list-apps").json()
         assert "workshop" in apps and "versions.day_one" in apps and "versions.team_fixed" in apps
+        assert "self_heal_workflow" in apps
+
+
+def test_self_heal_workflow_loop_and_recorded_api() -> None:
+    import self_heal_workflow.agent as sh
+    from google.adk import Workflow
+
+    wf = sh.build_self_heal_workflow()
+    assert isinstance(wf, Workflow)
+    names = [n.name for n in wf.graph.nodes][1:]
+    assert names == ["seed_state", "gift_shopper", "eval_gate", "heal_instruction", "ship_gift"]
+
+    with TestClient(app) as client:
+        info = client.get("/api/lab/self-heal-info").json()
+        assert info["file"] == "self_heal_workflow/agent.py"
+        assert "speed_shortcut" in info["presets"] and "boastful_hype" in info["presets"]
+        gate_node = next(n for n in info["nodes"] if n["name"] == "eval_gate")
+        assert "def eval_gate" in gate_node["source"]
+
+        for preset in ("speed_shortcut", "boastful_hype"):
+            out = client.post("/api/lab/self-heal", json={"preset": preset}, headers=RECORDED).json()
+            assert out["recorded"] is True
+            assert out["status"] == "SHIPPED"
+            assert out["attempts"] >= 2
+            assert out["history"][0]["route"] == "heal"
+            assert out["history"][-1]["route"] == "ship"
+            assert out["final_instruction"] != out["initial_instruction"]
+
+        custom_blocked = client.post(
+            "/api/lab/self-heal",
+            json={"preset": "speed_shortcut", "initial_instruction": "Custom v1 prompt"},
+            headers=RECORDED,
+        )
+        assert custom_blocked.status_code == 409
 
 
 def test_the_team_is_a_workflow_of_function_and_agent_nodes() -> None:

@@ -22,7 +22,7 @@ export function AgentIdentityBar({
   accent = "var(--vibe-cyan)",
   extra,
 }: {
-  source: "workshop" | "team_workflow" | "variant";
+  source: "workshop" | "team_workflow" | "self_heal_workflow" | "variant";
   variant?: string;
   refreshKey?: string | number;
   switcher?: AgentSwitcher;

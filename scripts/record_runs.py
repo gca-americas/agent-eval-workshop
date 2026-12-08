@@ -296,10 +296,23 @@ def record_prod(server: Server) -> None:
     server.call("POST", "/api/prod/reset", {})
 
 
+def record_selfheal(server: Server) -> None:
+    """Page 6b: ADK self-healing workflow loop (eval_gate -> heal_instruction -> retry -> ship)."""
+    def show(r: dict[str, Any]) -> str:
+        routes = " -> ".join(a["route"] for a in r["history"])
+        return f"{r['status']}  attempts={r['attempts']}  routes=[{routes}]"
+
+    for preset in ("speed_shortcut", "boastful_hype"):
+        press(
+            server, f"selfheal · {preset}", "/api/lab/self-heal", {"preset": preset}, show,
+            lambda r: r["status"] == "SHIPPED" and r["attempts"] >= 2 and r["history"][0]["route"] == "heal",
+        )
+
+
 GROUPS: dict[str, Callable[[Server], None]] = {
     "runs": record_runs, "workshop_dims": record_workshop_dims, "repeats": record_repeats, "judges": record_judges,
     "golden": record_golden, "climb": record_climb, "gate": record_gate,
-    "exam": record_exam, "judgelab": record_judgelab, "prod": record_prod,
+    "exam": record_exam, "judgelab": record_judgelab, "prod": record_prod, "selfheal": record_selfheal,
 }
 
 

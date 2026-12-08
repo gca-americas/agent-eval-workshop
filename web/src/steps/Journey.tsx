@@ -2,12 +2,12 @@ import { useState, type ReactNode } from "react";
 import { motion } from "framer-motion";
 import { CheckCircle2, Circle, Code2, Sparkles } from "lucide-react";
 import { api } from "../lib/api";
-import { prod, type ProdRun } from "../lib/lab";
 import type { EvalCaseResult, EvalRunResult, HoleState, WorldOverview } from "../lib/types";
 import { AgentIdentityBar } from "../components/AgentBanner";
 import { CodeHoleCard } from "../components/CodeHoleCard";
 import { DiagramCard, ErrorNote, Page, RecordedChip, RunButton } from "../components/lab";
-import { AdkFrame, GiftRun, Head, Learn } from "../components/gift";
+import { GiftRun, Head, Learn } from "../components/gift";
+import { SelfHealWorkflowLab } from "../components/SelfHealWorkflow";
 import type { Override } from "../components/SlideDiagram";
 
 /**
@@ -272,7 +272,7 @@ function Climb({
       <Head
         kicker="Hill-climbing · 5a"
         slide={23}
-        art="hero_s05_hill"
+        hero="climb"
         color="var(--vibe-blue)"
         title="Hill-climbing: one fix per cycle"
         line="Measure your workshop/agent.py, group the biggest bucket of failures, add the one tool that fixes it, and measure again."
@@ -430,7 +430,7 @@ function FinalExam({
       <Head
         kicker="Hill-climbing · 5b"
         slide={24}
-        art="hero_s05_hill"
+        hero="climb"
         color="var(--vibe-blue)"
         title="Homework, then the final exam"
         line="In 5a you added 3 fixes to workshop/agent.py using 8 training requests. Now test that same agent on 8 unseen sealed requests."
@@ -542,7 +542,7 @@ function Gate({
       <Head
         kicker="Self-healing · 6a"
         slide={26}
-        art="hero_s06_loop"
+        hero="heal"
         color="var(--vibe-purple)"
         title="The release gate"
         line="Two thresholds and an exit code, run on the sealed set. Exit 1 stops CI from shipping a broken agent."
@@ -597,266 +597,22 @@ function Gate({
   );
 }
 
-/* ───────── 6b · heal from production ───────── */
+/* ───────── 6b · self-healing ADK workflow loop ───────── */
 
-const LOOP_IDS: Record<string, string[]> = {
-  gate: ["i0682", "s0693"],
-  ship: ["i0684", "s0694", "s0695"],
-  harvest: ["i0686", "s0696"],
-  fix: ["i0688", "s0697", "s0698"],
-};
-const HEAL_STEPS = [
-  { short: "1 · Day 1", label: "Step 1 · Open Day 1 with your 5-tool agent", stage: "ship" },
-  { short: "2 · Day 2 (bug)", label: "Step 2 · Run Day 2 (same shoppers return)", stage: "ship" },
-  { short: "3 · Harvest", label: "Step 3 · Harvest Day 2 returns into eval cases", stage: "harvest" },
-  { short: "4 · Gate blocked", label: "Step 4 · Re-run release gate (catches the bug)", stage: "gate" },
-  { short: "5 · Heal & gate", label: "Step 5 · Apply ledger fix to workshop/agent.py & re-run gate", stage: "fix" },
-  { short: "6 · Verify Day 2", label: "Step 6 · Re-run Day 2 in production with healed agent", stage: "ship" },
-  { short: "Done", label: "Run the whole self-healing loop again", stage: "" },
-];
-const LEDGER_FIX = "HOLE_HEAL_LEDGER";
-const GATE_HOLE = "HOLE_L15_GATE";
-
-function Heal({
-  overview,
-  holes,
-  onHolesChanged,
-}: {
-  overview: WorldOverview;
-  holes: HoleState[];
-  onHolesChanged: (h: HoleState[]) => void;
-}) {
-  const [at, setAt] = useState(0);
-  const [day1, setDay1] = useState<ProdRun | null>(null);
-  const [day2, setDay2] = useState<ProdRun | null>(null);
-  const [day2Healed, setDay2Healed] = useState<ProdRun | null>(null);
-  const [harvest, setHarvest] = useState<Awaited<ReturnType<typeof prod.harvest>> | null>(null);
-  const [gateBefore, setGateBefore] = useState<ProdRun | null>(null);
-  const [gateAfter, setGateAfter] = useState<ProdRun | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [people, setPeople] = useState<{ name: string; avatar: string }[]>([]);
-  const [agentKey, setAgentKey] = useState(0);
-  const [prepNote, setPrepNote] = useState<string | null>(null);
-  const [showChat, setShowChat] = useState(false);
-
-  const ledgerFixOn = isFilled(holes, LEDGER_FIX);
-
-  const clear = () => {
-    setDay1(null);
-    setDay2(null);
-    setDay2Healed(null);
-    setHarvest(null);
-    setGateBefore(null);
-    setGateAfter(null);
-    setPrepNote(null);
-  };
-
-  const step = async () => {
-    setBusy(true);
-    setError(null);
-    try {
-      if (at === 0 || at === 6) {
-        clear();
-        await prod.reset();
-        // Production begins from your finished 5a agent (5 tools) + locked gate, BEFORE the ledger fix.
-        const hadMissing = FIXES.some((f) => !isFilled(holes, f.hole));
-        await api.fillHoles([...CLIMB_HOLES, GATE_HOLE]);
-        onHolesChanged((await api.resetHoles([LEDGER_FIX])).holes);
-        setAgentKey((k) => k + 1);
-        if (hadMissing) {
-          setPrepNote("Loaded all 3 fixes from Step 5a into workshop/agent.py so Day 1 opens with your finished 5-tool agent.");
-        }
-        const st = await prod.state();
-        setPeople(st.shoppers.map((s) => ({ name: s.recipient, avatar: overview.recipients.find((r) => r.name === s.recipient)?.avatar ?? "🎁" })));
-        setDay1(await prod.day(1));
-        setAt(1);
-      } else if (at === 1) {
-        setDay2(await prod.day(2));
-        setAt(2);
-      } else if (at === 2) {
-        setHarvest(await prod.harvest());
-        setAt(3);
-      } else if (at === 3) {
-        setGateBefore(await prod.gate());
-        setAt(4);
-      } else if (at === 4) {
-        if (!ledgerFixOn) {
-          onHolesChanged((await api.fillHoles([LEDGER_FIX])).holes);
-          setAgentKey((k) => k + 1);
-        }
-        setGateAfter(await prod.gate());
-        setAt(5);
-      } else if (at === 5) {
-        setDay2Healed(await prod.day(2));
-        setAt(6);
-      }
-    } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const stage = HEAL_STEPS[at].stage;
-  const overrides: Record<string, Override> = { s24_self_heal_l0680: { hidden: true } };
-  for (const [name, ids] of Object.entries(LOOP_IDS)) {
-    for (const id of ids) overrides[`s24_self_heal_${id}`] = { opacity: !stage || stage === name ? 1 : 0.28 };
-  }
-  const returned = day2 ? day2.total_cases - day2.kept_count : 0;
-
+function Heal() {
   return (
     <Page>
       <Head
         kicker="Self-healing · 6b"
         slide={26}
-        art="hero_s06_loop"
+        hero="heal"
         color="var(--vibe-purple)"
-        title="Heal your agent from production"
-        line="Your eval set is frozen, but real shoppers come back. Watch workshop/agent.py break on Day 2, harvest real returns into tests, fix the agent code, pass the gate, and re-run Day 2."
+        title="Self-healing workflow loop"
+        line="Put eval_gate inside an ADK Workflow loop: when an order fails the gate, route='heal' rewrites state.shopper_instruction and retries until it passes."
       />
-      <AgentIdentityBar source="workshop" refreshKey={agentKey} accent="var(--vibe-purple)" />
-
-      {/* 6-step transparent progress track */}
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
-        {HEAL_STEPS.slice(0, 6).map((s, i) => {
-          const doneStep = at > i;
-          const cur = at === i;
-          return (
-            <div
-              key={s.short}
-              className="rounded-2xl border-2 px-3 py-2.5 font-mono text-xs font-bold"
-              style={{
-                borderColor: doneStep ? KEPT : cur ? "var(--vibe-purple)" : "var(--hairline)",
-                background: doneStep
-                  ? "color-mix(in srgb, var(--kept) 10%, transparent)"
-                  : cur
-                    ? "color-mix(in srgb, var(--vibe-purple) 14%, transparent)"
-                    : "var(--overlay)",
-                color: doneStep ? KEPT : cur ? "var(--vibe-purple)" : "var(--fg-muted)",
-              }}
-            >
-              {doneStep ? "✓ " : ""}
-              {s.short}
-            </div>
-          );
-        })}
-      </div>
-
-      <div className="mx-auto max-w-4xl">
-        <DiagramCard slide="s24_self_heal" crop={[276, 68, 436, 300]} overrides={overrides} busy={busy} />
-      </div>
-
-      {prepNote && (
-        <p className="rounded-2xl border border-vibe-cyan/40 bg-vibe-cyan/10 px-5 py-3 text-base text-fg">{prepNote}</p>
-      )}
-
-      <div className="flex flex-wrap items-center gap-4">
-        <RunButton label={HEAL_STEPS[at].label} tone={at === 4 || at === 5 ? "good" : "neutral"} busy={busy} onClick={step} />
-        <span className="font-mono text-base text-fg-muted">step {Math.min(at + 1, 6)} of 6</span>
-        <RecordedChip of={day2Healed ?? gateAfter ?? gateBefore ?? day2 ?? day1} />
-      </div>
-      <ErrorNote error={error} />
-
-      {(day1 || (busy && at === 0)) && (
-        <GiftRun
-          people={people}
-          cases={day1?.cases}
-          busy={busy && !day1}
-          label="Step 1 · Day 1: your 5-tool workshop/agent.py serves 8 shoppers → written to data/production/ledger.json"
-        />
-      )}
-
-      {(day2 || (busy && at === 1)) && (
-        <GiftRun
-          people={people}
-          cases={day2?.cases}
-          busy={busy && !day2}
-          label="Step 2 · Day 2 (before fix): same shoppers come back — agent still reads static gift_history.json"
-        />
-      )}
-
-      {day2 && returned > 0 && at >= 2 && (
-        <p className="rounded-2xl border border-vibe-red/40 bg-vibe-red/8 px-5 py-3.5 text-lg">
-          <b style={{ color: RETURNED }}>{returned} repeat-gift returns on Day 2.</b> Your frozen eval sets couldn&apos;t catch this because{" "}
-          <code className="font-mono text-sm">workshop/agent.py</code> never reads <code className="font-mono text-sm">data/production/ledger.json</code>.
-        </p>
-      )}
-
-      {harvest && (
-        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="overflow-hidden rounded-3xl border border-hairline bg-card">
-          <p className="flex flex-wrap items-center gap-3 border-b border-hairline px-6 py-3.5 text-xl font-bold">
-            <img src="/icons/icon_bug.png" alt="" className="h-9 w-9" /> Step 3 · {harvest.count} new eval cases harvested into{" "}
-            <code className="font-mono text-base font-normal text-vibe-cyan">{harvest.path}</code>
-          </p>
-          <pre className="max-h-72 overflow-auto whitespace-pre-wrap px-6 py-4 font-mono text-[0.9rem] leading-relaxed">{harvest.sample}</pre>
-        </motion.div>
-      )}
-
-      {gateBefore && (
-        <Verdict
-          ok={gateBefore.exit_code === 0}
-          title={`Step 4 · Gate before fix: ${gateBefore.exit_code === 0 ? "pass" : "blocked"} · exit ${gateBefore.exit_code}`}
-          sub={`${gateBefore.kept_count} / ${gateBefore.total_cases} kept · ${gateBefore.sealed} sealed + ${gateBefore.harvested} harvested`}
-        />
-      )}
-
-      {at >= 4 && (
-        <CodeHoleCard
-          path="workshop/agent.py"
-          holeNames={[LEDGER_FIX]}
-          title="Step 5 · Fix workshop/agent.py: read this season's order ledger"
-          summary="Import get_gift_history from giftshop.ledger so your agent sees Day 1's live orders too. Edit directly or click Step 5 above."
-          accent="var(--vibe-purple)"
-          onChanged={(h) => {
-            onHolesChanged(h);
-            setAgentKey((k) => k + 1);
-          }}
-        />
-      )}
-
-      {gateAfter && (
-        <Verdict
-          ok={gateAfter.exit_code === 0}
-          title={`Step 5 · Gate after fix: ${gateAfter.exit_code === 0 ? "pass" : "blocked"} · exit ${gateAfter.exit_code}`}
-          sub={`${gateAfter.kept_count} / ${gateAfter.total_cases} kept · ${gateAfter.sealed} sealed + ${gateAfter.harvested} harvested — ready to ship!`}
-        />
-      )}
-
-      {(day2Healed || (busy && at === 5)) && (
-        <>
-          {day2Healed && day2 && (
-            <Verdict
-              ok={day2Healed.kept_count === day2Healed.total_cases}
-              title={`Step 6 · Day 2 healed: ${day2.kept_count}/${day2.total_cases} → ${day2Healed.kept_count}/${day2Healed.total_cases} kept`}
-              sub="Your healed workshop/agent.py read data/production/ledger.json and picked a fresh safe gift for every returning shopper."
-            />
-          )}
-          <GiftRun
-            people={people}
-            cases={day2Healed?.cases}
-            busy={busy && !day2Healed}
-            label="Step 6 · Day 2 (after fix): healed workshop/agent.py avoids Day 1's gifts"
-          />
-          <div className="flex justify-center">
-            <button
-              onClick={() => setShowChat((v) => !v)}
-              className="rounded-2xl border border-vibe-cyan/50 bg-vibe-cyan/10 px-5 py-2.5 font-mono text-sm font-bold text-vibe-cyan hover:bg-vibe-cyan/20"
-            >
-              {showChat ? "Hide adk web" : "Try chatting with your healed workshop/agent.py in adk web"}
-            </button>
-          </div>
-          {showChat && (
-            <AdkFrame
-              app="workshop"
-              prompt="Please buy a birthday chocolate or sweet treat gift for Mateo. My budget is $28 and it needs to arrive within 4 days."
-            />
-          )}
-        </>
-      )}
-
-      <Learn tool="data/production/ledger.json → tests/eval/datasets/harvested.json">
-        Gate → Ship → Harvest real failures → Fix workshop/agent.py → Re-gate → Verify in production.
+      <SelfHealWorkflowLab />
+      <Learn tool="google.adk.Workflow · Edge(route='heal' | 'ship')">
+        State control + conditional routing turns an eval gate from a static alarm into a live self-healing loop.
       </Learn>
     </Page>
   );
@@ -873,6 +629,6 @@ export function Part6({
   holes: HoleState[];
   onHolesChanged: (h: HoleState[]) => void;
 }) {
-  if (part === "b") return <Heal overview={overview} holes={holes} onHolesChanged={onHolesChanged} />;
+  if (part === "b") return <Heal />;
   return <Gate overview={overview} holes={holes} onHolesChanged={onHolesChanged} />;
 }

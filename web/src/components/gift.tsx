@@ -7,72 +7,112 @@ import { AdkLink, Trajectory } from "./lab";
 import { useTheme } from "./ThemeContext";
 
 /**
- * The gift visual that runs through the whole workbench, plus the pieces that set the scene:
- *   Hero       the opening picture: the shop, and gifts leaving along the ribbon
- *   Head       a page's kicker, title, one line, and the part's illustration
- *   GiftRun    eight friends; every run sends a gift to each, and it is kept or comes back
+ * The Hearth & Ribbon visual language across the workbench:
+ *   Hero       custom isometric 3D diorama banner per section (story, build, dimensions, judges, climb, heal, summary)
+ *   Head       uses either a compact section diorama Hero or the compact part heading
+ *   GiftRun    friends strip; every run sends a gift to each, kept (green) or returned (red)
  *   AdkFrame   adk web, embedded, in the page's theme
  */
 
 const KEPT = "var(--kept)";
 const RETURNED = "var(--returned)";
 
-export function Hero({ title, line, children }: { title: string; line: string; children?: ReactNode }) {
+export type HeroScene = "story" | "build" | "dimensions" | "judges" | "climb" | "heal" | "summary";
+
+function heroSrc(scene: HeroScene, theme: "dark" | "light"): string {
+  const mode = theme === "dark" ? "night" : "day";
+  if (scene === "story") return `/hero/hero_${mode}.jpg`;
+  return `/hero/hero_${scene}_${mode}.jpg`;
+}
+
+export function Hero({
+  title,
+  line,
+  scene = "story",
+  kicker = "Hearth & Ribbon · agent evals",
+  color = "var(--vibe-amber)",
+  slide,
+  compact = false,
+  children,
+}: {
+  title: string;
+  line?: ReactNode;
+  scene?: HeroScene;
+  kicker?: string;
+  color?: string;
+  slide?: number;
+  compact?: boolean;
+  children?: ReactNode;
+}) {
   const { theme } = useTheme();
   return (
     <div className="relative overflow-hidden rounded-[2rem] border border-hairline shadow-2xl">
       <img
-        src={theme === "dark" ? "/hero/hero_night.jpg" : "/hero/hero_day.jpg"}
-        alt="The Hearth & Ribbon giftshop: a small robot wraps gifts, and gifts leave the door along a ribbon"
-        className="block aspect-[16/7] w-full object-cover object-[30%_60%]"
+        src={heroSrc(scene, theme)}
+        alt={`Hearth & Ribbon ${scene} miniature diorama`}
+        className={`block w-full object-cover object-[24%_55%] ${compact ? "aspect-[16/5.4] min-h-[15rem]" : "aspect-[16/7] min-h-[20rem]"}`}
       />
-      {/* gifts travelling along the ribbon, toward the friends */}
-      <svg viewBox="0 0 1600 700" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
-        <path id="hero-ribbon" d="M560 560 C 760 640, 900 430, 1120 470 S 1480 520, 1640 380" fill="none" stroke="none" />
-        {[0, 1.3, 2.6, 3.9].map((delay) => (
-          <g key={delay}>
-            <circle r="15" fill="#fde68a" opacity="0.25">
-              <animateMotion dur="5.2s" begin={`${delay}s`} repeatCount="indefinite">
-                <mpath href="#hero-ribbon" />
-              </animateMotion>
-            </circle>
-            <text fontSize="30" textAnchor="middle" dominantBaseline="central">
-              🎁
-              <animateMotion dur="5.2s" begin={`${delay}s`} repeatCount="indefinite">
-                <mpath href="#hero-ribbon" />
-              </animateMotion>
-            </text>
-          </g>
-        ))}
-      </svg>
+      {/* animated gifts along the ribbon on the opening story banner */}
+      {scene === "story" && (
+        <svg viewBox="0 0 1600 700" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
+          <path id="hero-ribbon" d="M560 560 C 760 640, 900 430, 1120 470 S 1480 520, 1640 380" fill="none" stroke="none" />
+          {[0, 1.3, 2.6, 3.9].map((delay) => (
+            <g key={delay}>
+              <circle r="15" fill="#fde68a" opacity="0.25">
+                <animateMotion dur="5.2s" begin={`${delay}s`} repeatCount="indefinite">
+                  <mpath href="#hero-ribbon" />
+                </animateMotion>
+              </circle>
+              <text fontSize="30" textAnchor="middle" dominantBaseline="central">
+                🎁
+                <animateMotion dur="5.2s" begin={`${delay}s`} repeatCount="indefinite">
+                  <mpath href="#hero-ribbon" />
+                </animateMotion>
+              </text>
+            </g>
+          ))}
+        </svg>
+      )}
       <div
         className="absolute inset-0"
         style={{
           background:
             theme === "dark"
-              ? "linear-gradient(90deg, rgba(10,10,20,0) 35%, rgba(10,10,20,0.78) 72%), linear-gradient(0deg, rgba(10,10,20,0.75), rgba(10,10,20,0) 45%)"
-              : "linear-gradient(90deg, rgba(247,241,232,0) 35%, rgba(247,241,232,0.82) 72%)",
+              ? "linear-gradient(90deg, rgba(8,12,26,0) 34%, rgba(8,12,26,0.84) 64%, rgba(8,12,26,0.94) 100%), linear-gradient(0deg, rgba(8,12,26,0.68), rgba(8,12,26,0) 40%)"
+              : "linear-gradient(90deg, rgba(247,241,232,0) 34%, rgba(247,241,232,0.88) 64%, rgba(247,241,232,0.96) 100%)",
         }}
       />
       <motion.div
-        initial={{ opacity: 0, y: 18 }}
+        initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, delay: 0.15 }}
-        className="absolute inset-y-0 right-0 flex w-[46%] flex-col justify-center gap-4 pr-10"
+        transition={{ duration: 0.55 }}
+        className="absolute inset-y-0 right-0 flex w-[54%] flex-col justify-center gap-3 pr-8 md:w-[50%] md:pr-10"
       >
-        <p className="font-mono text-sm font-bold uppercase tracking-[0.3em] text-vibe-amber">Hearth &amp; Ribbon · agent evals</p>
-        <h1 className="font-display text-balance text-5xl leading-[1.05] xl:text-6xl">{title}</h1>
-        <p className="text-balance text-2xl text-fg-muted">{line}</p>
+        <p className="flex flex-wrap items-center gap-2.5 font-mono text-xs font-bold uppercase tracking-[0.26em] md:text-sm" style={{ color }}>
+          {kicker}
+          {slide ? (
+            <span className="rounded-full border border-hairline bg-card/60 px-2.5 py-0.5 tracking-normal text-fg-muted normal-case">
+              slide {slide}
+            </span>
+          ) : null}
+        </p>
+        <h1 className={`font-display text-balance leading-[1.06] ${compact ? "text-3xl md:text-4xl xl:text-5xl" : "text-4xl md:text-5xl xl:text-6xl"}`}>
+          {title}
+        </h1>
+        {line && <p className={`text-balance text-fg-muted ${compact ? "text-lg md:text-xl" : "text-xl md:text-2xl"}`}>{line}</p>}
         {children}
       </motion.div>
     </div>
   );
 }
 
-/** A page's heading: what this page is, in one line, with the part's picture. */
-export function Head({ kicker, title, line, art, color = "var(--vibe-cyan)", slide }: {
-  kicker: string; title: string; line?: ReactNode; art?: string; color?: string; slide?: number;
+/** A page's heading: renders the section's custom diorama Hero banner when `hero` is supplied. */
+export function Head({ kicker, title, line, art, hero, color = "var(--vibe-cyan)", slide }: {
+  kicker: string; title: string; line?: ReactNode; art?: string; hero?: HeroScene; color?: string; slide?: number;
 }) {
+  if (hero) {
+    return <Hero scene={hero} kicker={kicker} title={title} line={line} color={color} slide={slide} compact />;
+  }
   return (
     <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="flex items-center gap-6">
       {art && <img src={`/icons/${art}.png`} alt="" className="hidden h-36 w-36 shrink-0 drop-shadow-xl md:block" />}
@@ -206,8 +246,6 @@ export function AdkFrame({ app, prompt, height = "46rem" }: { app: string; promp
   const [near, setNear] = useState(false);
   const src = `/inspector/dev-ui/?app=${encodeURIComponent(app)}`;
 
-  // adk web focuses its message box when it loads, and the browser scrolls a focused frame into view.
-  // Loading it only once the reader has scrolled close keeps the page from jumping down on open.
   useEffect(() => {
     const el = box.current;
     if (!el) return;
@@ -218,7 +256,7 @@ export function AdkFrame({ app, prompt, height = "46rem" }: { app: string; promp
 
   const apply = useCallback(() => {
     try {
-      window.localStorage.setItem("adk-theme-preference", theme); // adk web reads this key when it boots
+      window.localStorage.setItem("adk-theme-preference", theme);
       const root = ref.current?.contentDocument?.documentElement;
       if (!root) return;
       root.classList.remove("light-theme", "dark-theme");
@@ -237,7 +275,7 @@ export function AdkFrame({ app, prompt, height = "46rem" }: { app: string; promp
       setCopied(true);
       setTimeout(() => setCopied(false), 1500);
     } catch {
-      /* clipboard unavailable: the text is selectable */
+      /* clipboard unavailable */
     }
   };
 

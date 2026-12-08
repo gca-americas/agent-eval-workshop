@@ -63,7 +63,7 @@ export const STEPS: StepMeta[] = [
     slug: "self-heal", label: "Self-healing", color: "var(--vibe-purple)", nextLabel: "Summary",
     parts: [
       { id: "a", label: "Release gate" },
-      { id: "b", label: "Heal from production" },
+      { id: "b", label: "Self-healing workflow" },
     ],
   },
   { slug: "summary", label: "Summary", color: "var(--vibe-green)" },

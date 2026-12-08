@@ -72,7 +72,7 @@ export interface Ordered {
 }
 
 export interface AgentInfo {
-  source: "workshop" | "team_workflow" | "variant";
+  source: "workshop" | "team_workflow" | "self_heal_workflow" | "variant";
   variant: string;
   file: string;
   label: string;
@@ -82,6 +82,48 @@ export interface AgentInfo {
   instruction: string;
   fixes: Record<string, boolean>;
   note: string;
+}
+
+export interface SelfHealPreset {
+  label: string;
+  prompt: string;
+  instruction: string;
+}
+
+export interface SelfHealInfo {
+  file: string;
+  edges: string;
+  presets: Record<string, SelfHealPreset>;
+  nodes: { name: string; kind: "function" | "agent"; role: string; reads: string[]; writes: string | null; source: string }[];
+}
+
+export interface SelfHealAttempt {
+  attempt: number;
+  instruction: string;
+  reply: string;
+  tools_called: string[];
+  ordered_pid: string | null;
+  ordered_name: string | null;
+  ordered_price: number | null;
+  kept_score: number;
+  receipt_score: number;
+  grounding_score: number;
+  passed: boolean;
+  reasons: string[];
+  route: "heal" | "ship";
+}
+
+export interface SelfHealResponse extends Recorded {
+  preset: string;
+  prompt: string;
+  initial_instruction: string;
+  final_instruction: string;
+  status: "SHIPPED" | "HELD_AFTER_MAX_ATTEMPTS";
+  attempts: number;
+  history: SelfHealAttempt[];
+  steps: Step[];
+  seconds: number;
+  adk_url?: string | null;
 }
 
 export interface TryResponse {
@@ -159,8 +201,11 @@ export const lab = {
   repeat: (body: { variant: string; split: string; case_id: string; k: number }) =>
     post<RepeatResponse>("/api/lab/repeat", body),
   preflight: () => get<Preflight>("/api/lab/preflight"),
-  agentInfo: (source: "workshop" | "team_workflow" | "variant", variant = "") =>
+  agentInfo: (source: "workshop" | "team_workflow" | "self_heal_workflow" | "variant", variant = "") =>
     get<AgentInfo>(`/api/lab/agent-info?source=${encodeURIComponent(source)}&variant=${encodeURIComponent(variant)}`),
+  selfHealInfo: () => get<SelfHealInfo>("/api/lab/self-heal-info"),
+  runSelfHeal: (body: { preset: string; prompt?: string; initial_instruction?: string }) =>
+    post<SelfHealResponse>("/api/lab/self-heal", body),
   tryInfo: () => get<{ recipients: string[]; injection_base: string }>("/api/lab/try-info"),
   tryOwn: (body: { dimension: string; source?: "workshop" | "team_workflow" | "variant"; variant?: string; request: string }) =>
     post<TryResponse>("/api/lab/try", body),
