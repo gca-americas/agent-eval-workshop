@@ -51,7 +51,6 @@ const AGENT_CHOICES = [
   { id: "cycle1_profile", label: "Cycle 1 (+ Address Book)", color: COLORS.cyan },
   { id: "cycle2_details_and_filters", label: "Cycle 2 (+ Filters & Details)", color: COLORS.amber },
   { id: "cycle3_gift_history", label: "Cycle 3 (Full · 8/8)", color: COLORS.green },
-  { id: "real_grounding", label: "🌍 Live Google Search", color: COLORS.purple },
 ];
 
 /**
@@ -318,7 +317,7 @@ export function GiftshopApp({ overview }: { overview: WorldOverview }) {
                         ? `✓ ${orderResult.recipient.name} KEPT the gift!`
                         : orderResult.is_kept === false
                           ? `✕ ${orderResult.recipient.name} RETURNED it!`
-                          : `🌍 Live Google Search Recommendation`}
+                          : `Recommendation`}
                     </h3>
                     {orderResult.reasons.length > 0 && (
                       <p className="text-base font-bold text-vibe-red">{orderResult.reasons.join(" · ")}</p>

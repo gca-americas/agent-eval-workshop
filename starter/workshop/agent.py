@@ -5,6 +5,7 @@ Uncomment one capability per hill-climbing cycle:
   - Cycle 1 (HOLE_L12_CYCLE1_PROFILE)         : add the address book (`get_recipient_profile`)
   - Cycle 2 (HOLE_L12_CYCLE2_DETAILS_FILTERS) : add `get_product_details` + filtered `search_catalog`
   - Cycle 3 (HOLE_L12_CYCLE3_HISTORY)         : add past orders (`get_gift_history`)
+After shipping, one fix comes from production (HOLE_HEAL_LEDGER): read this season's orders too.
 """
 
 from __future__ import annotations
@@ -30,6 +31,10 @@ from giftshop.tools import (  # noqa: E402, F401
     search_catalog,
     search_catalog_basic,
 )
+
+# Heal · Production: the address book plus this season's orders, so last week's gift is not sent again
+# TODO: HOLE_HEAL_LEDGER — uncomment to read this season's orders too
+# from giftshop.ledger import get_gift_history  # noqa: E402, F811
 
 MODEL = os.environ.get("GIFTSHOP_MODEL", "gemini-3.5-flash-lite")
 

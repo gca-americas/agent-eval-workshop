@@ -33,7 +33,8 @@ def test_images_and_files_named_in_the_codelab_exist() -> None:
     text = CODELAB.read_text()
     for rel in _IMAGE.findall(text):
         assert (CODELAB.parent / rel).is_file(), f"missing image codelab/{rel}"
-    for rel in sorted(set(_REPO_FILE.findall(text))):
+    made_while_running = {"data/production/ledger.json", "tests/eval/datasets/harvested.json"}  # written by page 6b
+    for rel in sorted(set(_REPO_FILE.findall(text)) - made_while_running):
         assert (ROOT / rel).is_file(), f"the codelab names {rel}, which does not exist"
 
 

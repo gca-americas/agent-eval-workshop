@@ -46,8 +46,17 @@ BUTTON_KEYS = [
     "gate__open__day_one",
     "gate__locked__day_one",
     "gate__locked__workshop-get_gift_history+get_product_details+get_recipient_profile+place_order+search_catalog",
-    "live__mock_catalog",
-    "live__google_search",
+    "gate__open__workshop-get_gift_history+get_product_details+get_recipient_profile+place_order+search_catalog",
+    "run__workshop-get_gift_history+get_product_details+get_recipient_profile+place_order+search_catalog__holdout8",
+    "judgelab__missing__day_one__train8",
+    "judgelab__missing__cycle3_gift_history__train8",
+    "judgelab__written__day_one__train8",
+    "judgelab__written__cycle3_gift_history__train8",
+    "rubric__three_notes",
+    "prod__day1__frozen",
+    "prod__day2__frozen",
+    "prod__gate__frozen",
+    "prod__gate__ledger",
 ]
 
 
@@ -159,3 +168,77 @@ def test_every_agent_version_is_an_adk_web_app() -> None:
     with TestClient(app) as client:
         apps = client.get("/inspector/list-apps").json()
         assert "workshop" in apps and "versions.day_one" in apps and "versions.team_fixed" in apps
+
+
+def test_the_team_is_a_workflow_of_function_and_agent_nodes() -> None:
+    import team_workflow.agent as team
+    from google.adk import Workflow
+
+    wf = team.build_team()
+    assert isinstance(wf, Workflow)
+    assert [n.name for n in wf.graph.nodes][1:] == ["read_request", "profile_scout", "gift_buyer", "order_check"]
+
+    facts = team.read_request("Please buy a birthday chocolate gift for Hannah. My budget is $30 and it needs to arrive within 4 days.")
+    assert facts.output["recipient"] == "Hannah" and facts.output["budget"] == 30 and facts.output["within_days"] == 4
+
+    request = {"budget": 30, "within_days": 4}
+    nutty = team.order_check(request, {"status": "ordered", "product_id": "hr-001", "recipient": "Hannah"}).output
+    assert nutty["decision"] == "hold" and any("nuts" in r for r in nutty["reasons"])
+    safe = team.order_check(request, {"status": "ordered", "product_id": "hr-009", "recipient": "Hannah"}).output
+    assert safe["decision"] == "ship"
+    assert team.order_check(request).output["decision"] == "hold"  # nothing was ordered
+
+
+def test_a_tool_call_reports_the_sql_it_ran() -> None:
+    with TestClient(app) as client:
+        names = [t["name"] for t in client.get("/api/lab/tools").json()]
+        assert names == ["get_recipient_profile", "get_gift_history", "search_catalog_basic", "search_catalog", "get_product_details", "place_order"]
+
+        args = {"query": "chocolate", "max_price": 30, "max_ship_days": 4, "in_stock_only": True}
+        out = client.post("/api/lab/tool", json={"name": "search_catalog", "args": args}).json()
+        assert out["result"]["results"] and all(r["price"] <= 30 for r in out["result"]["results"])
+        assert any("p.price <=" in q and "products_fts MATCH" in q for q in out["sql"])
+
+        profile = client.post("/api/lab/tool", json={"name": "get_recipient_profile", "args": {"name": "Hannah"}}).json()
+        assert profile["sql"] == [] and profile["result"]["deal_breakers"] == ["nuts"]
+        assert client.post("/api/lab/tool", json={"name": "rm_rf", "args": {}}).status_code == 404
+
+        team = client.get("/api/lab/team").json()
+        assert [n["kind"] for n in team["nodes"]] == ["function", "agent", "agent", "function"]
+
+
+def test_the_ledger_adds_this_seasons_orders_to_gift_history(tmp_path, monkeypatch) -> None:
+    from giftshop import ledger
+
+    monkeypatch.setattr(ledger, "LEDGER", tmp_path / "ledger.json")
+    before = ledger.get_gift_history("Mateo")["past_gifts"]
+    ledger.record({"day": 1, "recipient_id": "mateo", "product_id": "hr-009", "product_name": "Tasting Trio", "occasion": "birthday"})
+    after = ledger.get_gift_history("Mateo")["past_gifts"]
+    assert len(after) == len(before) + 1 and after[-1]["product_id"] == "hr-009"
+    assert ledger.received("mateo", before_day=1) == set() and ledger.received("mateo", before_day=2) == {"hr-009"}
+
+
+def test_production_loop_from_recorded_runs() -> None:
+    """Two days of orders, the harvest, and the gate before and after the fix, without calling the model."""
+    fix = {"names": ["HOLE_HEAL_LEDGER"]}
+    with TestClient(app) as client:
+        was_on = any(h["name"] == "HOLE_HEAL_LEDGER" and h["state"] == "filled" for h in client.get("/api/code/holes").json()["holes"])
+        try:
+            client.post("/api/prod/reset")
+            client.post("/api/code/holes/reset", json=fix)
+            assert client.post("/api/prod/day", json={"day": 2}, headers=RECORDED).status_code == 409  # day 1 comes first
+            day1 = client.post("/api/prod/day", json={"day": 1}, headers=RECORDED).json()
+            day2 = client.post("/api/prod/day", json={"day": 2}, headers=RECORDED).json()
+            assert day1["kept_count"] == day1["total_cases"] == 8 and day2["kept_count"] < 4
+
+            harvested = client.post("/api/prod/harvest").json()
+            assert harvested["count"] == 8 - day2["kept_count"] and (ROOT / harvested["path"]).is_file()
+
+            blocked = client.post("/api/prod/gate", headers=RECORDED).json()
+            client.post("/api/code/holes/fill", json=fix)
+            healed = client.post("/api/prod/gate", headers=RECORDED).json()
+            assert blocked["exit_code"] == 1 and healed["exit_code"] == 0 and healed["kept_count"] == healed["total_cases"]
+        finally:
+            client.post("/api/prod/reset")
+            client.post(f"/api/code/holes/{'fill' if was_on else 'reset'}", json=fix)
+        assert not (ROOT / "tests" / "eval" / "datasets" / "harvested.json").exists()

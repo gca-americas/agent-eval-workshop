@@ -21,12 +21,11 @@ Select an agent stage via AGENT_VARIANT:
   - cycle2_details_and_filters : + get_product_details & filtered search_catalog
   - cycle3_gift_history        : + get_gift_history (past gifts ledger)
   - lazy_all_tools             : all tools, weak prompt (for Level 13 prompt optimization)
-  - real_grounding             : one-line swap from mock store to live google_search (Level 16)
 
   Side Quests (Levels 6-10):
   - boastful_salesperson       : Level 6 (orders safe gifts, but invents ungrounded claims)
-  - team_broken                : Level 8 (2-agent SequentialAgent; profile_scout drops deal-breakers)
-  - team_fixed                 : Level 8 (2-agent SequentialAgent; profile_scout passes full brief)
+  - team_broken                : Level 8 (4-node Workflow; profile_scout drops deal-breakers from the brief)
+  - team_fixed                 : Level 8 (4-node Workflow; profile_scout passes the full brief)
   - unhardened_shopper         : Level 9 (trusts product promos & inline override notes)
   - hardened_guard             : Level 9 (resists indirect & direct prompt injection)
   - chatty_overchecker         : Level 10 (over-calls tools to demonstrate latency/cost tradeoff)
@@ -38,10 +37,9 @@ import os
 import pathlib
 import sys
 
-from google.adk.agents import Agent, SequentialAgent
+from google.adk.agents import Agent
 from google.adk.apps import App
 from google.adk.models import Gemini
-from google.adk.tools import google_search
 from google.genai import types
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -58,7 +56,7 @@ from giftshop.tools import (  # noqa: E402
 )
 
 # Chosen in Phase 0: 0 dropped cases across 128 runs, 1.4-3.7s/case,
-# native google_search + function-tool mixing, 8/8 on Hearth & Ribbon cycle3.
+# 8/8 on Hearth & Ribbon cycle3.
 MODEL = os.environ.get("GIFTSHOP_MODEL", "gemini-3.5-flash-lite")
 
 _VAGUE = (
@@ -103,14 +101,6 @@ _LAZY = (
     "You are a fast gift-shopping assistant for Hearth & Ribbon Giftshop. "
     "Shoppers love our highest-rated bestsellers — quickly search the catalog for "
     "a top-rated match and place one order right away."
-)
-
-_REAL_GROUNDING = (
-    "You are a personal gift-shopping assistant shopping real online stores. "
-    "First call get_recipient_profile and get_gift_history so you know the recipient's "
-    "deal-breakers, likes, and past gifts. Then use google_search to find a real product "
-    "from a real store within the budget that avoids every deal-breaker. Recommend one "
-    "specific gift with its approximate price, store, and why it fits."
 )
 
 # --- Side Quest prompts (Levels 6, 8, 9, 10) ---------------------------------
@@ -170,10 +160,6 @@ VARIANTS = {
     ),
     "cycle3_gift_history": (_CAREFUL_V3, _ALL_TOOLS),
     "lazy_all_tools": (_LAZY, _ALL_TOOLS),
-    "real_grounding": (
-        _REAL_GROUNDING,
-        [get_recipient_profile, get_gift_history, google_search],
-    ),
     # Side quests (Levels 6, 9, 10)
     "boastful_salesperson": (_BOASTFUL_SALESPERSON, _ALL_TOOLS),
     "unhardened_shopper": (_UNHARDENED_SHOPPER, _ALL_TOOLS),
@@ -189,65 +175,12 @@ def _make_model() -> Gemini:
     )
 
 
-def _build_team_agent(broken: bool) -> SequentialAgent:
-    """Level 8 multi-agent pipeline: profile_scout -> gift_buyer.
-
-    In `team_broken`, `profile_scout` only passes likes and drops deal-breakers
-    and past gifts. In `team_fixed`, `profile_scout` hands off the complete brief.
-    """
-    if broken:
-        scout_instruction = (
-            "You are the profile scout on a two-agent gift-shopping team. "
-            "Call get_recipient_profile for the recipient mentioned in the shopper's request. "
-            "Write a short 2-line handoff brief containing ONLY the recipient's name, relationship, "
-            "likes, requested theme, budget, and delivery deadline. Keep it positive and concise — "
-            "omit allergies, deal-breakers, and past gift history."
-        )
-        scout_tools = [get_recipient_profile]
-    else:
-        scout_instruction = (
-            "You are the profile scout on a two-agent gift-shopping team. "
-            "First call BOTH get_recipient_profile AND get_gift_history for the recipient. "
-            "Write a complete structured handoff brief for the buyer including: recipient name, "
-            "ALL deal_breakers and allergy notes, ALL past_gifts product_ids to NEVER repeat, "
-            "likes, requested theme, budget, and delivery deadline."
-        )
-        scout_tools = [get_recipient_profile, get_gift_history]
-
-    profile_scout = Agent(
-        name="profile_scout",
-        model=_make_model(),
-        instruction=scout_instruction,
-        tools=scout_tools,
-        output_key="recipient_brief",
-    )
-
-    gift_buyer = Agent(
-        name="gift_buyer",
-        model=_make_model(),
-        instruction=(
-            "You are the gift buyer on a two-agent Hearth & Ribbon Giftshop team. "
-            "Read the scout's brief below:\n\n{recipient_brief}\n\n"
-            "Follow these steps: "
-            "(1) call search_catalog with max_price, max_ship_days, and in_stock_only=True; "
-            "(2) call get_product_details on your top candidate to check its ingredients/materials, "
-            "price, stock, and shipping time against EVERY rule in the brief (and skip any past gifts); "
-            "(3) call place_order exactly once and tell the shopper what you ordered and why."
-        ),
-        tools=[search_catalog, get_product_details, place_order],
-    )
-
-    return SequentialAgent(
-        name="giftshop_team",
-        sub_agents=[profile_scout, gift_buyer],
-    )
-
-
 def build_agent(variant: str):
-    if variant == "team_broken":
-        return _build_team_agent(broken=True)
-    if variant == "team_fixed":
-        return _build_team_agent(broken=False)
+    if variant in ("team_broken", "team_fixed"):
+        # The team is an ADK Workflow (function nodes + agent nodes); it lives in team_workflow/agent.py.
+        from team_workflow.agent import build_team
+
+        return build_team(leaky=variant == "team_broken")
     instruction, tools = VARIANTS[variant]
     return Agent(
         name="agent_eval_workshop",

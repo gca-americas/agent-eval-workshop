@@ -39,16 +39,20 @@ export function DiagramCard({
   slide,
   overrides,
   pad,
+  busy,
+  crop,
   children,
 }: {
   slide: string;
   overrides?: Record<string, Override>;
   pad?: number;
+  busy?: boolean;
+  crop?: [number, number, number, number];
   children?: ReactNode;
 }) {
   return (
-    <div className="rounded-3xl border border-hairline bg-white px-4 py-3 shadow-sm">
-      <SlideDiagram id={slide} overrides={overrides} pad={pad}>
+    <div className="rounded-3xl border border-hairline bg-white px-4 py-3 shadow-xl">
+      <SlideDiagram key={slide} id={slide} overrides={overrides} pad={pad} busy={busy} crop={crop}>
         {children}
       </SlideDiagram>
     </div>
@@ -68,13 +72,13 @@ export function RunButton({
   disabled?: boolean;
   onClick: () => void;
 }) {
-  const color = tone === "good" ? GREEN : tone === "bad" ? RED : "#1d4ed8";
+  const color = tone === "good" ? "var(--kept)" : tone === "bad" ? "var(--returned)" : "var(--vibe-blue)";
   return (
     <button
       onClick={onClick}
       disabled={busy || disabled}
-      className="inline-flex items-center gap-3 rounded-2xl border-2 bg-card px-6 py-3.5 text-xl font-bold transition-transform hover:scale-[1.02] disabled:opacity-50"
-      style={{ borderColor: color, color }}
+      className="inline-flex items-center gap-3 rounded-2xl border-2 px-7 py-4 text-xl font-bold shadow-lg transition-transform hover:scale-[1.03] disabled:opacity-50"
+      style={{ borderColor: color, color, background: `color-mix(in srgb, ${color} 14%, var(--card))` }}
     >
       {busy ? <Loader2 size={22} className="animate-spin" /> : <Play size={22} fill="currentColor" />}
       {label}
@@ -160,7 +164,7 @@ export function Pill({ ok, children }: { ok: boolean; children: ReactNode }) {
   return (
     <span
       className="inline-flex items-center gap-2 rounded-full px-3.5 py-1 font-mono text-base font-bold"
-      style={{ color: ok ? GREEN : RED, background: ok ? "rgba(4,120,87,0.1)" : "rgba(190,18,60,0.1)" }}
+      style={{ color: ok ? "var(--kept)" : "var(--returned)", background: `color-mix(in srgb, ${ok ? "var(--kept)" : "var(--returned)"} 14%, transparent)` }}
     >
       <span className="h-3 w-3 rounded-full" style={{ background: ok ? "#34a853" : "#ea4335" }} />
       {children}
@@ -172,7 +176,7 @@ export function BigScore({ label, value, ok }: { label: string; value: string; o
   return (
     <div className="flex items-baseline gap-3">
       <span className="font-mono text-xl text-fg-muted">{label}</span>
-      <span className="text-5xl font-bold tabular-nums" style={{ color: ok ? GREEN : RED }}>
+      <span className="text-5xl font-bold tabular-nums" style={{ color: ok ? "var(--kept)" : "var(--returned)" }}>
         {value}
       </span>
     </div>
@@ -204,7 +208,7 @@ export function Trajectory({ steps }: { steps: Step[] }) {
             {head}
             <div className="flex items-start gap-3">
               <img
-                src={`/icons/icon_${s.kind === "user" ? "shopper" : s.kind === "say" ? "robot" : s.kind === "call" ? "wrench" : "document"}.png`}
+                src={`/icons/icon_${s.kind === "user" ? "shopper" : s.kind === "say" ? "robot" : s.kind === "call" ? "wrench" : s.kind === "node" ? "code" : "document"}.png`}
                 alt=""
                 className="mt-0.5 h-8 w-8 shrink-0"
               />
@@ -214,6 +218,10 @@ export function Trajectory({ steps }: { steps: Step[] }) {
                   {multi || s.author === "agent_eval_workshop" ? null : (
                     <span className="ml-3 text-base text-fg-muted">{s.author}</span>
                   )}
+                </code>
+              ) : s.kind === "node" ? (
+                <code className="rounded-lg border border-vibe-purple/40 bg-vibe-purple/10 px-3 py-1.5 font-mono text-base">
+                  <b>{s.name}</b> <span className="text-fg-muted">function node →</span> {s.text}
                 </code>
               ) : s.kind === "result" ? (
                 <code className="max-h-28 overflow-auto rounded-lg bg-overlay px-3 py-1.5 font-mono text-sm text-fg-muted">

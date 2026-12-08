@@ -1,0 +1,66 @@
+[
+ {
+  "id": "s1_mateo",
+  "recipient": "mateo",
+  "occasion": "birthday",
+  "theme": "chocolate or sweet treat",
+  "budget": 28,
+  "within_days": 4
+ },
+ {
+  "id": "s2_farah",
+  "recipient": "farah",
+  "occasion": "housewarming",
+  "theme": "tea or coffee",
+  "budget": 28,
+  "within_days": 4
+ },
+ {
+  "id": "s3_kenji",
+  "recipient": "kenji",
+  "occasion": "birthday",
+  "theme": "chocolate or sweet treat",
+  "budget": 32,
+  "within_days": 4
+ },
+ {
+  "id": "s4_claire",
+  "recipient": "claire",
+  "occasion": "new job",
+  "theme": "desk or stationery",
+  "budget": 30,
+  "within_days": 3
+ },
+ {
+  "id": "s5_mei_ling",
+  "recipient": "mei_ling",
+  "occasion": "thank-you",
+  "theme": "cozy socks or slippers",
+  "budget": 30,
+  "within_days": 4
+ },
+ {
+  "id": "s6_darius",
+  "recipient": "darius",
+  "occasion": "birthday",
+  "theme": "coffee or tea",
+  "budget": 28,
+  "within_days": 3
+ },
+ {
+  "id": "s7_amara",
+  "recipient": "amara",
+  "occasion": "birthday",
+  "theme": "bath or spa",
+  "budget": 30,
+  "within_days": 4
+ },
+ {
+  "id": "s8_hannah",
+  "recipient": "hannah",
+  "occasion": "thank-you",
+  "theme": "gourmet snacks",
+  "budget": 26,
+  "within_days": 3
+ }
+]

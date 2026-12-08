@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import {
-  BigScore, DiagramCard, ErrorNote, FileTabs, GREEN, Page, PageTitle, Pill, RecordedChip, RED, RunButton, Trajectory,
+  BigScore, DiagramCard, ErrorNote, FileTabs, GREEN, Pill, RecordedChip, RED, RunButton, Trajectory,
 } from "../components/lab";
 import type { Override } from "../components/SlideDiagram";
 import { lab, type JudgeResponse, type JudgeResult, type RepeatResponse, type SavedTrajectory } from "../lib/lab";
@@ -85,7 +85,7 @@ function configYaml(weights: Record<string, number>): string {
   ].join("\n");
 }
 
-function MultipleJudges() {
+export function MultipleJudges() {
   const list = useTrajectories();
   const [traj, setTraj] = useState("truffle");
   const [weights, setWeights] = useState<Record<string, number>>({ accuracy: 3, tool_use: 1, grounded: 1, gift_note_yes_no: 1 });
@@ -115,8 +115,7 @@ function MultipleJudges() {
   const weighted = res ? FOUR.reduce((a, n) => a + (weights[n] ?? 1) * (by[n]?.score ?? 0), 0) / totalW : null;
 
   return (
-    <Page>
-      <PageTitle slide={S18} />
+    <div className="space-y-7">
       <TrajectoryPicker list={list} value={traj} onChange={setTraj} />
       <DiagramCard slide={S18} overrides={overrides}>
         {weighted !== null && (
@@ -171,7 +170,7 @@ function MultipleJudges() {
           { label: "Rubric", path: "tests/eval/rubrics.yaml" },
         ]}
       />
-    </Page>
+    </div>
   );
 }
 
@@ -184,7 +183,7 @@ const S19_CODE: Record<string, [string, string]> = {
 };
 const S19_LLM = ["h5181acd119f36e64_0_99", "h5181acd119f36e64_0_102", "h5181acd119f36e64_0_87"];
 
-function RepeatJudge() {
+export function RepeatJudge() {
   const list = useTrajectories();
   const [traj, setTraj] = useState("boastful");
   const [rubric, setRubric] = useState<"gift_note_scale" | "gift_note_yes_no">("gift_note_scale");
@@ -214,8 +213,7 @@ function RepeatJudge() {
   const spread = llm && !llm.error ? (llm.max ?? 0) - (llm.min ?? 0) : null;
 
   return (
-    <Page>
-      <PageTitle slide={S19} title="Repeat the LLM judge" />
+    <div className="space-y-7">
       <TrajectoryPicker list={list} value={traj} onChange={setTraj} />
       <DiagramCard slide={S19} overrides={overrides} />
       <div className="flex flex-wrap items-center gap-5">
@@ -248,7 +246,7 @@ function RepeatJudge() {
         </div>
       )}
       <FileTabs tabs={[{ label: "Rubric", path: "tests/eval/rubrics.yaml" }, { label: "Config", path: "tests/eval/eval_config_judge.yaml" }]} />
-    </Page>
+    </div>
   );
 }
 
@@ -261,7 +259,7 @@ const S20_ROWS: { judge: string; score: string; verdict: string; sub: string; id
   { judge: "tone_only", score: "s18_judges_s0511", verdict: "s18_judges_s0512", sub: "s18_judges_s0510", idle: "tone_only" },
 ];
 
-function CodeFirst() {
+export function CodeFirst() {
   const list = useTrajectories();
   const [res, setRes] = useState<JudgeResponse | null>(null);
   const [busy, setBusy] = useState(false);
@@ -299,8 +297,7 @@ function CodeFirst() {
   }
 
   return (
-    <Page>
-      <PageTitle slide={S20} />
+    <div className="space-y-7">
       <DiagramCard slide={S20} overrides={overrides} />
       <div className="flex flex-wrap items-center gap-4">
         <RunButton label="Run 3 judges on this order" busy={busy} onClick={run} />
@@ -329,7 +326,7 @@ function CodeFirst() {
           { label: "Config", path: "tests/eval/eval_config_judge.yaml" },
         ]}
       />
-    </Page>
+    </div>
   );
 }
 
@@ -349,7 +346,7 @@ const AGENTS = [
 export const FLAKY_CASE = "tr08_tariq_appreciation";
 export const FLAKY_AGENT = "cycle2_details_and_filters";
 
-function Reliability() {
+export function Reliability() {
   const [variant, setVariant] = useState(FLAKY_AGENT);
   const [res, setRes] = useState<RepeatResponse | null>(null);
   const [busy, setBusy] = useState(false);
@@ -377,8 +374,7 @@ function Reliability() {
   overrides[ALL_VERDICT] = res ? { text: res.pass_all_k ? "PASS" : "FAIL", color: res.pass_all_k ? GREEN : RED } : { text: "?", color: GRAY };
 
   return (
-    <Page>
-      <PageTitle slide={S21} />
+    <div className="space-y-7">
       <DiagramCard slide={S21} overrides={overrides} />
       <div className="flex flex-wrap items-center gap-4">
         <RunButton label="Run the same case 3 times" busy={busy} onClick={run} />
@@ -426,13 +422,6 @@ function Reliability() {
           { label: "run_multirun.py", path: "scripts/run_multirun.py" },
         ]}
       />
-    </Page>
+    </div>
   );
-}
-
-export function Step4Metrics({ part }: { part: string }) {
-  if (part === "b") return <RepeatJudge />;
-  if (part === "c") return <CodeFirst />;
-  if (part === "d") return <Reliability />;
-  return <MultipleJudges />;
 }

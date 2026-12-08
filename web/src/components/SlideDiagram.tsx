@@ -112,9 +112,15 @@ export function SlideDiagram({
   overrides = {},
   children,
   pad = 0,
+  busy = false,
+  crop,
 }: {
   id: string;
   overrides?: Record<string, Override>;
+  /** Show only part of the slide: [x, y, width, height] in slide points. */
+  crop?: [number, number, number, number];
+  /** A run is in progress: dots travel along the arrows. */
+  busy?: boolean;
   /** Extra SVG drawn on top, in slide points (720 wide). */
   children?: ReactNode;
   /** Extra room (slide points) below the diagram for overlays. */
@@ -128,10 +134,13 @@ export function SlideDiagram({
   );
   const mk = (c: string) => `${uid}-${c.replace("#", "")}`;
   const height = slide.y1 - slide.y0 + pad;
+  // The diagram draws itself left to right on mount: each piece waits in proportion to where it sits.
+  const wait = (x: number) => ({ animationDelay: `${(Math.max(0, Math.min(720, x)) / 720) * 0.9}s` });
+  const lineX = (d: string) => Number(/M\s*(-?[\d.]+)/.exec(d)?.[1] ?? 0);
 
   return (
     <svg
-      viewBox={`0 ${slide.y0} 720 ${height}`}
+      viewBox={crop ? crop.join(" ") : `0 ${slide.y0} 720 ${height}`}
       className="block h-auto w-full"
       role="img"
       aria-label={slide.title}
@@ -151,24 +160,34 @@ export function SlideDiagram({
         if (el.t === "line") {
           const c = o?.color ?? el.c;
           return (
-            <path
-              key={el.id} d={el.d} fill="none" stroke={c} strokeWidth={el.w} opacity={o?.opacity}
-              strokeDasharray={el.dash ? `${el.w * 4} ${el.w * 3}` : undefined}
-              markerEnd={el.end ? `url(#${mk(c)})` : undefined}
-              markerStart={el.start ? `url(#${mk(c)})` : undefined}
-            />
+            <g key={el.id} className="sd-in" style={wait(lineX(el.d) + 40)}>
+              <path
+                d={el.d} fill="none" stroke={c} strokeWidth={el.w} opacity={o?.opacity}
+                strokeDasharray={el.dash ? `${el.w * 4} ${el.w * 3}` : undefined}
+                markerEnd={el.end ? `url(#${mk(c)})` : undefined}
+                markerStart={el.start ? `url(#${mk(c)})` : undefined}
+              />
+              {busy && (el.end || el.start) && (
+                <circle r={2.6} fill={c} opacity={0.9}>
+                  <animateMotion dur="1.1s" repeatCount="indefinite" path={el.d} keyPoints={el.start && !el.end ? "1;0" : "0;1"} keyTimes="0;1" />
+                </circle>
+              )}
+            </g>
           );
         }
         if (el.t === "img") {
           return (
-            <image key={el.id} href={`/icons/${el.asset}.png`} x={el.x} y={el.y} width={el.w} height={el.h}
-              opacity={o?.opacity} />
+            <g key={el.id} className="sd-in sd-pop" style={wait(el.x)}>
+              <image href={`/icons/${el.asset}.png`} x={el.x} y={el.y} width={el.w} height={el.h} opacity={o?.opacity}
+                className={busy ? "sd-float sd-busy" : "sd-float"} style={{ animationDelay: `${(el.x % 7) * -0.5}s` }} />
+            </g>
           );
         }
         const fill = o?.fill ?? el.fill;
         const stroke = o?.stroke ?? el.stroke;
         return (
           <g key={el.id} transform={`translate(${el.x} ${el.y})${el.rot ? ` rotate(${el.rot})` : ""}`} opacity={o?.opacity}>
+           <g className="sd-in" style={wait(el.x)}>
             {(fill || stroke) && (
               <g
                 fill={fill ?? "none"} fillOpacity={el.fo} stroke={stroke ?? "none"} strokeWidth={el.sw ?? 0}
@@ -178,6 +197,7 @@ export function SlideDiagram({
               </g>
             )}
             <ShapeText el={el} o={o} />
+           </g>
           </g>
         );
       })}

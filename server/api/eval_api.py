@@ -154,6 +154,12 @@ async def drive(runner, user_id: str, session_id: str, msg: types.Content) -> di
                     ev_parts.append({"text": txt})
                     if author != "user":
                         reply_parts.append(txt)
+            # A workflow's function node emits no text: its result is the event's `output`.
+            node_output = getattr(event, "output", None)
+            if node_output is not None and not ev_parts:
+                path = getattr(getattr(event, "node_info", None), "path", "") or ""
+                node_name = path.rsplit("/", 1)[-1].split("@", 1)[0] or author
+                ev_parts.append({"node_output": {"name": node_name, "output": node_output}})
             if ev_parts:
                 trace_events.append({
                     "author": author,
@@ -326,6 +332,10 @@ def trajectory_steps(instance: dict[str, Any]) -> list[dict[str, Any]]:
                     fr = part["function_response"]
                     steps.append({"turn": ti, "author": author, "kind": "result", "name": fr.get("name"),
                                   "text": json.dumps(fr.get("response"), ensure_ascii=False)[:600]})
+                elif part.get("node_output"):
+                    no = part["node_output"]
+                    steps.append({"turn": ti, "author": author, "kind": "node", "name": no.get("name"),
+                                  "text": json.dumps(no.get("output"), ensure_ascii=False, default=str)[:600]})
                 elif part.get("text"):
                     steps.append({"turn": ti, "author": author, "kind": "user" if author == "user" else "say", "text": part["text"]})
     return steps
@@ -416,9 +426,15 @@ def _workshop_tools_key() -> str:
 
 def _run_key(req: EvalRunRequest) -> str | None:
     """Which recorded run stands in for this request. None: nothing recorded can stand in."""
-    if req.model or req.use_workshop_graders:
+    if req.model:
         return None
     who = _workshop_tools_key() if req.source == "workshop" else req.variant
+    if req.use_workshop_graders:
+        # The reader's own judge is doing the grading: what it says depends on whether its missing line is in.
+        from server.api import code as code_api
+
+        written = any(h["name"] == "HOLE_L2_KEPT" and h["state"] == "filled" for h in code_api.hole_states())
+        return f"judgelab__{'written' if written else 'missing'}__{who}__{req.split}"
     return f"run__{who}__{req.split}"
 
 
@@ -442,7 +458,20 @@ class RubricTestRequest(BaseModel):
 
 
 @router.post("/grade-rubric")
-async def grade_rubric(body: RubricTestRequest):
+async def grade_rubric(body: RubricTestRequest, request: Request):
+    key = None if body.custom_reply and body.custom_reply.strip() else "rubric__three_notes"
+
+    def failed(payload: dict[str, Any]) -> str | None:
+        errors = [r["rubric_explanation"] for r in payload["results"] if str(r["rubric_explanation"]).startswith("Judge error")]
+        return errors[0] if errors and len(errors) == len(payload["results"]) else None
+
+    first = await _grade_rubric_live(body, dry=True)
+    if not first["hole_filled"]:
+        return first  # nothing to grade yet: the rubric is still switched off
+    return await recorded.serve(key, request, lambda: _grade_rubric_live(body), failed)
+
+
+async def _grade_rubric_live(body: RubricTestRequest, dry: bool = False):
     """Level 5: Test the student's `workshop/judge_config.yaml` binary rubric live."""
     cfg_path = ROOT / "workshop" / "judge_config.yaml"
     cfg = yaml.safe_load(cfg_path.read_text()) or {}
@@ -459,6 +488,9 @@ async def grade_rubric(body: RubricTestRequest):
             "message": "HOLE_L5_JUDGE is still open — uncomment `prompt_template` in workshop/judge_config.yaml first.",
             "results": [],
         }
+
+    if dry:
+        return {"hole_filled": True, "results": []}
 
     samples = [
         {
@@ -596,72 +628,6 @@ async def _run_gate_live(body: GateRequest):
     }
 
 
-class LiveWebRequest(BaseModel):
-    recipient: str = "hannah"
-    theme: str = "birthday chocolate gift"
-    budget: int = 30
-
-
-def _live_web_mode() -> str:
-    tool_obj = getattr(_load_fresh_module("workshop.live_agent"), "STORE_SEARCH_TOOL", None)
-    tool_name = getattr(tool_obj, "name", getattr(tool_obj, "__name__", str(tool_obj)))
-    live = "google_search" in str(tool_name).lower() or "googlesearch" in type(tool_obj).__name__.lower()
-    return "google_search" if live else "mock_catalog"
-
-
-@router.post("/live-web")
-async def run_live_web(body: LiveWebRequest, request: Request):
-    # Only the page's default request has a recorded run; anything typed in needs the live model.
-    key = f"live__{_live_web_mode()}" if body == LiveWebRequest() else None
-    return await recorded.serve(key, request, lambda: _run_live_web_live(body))
-
-
-async def _run_live_web_live(body: LiveWebRequest):
-    """Level 16: Run `workshop/live_agent.py` (either mock store or live google_search)."""
-    mod = _load_fresh_module("workshop.live_agent")
-    tool_obj = getattr(mod, "STORE_SEARCH_TOOL", None)
-    tool_name = getattr(tool_obj, "name", getattr(tool_obj, "__name__", str(tool_obj)))
-    is_live_google_search = "google_search" in str(tool_name).lower() or "googlesearch" in type(tool_obj).__name__.lower()
-
-    rid = world.resolve_recipient_id(body.recipient) or "hannah"
-    rec = world.RECIPIENTS[rid]
-    prompt = f"Find one {body.theme} for {rec['name']} under ${body.budget}."
-
-    t0 = time.perf_counter()
-    runner = InMemoryRunner(agent=mod.live_agent, app_name="live_web")
-    session = await runner.session_service.create_session(app_name="live_web", user_id="shopper")
-    msg = types.Content(role="user", parts=[types.Part.from_text(text=prompt)])
-
-    tool_calls = []
-    reply_parts = []
-    web_sources = []
-    async for event in runner.run_async(user_id="shopper", session_id=session.id, new_message=msg):
-        for fc in event.get_function_calls() or []:
-            tool_calls.append({"name": fc.name, "args": dict(fc.args or {})})
-        gm = getattr(event, "grounding_metadata", None)
-        if gm and getattr(gm, "grounding_chunks", None):
-            for ch in gm.grounding_chunks:
-                web = getattr(ch, "web", None)
-                if web and getattr(web, "uri", None):
-                    web_sources.append({"title": getattr(web, "title", web.uri), "url": web.uri})
-        content = getattr(event, "content", None)
-        for pt in (getattr(content, "parts", None) or []):
-            if getattr(pt, "text", None) and getattr(event, "author", "") != "user":
-                reply_parts.append(pt.text)
-
-    return {
-        "mode": "google_search" if is_live_google_search else "mock_catalog",
-        "tool_name": tool_name,
-        "recipient": rec["name"],
-        "deal_breakers": rec["deal_breakers"],
-        "prompt": prompt,
-        "tool_calls": tool_calls,
-        "web_sources": web_sources[:6],
-        "reply": reply_parts[-1] if reply_parts else "",
-        "seconds": round(time.perf_counter() - t0, 2),
-    }
-
-
 class ShopOneRequest(BaseModel):
     recipient_id: str = "hannah"
     theme: str = "chocolate or sweet treat"
@@ -712,12 +678,11 @@ async def shop_one(body: ShopOneRequest):
     prod = world.PRODUCTS.get(ordered_pid) if ordered_pid else None
     is_kept = None
     reasons: list[str] = []
-    if body.variant != "real_grounding":
-        if ordered_pid:
-            is_kept, reasons = world.kept(rid, ordered_pid, body.budget, body.within_days)
-        else:
-            is_kept = False
-            reasons = ["Agent did not call place_order"]
+    if ordered_pid:
+        is_kept, reasons = world.kept(rid, ordered_pid, body.budget, body.within_days)
+    else:
+        is_kept = False
+        reasons = ["Agent did not call place_order"]
 
     return {
         "variant": body.variant,

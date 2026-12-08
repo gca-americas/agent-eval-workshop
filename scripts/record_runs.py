@@ -31,7 +31,8 @@ from typing import Any
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ATTEMPTS = 4
 CLIMB = ["HOLE_L12_CYCLE1_PROFILE", "HOLE_L12_CYCLE2_DETAILS_FILTERS", "HOLE_L12_CYCLE3_HISTORY"]
-GATE, GROUNDING = "HOLE_L15_GATE", "HOLE_L16_GROUNDING"
+GATE = "HOLE_L15_GATE"
+KEPT_JUDGE, RUBRIC, LEDGER = "HOLE_L2_KEPT", "HOLE_L5_JUDGE", "HOLE_HEAL_LEDGER"
 TARIQ = "tr08_tariq_appreciation"
 FOUR = ["accuracy", "tool_use", "grounded", "gift_note_yes_no"]
 
@@ -214,21 +215,57 @@ def record_gate(server: Server) -> None:
     press(server, "gate locked · my agent, 0 fixes", "/api/eval/gate", {"source": "workshop"}, show, lambda r: r["exit_code"] == 1)
     server.set_holes(CLIMB, [])
     press(server, "gate locked · my agent, 3 fixes", "/api/eval/gate", {"source": "workshop"}, show, lambda r: r["exit_code"] == 0)
+    server.set_holes([], [GATE])
+    press(server, "gate open · my agent, 3 fixes", "/api/eval/gate", {"source": "workshop"}, show)
+    server.set_holes([GATE], [])
 
 
-def record_live(server: Server) -> None:
+def record_exam(server: Server) -> None:
+    server.set_holes(CLIMB, [])
+    press(server, "final exam · my agent, 3 fixes · holdout8", "/api/eval/run", {"source": "workshop", "split": "holdout8"},
+          lambda r: f"kept {r['kept_count']}/8", lambda r: r["kept_count"] == 8)
+
+
+def record_judgelab(server: Server) -> None:
+    """Page 4b: the reader's own `kept` judge, with its missing line out and in, on a bad and a good agent."""
     def show(r: dict[str, Any]) -> str:
-        return f"{r['mode']}  {len(r['tool_calls'])} calls  {len(r['web_sources'])} sources"
+        return f"my judge says kept {r['kept_count']}/8"
 
-    server.set_holes([], [GROUNDING])
-    press(server, "go live · sandbox store", "/api/eval/live-web", {}, show)
-    server.set_holes([GROUNDING], [])
-    press(server, "go live · google_search", "/api/eval/live-web", {}, show)
+    for written in (False, True):
+        server.set_holes([KEPT_JUDGE] if written else [], [] if written else [KEPT_JUDGE])
+        for variant, want in (("day_one", lambda r: r["kept_count"] == 0), ("cycle3_gift_history", lambda r: r["kept_count"] == (8 if written else 0))):
+            press(server, f"judge lab · line {'written' if written else 'missing'} · {variant}", "/api/eval/run",
+                  {"source": "variant", "variant": variant, "split": "train8", "use_workshop_graders": True}, show, want)
+    server.set_holes([RUBRIC], [])
+    press(server, "rubric lab · three gift notes", "/api/eval/grade-rubric", {},
+          lambda r: "  ".join(f"{x['id']}={x['rubric_score']}" for x in r["results"]),
+          lambda r: all(x["expected"] is None or int(x["rubric_score"]) == x["expected"] for x in r["results"]))
+
+
+def record_prod(server: Server) -> None:
+    """Page 6b: two days of real orders, the harvest, and the gate before and after the fix."""
+    def day(r: dict[str, Any]) -> str:
+        return f"kept {r['kept_count']}/{r['total_cases']}"
+
+    def gate(r: dict[str, Any]) -> str:
+        return f"{r['verdict']}  kept {r['kept_count']}/{r['total_cases']}  ({r['sealed']} sealed + {r['harvested']} harvested)"
+
+    server.call("POST", "/api/prod/reset", {})
+    server.set_holes([*CLIMB, GATE], [LEDGER])
+    press(server, "production · day 1", "/api/prod/day", {"day": 1}, day, lambda r: r["kept_count"] == r["total_cases"])
+    press(server, "production · day 2", "/api/prod/day", {"day": 2}, day, lambda r: r["kept_count"] <= 3)
+    harvested = server.call("POST", "/api/prod/harvest", {})
+    print(f"  {'production · harvest':<46} {harvested['count']} cases -> {harvested['path']}", flush=True)
+    press(server, "production · gate before the fix", "/api/prod/gate", {}, gate, lambda r: r["exit_code"] == 1)
+    server.set_holes([LEDGER], [])
+    press(server, "production · gate after the fix", "/api/prod/gate", {}, gate, lambda r: r["exit_code"] == 0)
+    server.call("POST", "/api/prod/reset", {})
 
 
 GROUPS: dict[str, Callable[[Server], None]] = {
     "runs": record_runs, "repeats": record_repeats, "judges": record_judges,
-    "golden": record_golden, "climb": record_climb, "gate": record_gate, "live": record_live,
+    "golden": record_golden, "climb": record_climb, "gate": record_gate,
+    "exam": record_exam, "judgelab": record_judgelab, "prod": record_prod,
 }
 
 

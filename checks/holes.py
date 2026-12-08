@@ -86,11 +86,12 @@ HOLES: dict[str, tuple[str, str, str]] = {
   kept: 1.0
   receipt: 1.0''',
     ),
-    # Level 16 · Out in the World (one-line swap to live Google Search)
-    "HOLE_L16_GROUNDING": (
-        "workshop/live_agent.py",
-        '''STORE_SEARCH_TOOL = search_catalog  # TODO: HOLE_L16_GROUNDING — swap to google_search for live web shopping''',
-        '''STORE_SEARCH_TOOL = google_search''',
+    # Self-healing · the fix that production taught us
+    "HOLE_HEAL_LEDGER": (
+        "workshop/agent.py",
+        '''# TODO: HOLE_HEAL_LEDGER — uncomment to read this season's orders too
+# from giftshop.ledger import get_gift_history  # noqa: E402, F811''',
+        '''from giftshop.ledger import get_gift_history  # noqa: E402, F811''',
     ),
 }
 
@@ -105,7 +106,7 @@ PAGE: dict[str, str] = {
     "HOLE_L12_CYCLE2_DETAILS_FILTERS": "12_fix_one_thing",
     "HOLE_L12_CYCLE3_HISTORY": "12_fix_one_thing",
     "HOLE_L15_GATE": "15_the_door",
-    "HOLE_L16_GROUNDING": "16_out_in_the_world",
+    "HOLE_HEAL_LEDGER": "15_the_door",
 }
 
 LABEL: dict[str, str] = {
@@ -117,5 +118,5 @@ LABEL: dict[str, str] = {
     "HOLE_L12_CYCLE2_DETAILS_FILTERS": "L12b · Add product details + filters",
     "HOLE_L12_CYCLE3_HISTORY": "L12c · Add past gift history",
     "HOLE_L15_GATE": "L15 · Lock release gate thresholds",
-    "HOLE_L16_GROUNDING": "L16 · Swap 1 line to google_search",
+    "HOLE_HEAL_LEDGER": "Heal · Read this season's orders",
 }

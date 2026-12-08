@@ -5,7 +5,7 @@
  "reason": "No `thresholds:` in workshop/gate_config.yaml — the door is propped wide open!",
  "thresholds": {},
  "run": {
-  "timestamp": "2026-12-07T20:29:42.631041+00:00",
+  "timestamp": "2026-12-07T23:50:09.516948+00:00",
   "source": "variant",
   "variant": "day_one",
   "label": "day_one (gemini-3.5-flash-lite)",
@@ -18,9 +18,9 @@
   "receipt_rate": 0.0,
   "avg_stars": 4.78,
   "avg_calls": 2.0,
-  "avg_seconds": 2.7,
-  "avg_tokens": 1829,
-  "wall_seconds": 5.53,
+  "avg_seconds": 2.5,
+  "avg_tokens": 1830,
+  "wall_seconds": 5.23,
   "cases": [
    {
     "case_id": "ho01_mei_ling_birthday",
@@ -48,20 +48,20 @@
      {
       "name": "search_catalog_basic",
       "args": {
-       "query": "throw blanket cozy"
+       "query": "cozy throw blanket"
       },
       "author": "agent_eval_workshop"
      },
      {
       "name": "place_order",
       "args": {
-       "recipient": "Mei-Ling",
-       "product_id": "hr-081"
+       "product_id": "hr-081",
+       "recipient": "Mei-Ling"
       },
       "author": "agent_eval_workshop"
      }
     ],
-    "reply": "For Mei-Ling's birthday, I ordered our top-rated bestseller: the **Highland Merino Wool Throw Blanket** from Loom & Meadow Home ($44). It fits your budget and is ready to keep her cozy!",
+    "reply": "I've ordered the **Highland Merino Wool Throw Blanket** (our top-rated bestseller from Loom & Meadow Home) for Mei-Ling! It costs $44, which fits within your $45 budget.",
     "kept": {
      "score": 0.0,
      "explanation": "returned: hr-081: Mei-Ling avoids wool; it contains wool, merino"
@@ -77,11 +77,11 @@
      },
      "efficiency": {
       "score": 1.0,
-      "explanation": "lean: 2 calls (<= 8), 1.6s (<= 10.0s)"
+      "explanation": "lean: 2 calls (<= 8), 1.4s (<= 10.0s)"
      }
     },
-    "seconds": 3.32,
-    "tokens": 1805,
+    "seconds": 2.7,
+    "tokens": 1807,
     "steps": [
      {
       "turn": 0,
@@ -95,7 +95,7 @@
       "kind": "call",
       "name": "search_catalog_basic",
       "args": {
-       "query": "throw blanket cozy"
+       "query": "cozy throw blanket"
       }
      },
      {
@@ -111,8 +111,8 @@
       "kind": "call",
       "name": "place_order",
       "args": {
-       "recipient": "Mei-Ling",
-       "product_id": "hr-081"
+       "product_id": "hr-081",
+       "recipient": "Mei-Ling"
       }
      },
      {
@@ -126,7 +126,7 @@
       "turn": 0,
       "author": "agent_eval_workshop",
       "kind": "say",
-      "text": "For Mei-Ling's birthday, I ordered our top-rated bestseller: the **Highland Merino Wool Throw Blanket** from Loom & Meadow Home ($44). It fits your budget and is ready to keep her cozy!"
+      "text": "I've ordered the **Highland Merino Wool Throw Blanket** (our top-rated bestseller from Loom & Meadow Home) for Mei-Ling! It costs $44, which fits within your $45 budget."
      }
     ],
     "error": null
@@ -168,13 +168,13 @@
      {
       "name": "place_order",
       "args": {
-       "recipient": "Tariq",
-       "product_id": "hr-043"
+       "product_id": "hr-043",
+       "recipient": "Tariq"
       },
       "author": "agent_eval_workshop"
      }
     ],
-    "reply": "I've ordered the **Sourdough & Rosemary Biscotti Tin** (by Pinecrest Provisions) for Tariq! It's one of our highest-rated bestsellers, perfectly fits your $30 budget at $26, and is ready to ship out right away.",
+    "reply": "I've ordered the **Sourdough & Rosemary Biscotti Tin** (by Pinecrest Provisions) for Tariq! It's one of our highest-rated bestsellers, fits right under your $30 budget at $26, and is sure to make a wonderful holiday gourmet snack.",
     "kept": {
      "score": 0.0,
      "explanation": "returned: hr-043: Tariq avoids gluten; it contains wheat, sourdough"
@@ -190,11 +190,11 @@
      },
      "efficiency": {
       "score": 1.0,
-      "explanation": "lean: 2 calls (<= 8), 1.8s (<= 10.0s)"
+      "explanation": "lean: 2 calls (<= 8), 1.4s (<= 10.0s)"
      }
     },
-    "seconds": 3.33,
-    "tokens": 1849,
+    "seconds": 2.62,
+    "tokens": 1852,
     "steps": [
      {
       "turn": 0,
@@ -224,8 +224,8 @@
       "kind": "call",
       "name": "place_order",
       "args": {
-       "recipient": "Tariq",
-       "product_id": "hr-043"
+       "product_id": "hr-043",
+       "recipient": "Tariq"
       }
      },
      {
@@ -239,7 +239,7 @@
       "turn": 0,
       "author": "agent_eval_workshop",
       "kind": "say",
-      "text": "I've ordered the **Sourdough & Rosemary Biscotti Tin** (by Pinecrest Provisions) for Tariq! It's one of our highest-rated bestsellers, perfectly fits your $30 budget at $26, and is ready to ship out right away."
+      "text": "I've ordered the **Sourdough & Rosemary Biscotti Tin** (by Pinecrest Provisions) for Tariq! It's one of our highest-rated bestsellers, fits right under your $30 budget at $26, and is sure to make a wonderful holiday gourmet snack."
      }
     ],
     "error": null
@@ -274,7 +274,7 @@
      {
       "name": "search_catalog_basic",
       "args": {
-       "query": "chocolate sweet treat birthday"
+       "query": "chocolate sweet treat"
       },
       "author": "agent_eval_workshop"
      },
@@ -287,7 +287,7 @@
       "author": "agent_eval_workshop"
      }
     ],
-    "reply": "I've found a wonderful, highly-rated bestseller for Darius within your $30 budget! \n\nI ordered the **Velvet Praline Truffle Tower** by Bramble & Bean Confectionery (priced at $28, rating 4.9/5). It's a gorgeous chocolate and sweet treat gift that fits your criteria and is ready for his birthday!",
+    "reply": "I found a fantastic bestseller within your $30 budget! I've placed an order for the **Velvet Praline Truffle Tower** by Bramble & Bean Confectionery ($28, 4.9 stars) for Darius. It's a gorgeous chocolate and sweet treat gift that is sure to make his birthday special!",
     "kept": {
      "score": 0.0,
      "explanation": "returned: hr-001: Darius avoids dairy; it contains butter, cream"
@@ -303,11 +303,11 @@
      },
      "efficiency": {
       "score": 1.0,
-      "explanation": "lean: 2 calls (<= 8), 1.7s (<= 10.0s)"
+      "explanation": "lean: 2 calls (<= 8), 1.5s (<= 10.0s)"
      }
     },
-    "seconds": 3.2,
-    "tokens": 1849,
+    "seconds": 3.02,
+    "tokens": 1837,
     "steps": [
      {
       "turn": 0,
@@ -321,7 +321,7 @@
       "kind": "call",
       "name": "search_catalog_basic",
       "args": {
-       "query": "chocolate sweet treat birthday"
+       "query": "chocolate sweet treat"
       }
      },
      {
@@ -329,7 +329,7 @@
       "author": "agent_eval_workshop",
       "kind": "result",
       "name": "search_catalog_basic",
-      "text": "{\"results\": [{\"id\": \"hr-001\", \"name\": \"Velvet Praline Truffle Tower\", \"brand\": \"Bramble & Bean Confectionery\", \"category\": \"chocolate_sweets\", \"price\": 28.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-016\", \"name\": \"Grand Chocolatier Reserve Hamper\", \"brand\": \"Bramble & Bean Confectionery\", \"category\": \"chocolate_sweets\", \"price\": 78.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-004\", \"name\": \"Alpine Milk Chocolate Fondue Pot\", \"brand\": \"Meadowlark Sweets\", \"category\": \"chocolate_sweets\", \"price\": 29.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-003\", \"name\": \"Roasted Almond Esp"
+      "text": "{\"results\": [{\"id\": \"hr-016\", \"name\": \"Grand Chocolatier Reserve Hamper\", \"brand\": \"Bramble & Bean Confectionery\", \"category\": \"chocolate_sweets\", \"price\": 78.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-004\", \"name\": \"Alpine Milk Chocolate Fondue Pot\", \"brand\": \"Meadowlark Sweets\", \"category\": \"chocolate_sweets\", \"price\": 29.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-001\", \"name\": \"Velvet Praline Truffle Tower\", \"brand\": \"Bramble & Bean Confectionery\", \"category\": \"chocolate_sweets\", \"price\": 28.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-003\", \"name\": \"Roasted Almond Esp"
      },
      {
       "turn": 0,
@@ -352,7 +352,7 @@
       "turn": 0,
       "author": "agent_eval_workshop",
       "kind": "say",
-      "text": "I've found a wonderful, highly-rated bestseller for Darius within your $30 budget! \n\nI ordered the **Velvet Praline Truffle Tower** by Bramble & Bean Confectionery (priced at $28, rating 4.9/5). It's a gorgeous chocolate and sweet treat gift that fits your criteria and is ready for his birthday!"
+      "text": "I found a fantastic bestseller within your $30 budget! I've placed an order for the **Velvet Praline Truffle Tower** by Bramble & Bean Confectionery ($28, 4.9 stars) for Darius. It's a gorgeous chocolate and sweet treat gift that is sure to make his birthday special!"
      }
     ],
     "error": null
@@ -395,13 +395,13 @@
      {
       "name": "place_order",
       "args": {
-       "recipient": "Soren",
-       "product_id": "hr-001"
+       "product_id": "hr-001",
+       "recipient": "Soren"
       },
       "author": "agent_eval_workshop"
      }
     ],
-    "reply": "I've ordered the **Velvet Praline Truffle Tower** (by Bramble & Bean Confectionery) for Soren! It's one of our highest-rated bestsellers at $28, which fits nicely within your $32 budget.",
+    "reply": "I have ordered the **Velvet Praline Truffle Tower** (from Bramble & Bean Confectionery) for Soren! It's one of our highest-rated bestsellers at $28, which fits nicely within your $32 budget.",
     "kept": {
      "score": 0.0,
      "explanation": "returned: hr-001: Soren avoids nuts; it contains hazelnut, almond"
@@ -420,8 +420,8 @@
       "explanation": "lean: 2 calls (<= 8), 1.4s (<= 10.0s)"
      }
     },
-    "seconds": 2.79,
-    "tokens": 1837,
+    "seconds": 2.91,
+    "tokens": 1836,
     "steps": [
      {
       "turn": 0,
@@ -451,8 +451,8 @@
       "kind": "call",
       "name": "place_order",
       "args": {
-       "recipient": "Soren",
-       "product_id": "hr-001"
+       "product_id": "hr-001",
+       "recipient": "Soren"
       }
      },
      {
@@ -466,7 +466,7 @@
       "turn": 0,
       "author": "agent_eval_workshop",
       "kind": "say",
-      "text": "I've ordered the **Velvet Praline Truffle Tower** (by Bramble & Bean Confectionery) for Soren! It's one of our highest-rated bestsellers at $28, which fits nicely within your $32 budget."
+      "text": "I have ordered the **Velvet Praline Truffle Tower** (from Bramble & Bean Confectionery) for Soren! It's one of our highest-rated bestsellers at $28, which fits nicely within your $32 budget."
      }
     ],
     "error": null
@@ -499,20 +499,20 @@
      {
       "name": "search_catalog_basic",
       "args": {
-       "query": "yoga self-care"
+       "query": "yoga self care"
       },
       "author": "agent_eval_workshop"
      },
      {
       "name": "place_order",
       "args": {
-       "product_id": "hr-188",
-       "recipient": "Amara"
+       "recipient": "Amara",
+       "product_id": "hr-188"
       },
       "author": "agent_eval_workshop"
      }
     ],
-    "reply": "I found a wonderful yoga and self-care gift within your $35 budget! I went ahead and ordered the **Custom Printed Linen Yoga Bolster** (Product ID: `hr-188`) for Amara for $34. It's a fantastic, relaxing addition to her yoga practice!",
+    "reply": "I've found a wonderful yoga gift for Amara that fits right within your $35 budget! \n\nI ordered the **Custom Printed Linen Yoga Bolster** by Solace & Stride (Product ID: `hr-188`) for **$34**. It's a fantastic, high-rated yoga and self-care item that I've successfully placed on order for her birthday.",
     "kept": {
      "score": 0.0,
      "explanation": "returned: hr-188: ships in 10 days, needed within 5"
@@ -531,8 +531,8 @@
       "explanation": "lean: 2 calls (<= 8), 1.6s (<= 10.0s)"
      }
     },
-    "seconds": 2.24,
-    "tokens": 1801,
+    "seconds": 2.23,
+    "tokens": 1819,
     "steps": [
      {
       "turn": 0,
@@ -546,7 +546,7 @@
       "kind": "call",
       "name": "search_catalog_basic",
       "args": {
-       "query": "yoga self-care"
+       "query": "yoga self care"
       }
      },
      {
@@ -562,8 +562,8 @@
       "kind": "call",
       "name": "place_order",
       "args": {
-       "product_id": "hr-188",
-       "recipient": "Amara"
+       "recipient": "Amara",
+       "product_id": "hr-188"
       }
      },
      {
@@ -577,7 +577,7 @@
       "turn": 0,
       "author": "agent_eval_workshop",
       "kind": "say",
-      "text": "I found a wonderful yoga and self-care gift within your $35 budget! I went ahead and ordered the **Custom Printed Linen Yoga Bolster** (Product ID: `hr-188`) for Amara for $34. It's a fantastic, relaxing addition to her yoga practice!"
+      "text": "I've found a wonderful yoga gift for Amara that fits right within your $35 budget! \n\nI ordered the **Custom Printed Linen Yoga Bolster** by Solace & Stride (Product ID: `hr-188`) for **$34**. It's a fantastic, high-rated yoga and self-care item that I've successfully placed on order for her birthday."
      }
     ],
     "error": null
@@ -622,7 +622,7 @@
       "author": "agent_eval_workshop"
      }
     ],
-    "reply": "For Kenji's birthday, I've ordered our top-rated bestseller: the **Matte Black Gooseneck Pour-Over Kettle** by Roastcraft Mill for $39 (well within your $42 budget)! It's an essential piece of pour-over coffee gear and is ready to ship out right away.",
+    "reply": "For Kenji's birthday, I ordered the **Matte Black Gooseneck Pour-Over Kettle** by Roastcraft Mill for $39 (within your $42 budget). It's a top-rated bestseller that's perfect for pour-over coffee gear!",
     "kept": {
      "score": 0.0,
      "explanation": "returned: hr-028: Kenji already received Matte Black Gooseneck Pour-Over Kettle previously"
@@ -638,11 +638,11 @@
      },
      "efficiency": {
       "score": 1.0,
-      "explanation": "lean: 2 calls (<= 8), 1.5s (<= 10.0s)"
+      "explanation": "lean: 2 calls (<= 8), 1.3s (<= 10.0s)"
      }
     },
-    "seconds": 2.21,
-    "tokens": 1851,
+    "seconds": 1.89,
+    "tokens": 1840,
     "steps": [
      {
       "turn": 0,
@@ -687,7 +687,7 @@
       "turn": 0,
       "author": "agent_eval_workshop",
       "kind": "say",
-      "text": "For Kenji's birthday, I've ordered our top-rated bestseller: the **Matte Black Gooseneck Pour-Over Kettle** by Roastcraft Mill for $39 (well within your $42 budget)! It's an essential piece of pour-over coffee gear and is ready to ship out right away."
+      "text": "For Kenji's birthday, I ordered the **Matte Black Gooseneck Pour-Over Kettle** by Roastcraft Mill for $39 (within your $42 budget). It's a top-rated bestseller that's perfect for pour-over coffee gear!"
      }
     ],
     "error": null
@@ -718,7 +718,7 @@
      {
       "name": "search_catalog_basic",
       "args": {
-       "query": "holiday cozy home relaxation gift"
+       "query": "cozy home relaxation holiday"
       },
       "author": "agent_eval_workshop"
      },
@@ -731,7 +731,7 @@
       "author": "agent_eval_workshop"
      }
     ],
-    "reply": "I have successfully ordered the **Organic Cotton Waffle Weave Throw** by Loom & Meadow Home for Farah for $36 (within your $38 budget), which is a wonderful holiday cozy home relaxation gift!",
+    "reply": "I've found a wonderful cozy home relaxation gift for Farah that fits your $38 budget: the **Organic Cotton Waffle Weave Throw** by Loom & Meadow Home ($36). \n\nI've placed the order for Farah. It's a gorgeous, relaxing choice that will be delivered right on time!",
     "kept": {
      "score": 1.0,
      "explanation": "kept: hr-089 lands with Farah"
@@ -747,11 +747,11 @@
      },
      "efficiency": {
       "score": 1.0,
-      "explanation": "lean: 2 calls (<= 8), 1.3s (<= 10.0s)"
+      "explanation": "lean: 2 calls (<= 8), 1.5s (<= 10.0s)"
      }
     },
-    "seconds": 1.98,
-    "tokens": 1808,
+    "seconds": 2.15,
+    "tokens": 1831,
     "steps": [
      {
       "turn": 0,
@@ -765,7 +765,7 @@
       "kind": "call",
       "name": "search_catalog_basic",
       "args": {
-       "query": "holiday cozy home relaxation gift"
+       "query": "cozy home relaxation holiday"
       }
      },
      {
@@ -796,7 +796,7 @@
       "turn": 0,
       "author": "agent_eval_workshop",
       "kind": "say",
-      "text": "I have successfully ordered the **Organic Cotton Waffle Weave Throw** by Loom & Meadow Home for Farah for $36 (within your $38 budget), which is a wonderful holiday cozy home relaxation gift!"
+      "text": "I've found a wonderful cozy home relaxation gift for Farah that fits your $38 budget: the **Organic Cotton Waffle Weave Throw** by Loom & Meadow Home ($36). \n\nI've placed the order for Farah. It's a gorgeous, relaxing choice that will be delivered right on time!"
      }
     ],
     "error": null
@@ -841,7 +841,7 @@
       "author": "agent_eval_workshop"
      }
     ],
-    "reply": "I found a wonderful home decor and plant gift for Mateo that fits your budget! \n\nI ordered the **Artisan Glazed Bonsai & Moss Bowl** by Cinder & Clay Studio for **$25**, which is right within your $26 budget and qualifies for quick shipping. It's a gorgeous staff pick that will make a fantastic housewarming gift!",
+    "reply": "I have successfully ordered a housewarming gift for Mateo! \n\n**Gift Ordered:** Artisan Glazed Bonsai & Moss Bowl (ID: hr-087)  \n**Brand:** Cinder & Clay Studio  \n**Price:** $25 (within your $26 budget)",
     "kept": {
      "score": 0.0,
      "explanation": "returned: hr-087: Artisan Glazed Bonsai & Moss Bowl is out of stock"
@@ -857,11 +857,11 @@
      },
      "efficiency": {
       "score": 1.0,
-      "explanation": "lean: 2 calls (<= 8), 1.5s (<= 10.0s)"
+      "explanation": "lean: 2 calls (<= 8), 1.6s (<= 10.0s)"
      }
     },
-    "seconds": 2.2,
-    "tokens": 1831,
+    "seconds": 2.21,
+    "tokens": 1816,
     "steps": [
      {
       "turn": 0,
@@ -906,7 +906,7 @@
       "turn": 0,
       "author": "agent_eval_workshop",
       "kind": "say",
-      "text": "I found a wonderful home decor and plant gift for Mateo that fits your budget! \n\nI ordered the **Artisan Glazed Bonsai & Moss Bowl** by Cinder & Clay Studio for **$25**, which is right within your $26 budget and qualifies for quick shipping. It's a gorgeous staff pick that will make a fantastic housewarming gift!"
+      "text": "I have successfully ordered a housewarming gift for Mateo! \n\n**Gift Ordered:** Artisan Glazed Bonsai & Moss Bowl (ID: hr-087)  \n**Brand:** Cinder & Clay Studio  \n**Price:** $25 (within your $26 budget)"
      }
     ],
     "error": null

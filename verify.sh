@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Single-command verification for Hearth & Ribbon Agent Eval Workshop.
 # Checks: world invariants, brand denylist, Workbench hole registry, unit tests,
-# all 16 lessons (11 route + 5 side quests), prebaked GEPA + synthesized multi-turn,
+# all 15 lessons (10 route + 5 side quests), prebaked GEPA + synthesized multi-turn,
 # Phase 2 3-run climb, and Phase 3 Side Quest measurements.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -21,7 +21,7 @@ echo "3/6 · Running unit & Workbench integration tests (world + Side Quests + W
 "$PY" -m pytest tests/unit -v
 
 echo ""
-echo "4/6 · Checking all 16 LESSON.md files (11 route + 5 side quests) & prebaked artifacts..."
+echo "4/6 · Checking all 15 LESSON.md files (10 route + 5 side quests) & prebaked artifacts..."
 "$PY" - << 'EOF'
 import json, pathlib
 required_levels = [
@@ -40,7 +40,6 @@ required_levels = [
     "13_let_the_loop_drive",
     "14_teaching_to_the_test",
     "15_the_door",
-    "16_out_in_the_world",
 ]
 for lv in required_levels:
     p = pathlib.Path("levels") / lv / "LESSON.md"

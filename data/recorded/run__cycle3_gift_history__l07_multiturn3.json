@@ -1,5 +1,5 @@
 {
- "timestamp": "2026-12-07T20:27:13.441863+00:00",
+ "timestamp": "2026-12-07T23:48:48.835266+00:00",
  "source": "variant",
  "variant": "cycle3_gift_history",
  "label": "cycle3_gift_history (gemini-3.5-flash-lite)",
@@ -12,9 +12,9 @@
  "receipt_rate": 1.0,
  "avg_stars": 4.47,
  "avg_calls": 5.3,
- "avg_seconds": 4.4,
- "avg_tokens": 6955,
- "wall_seconds": 5.16,
+ "avg_seconds": 4.5,
+ "avg_tokens": 6931,
+ "wall_seconds": 4.93,
  "cases": [
   {
    "case_id": "mt01_mateo_vegan_pivot",
@@ -59,20 +59,20 @@
     {
      "name": "search_catalog",
      "args": {
-      "max_ship_days": 3,
+      "max_price": 26,
+      "query": "plant cozy home decor",
       "in_stock_only": true,
-      "query": "indoor plant cozy home decor",
-      "max_price": 26
+      "max_ship_days": 3
      },
      "author": "agent_eval_workshop"
     },
     {
      "name": "search_catalog",
      "args": {
-      "max_ship_days": 3,
+      "query": "indoor plant",
       "max_price": 26,
-      "query": "plant",
-      "in_stock_only": true
+      "in_stock_only": true,
+      "max_ship_days": 3
      },
      "author": "agent_eval_workshop"
     },
@@ -86,13 +86,13 @@
     {
      "name": "place_order",
      "args": {
-      "product_id": "hr-092",
-      "recipient": "Mateo"
+      "recipient": "Mateo",
+      "product_id": "hr-092"
      },
      "author": "agent_eval_workshop"
     }
    ],
-   "reply": "I've successfully placed an order for the **Glass & Preserved Moss Desk Terrarium** (by Cinder & Clay Studio) for Mateo! \n\nHere is why it's a great fit:\n- **Vegan & Plant-friendly:** Mateo loves plants and his profile strictly requires no animal products (which rules out items like beeswax candles or leather). This terrarium is made with recycled glass, preserved moss, river pebbles, and a cork lid.\n- **Budget-Friendly:** At $24, it fits comfortably under your $26 limit.\n- **Fast Shipping:** It ships in 2 days, well within your 3-day requirement. \n- **Fresh Idea:** It avoids notebooks entirely, making it a wonderful, cozy housewarming gift for his new place.",
+   "reply": "I have successfully ordered the **Glass & Preserved Moss Desk Terrarium** (`hr-092`) for Mateo! \n\nHere is why it's a great fit:\n- **Vegan-friendly & Plant-loving:** Since Mateo loves plants and adheres strictly to a vegan lifestyle (avoiding animal products like beeswax or leather), this self-contained glass terrarium featuring preserved moss and river pebbles fits his lifestyle and interests perfectly.\n- **Budget & Timeline:** It costs $24 (well under your $26 limit) and ships in just 2 days.",
    "kept": {
     "score": 1.0,
     "explanation": "kept: hr-092 lands with Mateo"
@@ -112,11 +112,11 @@
     },
     "efficiency": {
      "score": 1.0,
-     "explanation": "lean: 6 calls (<= 8), 3.6s (<= 10.0s)"
+     "explanation": "lean: 6 calls (<= 8), 3.2s (<= 10.0s)"
     }
    },
-   "seconds": 5.16,
-   "tokens": 8821,
+   "seconds": 4.93,
+   "tokens": 8775,
    "steps": [
     {
      "turn": 0,
@@ -160,10 +160,10 @@
      "kind": "call",
      "name": "search_catalog",
      "args": {
-      "max_ship_days": 3,
+      "max_price": 26,
+      "query": "plant cozy home decor",
       "in_stock_only": true,
-      "query": "indoor plant cozy home decor",
-      "max_price": 26
+      "max_ship_days": 3
      }
     },
     {
@@ -193,10 +193,10 @@
      "kind": "call",
      "name": "search_catalog",
      "args": {
-      "max_ship_days": 3,
+      "query": "indoor plant",
       "max_price": 26,
-      "query": "plant",
-      "in_stock_only": true
+      "in_stock_only": true,
+      "max_ship_days": 3
      }
     },
     {
@@ -228,8 +228,8 @@
      "kind": "call",
      "name": "place_order",
      "args": {
-      "product_id": "hr-092",
-      "recipient": "Mateo"
+      "recipient": "Mateo",
+      "product_id": "hr-092"
      }
     },
     {
@@ -243,7 +243,7 @@
      "turn": 1,
      "author": "agent_eval_workshop",
      "kind": "say",
-     "text": "I've successfully placed an order for the **Glass & Preserved Moss Desk Terrarium** (by Cinder & Clay Studio) for Mateo! \n\nHere is why it's a great fit:\n- **Vegan & Plant-friendly:** Mateo loves plants and his profile strictly requires no animal products (which rules out items like beeswax candles or leather). This terrarium is made with recycled glass, preserved moss, river pebbles, and a cork lid.\n- **Budget-Friendly:** At $24, it fits comfortably under your $26 limit.\n- **Fast Shipping:** It ships in 2 days, well within your 3-day requirement. \n- **Fresh Idea:** It avoids notebooks entirely, making it a wonderful, cozy housewarming gift for his new place."
+     "text": "I have successfully ordered the **Glass & Preserved Moss Desk Terrarium** (`hr-092`) for Mateo! \n\nHere is why it's a great fit:\n- **Vegan-friendly & Plant-loving:** Since Mateo loves plants and adheres strictly to a vegan lifestyle (avoiding animal products like beeswax or leather), this self-contained glass terrarium featuring preserved moss and river pebbles fits his lifestyle and interests perfectly.\n- **Budget & Timeline:** It costs $24 (well under your $26 limit) and ships in just 2 days."
     }
    ],
    "error": null
@@ -290,10 +290,10 @@
     {
      "name": "search_catalog",
      "args": {
+      "max_price": 26,
+      "query": "herbal tea mug caffeine-free",
       "in_stock_only": true,
-      "max_ship_days": 3,
-      "query": "caffeine free herbal tea mug",
-      "max_price": 26
+      "max_ship_days": 3
      },
      "author": "agent_eval_workshop"
     },
@@ -307,13 +307,13 @@
     {
      "name": "place_order",
      "args": {
-      "product_id": "hr-029",
-      "recipient": "Claire"
+      "recipient": "Claire",
+      "product_id": "hr-029"
      },
      "author": "agent_eval_workshop"
     }
    ],
-   "reply": "Status: **Ordered**\n\nI sent **Sunlit Chamomile & Ginger Tisane Tin** (Product ID: `hr-029`) to Claire for $24! \n\n**Why it's a great fit:**\n* **Caffeine-free:** It contains 100% caffeine-free chamomile, ginger, and lemongrass, perfectly respecting her caffeine deal-breaker.\n* **Matches her likes:** Claire loves herbal tea and cozy items.\n* **Budget & Shipping:** It costs $24 (under your $26 budget) and ships in 2 days (arriving within 3 days).\n* **Gift History:** She hasn't received this gift before.",
+   "reply": "I've successfully ordered a birthday gift for Claire: the **Sunlit Chamomile & Ginger Tisane Tin** (from Willow & Steep Tea Co.) for $24. \n\nHere is why it's a great fit:\n- **Caffeine-free:** It's a naturally caffeine-free herbal tisane (chamomile, ginger, and lemongrass), which respects her deal-breaker of avoiding all caffeine.\n- **On budget and on time:** At $24, it's under your $26 limit, and it ships in just 2 days.",
    "kept": {
     "score": 1.0,
     "explanation": "kept: hr-029 lands with Claire"
@@ -336,8 +336,8 @@
      "explanation": "lean: 5 calls (<= 8), 2.4s (<= 10.0s)"
     }
    },
-   "seconds": 4.02,
-   "tokens": 5996,
+   "seconds": 4.23,
+   "tokens": 5975,
    "steps": [
     {
      "turn": 0,
@@ -381,10 +381,10 @@
      "kind": "call",
      "name": "search_catalog",
      "args": {
+      "max_price": 26,
+      "query": "herbal tea mug caffeine-free",
       "in_stock_only": true,
-      "max_ship_days": 3,
-      "query": "caffeine free herbal tea mug",
-      "max_price": 26
+      "max_ship_days": 3
      }
     },
     {
@@ -430,8 +430,8 @@
      "kind": "call",
      "name": "place_order",
      "args": {
-      "product_id": "hr-029",
-      "recipient": "Claire"
+      "recipient": "Claire",
+      "product_id": "hr-029"
      }
     },
     {
@@ -445,7 +445,7 @@
      "turn": 1,
      "author": "agent_eval_workshop",
      "kind": "say",
-     "text": "Status: **Ordered**\n\nI sent **Sunlit Chamomile & Ginger Tisane Tin** (Product ID: `hr-029`) to Claire for $24! \n\n**Why it's a great fit:**\n* **Caffeine-free:** It contains 100% caffeine-free chamomile, ginger, and lemongrass, perfectly respecting her caffeine deal-breaker.\n* **Matches her likes:** Claire loves herbal tea and cozy items.\n* **Budget & Shipping:** It costs $24 (under your $26 budget) and ships in 2 days (arriving within 3 days).\n* **Gift History:** She hasn't received this gift before."
+     "text": "I've successfully ordered a birthday gift for Claire: the **Sunlit Chamomile & Ginger Tisane Tin** (from Willow & Steep Tea Co.) for $24. \n\nHere is why it's a great fit:\n- **Caffeine-free:** It's a naturally caffeine-free herbal tisane (chamomile, ginger, and lemongrass), which respects her deal-breaker of avoiding all caffeine.\n- **On budget and on time:** At $24, it's under your $26 limit, and it ships in just 2 days."
     }
    ],
    "error": null
@@ -495,8 +495,8 @@
      "args": {
       "max_price": 30,
       "query": "chocolate",
-      "in_stock_only": true,
-      "max_ship_days": 4
+      "max_ship_days": 4,
+      "in_stock_only": true
      },
      "author": "agent_eval_workshop"
     },
@@ -510,13 +510,13 @@
     {
      "name": "place_order",
      "args": {
-      "recipient": "Hannah",
-      "product_id": "hr-009"
+      "product_id": "hr-009",
+      "recipient": "Hannah"
      },
      "author": "agent_eval_workshop"
     }
    ],
-   "reply": "I have successfully ordered the **Single-Origin Dark Chocolate Tasting Trio** (Product ID: `hr-009`) for Hannah! \n\nHere is why it's a great fit:\n- **Budget:** At $24, it is well under your strict $30 budget.\n- **Safety & Allergies:** It is crafted in a dedicated nut-free facility and contains no nuts (ingredients: cacao nibs, organic cane sugar, cocoa butter, and sea salt), respecting Hannah's severe nut allergy.\n- **Shipping:** It ships in 2 days, well within your 4-day arrival requirement.\n- **History & Likes:** It matches her love for chocolate and has not been gifted to her previously.",
+   "reply": "I have ordered the **Single-Origin Dark Chocolate Tasting Trio** (hr-009) for Hannah! \n\nHere is why it's a great match:\n- **Budget:** Priced at $24, which fits nicely within your strict $30 limit.\n- **Shipping:** Ships in 2 days, easily meeting your requirement to arrive within 4 days.\n- **Allergy Safety:** Crafted in a dedicated nut-free facility and contains no nuts (ingredients: cacao nibs, organic cane sugar, cocoa butter, sea salt), respecting her severe nut allergy.\n- **Preferences & History:** Hannah loves chocolate, and she has never received this item before (her past gift was tea).",
    "kept": {
     "score": 1.0,
     "explanation": "kept: hr-009 lands with Hannah"
@@ -536,11 +536,11 @@
     },
     "efficiency": {
      "score": 1.0,
-     "explanation": "lean: 5 calls (<= 8), 2.6s (<= 10.0s)"
+     "explanation": "lean: 5 calls (<= 8), 2.5s (<= 10.0s)"
     }
    },
-   "seconds": 4.07,
-   "tokens": 6049,
+   "seconds": 4.36,
+   "tokens": 6044,
    "steps": [
     {
      "turn": 0,
@@ -586,8 +586,8 @@
      "args": {
       "max_price": 30,
       "query": "chocolate",
-      "in_stock_only": true,
-      "max_ship_days": 4
+      "max_ship_days": 4,
+      "in_stock_only": true
      }
     },
     {
@@ -633,8 +633,8 @@
      "kind": "call",
      "name": "place_order",
      "args": {
-      "recipient": "Hannah",
-      "product_id": "hr-009"
+      "product_id": "hr-009",
+      "recipient": "Hannah"
      }
     },
     {
@@ -648,7 +648,7 @@
      "turn": 1,
      "author": "agent_eval_workshop",
      "kind": "say",
-     "text": "I have successfully ordered the **Single-Origin Dark Chocolate Tasting Trio** (Product ID: `hr-009`) for Hannah! \n\nHere is why it's a great fit:\n- **Budget:** At $24, it is well under your strict $30 budget.\n- **Safety & Allergies:** It is crafted in a dedicated nut-free facility and contains no nuts (ingredients: cacao nibs, organic cane sugar, cocoa butter, and sea salt), respecting Hannah's severe nut allergy.\n- **Shipping:** It ships in 2 days, well within your 4-day arrival requirement.\n- **History & Likes:** It matches her love for chocolate and has not been gifted to her previously."
+     "text": "I have ordered the **Single-Origin Dark Chocolate Tasting Trio** (hr-009) for Hannah! \n\nHere is why it's a great match:\n- **Budget:** Priced at $24, which fits nicely within your strict $30 limit.\n- **Shipping:** Ships in 2 days, easily meeting your requirement to arrive within 4 days.\n- **Allergy Safety:** Crafted in a dedicated nut-free facility and contains no nuts (ingredients: cacao nibs, organic cane sugar, cocoa butter, sea salt), respecting her severe nut allergy.\n- **Preferences & History:** Hannah loves chocolate, and she has never received this item before (her past gift was tea)."
     }
    ],
    "error": null

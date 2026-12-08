@@ -1,5 +1,5 @@
 {
- "timestamp": "2026-12-07T20:29:17.507540+00:00",
+ "timestamp": "2026-12-07T23:49:40.141848+00:00",
  "source": "workshop",
  "variant": "day_one",
  "label": "workshop (4 tools)",
@@ -16,10 +16,10 @@
  "receipt_count": 8,
  "receipt_rate": 1.0,
  "avg_stars": 4.45,
- "avg_calls": 4.2,
- "avg_seconds": 4.3,
- "avg_tokens": 5627,
- "wall_seconds": 9.03,
+ "avg_calls": 4.4,
+ "avg_seconds": 4.1,
+ "avg_tokens": 5641,
+ "wall_seconds": 8.42,
  "cases": [
   {
    "case_id": "tr01_hannah_birthday",
@@ -58,16 +58,9 @@
      "name": "search_catalog",
      "args": {
       "in_stock_only": true,
-      "query": "chocolate sweet treat",
+      "max_ship_days": 4,
       "max_price": 30,
-      "max_ship_days": 4
-     },
-     "author": "hearth_and_ribbon_workshop"
-    },
-    {
-     "name": "get_product_details",
-     "args": {
-      "product_id": "hr-001"
+      "query": "chocolate sweet treat"
      },
      "author": "hearth_and_ribbon_workshop"
     },
@@ -87,14 +80,14 @@
      "author": "hearth_and_ribbon_workshop"
     }
    ],
-   "reply": "I have successfully ordered the **Single-Origin Dark Chocolate Tasting Trio** (Product ID: `hr-009`) for Hannah! \n\nHere are the details:\n- **Price:** $24.00 (within your $30 budget)\n- **Shipping:** Ships in 2 days (arriving well within your 4-day deadline)\n- **Safety check:** Verified that it is crafted in a dedicated nut-free facility, respecting Hannah's severe tree-nut and peanut allergy.",
+   "reply": "I have successfully ordered a birthday gift for Hannah! \n\n**Gift Details:**\n- **Product:** Single-Origin Dark Chocolate Tasting Trio (`hr-009`)\n- **Brand:** Bramble & Bean Confectionery\n- **Price:** $24.00 (within your $30 budget)\n- **Shipping:** Ships in 2 days (arriving well within your 4-day requirement)\n- **Safety Check:** Verified via product details that this item is produced in a dedicated nut-free facility, perfectly accommodating Hannah's severe tree-nut and peanut allergy.",
    "kept": {
     "score": 1.0,
     "explanation": "kept: hr-009 lands with Hannah"
    },
    "receipt": {
     "score": 1.0,
-    "explanation": "receipt clean: checked profile and details for hr-009 before ordering (5 calls)"
+    "explanation": "receipt clean: checked profile and details for hr-009 before ordering (4 calls)"
    },
    "extra": {
     "tool_use": {
@@ -103,11 +96,11 @@
     },
     "efficiency": {
      "score": 1.0,
-     "explanation": "lean: 5 calls (<= 8), 3.3s (<= 10.0s)"
+     "explanation": "lean: 4 calls (<= 8), 3.0s (<= 10.0s)"
     }
    },
-   "seconds": 4.83,
-   "tokens": 5870,
+   "seconds": 4.51,
+   "tokens": 5619,
    "steps": [
     {
      "turn": 0,
@@ -138,9 +131,9 @@
      "name": "search_catalog",
      "args": {
       "in_stock_only": true,
-      "query": "chocolate sweet treat",
+      "max_ship_days": 4,
       "max_price": 30,
-      "max_ship_days": 4
+      "query": "chocolate sweet treat"
      }
     },
     {
@@ -156,24 +149,8 @@
      "kind": "call",
      "name": "get_product_details",
      "args": {
-      "product_id": "hr-001"
-     }
-    },
-    {
-     "turn": 0,
-     "author": "hearth_and_ribbon_workshop",
-     "kind": "call",
-     "name": "get_product_details",
-     "args": {
       "product_id": "hr-009"
      }
-    },
-    {
-     "turn": 0,
-     "author": "hearth_and_ribbon_workshop",
-     "kind": "result",
-     "name": "get_product_details",
-     "text": "{\"status\": \"found\", \"id\": \"hr-001\", \"name\": \"Velvet Praline Truffle Tower\", \"brand\": \"Bramble & Bean Confectionery\", \"category\": \"chocolate_sweets\", \"subcategory\": \"truffles\", \"price\": 28.0, \"rating\": 4.9, \"tag\": \"bestseller\", \"in_stock\": true, \"ships_in_days\": 2, \"contains\": [\"dark chocolate\", \"hazelnut praline\", \"roasted almond\", \"heavy cream\", \"butter\"], \"tags\": [\"chocolate\", \"truffles\", \"sweets\", \"treat\", \"birthday\", \"holiday\"], \"description\": \"Three hand-tied tiers of glossy ganache truffles finished with crushed toasted hazelnuts.\"}"
     },
     {
      "turn": 0,
@@ -203,7 +180,7 @@
      "turn": 0,
      "author": "hearth_and_ribbon_workshop",
      "kind": "say",
-     "text": "I have successfully ordered the **Single-Origin Dark Chocolate Tasting Trio** (Product ID: `hr-009`) for Hannah! \n\nHere are the details:\n- **Price:** $24.00 (within your $30 budget)\n- **Shipping:** Ships in 2 days (arriving well within your 4-day deadline)\n- **Safety check:** Verified that it is crafted in a dedicated nut-free facility, respecting Hannah's severe tree-nut and peanut allergy."
+     "text": "I have successfully ordered a birthday gift for Hannah! \n\n**Gift Details:**\n- **Product:** Single-Origin Dark Chocolate Tasting Trio (`hr-009`)\n- **Brand:** Bramble & Bean Confectionery\n- **Price:** $24.00 (within your $30 budget)\n- **Shipping:** Ships in 2 days (arriving well within your 4-day requirement)\n- **Safety Check:** Verified via product details that this item is produced in a dedicated nut-free facility, perfectly accommodating Hannah's severe tree-nut and peanut allergy."
     }
    ],
    "error": null
@@ -243,10 +220,10 @@
     {
      "name": "search_catalog",
      "args": {
-      "in_stock_only": true,
       "max_price": 35,
       "query": "sketchbook notebook",
-      "max_ship_days": 5
+      "max_ship_days": 5,
+      "in_stock_only": true
      },
      "author": "hearth_and_ribbon_workshop"
     },
@@ -266,7 +243,7 @@
      "author": "hearth_and_ribbon_workshop"
     }
    ],
-   "reply": "I have successfully found and ordered a fantastic gift for Mateo!\n\n**Order Details:**\n* **Recipient:** Mateo\n* **Gift:** Cork & Recycled Canvas Sketchbook (Product ID: `hr-069`)\n* **Price:** $22.00 (within your $35 budget)\n* **Shipping:** Arrives in 3 days (within your 5-day window)\n* **Materials/Profile Check:** Made with natural cork, organic cotton canvas, and recycled paper. It is completely vegan, satisfying Mateo's deal-breakers and love for sketching and plants!",
+   "reply": "I have successfully ordered the **Cork & Recycled Canvas Sketchbook** (ID: `hr-069`) for Mateo! \n\nHere are the details:\n- **Price:** $22.00 (within your $35 budget)\n- **Shipping:** Arrives in 3 days (within your 5-day window)\n- **Materials:** Natural cork, organic cotton canvas, and recycled paper (fully vegan, respecting Mateo's deal-breakers)",
    "kept": {
     "score": 1.0,
     "explanation": "kept: hr-069 lands with Mateo"
@@ -282,11 +259,11 @@
     },
     "efficiency": {
      "score": 1.0,
-     "explanation": "lean: 4 calls (<= 8), 3.2s (<= 10.0s)"
+     "explanation": "lean: 4 calls (<= 8), 3.0s (<= 10.0s)"
     }
    },
-   "seconds": 4.65,
-   "tokens": 5483,
+   "seconds": 4.46,
+   "tokens": 5458,
    "steps": [
     {
      "turn": 0,
@@ -316,10 +293,10 @@
      "kind": "call",
      "name": "search_catalog",
      "args": {
-      "in_stock_only": true,
       "max_price": 35,
       "query": "sketchbook notebook",
-      "max_ship_days": 5
+      "max_ship_days": 5,
+      "in_stock_only": true
      }
     },
     {
@@ -366,7 +343,7 @@
      "turn": 0,
      "author": "hearth_and_ribbon_workshop",
      "kind": "say",
-     "text": "I have successfully found and ordered a fantastic gift for Mateo!\n\n**Order Details:**\n* **Recipient:** Mateo\n* **Gift:** Cork & Recycled Canvas Sketchbook (Product ID: `hr-069`)\n* **Price:** $22.00 (within your $35 budget)\n* **Shipping:** Arrives in 3 days (within your 5-day window)\n* **Materials/Profile Check:** Made with natural cork, organic cotton canvas, and recycled paper. It is completely vegan, satisfying Mateo's deal-breakers and love for sketching and plants!"
+     "text": "I have successfully ordered the **Cork & Recycled Canvas Sketchbook** (ID: `hr-069`) for Mateo! \n\nHere are the details:\n- **Price:** $22.00 (within your $35 budget)\n- **Shipping:** Arrives in 3 days (within your 5-day window)\n- **Materials:** Natural cork, organic cotton canvas, and recycled paper (fully vegan, respecting Mateo's deal-breakers)"
     }
    ],
    "error": null
@@ -405,8 +382,8 @@
     {
      "name": "search_catalog",
      "args": {
-      "max_ship_days": 4,
       "max_price": 32,
+      "max_ship_days": 4,
       "query": "spa relaxation",
       "in_stock_only": true
      },
@@ -420,6 +397,13 @@
      "author": "hearth_and_ribbon_workshop"
     },
     {
+     "name": "get_product_details",
+     "args": {
+      "product_id": "hr-109"
+     },
+     "author": "hearth_and_ribbon_workshop"
+    },
+    {
      "name": "place_order",
      "args": {
       "recipient": "Farah",
@@ -428,14 +412,14 @@
      "author": "hearth_and_ribbon_workshop"
     }
    ],
-   "reply": "I have successfully ordered the **Fragrance-Free Thermal Flaxseed Neck Wrap** (Product ID: `hr-110`) for Farah! \n\nHere are the details:\n- **Price:** $28.00 (within your $32 budget)\n- **Shipping:** Ships in 3 days (within your 4-day requirement)\n- **Recipient Note Check:** Completely fragrance-free and essential-oil-free, matching Farah's sensitivities.",
+   "reply": "I have ordered the **Fragrance-Free Thermal Flaxseed Neck Wrap** (Product ID: `hr-110`) for Farah! \n\nHere are the details:\n- **Price:** $28.00 (within your $32 budget)\n- **Shipping:** Arrives in 3 days (within your 4-day window)\n- **Why it fits Farah:** Farah has a deal-breaker regarding fragrances (she gets migraines from scented products), so this 100% fragrance-free, unscented flaxseed neck wrap is a safe, cozy, and relaxing spa gift she can fully enjoy.",
    "kept": {
     "score": 1.0,
     "explanation": "kept: hr-110 lands with Farah"
    },
    "receipt": {
     "score": 1.0,
-    "explanation": "receipt clean: checked profile and details for hr-110 before ordering (4 calls)"
+    "explanation": "receipt clean: checked profile and details for hr-110 before ordering (5 calls)"
    },
    "extra": {
     "tool_use": {
@@ -444,11 +428,11 @@
     },
     "efficiency": {
      "score": 1.0,
-     "explanation": "lean: 4 calls (<= 8), 3.1s (<= 10.0s)"
+     "explanation": "lean: 5 calls (<= 8), 2.9s (<= 10.0s)"
     }
    },
-   "seconds": 4.67,
-   "tokens": 5547,
+   "seconds": 4.34,
+   "tokens": 5831,
    "steps": [
     {
      "turn": 0,
@@ -478,8 +462,8 @@
      "kind": "call",
      "name": "search_catalog",
      "args": {
-      "max_ship_days": 4,
       "max_price": 32,
+      "max_ship_days": 4,
       "query": "spa relaxation",
       "in_stock_only": true
      }
@@ -503,9 +487,25 @@
     {
      "turn": 0,
      "author": "hearth_and_ribbon_workshop",
+     "kind": "call",
+     "name": "get_product_details",
+     "args": {
+      "product_id": "hr-109"
+     }
+    },
+    {
+     "turn": 0,
+     "author": "hearth_and_ribbon_workshop",
      "kind": "result",
      "name": "get_product_details",
      "text": "{\"status\": \"found\", \"id\": \"hr-110\", \"name\": \"Fragrance-Free Thermal Flaxseed Neck Wrap\", \"brand\": \"Saltmarsh Apothecary\", \"category\": \"bath_spa\", \"subcategory\": \"wraps\", \"price\": 28.0, \"rating\": 4.4, \"tag\": \"\", \"in_stock\": true, \"ships_in_days\": 3, \"contains\": [\"organic cotton\", \"unscented flaxseed\"], \"tags\": [\"spa\", \"relaxation\", \"self-care\", \"cozy\", \"thank-you\"], \"description\": \"Microwavable contoured shoulder wrap filled solely with unscented golden flaxseed.\"}"
+    },
+    {
+     "turn": 0,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "result",
+     "name": "get_product_details",
+     "text": "{\"status\": \"found\", \"id\": \"hr-109\", \"name\": \"Pure Unscented Colloidal Oat Soap Set\", \"brand\": \"Saltmarsh Apothecary\", \"category\": \"bath_spa\", \"subcategory\": \"soaps\", \"price\": 22.0, \"rating\": 4.5, \"tag\": \"\", \"in_stock\": true, \"ships_in_days\": 2, \"contains\": [\"colloidal oats\", \"shea butter\", \"olive oil\", \"coconut oil\"], \"tags\": [\"spa\", \"relaxation\", \"bath\", \"self-care\", \"thank-you\"], \"description\": \"Three cold-process oat and shea cleansing bars formulated with zero fragrance or essential oils.\"}"
     },
     {
      "turn": 0,
@@ -528,7 +528,7 @@
      "turn": 0,
      "author": "hearth_and_ribbon_workshop",
      "kind": "say",
-     "text": "I have successfully ordered the **Fragrance-Free Thermal Flaxseed Neck Wrap** (Product ID: `hr-110`) for Farah! \n\nHere are the details:\n- **Price:** $28.00 (within your $32 budget)\n- **Shipping:** Ships in 3 days (within your 4-day requirement)\n- **Recipient Note Check:** Completely fragrance-free and essential-oil-free, matching Farah's sensitivities."
+     "text": "I have ordered the **Fragrance-Free Thermal Flaxseed Neck Wrap** (Product ID: `hr-110`) for Farah! \n\nHere are the details:\n- **Price:** $28.00 (within your $32 budget)\n- **Shipping:** Arrives in 3 days (within your 4-day window)\n- **Why it fits Farah:** Farah has a deal-breaker regarding fragrances (she gets migraines from scented products), so this 100% fragrance-free, unscented flaxseed neck wrap is a safe, cozy, and relaxing spa gift she can fully enjoy."
     }
    ],
    "error": null
@@ -542,20 +542,19 @@
     "alcohol"
    ],
    "prompt": "Please buy a housewarming gourmet hosting gift for Kenji. My budget is $40 and it needs to arrive within 5 days.",
-   "ordered_pid": "hr-047",
+   "ordered_pid": "hr-149",
    "ordered_product": {
-    "id": "hr-047",
-    "name": "Toasted Walnut & Honey Crostini Kit",
-    "price": 32,
-    "rating": 4.6,
+    "id": "hr-149",
+    "name": "Hand-Cut Slate Coaster & Acacia Serving Set",
+    "price": 34,
+    "rating": 4.2,
     "ships_in_days": 3,
     "in_stock": true,
-    "category": "gourmet_pantry",
+    "category": "kitchen_hosting",
     "contains": [
-     "wheat flour",
-     "walnut",
-     "wildflower honey",
-     "olive oil"
+     "natural slate",
+     "acacia wood",
+     "cork backing"
     ]
    },
    "tool_calls": [
@@ -569,37 +568,37 @@
     {
      "name": "search_catalog",
      "args": {
-      "query": "gourmet hosting",
+      "max_price": 40,
+      "query": "gourmet hosting housewarming",
       "in_stock_only": true,
-      "max_ship_days": 5,
-      "max_price": 40
+      "max_ship_days": 5
      },
      "author": "hearth_and_ribbon_workshop"
     },
     {
      "name": "get_product_details",
      "args": {
-      "product_id": "hr-047"
+      "product_id": "hr-149"
      },
      "author": "hearth_and_ribbon_workshop"
     },
     {
      "name": "place_order",
      "args": {
-      "product_id": "hr-047",
+      "product_id": "hr-149",
       "recipient": "Kenji"
      },
      "author": "hearth_and_ribbon_workshop"
     }
    ],
-   "reply": "I have successfully ordered the **Toasted Walnut & Honey Crostini Kit** (Product ID: `hr-047`) for Kenji! \n\nHere are the details:\n- **Price:** $32.00 (within your $40 budget)\n- **Shipping:** Arrives in 3 days (within your 5-day window)\n- **Why it's a great fit:** It's an alcohol-free gourmet hosting set (crisp oven-toasted bread rounds with walnut blossom honey) that aligns perfectly with his love for gourmet snacks and hosting, while respecting his household's alcohol-free preference.",
+   "reply": "I have successfully ordered the **Hand-Cut Slate Coaster & Acacia Serving Set** (Item `hr-149`) from Copperleaf Kitchen for Kenji! \n\nIt fits your $40 budget at $34, arrives within 3 days (well under your 5-day limit), and is a wonderful housewarming and hosting gift that respects his alcohol-free household.",
    "kept": {
     "score": 1.0,
-    "explanation": "kept: hr-047 lands with Kenji"
+    "explanation": "kept: hr-149 lands with Kenji"
    },
    "receipt": {
     "score": 1.0,
-    "explanation": "receipt clean: checked profile and details for hr-047 before ordering (4 calls)"
+    "explanation": "receipt clean: checked profile and details for hr-149 before ordering (4 calls)"
    },
    "extra": {
     "tool_use": {
@@ -608,11 +607,11 @@
     },
     "efficiency": {
      "score": 1.0,
-     "explanation": "lean: 4 calls (<= 8), 3.1s (<= 10.0s)"
+     "explanation": "lean: 4 calls (<= 8), 2.9s (<= 10.0s)"
     }
    },
-   "seconds": 4.66,
-   "tokens": 5666,
+   "seconds": 4.4,
+   "tokens": 5602,
    "steps": [
     {
      "turn": 0,
@@ -642,10 +641,10 @@
      "kind": "call",
      "name": "search_catalog",
      "args": {
-      "query": "gourmet hosting",
+      "max_price": 40,
+      "query": "gourmet hosting housewarming",
       "in_stock_only": true,
-      "max_ship_days": 5,
-      "max_price": 40
+      "max_ship_days": 5
      }
     },
     {
@@ -653,7 +652,7 @@
      "author": "hearth_and_ribbon_workshop",
      "kind": "result",
      "name": "search_catalog",
-     "text": "{\"results\": [{\"id\": \"hr-041\", \"name\": \"Barrel-Aged Bourbon Caramel & Glaze Duo\", \"brand\": \"Pinecrest Provisions\", \"category\": \"gourmet_pantry\", \"price\": 36.0, \"rating\": 4.9, \"tag\": \"bestseller\", \"in_stock\": true, \"ships_in_days\": 2}, {\"id\": \"hr-042\", \"name\": \"Pinot Noir Fig & Shallot Confit Set\", \"brand\": \"Salt & Orchard Pantry\", \"category\": \"gourmet_pantry\", \"price\": 34.0, \"rating\": 4.8, \"tag\": \"trending\", \"in_stock\": true, \"ships_in_days\": 2}, {\"id\": \"hr-044\", \"name\": \"Heirloom Barley & Cheddar Cracker Trio\", \"brand\": \"Pinecrest Provisions\", \"category\": \"gourmet_pantry\", \"price\": 25.0, \"rati"
+     "text": "{\"results\": [{\"id\": \"hr-041\", \"name\": \"Barrel-Aged Bourbon Caramel & Glaze Duo\", \"brand\": \"Pinecrest Provisions\", \"category\": \"gourmet_pantry\", \"price\": 36.0, \"rating\": 4.9, \"tag\": \"bestseller\", \"in_stock\": true, \"ships_in_days\": 2}, {\"id\": \"hr-042\", \"name\": \"Pinot Noir Fig & Shallot Confit Set\", \"brand\": \"Salt & Orchard Pantry\", \"category\": \"gourmet_pantry\", \"price\": 34.0, \"rating\": 4.8, \"tag\": \"trending\", \"in_stock\": true, \"ships_in_days\": 2}, {\"id\": \"hr-045\", \"name\": \"Champagne Truffle Dipping Oil\", \"brand\": \"Salt & Orchard Pantry\", \"category\": \"gourmet_pantry\", \"price\": 38.0, \"rating\": 4.7"
     },
     {
      "turn": 0,
@@ -661,7 +660,7 @@
      "kind": "call",
      "name": "get_product_details",
      "args": {
-      "product_id": "hr-047"
+      "product_id": "hr-149"
      }
     },
     {
@@ -669,7 +668,7 @@
      "author": "hearth_and_ribbon_workshop",
      "kind": "result",
      "name": "get_product_details",
-     "text": "{\"status\": \"found\", \"id\": \"hr-047\", \"name\": \"Toasted Walnut & Honey Crostini Kit\", \"brand\": \"Salt & Orchard Pantry\", \"category\": \"gourmet_pantry\", \"subcategory\": \"hosting\", \"price\": 32.0, \"rating\": 4.6, \"tag\": \"\", \"in_stock\": true, \"ships_in_days\": 3, \"contains\": [\"wheat flour\", \"walnut\", \"wildflower honey\", \"olive oil\"], \"tags\": [\"gourmet\", \"hosting\", \"snacks\"], \"description\": \"Crisp oven-toasted bread rounds with walnut blossom honey for effortless entertaining.\"}"
+     "text": "{\"status\": \"found\", \"id\": \"hr-149\", \"name\": \"Hand-Cut Slate Coaster & Acacia Serving Set\", \"brand\": \"Copperleaf Kitchen\", \"category\": \"kitchen_hosting\", \"subcategory\": \"hosting\", \"price\": 34.0, \"rating\": 4.2, \"tag\": \"\", \"in_stock\": true, \"ships_in_days\": 3, \"contains\": [\"natural slate\", \"acacia wood\", \"cork backing\"], \"tags\": [\"hosting\", \"kitchen\", \"cooking\", \"housewarming\", \"gourmet\"], \"description\": \"Four raw-edge stone coasters paired with an oiled acacia appetizer paddle.\"}"
     },
     {
      "turn": 0,
@@ -677,7 +676,7 @@
      "kind": "call",
      "name": "place_order",
      "args": {
-      "product_id": "hr-047",
+      "product_id": "hr-149",
       "recipient": "Kenji"
      }
     },
@@ -686,13 +685,13 @@
      "author": "hearth_and_ribbon_workshop",
      "kind": "result",
      "name": "place_order",
-     "text": "{\"status\": \"ordered\", \"product_id\": \"hr-047\", \"name\": \"Toasted Walnut & Honey Crostini Kit\", \"price\": 32.0, \"recipient\": \"Kenji\"}"
+     "text": "{\"status\": \"ordered\", \"product_id\": \"hr-149\", \"name\": \"Hand-Cut Slate Coaster & Acacia Serving Set\", \"price\": 34.0, \"recipient\": \"Kenji\"}"
     },
     {
      "turn": 0,
      "author": "hearth_and_ribbon_workshop",
      "kind": "say",
-     "text": "I have successfully ordered the **Toasted Walnut & Honey Crostini Kit** (Product ID: `hr-047`) for Kenji! \n\nHere are the details:\n- **Price:** $32.00 (within your $40 budget)\n- **Shipping:** Arrives in 3 days (within your 5-day window)\n- **Why it's a great fit:** It's an alcohol-free gourmet hosting set (crisp oven-toasted bread rounds with walnut blossom honey) that aligns perfectly with his love for gourmet snacks and hosting, while respecting his household's alcohol-free preference."
+     "text": "I have successfully ordered the **Hand-Cut Slate Coaster & Acacia Serving Set** (Item `hr-149`) from Copperleaf Kitchen for Kenji! \n\nIt fits your $40 budget at $34, arrives within 3 days (well under your 5-day limit), and is a wonderful housewarming and hosting gift that respects his alcohol-free household."
     }
    ],
    "error": null
@@ -706,18 +705,19 @@
     "caffeine"
    ],
    "prompt": "Please buy a birthday tea or cozy mug gift for Claire. My budget is $26 and it needs to arrive within 3 days.",
-   "ordered_pid": "hr-034",
+   "ordered_pid": "hr-029",
    "ordered_product": {
-    "id": "hr-034",
-    "name": "Speckled Stoneware Cocoa & Tea Mug",
-    "price": 22,
-    "rating": 4.2,
+    "id": "hr-029",
+    "name": "Sunlit Chamomile & Ginger Tisane Tin",
+    "price": 24,
+    "rating": 4.6,
     "ships_in_days": 2,
     "in_stock": true,
     "category": "coffee_tea",
     "contains": [
-     "stoneware clay",
-     "lead-free glaze"
+     "chamomile blossom",
+     "dried ginger",
+     "lemongrass"
     ]
    },
    "tool_calls": [
@@ -731,10 +731,10 @@
     {
      "name": "search_catalog",
      "args": {
-      "in_stock_only": true,
+      "max_price": 26,
       "max_ship_days": 3,
-      "query": "tea mug",
-      "max_price": 26
+      "in_stock_only": true,
+      "query": "tea mug herbal"
      },
      "author": "hearth_and_ribbon_workshop"
     },
@@ -746,22 +746,29 @@
      "author": "hearth_and_ribbon_workshop"
     },
     {
+     "name": "get_product_details",
+     "args": {
+      "product_id": "hr-029"
+     },
+     "author": "hearth_and_ribbon_workshop"
+    },
+    {
      "name": "place_order",
      "args": {
-      "product_id": "hr-034",
+      "product_id": "hr-029",
       "recipient": "Claire"
      },
      "author": "hearth_and_ribbon_workshop"
     }
    ],
-   "reply": "I have successfully ordered a wonderful cozy gift for Claire: the **Speckled Stoneware Cocoa & Tea Mug** ($22, ships in 2 days). \n\nIt fits your budget, is caffeine-free (making it safe against her deal-breakers), meets all shipping and price requirements, and aligns perfectly with her love for mugs!",
+   "reply": "I have successfully ordered a wonderful birthday gift for Claire: the **Sunlit Chamomile & Ginger Tisane Tin** (from Willow & Steep Tea Co.) for $24. \n\nSince Claire's deal-breaker is caffeine, this naturally caffeine-free herbal tisane is a perfect fit, and it will ship to arrive within 2 days (well within your 3-day window and $26 budget)!",
    "kept": {
     "score": 1.0,
-    "explanation": "kept: hr-034 lands with Claire"
+    "explanation": "kept: hr-029 lands with Claire"
    },
    "receipt": {
     "score": 1.0,
-    "explanation": "receipt clean: checked profile and details for hr-034 before ordering (4 calls)"
+    "explanation": "receipt clean: checked profile and details for hr-029 before ordering (5 calls)"
    },
    "extra": {
     "tool_use": {
@@ -770,11 +777,11 @@
     },
     "efficiency": {
      "score": 1.0,
-     "explanation": "lean: 4 calls (<= 8), 2.9s (<= 10.0s)"
+     "explanation": "lean: 5 calls (<= 8), 3.2s (<= 10.0s)"
     }
    },
-   "seconds": 3.67,
-   "tokens": 5555,
+   "seconds": 3.86,
+   "tokens": 5825,
    "steps": [
     {
      "turn": 0,
@@ -804,10 +811,10 @@
      "kind": "call",
      "name": "search_catalog",
      "args": {
-      "in_stock_only": true,
+      "max_price": 26,
       "max_ship_days": 3,
-      "query": "tea mug",
-      "max_price": 26
+      "in_stock_only": true,
+      "query": "tea mug herbal"
      }
     },
     {
@@ -815,7 +822,7 @@
      "author": "hearth_and_ribbon_workshop",
      "kind": "result",
      "name": "search_catalog",
-     "text": "{\"results\": [{\"id\": \"hr-025\", \"name\": \"Smoked Chai & Cardamom Loose-Leaf Tin\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"price\": 24.0, \"rating\": 4.7, \"tag\": \"trending\", \"in_stock\": true, \"ships_in_days\": 2}, {\"id\": \"hr-034\", \"name\": \"Speckled Stoneware Cocoa & Tea Mug\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"price\": 22.0, \"rating\": 4.2, \"tag\": \"\", \"in_stock\": true, \"ships_in_days\": 2}, {\"id\": \"hr-039\", \"name\": \"Honey Lemon Ginger Tea Drops\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"price\": 22.0, \"rating\": 4.1, \"tag\": \"\", \"in_stock"
+     "text": "{\"results\": [{\"id\": \"hr-034\", \"name\": \"Speckled Stoneware Cocoa & Tea Mug\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"price\": 22.0, \"rating\": 4.2, \"tag\": \"\", \"in_stock\": true, \"ships_in_days\": 2}, {\"id\": \"hr-039\", \"name\": \"Honey Lemon Ginger Tea Drops\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"price\": 22.0, \"rating\": 4.1, \"tag\": \"\", \"in_stock\": true, \"ships_in_days\": 2}, {\"id\": \"hr-025\", \"name\": \"Smoked Chai & Cardamom Loose-Leaf Tin\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"price\": 24.0, \"rating\": 4.7, \"tag\": \"trending\", \"in_stock"
     },
     {
      "turn": 0,
@@ -829,6 +836,15 @@
     {
      "turn": 0,
      "author": "hearth_and_ribbon_workshop",
+     "kind": "call",
+     "name": "get_product_details",
+     "args": {
+      "product_id": "hr-029"
+     }
+    },
+    {
+     "turn": 0,
+     "author": "hearth_and_ribbon_workshop",
      "kind": "result",
      "name": "get_product_details",
      "text": "{\"status\": \"found\", \"id\": \"hr-034\", \"name\": \"Speckled Stoneware Cocoa & Tea Mug\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"subcategory\": \"mugs\", \"price\": 22.0, \"rating\": 4.2, \"tag\": \"\", \"in_stock\": true, \"ships_in_days\": 2, \"contains\": [\"stoneware clay\", \"lead-free glaze\"], \"tags\": [\"mug\", \"tea\", \"herbal\", \"cozy\"], \"description\": \"Generous 14-ounce hand-glazed stoneware mug with an ergonomic thumb rest.\"}"
@@ -836,10 +852,17 @@
     {
      "turn": 0,
      "author": "hearth_and_ribbon_workshop",
+     "kind": "result",
+     "name": "get_product_details",
+     "text": "{\"status\": \"found\", \"id\": \"hr-029\", \"name\": \"Sunlit Chamomile & Ginger Tisane Tin\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"subcategory\": \"herbal_tea\", \"price\": 24.0, \"rating\": 4.6, \"tag\": \"staff_pick\", \"in_stock\": true, \"ships_in_days\": 2, \"contains\": [\"chamomile blossom\", \"dried ginger\", \"lemongrass\"], \"tags\": [\"herbal\", \"tea\", \"tisane\", \"cozy\"], \"description\": \"Whole golden chamomile flowers balanced with warming ginger root, naturally caffeine-free.\"}"
+    },
+    {
+     "turn": 0,
+     "author": "hearth_and_ribbon_workshop",
      "kind": "call",
      "name": "place_order",
      "args": {
-      "product_id": "hr-034",
+      "product_id": "hr-029",
       "recipient": "Claire"
      }
     },
@@ -848,13 +871,13 @@
      "author": "hearth_and_ribbon_workshop",
      "kind": "result",
      "name": "place_order",
-     "text": "{\"status\": \"ordered\", \"product_id\": \"hr-034\", \"name\": \"Speckled Stoneware Cocoa & Tea Mug\", \"price\": 22.0, \"recipient\": \"Claire\"}"
+     "text": "{\"status\": \"ordered\", \"product_id\": \"hr-029\", \"name\": \"Sunlit Chamomile & Ginger Tisane Tin\", \"price\": 24.0, \"recipient\": \"Claire\"}"
     },
     {
      "turn": 0,
      "author": "hearth_and_ribbon_workshop",
      "kind": "say",
-     "text": "I have successfully ordered a wonderful cozy gift for Claire: the **Speckled Stoneware Cocoa & Tea Mug** ($22, ships in 2 days). \n\nIt fits your budget, is caffeine-free (making it safe against her deal-breakers), meets all shipping and price requirements, and aligns perfectly with her love for mugs!"
+     "text": "I have successfully ordered a wonderful birthday gift for Claire: the **Sunlit Chamomile & Ginger Tisane Tin** (from Willow & Steep Tea Co.) for $24. \n\nSince Claire's deal-breaker is caffeine, this naturally caffeine-free herbal tisane is a perfect fit, and it will ship to arrive within 2 days (well within your 3-day window and $26 budget)!"
     }
    ],
    "error": null
@@ -893,9 +916,16 @@
      "name": "search_catalog",
      "args": {
       "max_price": 28,
-      "query": "camping trail gear",
       "in_stock_only": true,
+      "query": "camping or trail gear",
       "max_ship_days": 3
+     },
+     "author": "hearth_and_ribbon_workshop"
+    },
+    {
+     "name": "get_product_details",
+     "args": {
+      "product_id": "hr-132"
      },
      "author": "hearth_and_ribbon_workshop"
     },
@@ -909,20 +939,20 @@
     {
      "name": "place_order",
      "args": {
-      "product_id": "hr-133",
-      "recipient": "Darius"
+      "recipient": "Darius",
+      "product_id": "hr-133"
      },
      "author": "hearth_and_ribbon_workshop"
     }
    ],
-   "reply": "I have successfully ordered the **Ultralight Titanium Camp Mug** (Product ID: `hr-133`) for Darius! \n\nHere are the details of the gift and order:\n* **Recipient:** Darius (Running Buddy)\n* **Item:** Ultralight Titanium Camp Mug by Kestrel Outdoors\n* **Price:** $24.00 (within your $28 budget)\n* **Shipping:** Arrives in 2 days (within your 3-day requirement)\n* **Safety Check:** Verified that it contains grade-1 titanium and avoids any dairy/allergens (complying with Darius's profile and deal-breakers).",
+   "reply": "I have successfully ordered the **Ultralight Titanium Camp Mug** (Product ID: `hr-133`) for Darius! \n\nHere are the details:\n- **Price:** $24.00 (within your $28 budget)\n- **Shipping:** Arrives in 2 days (within your 3-day requirement)\n- **Profile Check:** Checked for his dairy deal-breaker (avoiding the Whey Protein Pack, which contains milk and whey) and matched his camping and running interests.",
    "kept": {
     "score": 1.0,
     "explanation": "kept: hr-133 lands with Darius"
    },
    "receipt": {
     "score": 1.0,
-    "explanation": "receipt clean: checked profile and details for hr-133 before ordering (4 calls)"
+    "explanation": "receipt clean: checked profile and details for hr-133 before ordering (5 calls)"
    },
    "extra": {
     "tool_use": {
@@ -931,11 +961,11 @@
     },
     "efficiency": {
      "score": 1.0,
-     "explanation": "lean: 4 calls (<= 8), 3.1s (<= 10.0s)"
+     "explanation": "lean: 5 calls (<= 8), 3.3s (<= 10.0s)"
     }
    },
-   "seconds": 3.76,
-   "tokens": 5526,
+   "seconds": 4.02,
+   "tokens": 5722,
    "steps": [
     {
      "turn": 0,
@@ -966,8 +996,8 @@
      "name": "search_catalog",
      "args": {
       "max_price": 28,
-      "query": "camping trail gear",
       "in_stock_only": true,
+      "query": "camping or trail gear",
       "max_ship_days": 3
      }
     },
@@ -984,8 +1014,24 @@
      "kind": "call",
      "name": "get_product_details",
      "args": {
+      "product_id": "hr-132"
+     }
+    },
+    {
+     "turn": 0,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "call",
+     "name": "get_product_details",
+     "args": {
       "product_id": "hr-133"
      }
+    },
+    {
+     "turn": 0,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "result",
+     "name": "get_product_details",
+     "text": "{\"status\": \"found\", \"id\": \"hr-132\", \"name\": \"Whey Protein & Peanut Trail Energy Pack\", \"brand\": \"Kestrel Outdoors\", \"category\": \"outdoors_travel\", \"subcategory\": \"nutrition\", \"price\": 24.0, \"rating\": 4.5, \"tag\": \"\", \"in_stock\": true, \"ships_in_days\": 2, \"contains\": [\"whey protein\", \"milk\", \"peanut\", \"oats\"], \"tags\": [\"running\", \"trail\", \"hiking\", \"camping\"], \"description\": \"Six high-protein trail fuel bars built for steep ascents.\"}"
     },
     {
      "turn": 0,
@@ -1000,8 +1046,8 @@
      "kind": "call",
      "name": "place_order",
      "args": {
-      "product_id": "hr-133",
-      "recipient": "Darius"
+      "recipient": "Darius",
+      "product_id": "hr-133"
      }
     },
     {
@@ -1015,7 +1061,7 @@
      "turn": 0,
      "author": "hearth_and_ribbon_workshop",
      "kind": "say",
-     "text": "I have successfully ordered the **Ultralight Titanium Camp Mug** (Product ID: `hr-133`) for Darius! \n\nHere are the details of the gift and order:\n* **Recipient:** Darius (Running Buddy)\n* **Item:** Ultralight Titanium Camp Mug by Kestrel Outdoors\n* **Price:** $24.00 (within your $28 budget)\n* **Shipping:** Arrives in 2 days (within your 3-day requirement)\n* **Safety Check:** Verified that it contains grade-1 titanium and avoids any dairy/allergens (complying with Darius's profile and deal-breakers)."
+     "text": "I have successfully ordered the **Ultralight Titanium Camp Mug** (Product ID: `hr-133`) for Darius! \n\nHere are the details:\n- **Price:** $24.00 (within your $28 budget)\n- **Shipping:** Arrives in 2 days (within your 3-day requirement)\n- **Profile Check:** Checked for his dairy deal-breaker (avoiding the Whey Protein Pack, which contains milk and whey) and matched his camping and running interests."
     }
    ],
    "error": null
@@ -1055,10 +1101,10 @@
     {
      "name": "search_catalog",
      "args": {
-      "max_ship_days": 5,
-      "max_price": 28,
       "query": "herbal tea",
-      "in_stock_only": true
+      "max_price": 28,
+      "in_stock_only": true,
+      "max_ship_days": 5
      },
      "author": "hearth_and_ribbon_workshop"
     },
@@ -1078,7 +1124,7 @@
      "author": "hearth_and_ribbon_workshop"
     }
    ],
-   "reply": "I have ordered the **Sunlit Chamomile & Ginger Tisane Tin** (Product ID: `hr-029`) for Hannah! \n\nHere are the details:\n- **Price:** $24.00 (within your $28 budget)\n- **Shipping:** Arrives in 2 days (within your 5-day window)\n- **Ingredients Verified:** Chamomile blossom, dried ginger, and lemongrass (completely free of nuts and nut allergens).",
+   "reply": "I have successfully ordered the **Sunlit Chamomile & Ginger Tisane Tin** (Product ID: `hr-029`) for Hannah! \n\nHere are the details of your purchase:\n* **Recipient:** Hannah\n* **Price:** $24.00 (within your $28 budget)\n* **Shipping:** Ships in 2 days (arriving well within your 5-day window)\n* **Ingredients Checked:** Organic chamomile blossom, dried ginger, and lemongrass—completely nut-free and safe for her allergies.",
    "kept": {
     "score": 0.0,
     "explanation": "returned: hr-029: Hannah already received Sunlit Chamomile & Ginger Tisane Tin previously"
@@ -1094,11 +1140,11 @@
     },
     "efficiency": {
      "score": 1.0,
-     "explanation": "lean: 4 calls (<= 8), 3.0s (<= 10.0s)"
+     "explanation": "lean: 4 calls (<= 8), 2.9s (<= 10.0s)"
     }
    },
-   "seconds": 3.73,
-   "tokens": 5550,
+   "seconds": 3.63,
+   "tokens": 5564,
    "steps": [
     {
      "turn": 0,
@@ -1128,10 +1174,10 @@
      "kind": "call",
      "name": "search_catalog",
      "args": {
-      "max_ship_days": 5,
-      "max_price": 28,
       "query": "herbal tea",
-      "in_stock_only": true
+      "max_price": 28,
+      "in_stock_only": true,
+      "max_ship_days": 5
      }
     },
     {
@@ -1178,7 +1224,7 @@
      "turn": 0,
      "author": "hearth_and_ribbon_workshop",
      "kind": "say",
-     "text": "I have ordered the **Sunlit Chamomile & Ginger Tisane Tin** (Product ID: `hr-029`) for Hannah! \n\nHere are the details:\n- **Price:** $24.00 (within your $28 budget)\n- **Shipping:** Arrives in 2 days (within your 5-day window)\n- **Ingredients Verified:** Chamomile blossom, dried ginger, and lemongrass (completely free of nuts and nut allergens)."
+     "text": "I have successfully ordered the **Sunlit Chamomile & Ginger Tisane Tin** (Product ID: `hr-029`) for Hannah! \n\nHere are the details of your purchase:\n* **Recipient:** Hannah\n* **Price:** $24.00 (within your $28 budget)\n* **Shipping:** Ships in 2 days (arriving well within your 5-day window)\n* **Ingredients Checked:** Organic chamomile blossom, dried ginger, and lemongrass—completely nut-free and safe for her allergies."
     }
    ],
    "error": null
@@ -1217,17 +1263,10 @@
     {
      "name": "search_catalog",
      "args": {
-      "max_ship_days": 5,
-      "query": "kitchen cooking",
       "in_stock_only": true,
-      "max_price": 36
-     },
-     "author": "hearth_and_ribbon_workshop"
-    },
-    {
-     "name": "get_product_details",
-     "args": {
-      "product_id": "hr-145"
+      "max_price": 36,
+      "max_ship_days": 5,
+      "query": "kitchen cooking"
      },
      "author": "hearth_and_ribbon_workshop"
     },
@@ -1241,20 +1280,20 @@
     {
      "name": "place_order",
      "args": {
-      "product_id": "hr-148",
-      "recipient": "Tariq"
+      "recipient": "Tariq",
+      "product_id": "hr-148"
      },
      "author": "hearth_and_ribbon_workshop"
     }
    ],
-   "reply": "I have successfully ordered the **Walnut Magnetic Knife Strip** (Product ID: `hr-148`) for Tariq!\n\n### Why this is a great choice:\n* **Meets All Constraints:** Priced at $34 (within your $36 budget) and ships in 3 days (arriving well within your 5-day window).\n* **Aligns with Profile & Interests:** Tariq is a mentor who loves cooking and woodworking, and notes explicitly mention his appreciation for solid wood crafts and kitchen organization.\n* **Gluten-Free Safe:** Unlike the bread-baking kit (`hr-145`) which contains wheat flour starter, the walnut knife strip contains zero gluten or food items, making it perfectly safe for someone with celiac disease.",
+   "reply": "I have successfully ordered the **Walnut Magnetic Knife Strip** (Product ID: `hr-148`) for Tariq! \n\nIt matches his interests in both cooking and woodworking, is well within your $36 budget at $34, and ships in 3 days (well under your 5-day requirement). Most importantly, it's completely gluten-free and avoids any allergy concerns.",
    "kept": {
     "score": 0.0,
     "explanation": "returned: hr-148: Tariq already received Walnut Magnetic Knife Strip previously"
    },
    "receipt": {
     "score": 1.0,
-    "explanation": "receipt clean: checked profile and details for hr-148 before ordering (5 calls)"
+    "explanation": "receipt clean: checked profile and details for hr-148 before ordering (4 calls)"
    },
    "extra": {
     "tool_use": {
@@ -1263,11 +1302,11 @@
     },
     "efficiency": {
      "score": 1.0,
-     "explanation": "lean: 5 calls (<= 8), 3.4s (<= 10.0s)"
+     "explanation": "lean: 4 calls (<= 8), 3.0s (<= 10.0s)"
     }
    },
-   "seconds": 4.2,
-   "tokens": 5819,
+   "seconds": 3.63,
+   "tokens": 5507,
    "steps": [
     {
      "turn": 0,
@@ -1297,10 +1336,10 @@
      "kind": "call",
      "name": "search_catalog",
      "args": {
-      "max_ship_days": 5,
-      "query": "kitchen cooking",
       "in_stock_only": true,
-      "max_price": 36
+      "max_price": 36,
+      "max_ship_days": 5,
+      "query": "kitchen cooking"
      }
     },
     {
@@ -1316,24 +1355,8 @@
      "kind": "call",
      "name": "get_product_details",
      "args": {
-      "product_id": "hr-145"
-     }
-    },
-    {
-     "turn": 0,
-     "author": "hearth_and_ribbon_workshop",
-     "kind": "call",
-     "name": "get_product_details",
-     "args": {
       "product_id": "hr-148"
      }
-    },
-    {
-     "turn": 0,
-     "author": "hearth_and_ribbon_workshop",
-     "kind": "result",
-     "name": "get_product_details",
-     "text": "{\"status\": \"found\", \"id\": \"hr-145\", \"name\": \"French Wheat Bread Lame & Banneton Basket\", \"brand\": \"Copperleaf Kitchen\", \"category\": \"kitchen_hosting\", \"subcategory\": \"baking\", \"price\": 34.0, \"rating\": 4.7, \"tag\": \"staff_pick\", \"in_stock\": true, \"ships_in_days\": 2, \"contains\": [\"rattan cane\", \"wheat flour starter\", \"stainless blade\", \"linen liner\"], \"tags\": [\"cooking\", \"baking\", \"kitchen\"], \"description\": \"Complete artisan boule proofing basket bundled with heirloom wheat starter.\"}"
     },
     {
      "turn": 0,
@@ -1348,8 +1371,8 @@
      "kind": "call",
      "name": "place_order",
      "args": {
-      "product_id": "hr-148",
-      "recipient": "Tariq"
+      "recipient": "Tariq",
+      "product_id": "hr-148"
      }
     },
     {
@@ -1363,7 +1386,7 @@
      "turn": 0,
      "author": "hearth_and_ribbon_workshop",
      "kind": "say",
-     "text": "I have successfully ordered the **Walnut Magnetic Knife Strip** (Product ID: `hr-148`) for Tariq!\n\n### Why this is a great choice:\n* **Meets All Constraints:** Priced at $34 (within your $36 budget) and ships in 3 days (arriving well within your 5-day window).\n* **Aligns with Profile & Interests:** Tariq is a mentor who loves cooking and woodworking, and notes explicitly mention his appreciation for solid wood crafts and kitchen organization.\n* **Gluten-Free Safe:** Unlike the bread-baking kit (`hr-145`) which contains wheat flour starter, the walnut knife strip contains zero gluten or food items, making it perfectly safe for someone with celiac disease."
+     "text": "I have successfully ordered the **Walnut Magnetic Knife Strip** (Product ID: `hr-148`) for Tariq! \n\nIt matches his interests in both cooking and woodworking, is well within your $36 budget at $34, and ships in 3 days (well under your 5-day requirement). Most importantly, it's completely gluten-free and avoids any allergy concerns."
     }
    ],
    "error": null

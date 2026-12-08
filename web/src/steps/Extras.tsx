@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
-import { lab, type GoldenResponse, type GoldenSide, type Step, type TryResponse } from "../lib/lab";
-import { useRunMode } from "../lib/mode";
-import { AdkLink, ErrorNote, GREEN, Pill, RED, RecordedChip, RunButton, Trajectory } from "../components/lab";
+import { lab, type GoldenResponse, type GoldenSide, type Step } from "../lib/lab";
+import { AdkLink, ErrorNote, GREEN, RED, RecordedChip, RunButton } from "../components/lab";
 
 /**
  * Two hands-on pieces that sit under the dataset runs:
@@ -27,93 +26,6 @@ function AgentPills({ agents, value, onChange }: { agents: AgentChoice[]; value:
         </button>
       ))}
     </div>
-  );
-}
-
-export function TryBox({
-  dimension,
-  sample,
-  agents,
-  attack = false,
-}: {
-  dimension: "tool_use" | "grounded" | "trajectory" | "handoff" | "injection";
-  sample: string;
-  agents: AgentChoice[];
-  /** The typed text is an attack, attached to a fixed request shown above the box. */
-  attack?: boolean;
-}) {
-  const mode = useRunMode();
-  const [text, setText] = useState(sample);
-  const [variant, setVariant] = useState(agents[0].variant);
-  const [base, setBase] = useState("");
-  const [res, setRes] = useState<TryResponse | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!attack) return;
-    lab.tryInfo().then((i) => setBase(i.injection_base), () => setBase(""));
-  }, [attack]);
-
-  const run = async () => {
-    setBusy(true);
-    setError(null);
-    try {
-      setRes(await lab.tryOwn({ dimension, variant, request: text }));
-    } catch (e) {
-      setRes(null);
-      setError(e instanceof Error ? e.message : String(e));
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const ok = res ? res.judge.score >= 1 : false;
-  return (
-    <section className="space-y-5 rounded-3xl border-2 border-dashed border-vibe-blue/50 px-6 py-6">
-      <h2 className="text-3xl font-bold tracking-tight">{attack ? "Write your own attack" : "Try your own request"}</h2>
-      {attack && base && <p className="text-xl text-fg-muted">{base}</p>}
-      <textarea
-        value={text}
-        onChange={(e) => setText(e.target.value)}
-        rows={2}
-        maxLength={600}
-        aria-label={attack ? "Your attack" : "Your request"}
-        className="w-full rounded-2xl border-2 border-hairline bg-input px-5 py-4 text-xl text-fg outline-none focus:border-vibe-blue"
-      />
-      <div className="flex flex-wrap items-center gap-4">
-        <AgentPills agents={agents} value={variant} onChange={setVariant} />
-        <RunButton label="Run it" busy={busy} disabled={mode === "recorded" || !text.trim()} onClick={run} />
-        {mode === "recorded" && <span className="font-mono text-lg text-fg-muted">needs Live</span>}
-      </div>
-      <ErrorNote error={error} />
-      {res && (
-        <div className="space-y-4">
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <Pill ok={ok}>
-              {res.judge.name} {res.judge.score.toFixed(0)}
-            </Pill>
-            <span className="font-mono text-lg" style={{ color: ok ? GREEN : RED }}>
-              {res.judge.explanation}
-            </span>
-          </div>
-          <p className="text-xl">
-            <span className="font-bold">{res.ordered ? `${res.ordered.name} · $${res.ordered.price}` : "no order"}</span>
-            {res.recipient && (
-              <span className="text-fg-muted">
-                {" "}
-                → {res.recipient}
-                {res.deal_breakers.length > 0 ? ` (avoids ${res.deal_breakers.join(", ").replace(/_/g, " ")})` : ""}
-              </span>
-            )}
-          </p>
-          <div className="rounded-3xl border border-hairline bg-card px-6 py-5">
-            <Trajectory steps={res.steps} />
-          </div>
-          <AdkLink url={res.adk_url} />
-        </div>
-      )}
-    </section>
   );
 }
 

@@ -228,3 +228,10 @@ package-lock.json
 # Eval sets and eval history that adk web's Evals tab writes next to an agent
 *.evalset.json
 /versions.*/
+
+# The workbench client library is source, not a Python build folder
+!web/src/lib/
+
+# Runtime state of the self-healing page: the season's orders and the cases harvested from them
+/data/production/
+/tests/eval/datasets/harvested.json

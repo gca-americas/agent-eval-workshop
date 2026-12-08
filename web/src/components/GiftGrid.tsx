@@ -10,7 +10,6 @@ const TOOL_STYLE: Record<string, { icon: string; label: string; color: string }>
   search_catalog: { icon: "🔎", label: "Filtered Search", color: "var(--sky)" },
   get_product_details: { icon: "📋", label: "Details", color: "var(--kept)" },
   place_order: { icon: "🎁", label: "Order", color: "var(--returned)" },
-  google_search: { icon: "🌐", label: "Google Search", color: "var(--kept)" },
 };
 
 const DEAL_BREAKER_EMOJI: Record<string, string> = {

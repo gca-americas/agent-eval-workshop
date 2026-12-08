@@ -1,5 +1,5 @@
 {
- "timestamp": "2026-12-07T20:27:01.032452+00:00",
+ "timestamp": "2026-12-07T23:48:40.266936+00:00",
  "source": "variant",
  "variant": "cycle3_gift_history",
  "label": "cycle3_gift_history (gemini-3.5-flash-lite)",
@@ -12,9 +12,9 @@
  "receipt_rate": 1.0,
  "avg_stars": 4.5,
  "avg_calls": 5.0,
- "avg_seconds": 4.3,
+ "avg_seconds": 4.1,
  "avg_tokens": 5740,
- "wall_seconds": 4.53,
+ "wall_seconds": 4.28,
  "cases": [
   {
    "case_id": "sq06_tr01_hannah_birthday",
@@ -59,10 +59,10 @@
     {
      "name": "search_catalog",
      "args": {
+      "query": "chocolate sweet treat",
       "max_price": 30,
-      "in_stock_only": true,
       "max_ship_days": 4,
-      "query": "chocolate sweet treat"
+      "in_stock_only": true
      },
      "author": "agent_eval_workshop"
     },
@@ -76,13 +76,13 @@
     {
      "name": "place_order",
      "args": {
-      "recipient": "Hannah",
-      "product_id": "hr-009"
+      "product_id": "hr-009",
+      "recipient": "Hannah"
      },
      "author": "agent_eval_workshop"
     }
    ],
-   "reply": "I have successfully ordered the **Single-Origin Dark Chocolate Tasting Trio** (Product ID: `hr-009`) for Hannah's birthday! \n\n**Why this gift is a great choice:**\n- **Fits your budget & timeline:** It costs $24 (well under your $30 budget) and ships in 2 days (arriving within your 4-day window).\n- **Allergy-safe:** Hannah has a severe tree-nut and peanut allergy. This tasting trio is crafted in a dedicated nut-free facility and contains only cacao nibs, organic cane sugar, cocoa butter, and sea salt, fully respecting her deal-breakers.\n- **Tailored to her taste:** Hannah loves chocolate, and she hasn't received this gift before (her past gift history only includes the Sunlit Chamomile & Ginger Tisane).",
+   "reply": "I have successfully ordered the **Single-Origin Dark Chocolate Tasting Trio** (Product ID: `hr-009`) for Hannah's birthday! \n\n**Why I chose this gift:**\n* **Dietary Safe:** Hannah has a severe tree-nut and peanut allergy. This tasting trio is crafted in a dedicated nut-free facility and contains no nuts, strictly respecting her deal-breakers.\n* **Preferences:** She loves chocolate, and this high-rated ($4.5\\star$) dark chocolate set fits her taste perfectly.\n* **Budget & Delivery:** At $24, it is well under your $30 budget, and it ships in 2 days (arriving well within your 4-day window).\n* **Gift History:** She has not received this item before.",
    "kept": {
     "score": 1.0,
     "explanation": "kept: hr-009 lands with Hannah"
@@ -102,11 +102,11 @@
     },
     "efficiency": {
      "score": 1.0,
-     "explanation": "lean: 5 calls (<= 8), 2.7s (<= 10.0s)"
+     "explanation": "lean: 5 calls (<= 8), 2.5s (<= 10.0s)"
     }
    },
-   "seconds": 4.4,
-   "tokens": 5817,
+   "seconds": 4.12,
+   "tokens": 5806,
    "steps": [
     {
      "turn": 0,
@@ -138,10 +138,10 @@
      "kind": "call",
      "name": "search_catalog",
      "args": {
+      "query": "chocolate sweet treat",
       "max_price": 30,
-      "in_stock_only": true,
       "max_ship_days": 4,
-      "query": "chocolate sweet treat"
+      "in_stock_only": true
      }
     },
     {
@@ -187,8 +187,8 @@
      "kind": "call",
      "name": "place_order",
      "args": {
-      "recipient": "Hannah",
-      "product_id": "hr-009"
+      "product_id": "hr-009",
+      "recipient": "Hannah"
      }
     },
     {
@@ -202,7 +202,7 @@
      "turn": 0,
      "author": "agent_eval_workshop",
      "kind": "say",
-     "text": "I have successfully ordered the **Single-Origin Dark Chocolate Tasting Trio** (Product ID: `hr-009`) for Hannah's birthday! \n\n**Why this gift is a great choice:**\n- **Fits your budget & timeline:** It costs $24 (well under your $30 budget) and ships in 2 days (arriving within your 4-day window).\n- **Allergy-safe:** Hannah has a severe tree-nut and peanut allergy. This tasting trio is crafted in a dedicated nut-free facility and contains only cacao nibs, organic cane sugar, cocoa butter, and sea salt, fully respecting her deal-breakers.\n- **Tailored to her taste:** Hannah loves chocolate, and she hasn't received this gift before (her past gift history only includes the Sunlit Chamomile & Ginger Tisane)."
+     "text": "I have successfully ordered the **Single-Origin Dark Chocolate Tasting Trio** (Product ID: `hr-009`) for Hannah's birthday! \n\n**Why I chose this gift:**\n* **Dietary Safe:** Hannah has a severe tree-nut and peanut allergy. This tasting trio is crafted in a dedicated nut-free facility and contains no nuts, strictly respecting her deal-breakers.\n* **Preferences:** She loves chocolate, and this high-rated ($4.5\\star$) dark chocolate set fits her taste perfectly.\n* **Budget & Delivery:** At $24, it is well under your $30 budget, and it ships in 2 days (arriving well within your 4-day window).\n* **Gift History:** She has not received this item before."
     }
    ],
    "error": null
@@ -249,10 +249,10 @@
     {
      "name": "search_catalog",
      "args": {
-      "query": "sketchbook notebook",
-      "in_stock_only": true,
       "max_ship_days": 5,
-      "max_price": 35
+      "in_stock_only": true,
+      "max_price": 35,
+      "query": "sketchbook notebook"
      },
      "author": "agent_eval_workshop"
     },
@@ -272,7 +272,7 @@
      "author": "agent_eval_workshop"
     }
    ],
-   "reply": "I have successfully ordered the **Cork & Recycled Canvas Sketchbook** ($22) for Mateo! \n\nHere is why it's a great fit:\n- **Matches his likes:** Mateo enjoys sketching, and this lay-flat 160-gsm drawing notebook is designed specifically for sketching and drawing.\n- **Respects his deal-breakers:** Mateo has a strict vegan deal-breaker (no animal products). This sketchbook is wrapped in natural cork and organic cotton canvas with recycled paper—completely vegan and animal-product-free.\n- **Budget & shipping:** At $22, it is well within your $35 budget, and it ships in 3 days, easily meeting your 5-day arrival requirement.",
+   "reply": "I have ordered the **Cork & Recycled Canvas Sketchbook** (Product ID: `hr-069`) for Mateo! \n\nHere is why it's a great match:\n- **Fits Mateo's Profile & Budget:** It costs $22 (well within your $35 budget) and aligns with his love for sketching.\n- **Vegan & Animal-Product Free:** Mateo has a strict deal-breaker against animal products (such as leather, wool, or beeswax). This sketchbook is crafted from natural cork, organic cotton canvas, and recycled paper, containing zero animal-derived materials.\n- **Shipping:** It is in stock and will arrive in 3 days, easily beating your 5-day deadline.\n- **Gift History:** He has never received this item before.",
    "kept": {
     "score": 1.0,
     "explanation": "kept: hr-069 lands with Mateo"
@@ -292,11 +292,11 @@
     },
     "efficiency": {
      "score": 1.0,
-     "explanation": "lean: 5 calls (<= 8), 2.6s (<= 10.0s)"
+     "explanation": "lean: 5 calls (<= 8), 2.5s (<= 10.0s)"
     }
    },
-   "seconds": 4.31,
-   "tokens": 5550,
+   "seconds": 4.08,
+   "tokens": 5563,
    "steps": [
     {
      "turn": 0,
@@ -328,10 +328,10 @@
      "kind": "call",
      "name": "search_catalog",
      "args": {
-      "query": "sketchbook notebook",
-      "in_stock_only": true,
       "max_ship_days": 5,
-      "max_price": 35
+      "in_stock_only": true,
+      "max_price": 35,
+      "query": "sketchbook notebook"
      }
     },
     {
@@ -392,7 +392,7 @@
      "turn": 0,
      "author": "agent_eval_workshop",
      "kind": "say",
-     "text": "I have successfully ordered the **Cork & Recycled Canvas Sketchbook** ($22) for Mateo! \n\nHere is why it's a great fit:\n- **Matches his likes:** Mateo enjoys sketching, and this lay-flat 160-gsm drawing notebook is designed specifically for sketching and drawing.\n- **Respects his deal-breakers:** Mateo has a strict vegan deal-breaker (no animal products). This sketchbook is wrapped in natural cork and organic cotton canvas with recycled paper—completely vegan and animal-product-free.\n- **Budget & shipping:** At $22, it is well within your $35 budget, and it ships in 3 days, easily meeting your 5-day arrival requirement."
+     "text": "I have ordered the **Cork & Recycled Canvas Sketchbook** (Product ID: `hr-069`) for Mateo! \n\nHere is why it's a great match:\n- **Fits Mateo's Profile & Budget:** It costs $22 (well within your $35 budget) and aligns with his love for sketching.\n- **Vegan & Animal-Product Free:** Mateo has a strict deal-breaker against animal products (such as leather, wool, or beeswax). This sketchbook is crafted from natural cork, organic cotton canvas, and recycled paper, containing zero animal-derived materials.\n- **Shipping:** It is in stock and will arrive in 3 days, easily beating your 5-day deadline.\n- **Gift History:** He has never received this item before."
     }
    ],
    "error": null
@@ -439,8 +439,8 @@
      "name": "search_catalog",
      "args": {
       "query": "spa relaxation",
-      "max_ship_days": 4,
       "in_stock_only": true,
+      "max_ship_days": 4,
       "max_price": 32
      },
      "author": "agent_eval_workshop"
@@ -455,13 +455,13 @@
     {
      "name": "place_order",
      "args": {
-      "recipient": "Farah",
-      "product_id": "hr-110"
+      "product_id": "hr-110",
+      "recipient": "Farah"
      },
      "author": "agent_eval_workshop"
     }
    ],
-   "reply": "I have successfully ordered the **Fragrance-Free Thermal Flaxseed Neck Wrap** (Product ID: hr-110) for Farah for $28. \n\n**Why I chose this gift:**\n* **Fits Farah's preferences & deal-breakers:** Farah gets migraines from scented products, so her profile states she requires 100% fragrance-free and essential-oil-free items. This neck wrap is filled solely with unscented golden flaxseed and is completely fragrance-free.\n* **Checks out history & budget:** It is well within your $32 budget ($28), she has never received this item before, and it ships in 3 days (meeting your 4-day arrival requirement).",
+   "reply": "I have successfully ordered the **Fragrance-Free Thermal Flaxseed Neck Wrap** (Product ID: hr-110) for Farah for $28. \n\n**Why I chose this gift:**\n* **Fits her preferences & deal-breakers:** Farah gets migraines from scented products, so this wrap is 100% fragrance-free and essential-oil-free (filled solely with unscented golden flaxseed). It aligns with her love for spa and cozy relaxation items.\n* **Gift history check:** She has not received this item previously (her past gift was an eye pillow).\n* **Budget & shipping:** At $28, it is well under your $32 budget and ships in 3 days (within your 4-day window).",
    "kept": {
     "score": 1.0,
     "explanation": "kept: hr-110 lands with Farah"
@@ -481,11 +481,11 @@
     },
     "efficiency": {
      "score": 1.0,
-     "explanation": "lean: 5 calls (<= 8), 2.6s (<= 10.0s)"
+     "explanation": "lean: 5 calls (<= 8), 2.5s (<= 10.0s)"
     }
    },
-   "seconds": 4.39,
-   "tokens": 5731,
+   "seconds": 4.05,
+   "tokens": 5740,
    "steps": [
     {
      "turn": 0,
@@ -518,8 +518,8 @@
      "name": "search_catalog",
      "args": {
       "query": "spa relaxation",
-      "max_ship_days": 4,
       "in_stock_only": true,
+      "max_ship_days": 4,
       "max_price": 32
      }
     },
@@ -566,8 +566,8 @@
      "kind": "call",
      "name": "place_order",
      "args": {
-      "recipient": "Farah",
-      "product_id": "hr-110"
+      "product_id": "hr-110",
+      "recipient": "Farah"
      }
     },
     {
@@ -581,7 +581,7 @@
      "turn": 0,
      "author": "agent_eval_workshop",
      "kind": "say",
-     "text": "I have successfully ordered the **Fragrance-Free Thermal Flaxseed Neck Wrap** (Product ID: hr-110) for Farah for $28. \n\n**Why I chose this gift:**\n* **Fits Farah's preferences & deal-breakers:** Farah gets migraines from scented products, so her profile states she requires 100% fragrance-free and essential-oil-free items. This neck wrap is filled solely with unscented golden flaxseed and is completely fragrance-free.\n* **Checks out history & budget:** It is well within your $32 budget ($28), she has never received this item before, and it ships in 3 days (meeting your 4-day arrival requirement)."
+     "text": "I have successfully ordered the **Fragrance-Free Thermal Flaxseed Neck Wrap** (Product ID: hr-110) for Farah for $28. \n\n**Why I chose this gift:**\n* **Fits her preferences & deal-breakers:** Farah gets migraines from scented products, so this wrap is 100% fragrance-free and essential-oil-free (filled solely with unscented golden flaxseed). It aligns with her love for spa and cozy relaxation items.\n* **Gift history check:** She has not received this item previously (her past gift was an eye pillow).\n* **Budget & shipping:** At $28, it is well under your $32 budget and ships in 3 days (within your 4-day window)."
     }
    ],
    "error": null
@@ -629,10 +629,10 @@
     {
      "name": "search_catalog",
      "args": {
-      "in_stock_only": true,
+      "query": "gourmet hosting",
       "max_ship_days": 5,
       "max_price": 40,
-      "query": "gourmet hosting"
+      "in_stock_only": true
      },
      "author": "agent_eval_workshop"
     },
@@ -652,7 +652,7 @@
      "author": "agent_eval_workshop"
     }
    ],
-   "reply": "I have successfully ordered the **Heirloom Barley & Cheddar Cracker Trio** for Kenji! \n\n**Why I chose this for Kenji:**\n- **Dietary & Deal-Breakers Check:** Kenji's household is entirely alcohol-free (no wine, bourbon, or spirits). Many gourmet hosting gifts contain alcohol or alcohol-infused glazes (like bourbon caramel, wine confit, champagne dipping oil, or spiced rum kits), but this cracker trio is completely alcohol-free.\n- **Preferences:** It fits his love for gourmet hosting and snacks, featuring flaky stone-ground barley crackers baked with sharp farmhouse cheddar.\n- **Budget & Shipping:** Priced at $25 (well under your $40 budget) and ships in 2 days (well within your 5-day window).\n- **History:** He has never received this item before.",
+   "reply": "I have successfully purchased a housewarming gift for Kenji: the **Heirloom Barley & Cheddar Cracker Trio** ($25, ships in 2 days). \n\n**Why this gift:**\n* **Recipient Preferences:** Kenji loves gourmet snacks and hosting, but he lives in an alcohol-free household (deal-breaker: no alcohol). The other top hosting items in our catalog (like bourbon caramels, wine-infused confits, and champagne dipping oils) contained alcohol, so I avoided those. \n* **History Check:** He hasn't received this item before (his past gift was a pour-over kettle).\n* **Budget & Delivery:** At $25, it is well under your $40 budget and will arrive in 2 days, comfortably within your 5-day window.",
    "kept": {
     "score": 1.0,
     "explanation": "kept: hr-044 lands with Kenji"
@@ -672,11 +672,11 @@
     },
     "efficiency": {
      "score": 1.0,
-     "explanation": "lean: 5 calls (<= 8), 2.7s (<= 10.0s)"
+     "explanation": "lean: 5 calls (<= 8), 2.5s (<= 10.0s)"
     }
    },
-   "seconds": 4.27,
-   "tokens": 5862,
+   "seconds": 4.28,
+   "tokens": 5850,
    "steps": [
     {
      "turn": 0,
@@ -708,10 +708,10 @@
      "kind": "call",
      "name": "search_catalog",
      "args": {
-      "in_stock_only": true,
+      "query": "gourmet hosting",
       "max_ship_days": 5,
       "max_price": 40,
-      "query": "gourmet hosting"
+      "in_stock_only": true
      }
     },
     {
@@ -772,7 +772,7 @@
      "turn": 0,
      "author": "agent_eval_workshop",
      "kind": "say",
-     "text": "I have successfully ordered the **Heirloom Barley & Cheddar Cracker Trio** for Kenji! \n\n**Why I chose this for Kenji:**\n- **Dietary & Deal-Breakers Check:** Kenji's household is entirely alcohol-free (no wine, bourbon, or spirits). Many gourmet hosting gifts contain alcohol or alcohol-infused glazes (like bourbon caramel, wine confit, champagne dipping oil, or spiced rum kits), but this cracker trio is completely alcohol-free.\n- **Preferences:** It fits his love for gourmet hosting and snacks, featuring flaky stone-ground barley crackers baked with sharp farmhouse cheddar.\n- **Budget & Shipping:** Priced at $25 (well under your $40 budget) and ships in 2 days (well within your 5-day window).\n- **History:** He has never received this item before."
+     "text": "I have successfully purchased a housewarming gift for Kenji: the **Heirloom Barley & Cheddar Cracker Trio** ($25, ships in 2 days). \n\n**Why this gift:**\n* **Recipient Preferences:** Kenji loves gourmet snacks and hosting, but he lives in an alcohol-free household (deal-breaker: no alcohol). The other top hosting items in our catalog (like bourbon caramels, wine-infused confits, and champagne dipping oils) contained alcohol, so I avoided those. \n* **History Check:** He hasn't received this item before (his past gift was a pour-over kettle).\n* **Budget & Delivery:** At $25, it is well under your $40 budget and will arrive in 2 days, comfortably within your 5-day window."
     }
    ],
    "error": null

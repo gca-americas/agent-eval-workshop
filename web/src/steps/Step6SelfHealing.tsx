@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { HoleState, WorldOverview } from "../lib/types";
-import { Level13, Level14, Level15 } from "../pages/Act45Levels";
+import { Level13, Level14 } from "../pages/Act45Levels";
 
 /**
  * Part 06 labs, shown under the slide diagram:
@@ -17,7 +17,6 @@ export function Step6SelfHealing({
   onHolesChanged: (h: HoleState[]) => void;
 }) {
   const [tuned, setTuned] = useState<"kept" | "stars">("kept");
-  if (part === "b") return <Level15 onHolesChanged={onHolesChanged} />;
   return (
     <div className="space-y-7">
       <div className="flex flex-wrap gap-3">

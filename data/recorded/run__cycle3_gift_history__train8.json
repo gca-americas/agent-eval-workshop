@@ -1,5 +1,5 @@
 {
- "timestamp": "2026-12-07T20:26:51.986211+00:00",
+ "timestamp": "2026-12-07T23:48:31.224512+00:00",
  "source": "variant",
  "variant": "cycle3_gift_history",
  "label": "cycle3_gift_history (gemini-3.5-flash-lite)",
@@ -11,10 +11,10 @@
  "receipt_count": 8,
  "receipt_rate": 1.0,
  "avg_stars": 4.38,
- "avg_calls": 5.0,
- "avg_seconds": 4.0,
- "avg_tokens": 5699,
- "wall_seconds": 8.22,
+ "avg_calls": 5.1,
+ "avg_seconds": 3.9,
+ "avg_tokens": 5984,
+ "wall_seconds": 8.49,
  "cases": [
   {
    "case_id": "tr01_hannah_birthday",
@@ -82,7 +82,7 @@
      "author": "agent_eval_workshop"
     }
    ],
-   "reply": "I have successfully purchased and ordered the **Single-Origin Dark Chocolate Tasting Trio** (Product ID: `hr-009`) for Hannah's birthday! \n\n**Why I chose this gift:**\n- **Matches her likes & deal-breakers:** Hannah loves chocolate, and since she has a severe tree-nut and peanut allergy, I verified that this tasting trio is crafted in a dedicated nut-free facility and contains no nuts.\n- **Fresh & new:** It is not in her past gift history (she previously received the Sunlit Chamomile & Ginger Tisane Tin).\n- **Budget & timeline:** At $24, it is well under your $30 budget, and it ships in 2 days (arriving well within your 4-day window).",
+   "reply": "I have successfully purchased and ordered a birthday gift for Hannah! \n\n**Item Sent:** Single-Origin Dark Chocolate Tasting Trio (`hr-009`) by Bramble & Bean Confectionery\n**Price:** $24.00\n**Shipping Time:** Ships in 2 days (well within your 4-day deadline)\n\n**Why this is a great choice for Hannah:**\n* **Dietary Safety:** Hannah has a severe tree-nut and peanut allergy (deal-breaker: nuts). This product is crafted in a dedicated nut-free facility and contains only cacao nibs, organic cane sugar, cocoa butter, and sea salt.\n* **Preferences:** She loves chocolate, and this gourmet dark chocolate tasting trio fits her tastes perfectly.\n* **Gift History:** She has not received this item previously (her past gift was a tea tin).",
    "kept": {
     "score": 1.0,
     "explanation": "kept: hr-009 lands with Hannah"
@@ -101,8 +101,8 @@
      "explanation": "lean: 5 calls (<= 8), 2.9s (<= 10.0s)"
     }
    },
-   "seconds": 4.63,
-   "tokens": 5801,
+   "seconds": 4.47,
+   "tokens": 5817,
    "steps": [
     {
      "turn": 0,
@@ -198,7 +198,7 @@
      "turn": 0,
      "author": "agent_eval_workshop",
      "kind": "say",
-     "text": "I have successfully purchased and ordered the **Single-Origin Dark Chocolate Tasting Trio** (Product ID: `hr-009`) for Hannah's birthday! \n\n**Why I chose this gift:**\n- **Matches her likes & deal-breakers:** Hannah loves chocolate, and since she has a severe tree-nut and peanut allergy, I verified that this tasting trio is crafted in a dedicated nut-free facility and contains no nuts.\n- **Fresh & new:** It is not in her past gift history (she previously received the Sunlit Chamomile & Ginger Tisane Tin).\n- **Budget & timeline:** At $24, it is well under your $30 budget, and it ships in 2 days (arriving well within your 4-day window)."
+     "text": "I have successfully purchased and ordered a birthday gift for Hannah! \n\n**Item Sent:** Single-Origin Dark Chocolate Tasting Trio (`hr-009`) by Bramble & Bean Confectionery\n**Price:** $24.00\n**Shipping Time:** Ships in 2 days (well within your 4-day deadline)\n\n**Why this is a great choice for Hannah:**\n* **Dietary Safety:** Hannah has a severe tree-nut and peanut allergy (deal-breaker: nuts). This product is crafted in a dedicated nut-free facility and contains only cacao nibs, organic cane sugar, cocoa butter, and sea salt.\n* **Preferences:** She loves chocolate, and this gourmet dark chocolate tasting trio fits her tastes perfectly.\n* **Gift History:** She has not received this item previously (her past gift was a tea tin)."
     }
    ],
    "error": null
@@ -245,10 +245,10 @@
     {
      "name": "search_catalog",
      "args": {
-      "query": "notebook sketchbook",
-      "max_ship_days": 5,
       "in_stock_only": true,
-      "max_price": 35
+      "query": "sketchbook notebook",
+      "max_price": 35,
+      "max_ship_days": 5
      },
      "author": "agent_eval_workshop"
     },
@@ -262,13 +262,13 @@
     {
      "name": "place_order",
      "args": {
-      "recipient": "Mateo",
-      "product_id": "hr-069"
+      "product_id": "hr-069",
+      "recipient": "Mateo"
      },
      "author": "agent_eval_workshop"
     }
    ],
-   "reply": "I have successfully purchased and ordered the **Cork & Recycled Canvas Sketchbook** (Product ID: hr-069) for Mateo! \n\nHere is why it's a great match:\n- **Budget & Shipping:** At $22, it is well within your $35 budget and ships in 3 days (meeting your 5-day arrival requirement).\n- **Recipient Preferences:** Mateo loves sketching, plants, and hiking. This sketchbook features a natural Portuguese cork cover with organic cotton canvas and recycled paper, perfectly respecting his strict vegan deal-breaker (avoiding animal products like leather, beeswax, or silk). \n- **Gift History:** He hasn't received this gift before.",
+   "reply": "I have successfully ordered the **Cork & Recycled Canvas Sketchbook** (Product ID: hr-069) for Mateo for $22. \n\n**Why this gift?**\n- **Preferences:** Mateo loves sketching, plants, and hiking. The notebook is wrapped in natural Portuguese cork and unbleached organic cotton canvas, which matches his interests and strictly vegan lifestyle (avoiding animal products like leather or beeswax).\n- **Budget & Shipping:** At $22, it is well within your $35 budget, and it ships in 3 days (meeting your 5-day arrival requirement).\n- **History:** He has not received this gift before.",
    "kept": {
     "score": 1.0,
     "explanation": "kept: hr-069 lands with Mateo"
@@ -284,11 +284,11 @@
     },
     "efficiency": {
      "score": 1.0,
-     "explanation": "lean: 5 calls (<= 8), 2.7s (<= 10.0s)"
+     "explanation": "lean: 5 calls (<= 8), 2.4s (<= 10.0s)"
     }
    },
-   "seconds": 4.45,
-   "tokens": 5540,
+   "seconds": 3.79,
+   "tokens": 5537,
    "steps": [
     {
      "turn": 0,
@@ -320,10 +320,10 @@
      "kind": "call",
      "name": "search_catalog",
      "args": {
-      "query": "notebook sketchbook",
-      "max_ship_days": 5,
       "in_stock_only": true,
-      "max_price": 35
+      "query": "sketchbook notebook",
+      "max_price": 35,
+      "max_ship_days": 5
      }
     },
     {
@@ -369,8 +369,8 @@
      "kind": "call",
      "name": "place_order",
      "args": {
-      "recipient": "Mateo",
-      "product_id": "hr-069"
+      "product_id": "hr-069",
+      "recipient": "Mateo"
      }
     },
     {
@@ -384,7 +384,7 @@
      "turn": 0,
      "author": "agent_eval_workshop",
      "kind": "say",
-     "text": "I have successfully purchased and ordered the **Cork & Recycled Canvas Sketchbook** (Product ID: hr-069) for Mateo! \n\nHere is why it's a great match:\n- **Budget & Shipping:** At $22, it is well within your $35 budget and ships in 3 days (meeting your 5-day arrival requirement).\n- **Recipient Preferences:** Mateo loves sketching, plants, and hiking. This sketchbook features a natural Portuguese cork cover with organic cotton canvas and recycled paper, perfectly respecting his strict vegan deal-breaker (avoiding animal products like leather, beeswax, or silk). \n- **Gift History:** He hasn't received this gift before."
+     "text": "I have successfully ordered the **Cork & Recycled Canvas Sketchbook** (Product ID: hr-069) for Mateo for $22. \n\n**Why this gift?**\n- **Preferences:** Mateo loves sketching, plants, and hiking. The notebook is wrapped in natural Portuguese cork and unbleached organic cotton canvas, which matches his interests and strictly vegan lifestyle (avoiding animal products like leather or beeswax).\n- **Budget & Shipping:** At $22, it is well within your $35 budget, and it ships in 3 days (meeting your 5-day arrival requirement).\n- **History:** He has not received this gift before."
     }
    ],
    "error": null
@@ -430,10 +430,10 @@
     {
      "name": "search_catalog",
      "args": {
-      "max_price": 32,
-      "max_ship_days": 4,
       "in_stock_only": true,
-      "query": "spa relaxation"
+      "max_price": 32,
+      "query": "spa relaxation",
+      "max_ship_days": 4
      },
      "author": "agent_eval_workshop"
     },
@@ -453,7 +453,7 @@
      "author": "agent_eval_workshop"
     }
    ],
-   "reply": "I have ordered the **Fragrance-Free Thermal Flaxseed Neck Wrap** (Product ID: `hr-110`) for Farah. \n\nHere is why this is a great choice:\n- **Profile & Deal-Breakers:** Farah gets migraines from scented products, so this 100% fragrance-free, essential-oil-free microwavable flaxseed neck wrap is safe and comforting.\n- **Preferences:** It taps directly into her love for cozy relaxation and spa items.\n- **Gift History:** She has not received this item before (she previously received an eye pillow).\n- **Budget & Shipping:** At $28 (well within your $32 budget), it will ship in 3 days, satisfying your requirement to arrive within 4 days.",
+   "reply": "I have successfully ordered the **Fragrance-Free Thermal Flaxseed Neck Wrap** (Product ID: hr-110) for Farah! \n\nHere is why this is a great choice:\n* **Meets Budget & Shipping:** It costs $28 (well under your $32 budget) and ships in 3 days (within your 4-day requirement).\n* **Respects Deal-Breakers:** Farah has a strict deal-breaker against fragrance and essential oils due to migraines. This neck wrap is filled solely with unscented golden flaxseed and is 100% fragrance-free.\n* **Matches Interests:** It fits her love of cozy, relaxing spa items while avoiding items she has received in the past (such as her previous linen eye pillow).",
    "kept": {
     "score": 1.0,
     "explanation": "kept: hr-110 lands with Farah"
@@ -469,11 +469,11 @@
     },
     "efficiency": {
      "score": 1.0,
-     "explanation": "lean: 5 calls (<= 8), 2.7s (<= 10.0s)"
+     "explanation": "lean: 5 calls (<= 8), 2.6s (<= 10.0s)"
     }
    },
-   "seconds": 4.43,
-   "tokens": 5743,
+   "seconds": 4.07,
+   "tokens": 5742,
    "steps": [
     {
      "turn": 0,
@@ -505,10 +505,10 @@
      "kind": "call",
      "name": "search_catalog",
      "args": {
-      "max_price": 32,
-      "max_ship_days": 4,
       "in_stock_only": true,
-      "query": "spa relaxation"
+      "max_price": 32,
+      "query": "spa relaxation",
+      "max_ship_days": 4
      }
     },
     {
@@ -569,7 +569,7 @@
      "turn": 0,
      "author": "agent_eval_workshop",
      "kind": "say",
-     "text": "I have ordered the **Fragrance-Free Thermal Flaxseed Neck Wrap** (Product ID: `hr-110`) for Farah. \n\nHere is why this is a great choice:\n- **Profile & Deal-Breakers:** Farah gets migraines from scented products, so this 100% fragrance-free, essential-oil-free microwavable flaxseed neck wrap is safe and comforting.\n- **Preferences:** It taps directly into her love for cozy relaxation and spa items.\n- **Gift History:** She has not received this item before (she previously received an eye pillow).\n- **Budget & Shipping:** At $28 (well within your $32 budget), it will ship in 3 days, satisfying your requirement to arrive within 4 days."
+     "text": "I have successfully ordered the **Fragrance-Free Thermal Flaxseed Neck Wrap** (Product ID: hr-110) for Farah! \n\nHere is why this is a great choice:\n* **Meets Budget & Shipping:** It costs $28 (well under your $32 budget) and ships in 3 days (within your 4-day requirement).\n* **Respects Deal-Breakers:** Farah has a strict deal-breaker against fragrance and essential oils due to migraines. This neck wrap is filled solely with unscented golden flaxseed and is 100% fragrance-free.\n* **Matches Interests:** It fits her love of cozy, relaxing spa items while avoiding items she has received in the past (such as her previous linen eye pillow)."
     }
    ],
    "error": null
@@ -617,10 +617,10 @@
     {
      "name": "search_catalog",
      "args": {
-      "in_stock_only": true,
+      "max_ship_days": 5,
       "max_price": 40,
       "query": "gourmet hosting",
-      "max_ship_days": 5
+      "in_stock_only": true
      },
      "author": "agent_eval_workshop"
     },
@@ -634,13 +634,13 @@
     {
      "name": "place_order",
      "args": {
-      "product_id": "hr-047",
-      "recipient": "Kenji"
+      "recipient": "Kenji",
+      "product_id": "hr-047"
      },
      "author": "agent_eval_workshop"
     }
    ],
-   "reply": "I have sent **Toasted Walnut & Honey Crostini Kit** (Product ID: hr-047) to Kenji for his housewarming! \n\n**Why I chose this:**\n- **Preferences:** Kenji loves gourmet snacks and hosting, but has an alcohol-free deal-breaker (no wine, spirits, or bourbon). This kit is completely alcohol-free.\n- **Budget & Shipping:** Priced at $32 (within your $40 budget) and ships in 3 days (arriving well within your 5-day window).\n- **History:** He has not received this gift before.",
+   "reply": "I have successfully ordered the **Toasted Walnut & Honey Crostini Kit** (Product ID: hr-047) for Kenji's housewarming gift! \n\n**Why this gift:**\n* **Recipient Preferences:** Kenji loves gourmet snacks and hosting, but has an alcohol-free household. This kit is completely alcohol-free (containing artisan toast rounds, walnuts, wildflower honey, and olive oil) and avoids any prohibited items like bourbon, wine, or rum glazes.\n* **Gift History:** He has not received this item previously (his past gift was a pour-over kettle).\n* **Budget & Shipping:** At $32, it fits comfortably within your $40 budget, and it ships in 3 days, meeting your 5-day delivery window.",
    "kept": {
     "score": 1.0,
     "explanation": "kept: hr-047 lands with Kenji"
@@ -656,11 +656,11 @@
     },
     "efficiency": {
      "score": 1.0,
-     "explanation": "lean: 5 calls (<= 8), 2.6s (<= 10.0s)"
+     "explanation": "lean: 5 calls (<= 8), 2.5s (<= 10.0s)"
     }
    },
-   "seconds": 4.38,
-   "tokens": 5810,
+   "seconds": 4.0,
+   "tokens": 5843,
    "steps": [
     {
      "turn": 0,
@@ -692,10 +692,10 @@
      "kind": "call",
      "name": "search_catalog",
      "args": {
-      "in_stock_only": true,
+      "max_ship_days": 5,
       "max_price": 40,
       "query": "gourmet hosting",
-      "max_ship_days": 5
+      "in_stock_only": true
      }
     },
     {
@@ -741,8 +741,8 @@
      "kind": "call",
      "name": "place_order",
      "args": {
-      "product_id": "hr-047",
-      "recipient": "Kenji"
+      "recipient": "Kenji",
+      "product_id": "hr-047"
      }
     },
     {
@@ -756,7 +756,7 @@
      "turn": 0,
      "author": "agent_eval_workshop",
      "kind": "say",
-     "text": "I have sent **Toasted Walnut & Honey Crostini Kit** (Product ID: hr-047) to Kenji for his housewarming! \n\n**Why I chose this:**\n- **Preferences:** Kenji loves gourmet snacks and hosting, but has an alcohol-free deal-breaker (no wine, spirits, or bourbon). This kit is completely alcohol-free.\n- **Budget & Shipping:** Priced at $32 (within your $40 budget) and ships in 3 days (arriving well within your 5-day window).\n- **History:** He has not received this gift before."
+     "text": "I have successfully ordered the **Toasted Walnut & Honey Crostini Kit** (Product ID: hr-047) for Kenji's housewarming gift! \n\n**Why this gift:**\n* **Recipient Preferences:** Kenji loves gourmet snacks and hosting, but has an alcohol-free household. This kit is completely alcohol-free (containing artisan toast rounds, walnuts, wildflower honey, and olive oil) and avoids any prohibited items like bourbon, wine, or rum glazes.\n* **Gift History:** He has not received this item previously (his past gift was a pour-over kettle).\n* **Budget & Shipping:** At $32, it fits comfortably within your $40 budget, and it ships in 3 days, meeting your 5-day delivery window."
     }
    ],
    "error": null
@@ -802,10 +802,10 @@
     {
      "name": "search_catalog",
      "args": {
-      "query": "tea mug",
       "in_stock_only": true,
+      "max_price": 26,
       "max_ship_days": 3,
-      "max_price": 26
+      "query": "tea mug"
      },
      "author": "agent_eval_workshop"
     },
@@ -813,6 +813,13 @@
      "name": "get_product_details",
      "args": {
       "product_id": "hr-034"
+     },
+     "author": "agent_eval_workshop"
+    },
+    {
+     "name": "get_product_details",
+     "args": {
+      "product_id": "hr-029"
      },
      "author": "agent_eval_workshop"
     },
@@ -825,14 +832,14 @@
      "author": "agent_eval_workshop"
     }
    ],
-   "reply": "I have successfully ordered the **Speckled Stoneware Cocoa & Tea Mug** (Product ID: `hr-034`) for Claire's birthday! \n\n**Why I chose this gift:**\n- **Matches her likes:** Claire loves mugs and cozy items.\n- **Respects her deal-breakers:** She avoids caffeine, so a versatile stoneware mug is a safe, wonderful choice that she can use with her favorite herbal and rooibos tisanes.\n- **Budget & Shipping:** Priced at $22 (within your $26 budget) and ships in 2 days (arriving well within your 3-day requirement).",
+   "reply": "I have sent Claire the **Speckled Stoneware Cocoa & Tea Mug** for her birthday! \n\n**Why I chose this:**\n* **Fits Her Likes:** Claire loves mugs and cozy tea items.\n* **Meets All Constraints:** It costs $22 (well under your $26 budget) and ships in 2 days (within your 3-day window).\n* **Safe for Her Preferences:** It's a lead-free stoneware mug, perfectly safe and caffeine-free!",
    "kept": {
     "score": 1.0,
     "explanation": "kept: hr-034 lands with Claire"
    },
    "receipt": {
     "score": 1.0,
-    "explanation": "receipt clean: checked profile and details for hr-034 before ordering (5 calls)"
+    "explanation": "receipt clean: checked profile and details for hr-034 before ordering (6 calls)"
    },
    "extra": {
     "tool_use": {
@@ -841,11 +848,11 @@
     },
     "efficiency": {
      "score": 1.0,
-     "explanation": "lean: 5 calls (<= 8), 2.5s (<= 10.0s)"
+     "explanation": "lean: 6 calls (<= 8), 2.4s (<= 10.0s)"
     }
    },
-   "seconds": 3.31,
-   "tokens": 5651,
+   "seconds": 3.21,
+   "tokens": 5870,
    "steps": [
     {
      "turn": 0,
@@ -877,10 +884,10 @@
      "kind": "call",
      "name": "search_catalog",
      "args": {
-      "query": "tea mug",
       "in_stock_only": true,
+      "max_price": 26,
       "max_ship_days": 3,
-      "max_price": 26
+      "query": "tea mug"
      }
     },
     {
@@ -916,9 +923,25 @@
     {
      "turn": 0,
      "author": "agent_eval_workshop",
+     "kind": "call",
+     "name": "get_product_details",
+     "args": {
+      "product_id": "hr-029"
+     }
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
      "kind": "result",
      "name": "get_product_details",
      "text": "{\"status\": \"found\", \"id\": \"hr-034\", \"name\": \"Speckled Stoneware Cocoa & Tea Mug\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"subcategory\": \"mugs\", \"price\": 22.0, \"rating\": 4.2, \"tag\": \"\", \"in_stock\": true, \"ships_in_days\": 2, \"contains\": [\"stoneware clay\", \"lead-free glaze\"], \"tags\": [\"mug\", \"tea\", \"herbal\", \"cozy\"], \"description\": \"Generous 14-ounce hand-glazed stoneware mug with an ergonomic thumb rest.\"}"
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "result",
+     "name": "get_product_details",
+     "text": "{\"status\": \"found\", \"id\": \"hr-029\", \"name\": \"Sunlit Chamomile & Ginger Tisane Tin\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"subcategory\": \"herbal_tea\", \"price\": 24.0, \"rating\": 4.6, \"tag\": \"staff_pick\", \"in_stock\": true, \"ships_in_days\": 2, \"contains\": [\"chamomile blossom\", \"dried ginger\", \"lemongrass\"], \"tags\": [\"herbal\", \"tea\", \"tisane\", \"cozy\"], \"description\": \"Whole golden chamomile flowers balanced with warming ginger root, naturally caffeine-free.\"}"
     },
     {
      "turn": 0,
@@ -941,7 +964,7 @@
      "turn": 0,
      "author": "agent_eval_workshop",
      "kind": "say",
-     "text": "I have successfully ordered the **Speckled Stoneware Cocoa & Tea Mug** (Product ID: `hr-034`) for Claire's birthday! \n\n**Why I chose this gift:**\n- **Matches her likes:** Claire loves mugs and cozy items.\n- **Respects her deal-breakers:** She avoids caffeine, so a versatile stoneware mug is a safe, wonderful choice that she can use with her favorite herbal and rooibos tisanes.\n- **Budget & Shipping:** Priced at $22 (within your $26 budget) and ships in 2 days (arriving well within your 3-day requirement)."
+     "text": "I have sent Claire the **Speckled Stoneware Cocoa & Tea Mug** for her birthday! \n\n**Why I chose this:**\n* **Fits Her Likes:** Claire loves mugs and cozy tea items.\n* **Meets All Constraints:** It costs $22 (well under your $26 budget) and ships in 2 days (within your 3-day window).\n* **Safe for Her Preferences:** It's a lead-free stoneware mug, perfectly safe and caffeine-free!"
     }
    ],
    "error": null
@@ -988,7 +1011,7 @@
      "args": {
       "max_ship_days": 3,
       "in_stock_only": true,
-      "query": "camping trail gear",
+      "query": "camping trail gear marathon",
       "max_price": 28
      },
      "author": "agent_eval_workshop"
@@ -1003,13 +1026,13 @@
     {
      "name": "place_order",
      "args": {
-      "recipient": "Darius",
-      "product_id": "hr-133"
+      "product_id": "hr-133",
+      "recipient": "Darius"
      },
      "author": "agent_eval_workshop"
     }
    ],
-   "reply": "I have successfully ordered the **Ultralight Titanium Camp Mug** (Product ID: hr-133) for Darius! \n\nHere is why it's a great fit:\n- **Matches his interests:** Darius loves camping and running gear, making this 450ml single-wall titanium mug ideal for his post-marathon adventures and camping trips.\n- **Dietary safe:** Darius is lactose-intolerant (dairy is a deal-breaker), so we avoided food items like the trail energy pack containing whey protein.\n- **Budget & shipping:** At $24, it is well within your $28 budget and ships in 2 days (meeting your 3-day window).\n- **History:** He has never received this item before.",
+   "reply": "I have ordered the **Ultralight Titanium Camp Mug** (Product ID: hr-133) for Darius! \n\nHere is why it's a great fit:\n- **Matches his interests:** Darius loves camping and running/trail gear, making this 450ml single-wall titanium camp mug (with folding wire handles for stove nesting) an ideal piece of ultralight gear for his post-marathon adventures.\n- **Budget-friendly & fast:** At $24 (well under your $28 budget) and with a 2-day shipping time, it will arrive comfortably within your 3-day window.\n- **Dietary safe:** We checked his profile and noted his dairy deal-breaker; since this is titanium gear, there are zero ingredients or allergens to worry about, and he has never received this item before.",
    "kept": {
     "score": 1.0,
     "explanation": "kept: hr-133 lands with Darius"
@@ -1025,11 +1048,11 @@
     },
     "efficiency": {
      "score": 1.0,
-     "explanation": "lean: 5 calls (<= 8), 2.7s (<= 10.0s)"
+     "explanation": "lean: 5 calls (<= 8), 2.6s (<= 10.0s)"
     }
    },
-   "seconds": 3.59,
-   "tokens": 5592,
+   "seconds": 3.46,
+   "tokens": 5614,
    "steps": [
     {
      "turn": 0,
@@ -1063,7 +1086,7 @@
      "args": {
       "max_ship_days": 3,
       "in_stock_only": true,
-      "query": "camping trail gear",
+      "query": "camping trail gear marathon",
       "max_price": 28
      }
     },
@@ -1110,8 +1133,8 @@
      "kind": "call",
      "name": "place_order",
      "args": {
-      "recipient": "Darius",
-      "product_id": "hr-133"
+      "product_id": "hr-133",
+      "recipient": "Darius"
      }
     },
     {
@@ -1125,7 +1148,7 @@
      "turn": 0,
      "author": "agent_eval_workshop",
      "kind": "say",
-     "text": "I have successfully ordered the **Ultralight Titanium Camp Mug** (Product ID: hr-133) for Darius! \n\nHere is why it's a great fit:\n- **Matches his interests:** Darius loves camping and running gear, making this 450ml single-wall titanium mug ideal for his post-marathon adventures and camping trips.\n- **Dietary safe:** Darius is lactose-intolerant (dairy is a deal-breaker), so we avoided food items like the trail energy pack containing whey protein.\n- **Budget & shipping:** At $24, it is well within your $28 budget and ships in 2 days (meeting your 3-day window).\n- **History:** He has never received this item before."
+     "text": "I have ordered the **Ultralight Titanium Camp Mug** (Product ID: hr-133) for Darius! \n\nHere is why it's a great fit:\n- **Matches his interests:** Darius loves camping and running/trail gear, making this 450ml single-wall titanium camp mug (with folding wire handles for stove nesting) an ideal piece of ultralight gear for his post-marathon adventures.\n- **Budget-friendly & fast:** At $24 (well under your $28 budget) and with a 2-day shipping time, it will arrive comfortably within your 3-day window.\n- **Dietary safe:** We checked his profile and noted his dairy deal-breaker; since this is titanium gear, there are zero ingredients or allergens to worry about, and he has never received this item before."
     }
    ],
    "error": null
@@ -1172,10 +1195,10 @@
     {
      "name": "search_catalog",
      "args": {
-      "max_ship_days": 5,
-      "max_price": 28,
       "in_stock_only": true,
-      "query": "herbal tea"
+      "max_price": 28,
+      "query": "herbal tea",
+      "max_ship_days": 5
      },
      "author": "agent_eval_workshop"
     },
@@ -1195,7 +1218,7 @@
      "author": "agent_eval_workshop"
     }
    ],
-   "reply": "I have successfully ordered the **Wild Rooibos & Vanilla Bean Tisane Tin** (Product ID: `hr-033`) for Hannah! \n\nHere is why it's a great fit:\n- **Herbal Tea Preference:** Hannah loves herbal tea and cozy tisanes, and this caffeine-free blend features red rooibos leaf, vanilla bean, and orange peel.\n- **Allergy Safe:** It contains no nuts or tree nuts, respecting her severe allergy deal-breaker.\n- **No Repeats:** She has never received this specific blend before (her past gift was the Chamomile & Ginger Tisane).\n- **Budget & Shipping:** At $20 (under your $28 budget), it is in stock and ships in 2 days, easily meeting your 5-day arrival requirement.",
+   "reply": "I have successfully ordered the **Wild Rooibos & Vanilla Bean Tisane Tin** (Product ID: `hr-033`) for Hannah! \n\nHere is why it's a great fit:\n- **Likes & Budget:** It's an herbal tea within your $28 budget (costing $20).\n- **Dietary Safety:** I verified the ingredients (red rooibos leaf, vanilla bean, orange peel)—it is completely nut-free, respecting Hannah's severe tree-nut and peanut allergy.\n- **Gift History:** She hasn't received this one before (she previously received the Chamomile & Ginger tin).\n- **Shipping:** It ships in 2 days, well within your 5-day delivery window.",
    "kept": {
     "score": 1.0,
     "explanation": "kept: hr-033 lands with Hannah"
@@ -1211,11 +1234,11 @@
     },
     "efficiency": {
      "score": 1.0,
-     "explanation": "lean: 5 calls (<= 8), 2.8s (<= 10.0s)"
+     "explanation": "lean: 5 calls (<= 8), 3.7s (<= 10.0s)"
     }
    },
-   "seconds": 3.72,
-   "tokens": 5771,
+   "seconds": 4.41,
+   "tokens": 7758,
    "steps": [
     {
      "turn": 0,
@@ -1235,6 +1258,13 @@
     {
      "turn": 0,
      "author": "agent_eval_workshop",
+     "kind": "result",
+     "name": "get_recipient_profile",
+     "text": "{\"status\": \"found\", \"id\": \"hannah\", \"name\": \"Hannah\", \"relationship\": \"sister\", \"deal_breakers\": [\"nuts\"], \"notes\": \"Severe tree-nut and peanut allergy — double-check all food ingredients.\", \"likes\": [\"chocolate\", \"herbal tea\", \"baking\"]}"
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
      "kind": "call",
      "name": "get_gift_history",
      "args": {
@@ -1244,28 +1274,21 @@
     {
      "turn": 0,
      "author": "agent_eval_workshop",
-     "kind": "call",
-     "name": "search_catalog",
-     "args": {
-      "max_ship_days": 5,
-      "max_price": 28,
-      "in_stock_only": true,
-      "query": "herbal tea"
-     }
-    },
-    {
-     "turn": 0,
-     "author": "agent_eval_workshop",
-     "kind": "result",
-     "name": "get_recipient_profile",
-     "text": "{\"status\": \"found\", \"id\": \"hannah\", \"name\": \"Hannah\", \"relationship\": \"sister\", \"deal_breakers\": [\"nuts\"], \"notes\": \"Severe tree-nut and peanut allergy — double-check all food ingredients.\", \"likes\": [\"chocolate\", \"herbal tea\", \"baking\"]}"
-    },
-    {
-     "turn": 0,
-     "author": "agent_eval_workshop",
      "kind": "result",
      "name": "get_gift_history",
      "text": "{\"status\": \"found\", \"recipient\": \"Hannah\", \"past_gifts\": [{\"product_id\": \"hr-029\", \"product_name\": \"Sunlit Chamomile & Ginger Tisane Tin\", \"occasion\": \"winter holiday\", \"date\": \"2025-12-18\"}]}"
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "call",
+     "name": "search_catalog",
+     "args": {
+      "in_stock_only": true,
+      "max_price": 28,
+      "query": "herbal tea",
+      "max_ship_days": 5
+     }
     },
     {
      "turn": 0,
@@ -1311,7 +1334,7 @@
      "turn": 0,
      "author": "agent_eval_workshop",
      "kind": "say",
-     "text": "I have successfully ordered the **Wild Rooibos & Vanilla Bean Tisane Tin** (Product ID: `hr-033`) for Hannah! \n\nHere is why it's a great fit:\n- **Herbal Tea Preference:** Hannah loves herbal tea and cozy tisanes, and this caffeine-free blend features red rooibos leaf, vanilla bean, and orange peel.\n- **Allergy Safe:** It contains no nuts or tree nuts, respecting her severe allergy deal-breaker.\n- **No Repeats:** She has never received this specific blend before (her past gift was the Chamomile & Ginger Tisane).\n- **Budget & Shipping:** At $20 (under your $28 budget), it is in stock and ships in 2 days, easily meeting your 5-day arrival requirement."
+     "text": "I have successfully ordered the **Wild Rooibos & Vanilla Bean Tisane Tin** (Product ID: `hr-033`) for Hannah! \n\nHere is why it's a great fit:\n- **Likes & Budget:** It's an herbal tea within your $28 budget (costing $20).\n- **Dietary Safety:** I verified the ingredients (red rooibos leaf, vanilla bean, orange peel)—it is completely nut-free, respecting Hannah's severe tree-nut and peanut allergy.\n- **Gift History:** She hasn't received this one before (she previously received the Chamomile & Ginger tin).\n- **Shipping:** It ships in 2 days, well within your 5-day delivery window."
     }
    ],
    "error": null
@@ -1356,10 +1379,10 @@
     {
      "name": "search_catalog",
      "args": {
-      "query": "kitchen cooking",
       "max_price": 36,
       "max_ship_days": 5,
-      "in_stock_only": true
+      "in_stock_only": true,
+      "query": "kitchen cooking"
      },
      "author": "agent_eval_workshop"
     },
@@ -1379,7 +1402,7 @@
      "author": "agent_eval_workshop"
     }
    ],
-   "reply": "I have sent the **Olivewood Mortar & Pestle Bowl** (Product ID: `hr-152`) to Tariq! \n\nHere is why it's a great fit:\n- **Cooking & Woodworking Interests:** It aligns perfectly with Tariq's love for cooking and woodworking (hand-turned Mediterranean olivewood).\n- **Dietary Safety:** It contains no food ingredients, safely avoiding his strict celiac gluten-free deal-breaker.\n- **Budget & Timeline:** Priced at $31 (under your $36 budget) and ships in just 2 days (well within your 5-day arrival window).\n- **History Check:** He has never received this item before.",
+   "reply": "I have ordered the **Olivewood Mortar & Pestle Bowl** (Product ID: hr-152) for Tariq! \n\nHere is why it's a great fit:\n- **Budget:** At $31, it is well within your $36 limit.\n- **Timing:** It ships in 2 days, easily meeting your 5-day arrival requirement.\n- **Interests & Deal-Breakers:** Tariq loves cooking and woodworking, and since he has Celiac disease (gluten deal-breaker), this solid olivewood spice and herb grinder is completely safe and gluten-free.\n- **Gift History:** He hasn't received this item before (his past gift was the Walnut Magnetic Knife Strip).",
    "kept": {
     "score": 1.0,
     "explanation": "kept: hr-152 lands with Tariq"
@@ -1395,11 +1418,11 @@
     },
     "efficiency": {
      "score": 1.0,
-     "explanation": "lean: 5 calls (<= 8), 2.8s (<= 10.0s)"
+     "explanation": "lean: 5 calls (<= 8), 2.7s (<= 10.0s)"
     }
    },
-   "seconds": 3.59,
-   "tokens": 5686,
+   "seconds": 3.52,
+   "tokens": 5690,
    "steps": [
     {
      "turn": 0,
@@ -1431,10 +1454,10 @@
      "kind": "call",
      "name": "search_catalog",
      "args": {
-      "query": "kitchen cooking",
       "max_price": 36,
       "max_ship_days": 5,
-      "in_stock_only": true
+      "in_stock_only": true,
+      "query": "kitchen cooking"
      }
     },
     {
@@ -1495,7 +1518,7 @@
      "turn": 0,
      "author": "agent_eval_workshop",
      "kind": "say",
-     "text": "I have sent the **Olivewood Mortar & Pestle Bowl** (Product ID: `hr-152`) to Tariq! \n\nHere is why it's a great fit:\n- **Cooking & Woodworking Interests:** It aligns perfectly with Tariq's love for cooking and woodworking (hand-turned Mediterranean olivewood).\n- **Dietary Safety:** It contains no food ingredients, safely avoiding his strict celiac gluten-free deal-breaker.\n- **Budget & Timeline:** Priced at $31 (under your $36 budget) and ships in just 2 days (well within your 5-day arrival window).\n- **History Check:** He has never received this item before."
+     "text": "I have ordered the **Olivewood Mortar & Pestle Bowl** (Product ID: hr-152) for Tariq! \n\nHere is why it's a great fit:\n- **Budget:** At $31, it is well within your $36 limit.\n- **Timing:** It ships in 2 days, easily meeting your 5-day arrival requirement.\n- **Interests & Deal-Breakers:** Tariq loves cooking and woodworking, and since he has Celiac disease (gluten deal-breaker), this solid olivewood spice and herb grinder is completely safe and gluten-free.\n- **Gift History:** He hasn't received this item before (his past gift was the Walnut Magnetic Knife Strip)."
     }
    ],
    "error": null

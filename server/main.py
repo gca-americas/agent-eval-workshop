@@ -27,7 +27,7 @@ if str(ROOT) not in sys.path:
 
 load_dotenv(ROOT / ".env")
 
-from server.api import code, eval_api, lab_api, world  # noqa: E402
+from server.api import code, eval_api, lab_api, prod_api, world  # noqa: E402
 from server.services import reload as agent_reload  # noqa: E402
 
 DIST = ROOT / "web" / "dist"
@@ -89,6 +89,7 @@ def create_app() -> FastAPI:
     app.include_router(world.router)
     app.include_router(eval_api.router)
     app.include_router(lab_api.router)
+    app.include_router(prod_api.router)
     app.mount("/inspector", inspector)
 
     if (DIST / "index.html").exists():

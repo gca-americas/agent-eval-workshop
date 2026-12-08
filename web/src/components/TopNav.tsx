@@ -27,7 +27,7 @@ export const STEPS: StepMeta[] = [
     slug: "build", label: "Build", color: "var(--vibe-amber)", nextLabel: "Dimensions",
     parts: [
       { id: "a", label: "One agent" },
-      { id: "b", label: "Two-agent team" },
+      { id: "b", label: "A team workflow" },
       { id: "c", label: "Save a chat as a test" },
     ],
   },
@@ -45,25 +45,26 @@ export const STEPS: StepMeta[] = [
   {
     slug: "metrics", label: "Judges", color: "var(--vibe-cyan)", nextLabel: "Hill-climbing",
     parts: [
-      { id: "a", label: "Multiple judges" },
-      { id: "b", label: "Repeat the LLM judge" },
-      { id: "c", label: "Code first" },
-      { id: "d", label: "Reliability" },
+      { id: "a", label: "Kinds of judge" },
+      { id: "b", label: "Write a code judge" },
+      { id: "c", label: "Write an LLM judge" },
+      { id: "d", label: "Several judges" },
+      { id: "e", label: "Reliability" },
     ],
   },
   {
     slug: "hill-climb", label: "Hill-climbing", color: "var(--vibe-blue)", nextLabel: "Self-healing",
     parts: [
       { id: "a", label: "The climb" },
-      { id: "b", label: "Homework vs exam" },
-      { id: "c", label: "Go live" },
+      { id: "b", label: "The final exam" },
     ],
   },
   {
     slug: "self-heal", label: "Self-healing", color: "var(--vibe-purple)", nextLabel: "Summary",
     parts: [
-      { id: "a", label: "Auto-tune" },
-      { id: "b", label: "Eval gate" },
+      { id: "a", label: "Release gate" },
+      { id: "b", label: "Heal from production" },
+      { id: "c", label: "Auto-tune" },
     ],
   },
   { slug: "summary", label: "Summary", color: "var(--vibe-green)" },

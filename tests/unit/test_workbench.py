@@ -72,5 +72,9 @@ def test_workbench_code_api_syntax_guard_and_hole_roundtrip() -> None:
         h2 = {h["name"]: h["state"] for h in r2["holes"]}
         assert h2["HOLE_L2_KEPT"] == "filled"
 
+        # Put the hole back the way it was found (the learner's start state has it open), then compare.
+        was_filled = next(h["state"] for h in holes if h["name"] == "HOLE_L2_KEPT") == "filled"
+        if not was_filled:
+            client.post("/api/code/holes/reset", json={"names": ["HOLE_L2_KEPT"]})
         final = client.get("/api/code", params={"path": "workshop/kept_grader.py"}).json()["content"]
         assert final == orig

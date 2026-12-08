@@ -516,6 +516,117 @@ async def _golden_path_live(body: GoldenRequest) -> dict[str, Any]:
     return {"variant": body.variant, "request": text, "golden": side(golden), "rerun": side(rerun), "metrics": metrics}
 
 
+# ───────── the tools, and what each one reads ─────────
+
+TOOL_READS = {
+    "get_recipient_profile": "data/recipients.json",
+    "get_gift_history": "data/gift_history.json",
+    "search_catalog_basic": "data/store.db · products + products_fts (SQLite FTS5)",
+    "search_catalog": "data/store.db · products + products_fts (SQLite FTS5)",
+    "get_product_details": "data/store.db · products",
+    "place_order": "data/store.db · products (the order itself is a sandbox: nothing is charged)",
+}
+_TOOL_SAMPLE_ARGS: dict[str, dict[str, Any]] = {
+    "get_recipient_profile": {"name": "Hannah"},
+    "get_gift_history": {"name": "Hannah"},
+    "search_catalog_basic": {"query": "chocolate"},
+    "search_catalog": {"query": "chocolate", "max_price": 30, "max_ship_days": 4, "in_stock_only": True},
+    "get_product_details": {"product_id": "hr-001"},
+    "place_order": {"product_id": "hr-009", "recipient": "Hannah"},
+}
+_sql_lock = asyncio.Lock()
+
+
+def _tool_fn(name: str):
+    from giftshop import tools as shop_tools
+
+    if name not in TOOL_READS:
+        raise HTTPException(404, f"unknown tool {name!r}")
+    return getattr(shop_tools, name)
+
+
+@router.get("/tools")
+async def list_tools():
+    """Each tool the agent can call: its Python source, the data it reads, and sample arguments."""
+    import inspect
+
+    out = []
+    for name, reads in TOOL_READS.items():
+        fn = _tool_fn(name)
+        out.append({
+            "name": name,
+            "summary": (inspect.getdoc(fn) or "").split("\n", 1)[0],
+            "source": inspect.getsource(fn),
+            "reads": reads,
+            "sample_args": _TOOL_SAMPLE_ARGS[name],
+        })
+    return out
+
+
+class ToolCall(BaseModel):
+    name: str
+    args: dict[str, Any] = {}
+
+
+@router.post("/tool")
+async def call_tool(body: ToolCall):
+    """Call one tool exactly as the agent would, and report the SQL it ran against the store."""
+    from giftshop import catalog
+
+    fn = _tool_fn(body.name)
+    statements: list[str] = []
+    real_connect = catalog._connect
+
+    def traced_connect(*a, **kw):
+        conn = real_connect(*a, **kw)
+        def note(sql: str) -> None:
+            flat = " ".join(sql.split())
+            if "products_fts_" not in flat:  # skip SQLite's own bookkeeping for the full-text index
+                statements.append(flat)
+
+        conn.set_trace_callback(note)
+        return conn
+
+    async with _sql_lock:
+        catalog._connect = traced_connect
+        t0 = time.perf_counter()
+        try:
+            result = fn(**body.args)
+        except TypeError as e:
+            raise HTTPException(400, f"{body.name}: {e}") from e
+        finally:
+            catalog._connect = real_connect
+        ms = round((time.perf_counter() - t0) * 1000, 2)
+    return {"name": body.name, "args": body.args, "result": result, "sql": statements, "ms": ms, "reads": TOOL_READS[body.name]}
+
+
+@router.get("/team")
+async def team_nodes():
+    """The four nodes of the gift team workflow, with the code behind each."""
+    import inspect
+
+    import team_workflow.agent as team
+
+    def agent(name: str, role: str, tools: list[str], instruction: str, writes: str | None, reads: list[str]):
+        return {"name": name, "kind": "agent", "role": role, "tools": tools, "source": instruction, "writes": writes, "reads": reads}
+
+    return {
+        "file": "team_workflow/agent.py",
+        "edges": "edges=[(START, read_request, profile_scout, gift_buyer, order_check)]",
+        "nodes": [
+            {"name": "read_request", "kind": "function", "role": "reads the numbers out of the request",
+             "tools": [], "source": inspect.getsource(team.read_request), "writes": "order_request", "reads": []},
+            agent("profile_scout", "reads the address book, writes the brief", ["get_recipient_profile", "get_gift_history"],
+                  team.FULL_BRIEF, "recipient_brief", ["order_request"]),
+            agent("gift_buyer", "shops from the brief, places the order", ["search_catalog", "get_product_details", "place_order"],
+                  "(1) search_catalog with max_price, max_ship_days, in_stock_only=True\n(2) get_product_details on the top candidate, checked against EVERY rule in the brief\n(3) place_order exactly once",
+                  "placed_order", ["order_request", "recipient_brief"]),
+            {"name": "order_check", "kind": "function", "role": "checks the order against the store's records",
+             "tools": [], "source": inspect.getsource(team.order_check), "writes": None, "reads": ["order_request", "placed_order"]},
+        ],
+    }
+
+
 @router.get("/preflight")
 async def preflight():
     rows: list[dict[str, Any]] = []

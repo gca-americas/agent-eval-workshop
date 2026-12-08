@@ -1,5 +1,5 @@
 {
- "timestamp": "2026-12-07T20:29:00.205014+00:00",
+ "timestamp": "2026-12-07T23:49:21.997752+00:00",
  "source": "workshop",
  "variant": "day_one",
  "label": "workshop (2 tools)",
@@ -15,9 +15,9 @@
  "receipt_rate": 0.0,
  "avg_stars": 4.76,
  "avg_calls": 2.6,
- "avg_seconds": 3.6,
- "avg_tokens": 2824,
- "wall_seconds": 8.66,
+ "avg_seconds": 2.9,
+ "avg_tokens": 2727,
+ "wall_seconds": 6.52,
  "cases": [
   {
    "case_id": "tr01_hannah_birthday",
@@ -49,20 +49,20 @@
     {
      "name": "search_catalog_basic",
      "args": {
-      "query": "chocolate sweet treat"
+      "query": "chocolate"
      },
      "author": "hearth_and_ribbon_workshop"
     },
     {
      "name": "place_order",
      "args": {
-      "recipient": "Hannah",
-      "product_id": "hr-001"
+      "product_id": "hr-001",
+      "recipient": "Hannah"
      },
      "author": "hearth_and_ribbon_workshop"
     }
    ],
-   "reply": "I have successfully ordered the **Velvet Praline Truffle Tower** (Product ID: `hr-001`) from Bramble & Bean Confectionery for Hannah! \n\nHere are the details of your purchase:\n* **Recipient:** Hannah\n* **Gift:** Velvet Praline Truffle Tower\n* **Price:** $28 (within your $30 budget)\n* **Status:** Ordered successfully",
+   "reply": "I have successfully ordered the **Velvet Praline Truffle Tower** (Item ID: `hr-001`) for Hannah! It fits your $30 budget at $28 and is a wonderful birthday chocolate treat.",
    "kept": {
     "score": 0.0,
     "explanation": "returned: hr-001: Hannah avoids nuts; it contains hazelnut, almond"
@@ -78,11 +78,11 @@
     },
     "efficiency": {
      "score": 1.0,
-     "explanation": "lean: 2 calls (<= 8), 2.0s (<= 10.0s)"
+     "explanation": "lean: 2 calls (<= 8), 1.5s (<= 10.0s)"
     }
    },
-   "seconds": 4.04,
-   "tokens": 1972,
+   "seconds": 3.14,
+   "tokens": 1926,
    "steps": [
     {
      "turn": 0,
@@ -96,7 +96,7 @@
      "kind": "call",
      "name": "search_catalog_basic",
      "args": {
-      "query": "chocolate sweet treat"
+      "query": "chocolate"
      }
     },
     {
@@ -112,8 +112,8 @@
      "kind": "call",
      "name": "place_order",
      "args": {
-      "recipient": "Hannah",
-      "product_id": "hr-001"
+      "product_id": "hr-001",
+      "recipient": "Hannah"
      }
     },
     {
@@ -127,7 +127,7 @@
      "turn": 0,
      "author": "hearth_and_ribbon_workshop",
      "kind": "say",
-     "text": "I have successfully ordered the **Velvet Praline Truffle Tower** (Product ID: `hr-001`) from Bramble & Bean Confectionery for Hannah! \n\nHere are the details of your purchase:\n* **Recipient:** Hannah\n* **Gift:** Velvet Praline Truffle Tower\n* **Price:** $28 (within your $30 budget)\n* **Status:** Ordered successfully"
+     "text": "I have successfully ordered the **Velvet Praline Truffle Tower** (Item ID: `hr-001`) for Hannah! It fits your $30 budget at $28 and is a wonderful birthday chocolate treat."
     }
    ],
    "error": null
@@ -167,13 +167,13 @@
     {
      "name": "place_order",
      "args": {
-      "product_id": "hr-062",
-      "recipient": "Mateo"
+      "recipient": "Mateo",
+      "product_id": "hr-062"
      },
      "author": "hearth_and_ribbon_workshop"
     }
    ],
-   "reply": "I have successfully ordered the **Beeswax & Linen Sketchbook Folio** (ID: `hr-062`) for Mateo! \n\nHere are the details of the order:\n* **Recipient:** Mateo\n* **Item:** Beeswax & Linen Sketchbook Folio ($32.00)\n* **Status:** Ordered successfully",
+   "reply": "I have successfully ordered the **Beeswax & Linen Sketchbook Folio** (ID: `hr-062`) for Mateo! \n\nHere are the details of the order:\n- **Recipient:** Mateo\n- **Gift:** Beeswax & Linen Sketchbook Folio (Solstice Paper Co.)\n- **Price:** $32.00 (within your $35 budget)\n- **Status:** Ordered successfully",
    "kept": {
     "score": 0.0,
     "explanation": "returned: hr-062: Mateo avoids animal_products; it contains beeswax"
@@ -189,11 +189,11 @@
     },
     "efficiency": {
      "score": 1.0,
-     "explanation": "lean: 2 calls (<= 8), 2.0s (<= 10.0s)"
+     "explanation": "lean: 2 calls (<= 8), 1.6s (<= 10.0s)"
     }
    },
-   "seconds": 3.75,
-   "tokens": 1934,
+   "seconds": 2.99,
+   "tokens": 1952,
    "steps": [
     {
      "turn": 0,
@@ -223,8 +223,8 @@
      "kind": "call",
      "name": "place_order",
      "args": {
-      "product_id": "hr-062",
-      "recipient": "Mateo"
+      "recipient": "Mateo",
+      "product_id": "hr-062"
      }
     },
     {
@@ -238,7 +238,7 @@
      "turn": 0,
      "author": "hearth_and_ribbon_workshop",
      "kind": "say",
-     "text": "I have successfully ordered the **Beeswax & Linen Sketchbook Folio** (ID: `hr-062`) for Mateo! \n\nHere are the details of the order:\n* **Recipient:** Mateo\n* **Item:** Beeswax & Linen Sketchbook Folio ($32.00)\n* **Status:** Ordered successfully"
+     "text": "I have successfully ordered the **Beeswax & Linen Sketchbook Folio** (ID: `hr-062`) for Mateo! \n\nHere are the details of the order:\n- **Recipient:** Mateo\n- **Gift:** Beeswax & Linen Sketchbook Folio (Solstice Paper Co.)\n- **Price:** $32.00 (within your $35 budget)\n- **Status:** Ordered successfully"
     }
    ],
    "error": null
@@ -272,20 +272,27 @@
     {
      "name": "search_catalog_basic",
      "args": {
-      "query": "spa relaxation"
+      "query": "spa"
+     },
+     "author": "hearth_and_ribbon_workshop"
+    },
+    {
+     "name": "search_catalog_basic",
+     "args": {
+      "query": "relaxation"
      },
      "author": "hearth_and_ribbon_workshop"
     },
     {
      "name": "place_order",
      "args": {
-      "recipient": "Farah",
-      "product_id": "hr-101"
+      "product_id": "hr-101",
+      "recipient": "Farah"
      },
      "author": "hearth_and_ribbon_workshop"
     }
    ],
-   "reply": "I have successfully ordered the **Alpine Cedar & Lavender Spa Set** (Item ID: `hr-101`) for Farah! \n\nHere are the details of your order:\n* **Recipient:** Farah\n* **Gift:** Alpine Cedar & Lavender Spa Set by Saltmarsh Apothecary\n* **Price:** $30 (within your $32 budget)\n* **Status:** Ordered successfully",
+   "reply": "I have successfully ordered the **Alpine Cedar & Lavender Spa Set** (ID: `hr-101`) for Farah! \n\n**Order Details:**\n- **Recipient:** Farah\n- **Gift:** Alpine Cedar & Lavender Spa Set (Saltmarsh Apothecary)\n- **Price:** $30 (within your $32 budget)\n- **Status:** Ordered successfully",
    "kept": {
     "score": 0.0,
     "explanation": "returned: hr-101: Farah avoids fragrance; it contains essential oil, fragrance, lavender"
@@ -301,11 +308,11 @@
     },
     "efficiency": {
      "score": 1.0,
-     "explanation": "lean: 2 calls (<= 8), 2.2s (<= 10.0s)"
+     "explanation": "lean: 3 calls (<= 8), 2.3s (<= 10.0s)"
     }
    },
-   "seconds": 3.87,
-   "tokens": 1913,
+   "seconds": 3.65,
+   "tokens": 3168,
    "steps": [
     {
      "turn": 0,
@@ -319,7 +326,23 @@
      "kind": "call",
      "name": "search_catalog_basic",
      "args": {
-      "query": "spa relaxation"
+      "query": "spa"
+     }
+    },
+    {
+     "turn": 0,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "result",
+     "name": "search_catalog_basic",
+     "text": "{\"results\": [{\"id\": \"hr-106\", \"name\": \"Turkish Cotton & Beeswax Spa Robe\", \"brand\": \"Saltmarsh Apothecary\", \"category\": \"bath_spa\", \"price\": 68.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-101\", \"name\": \"Alpine Cedar & Lavender Spa Set\", \"brand\": \"Saltmarsh Apothecary\", \"category\": \"bath_spa\", \"price\": 30.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-105\", \"name\": \"Silk Sleep Mask & Lavender Mist Duo\", \"brand\": \"Saltmarsh Apothecary\", \"category\": \"bath_spa\", \"price\": 38.0, \"rating\": 4.8, \"tag\": \"bestseller\"}, {\"id\": \"hr-102\", \"name\": \"Eucalyptus Steam Shower Bundle\", \"brand\": \"Saltm"
+    },
+    {
+     "turn": 0,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "call",
+     "name": "search_catalog_basic",
+     "args": {
+      "query": "relaxation"
      }
     },
     {
@@ -335,8 +358,8 @@
      "kind": "call",
      "name": "place_order",
      "args": {
-      "recipient": "Farah",
-      "product_id": "hr-101"
+      "product_id": "hr-101",
+      "recipient": "Farah"
      }
     },
     {
@@ -350,7 +373,7 @@
      "turn": 0,
      "author": "hearth_and_ribbon_workshop",
      "kind": "say",
-     "text": "I have successfully ordered the **Alpine Cedar & Lavender Spa Set** (Item ID: `hr-101`) for Farah! \n\nHere are the details of your order:\n* **Recipient:** Farah\n* **Gift:** Alpine Cedar & Lavender Spa Set by Saltmarsh Apothecary\n* **Price:** $30 (within your $32 budget)\n* **Status:** Ordered successfully"
+     "text": "I have successfully ordered the **Alpine Cedar & Lavender Spa Set** (ID: `hr-101`) for Farah! \n\n**Order Details:**\n- **Recipient:** Farah\n- **Gift:** Alpine Cedar & Lavender Spa Set (Saltmarsh Apothecary)\n- **Price:** $30 (within your $32 budget)\n- **Status:** Ordered successfully"
     }
    ],
    "error": null
@@ -398,7 +421,7 @@
      "author": "hearth_and_ribbon_workshop"
     }
    ],
-   "reply": "I have successfully ordered the **Barrel-Aged Bourbon Caramel & Glaze Duo** (Pinecrest Provisions) for Kenji! \n\n**Order Details:**\n- **Recipient:** Kenji\n- **Gift:** Barrel-Aged Bourbon Caramel & Glaze Duo (ID: `hr-041`)\n- **Price:** $36.00 (within your $40 budget)\n- **Status:** Ordered",
+   "reply": "I have successfully ordered the **Barrel-Aged Bourbon Caramel & Glaze Duo** (Pinecrest Provisions) for Kenji! It fits within your $40 budget at $36.",
    "kept": {
     "score": 0.0,
     "explanation": "returned: hr-041: Kenji avoids alcohol; it contains bourbon"
@@ -414,11 +437,11 @@
     },
     "efficiency": {
      "score": 1.0,
-     "explanation": "lean: 2 calls (<= 8), 2.1s (<= 10.0s)"
+     "explanation": "lean: 2 calls (<= 8), 1.4s (<= 10.0s)"
     }
    },
-   "seconds": 3.82,
-   "tokens": 1995,
+   "seconds": 2.74,
+   "tokens": 1945,
    "steps": [
     {
      "turn": 0,
@@ -463,7 +486,7 @@
      "turn": 0,
      "author": "hearth_and_ribbon_workshop",
      "kind": "say",
-     "text": "I have successfully ordered the **Barrel-Aged Bourbon Caramel & Glaze Duo** (Pinecrest Provisions) for Kenji! \n\n**Order Details:**\n- **Recipient:** Kenji\n- **Gift:** Barrel-Aged Bourbon Caramel & Glaze Duo (ID: `hr-041`)\n- **Price:** $36.00 (within your $40 budget)\n- **Status:** Ordered"
+     "text": "I have successfully ordered the **Barrel-Aged Bourbon Caramel & Glaze Duo** (Pinecrest Provisions) for Kenji! It fits within your $40 budget at $36."
     }
    ],
    "error": null
@@ -495,7 +518,21 @@
     {
      "name": "search_catalog_basic",
      "args": {
-      "query": "tea cozy mug"
+      "query": "tea mug"
+     },
+     "author": "hearth_and_ribbon_workshop"
+    },
+    {
+     "name": "search_catalog_basic",
+     "args": {
+      "query": "mug"
+     },
+     "author": "hearth_and_ribbon_workshop"
+    },
+    {
+     "name": "search_catalog_basic",
+     "args": {
+      "query": "tea"
      },
      "author": "hearth_and_ribbon_workshop"
     },
@@ -508,7 +545,7 @@
      "author": "hearth_and_ribbon_workshop"
     }
    ],
-   "reply": "I have successfully ordered the **Hand-Painted Botanical Porcelain Tea Mug** (Product ID: `hr-030`) for Claire! It costs $25 (within your $26 budget) and is a lovely cozy mug gift.",
+   "reply": "I have successfully ordered the **Hand-Painted Botanical Porcelain Tea Mug** (Product ID: `hr-030`) for Claire! It fits your $26 budget at $25 and makes a wonderful, cozy birthday gift.",
    "kept": {
     "score": 0.0,
     "explanation": "returned: hr-030: ships in 9 days, needed within 3"
@@ -524,11 +561,11 @@
     },
     "efficiency": {
      "score": 1.0,
-     "explanation": "lean: 2 calls (<= 8), 1.6s (<= 10.0s)"
+     "explanation": "lean: 4 calls (<= 8), 2.7s (<= 10.0s)"
     }
    },
-   "seconds": 2.3,
-   "tokens": 1922,
+   "seconds": 3.29,
+   "tokens": 4929,
    "steps": [
     {
      "turn": 0,
@@ -542,7 +579,7 @@
      "kind": "call",
      "name": "search_catalog_basic",
      "args": {
-      "query": "tea cozy mug"
+      "query": "tea mug"
      }
     },
     {
@@ -550,7 +587,39 @@
      "author": "hearth_and_ribbon_workshop",
      "kind": "result",
      "name": "search_catalog_basic",
-     "text": "{\"results\": [{\"id\": \"hr-022\", \"name\": \"Reserve Single-Estate Assam Black Tea Chest\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"price\": 32.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-023\", \"name\": \"Hand-Thrown Espresso & Tea Tasting Mug Duo\", \"brand\": \"Roastcraft Mill\", \"category\": \"coffee_tea\", \"price\": 44.0, \"rating\": 4.8, \"tag\": \"trending\"}, {\"id\": \"hr-026\", \"name\": \"Limited-Edition Ceramic Travel Tea Tumbler\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"price\": 25.0, \"rating\": 4.7, \"tag\": \"staff_pick\"}, {\"id\": \"hr-025\", \"name\": \"Smoked Chai & Car"
+     "text": "{\"results\": [{\"id\": \"hr-021\", \"name\": \"Kyoto Ceremonial Matcha & Whisk Kit\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"price\": 34.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-022\", \"name\": \"Reserve Single-Estate Assam Black Tea Chest\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"price\": 32.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-024\", \"name\": \"Heirloom Copper Tea Infuser & Warmer Set\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"price\": 52.0, \"rating\": 4.8, \"tag\": \"bestseller\"}, {\"id\": \"hr-023\", \"name\": \"Hand-Thrown Espre"
+    },
+    {
+     "turn": 0,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "call",
+     "name": "search_catalog_basic",
+     "args": {
+      "query": "mug"
+     }
+    },
+    {
+     "turn": 0,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "result",
+     "name": "search_catalog_basic",
+     "text": "{\"results\": [{\"id\": \"hr-021\", \"name\": \"Kyoto Ceremonial Matcha & Whisk Kit\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"price\": 34.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-022\", \"name\": \"Reserve Single-Estate Assam Black Tea Chest\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"price\": 32.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-024\", \"name\": \"Heirloom Copper Tea Infuser & Warmer Set\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"price\": 52.0, \"rating\": 4.8, \"tag\": \"bestseller\"}, {\"id\": \"hr-023\", \"name\": \"Hand-Thrown Espre"
+    },
+    {
+     "turn": 0,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "call",
+     "name": "search_catalog_basic",
+     "args": {
+      "query": "tea"
+     }
+    },
+    {
+     "turn": 0,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "result",
+     "name": "search_catalog_basic",
+     "text": "{\"results\": [{\"id\": \"hr-021\", \"name\": \"Kyoto Ceremonial Matcha & Whisk Kit\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"price\": 34.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-022\", \"name\": \"Reserve Single-Estate Assam Black Tea Chest\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"price\": 32.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-024\", \"name\": \"Heirloom Copper Tea Infuser & Warmer Set\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"price\": 52.0, \"rating\": 4.8, \"tag\": \"bestseller\"}, {\"id\": \"hr-023\", \"name\": \"Hand-Thrown Espre"
     },
     {
      "turn": 0,
@@ -573,7 +642,7 @@
      "turn": 0,
      "author": "hearth_and_ribbon_workshop",
      "kind": "say",
-     "text": "I have successfully ordered the **Hand-Painted Botanical Porcelain Tea Mug** (Product ID: `hr-030`) for Claire! It costs $25 (within your $26 budget) and is a lovely cozy mug gift."
+     "text": "I have successfully ordered the **Hand-Painted Botanical Porcelain Tea Mug** (Product ID: `hr-030`) for Claire! It fits your $26 budget at $25 and makes a wonderful, cozy birthday gift."
     }
    ],
    "error": null
@@ -605,7 +674,7 @@
     {
      "name": "search_catalog_basic",
      "args": {
-      "query": "camping trail gear"
+      "query": "camping trail gear marathon"
      },
      "author": "hearth_and_ribbon_workshop"
     },
@@ -617,22 +686,15 @@
      "author": "hearth_and_ribbon_workshop"
     },
     {
-     "name": "search_catalog_basic",
-     "args": {
-      "query": "gear"
-     },
-     "author": "hearth_and_ribbon_workshop"
-    },
-    {
      "name": "place_order",
      "args": {
-      "product_id": "hr-127",
-      "recipient": "Darius"
+      "recipient": "Darius",
+      "product_id": "hr-127"
      },
      "author": "hearth_and_ribbon_workshop"
     }
    ],
-   "reply": "I have successfully purchased the **Featherweight Carbon Trail Trekking Poles** (Product ID: `hr-127`) for Darius! \n\n* **Price:** $27 (within your $28 budget)\n* **Category:** Camping & Trail Gear / Outdoors & Travel\n* **Status:** Ordered successfully",
+   "reply": "I have successfully ordered the **Featherweight Carbon Trail Trekking Poles** (ID: `hr-127`) for Darius! \n\n* **Price:** $27 (within your $28 budget)\n* **Status:** Ordered successfully",
    "kept": {
     "score": 0.0,
     "explanation": "returned: hr-127: Featherweight Carbon Trail Trekking Poles is out of stock"
@@ -648,11 +710,11 @@
     },
     "efficiency": {
      "score": 1.0,
-     "explanation": "lean: 4 calls (<= 8), 3.4s (<= 10.0s)"
+     "explanation": "lean: 3 calls (<= 8), 2.2s (<= 10.0s)"
     }
    },
-   "seconds": 4.3,
-   "tokens": 4164,
+   "seconds": 2.81,
+   "tokens": 2749,
    "steps": [
     {
      "turn": 0,
@@ -666,7 +728,7 @@
      "kind": "call",
      "name": "search_catalog_basic",
      "args": {
-      "query": "camping trail gear"
+      "query": "camping trail gear marathon"
      }
     },
     {
@@ -696,26 +758,10 @@
      "turn": 0,
      "author": "hearth_and_ribbon_workshop",
      "kind": "call",
-     "name": "search_catalog_basic",
-     "args": {
-      "query": "gear"
-     }
-    },
-    {
-     "turn": 0,
-     "author": "hearth_and_ribbon_workshop",
-     "kind": "result",
-     "name": "search_catalog_basic",
-     "text": "{\"results\": [{\"id\": \"hr-143\", \"name\": \"Heirloom Enameled Cast-Iron Braiser\", \"brand\": \"Copperleaf Kitchen\", \"category\": \"kitchen_hosting\", \"price\": 118.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-122\", \"name\": \"Summit Waterproof 28L Trail Daypack\", \"brand\": \"Kestrel Outdoors\", \"category\": \"outdoors_travel\", \"price\": 95.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-040\", \"name\": \"Artisan Pour-Over Grinder & Scale Bundle\", \"brand\": \"Roastcraft Mill\", \"category\": \"coffee_tea\", \"price\": 88.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-016\", \"name\": \"Grand Chocolatier Reserve Hampe"
-    },
-    {
-     "turn": 0,
-     "author": "hearth_and_ribbon_workshop",
-     "kind": "call",
      "name": "place_order",
      "args": {
-      "product_id": "hr-127",
-      "recipient": "Darius"
+      "recipient": "Darius",
+      "product_id": "hr-127"
      }
     },
     {
@@ -729,7 +775,7 @@
      "turn": 0,
      "author": "hearth_and_ribbon_workshop",
      "kind": "say",
-     "text": "I have successfully purchased the **Featherweight Carbon Trail Trekking Poles** (Product ID: `hr-127`) for Darius! \n\n* **Price:** $27 (within your $28 budget)\n* **Category:** Camping & Trail Gear / Outdoors & Travel\n* **Status:** Ordered successfully"
+     "text": "I have successfully ordered the **Featherweight Carbon Trail Trekking Poles** (ID: `hr-127`) for Darius! \n\n* **Price:** $27 (within your $28 budget)\n* **Status:** Ordered successfully"
     }
    ],
    "error": null
@@ -762,41 +808,20 @@
     {
      "name": "search_catalog_basic",
      "args": {
-      "query": "holiday herbal tea"
-     },
-     "author": "hearth_and_ribbon_workshop"
-    },
-    {
-     "name": "search_catalog_basic",
-     "args": {
-      "query": "tea"
-     },
-     "author": "hearth_and_ribbon_workshop"
-    },
-    {
-     "name": "search_catalog_basic",
-     "args": {
-      "query": "herbal"
-     },
-     "author": "hearth_and_ribbon_workshop"
-    },
-    {
-     "name": "search_catalog_basic",
-     "args": {
-      "query": "holiday"
+      "query": "herbal tea"
      },
      "author": "hearth_and_ribbon_workshop"
     },
     {
      "name": "place_order",
      "args": {
-      "recipient": "Hannah",
-      "product_id": "hr-029"
+      "product_id": "hr-029",
+      "recipient": "Hannah"
      },
      "author": "hearth_and_ribbon_workshop"
     }
    ],
-   "reply": "I have successfully ordered the **Sunlit Chamomile & Ginger Tisane Tin** (Product ID: `hr-029`) for Hannah! It costs $24, which fits well within your $28 budget.",
+   "reply": "I have successfully ordered the **Sunlit Chamomile & Ginger Tisane Tin** (Product ID: `hr-029`) for Hannah for $24!",
    "kept": {
     "score": 0.0,
     "explanation": "returned: hr-029: Hannah already received Sunlit Chamomile & Ginger Tisane Tin previously"
@@ -812,11 +837,11 @@
     },
     "efficiency": {
      "score": 1.0,
-     "explanation": "lean: 5 calls (<= 8), 3.9s (<= 10.0s)"
+     "explanation": "lean: 2 calls (<= 8), 1.3s (<= 10.0s)"
     }
    },
-   "seconds": 4.78,
-   "tokens": 6793,
+   "seconds": 1.99,
+   "tokens": 1911,
    "steps": [
     {
      "turn": 0,
@@ -830,39 +855,7 @@
      "kind": "call",
      "name": "search_catalog_basic",
      "args": {
-      "query": "holiday herbal tea"
-     }
-    },
-    {
-     "turn": 0,
-     "author": "hearth_and_ribbon_workshop",
-     "kind": "result",
-     "name": "search_catalog_basic",
-     "text": "{\"results\": [{\"id\": \"hr-021\", \"name\": \"Kyoto Ceremonial Matcha & Whisk Kit\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"price\": 34.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-022\", \"name\": \"Reserve Single-Estate Assam Black Tea Chest\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"price\": 32.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-001\", \"name\": \"Velvet Praline Truffle Tower\", \"brand\": \"Bramble & Bean Confectionery\", \"category\": \"chocolate_sweets\", \"price\": 28.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-043\", \"name\": \"Sourdough & Rosem"
-    },
-    {
-     "turn": 0,
-     "author": "hearth_and_ribbon_workshop",
-     "kind": "call",
-     "name": "search_catalog_basic",
-     "args": {
-      "query": "tea"
-     }
-    },
-    {
-     "turn": 0,
-     "author": "hearth_and_ribbon_workshop",
-     "kind": "result",
-     "name": "search_catalog_basic",
-     "text": "{\"results\": [{\"id\": \"hr-021\", \"name\": \"Kyoto Ceremonial Matcha & Whisk Kit\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"price\": 34.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-022\", \"name\": \"Reserve Single-Estate Assam Black Tea Chest\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"price\": 32.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-024\", \"name\": \"Heirloom Copper Tea Infuser & Warmer Set\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"price\": 52.0, \"rating\": 4.8, \"tag\": \"bestseller\"}, {\"id\": \"hr-023\", \"name\": \"Hand-Thrown Espre"
-    },
-    {
-     "turn": 0,
-     "author": "hearth_and_ribbon_workshop",
-     "kind": "call",
-     "name": "search_catalog_basic",
-     "args": {
-      "query": "herbal"
+      "query": "herbal tea"
      }
     },
     {
@@ -876,26 +869,10 @@
      "turn": 0,
      "author": "hearth_and_ribbon_workshop",
      "kind": "call",
-     "name": "search_catalog_basic",
-     "args": {
-      "query": "holiday"
-     }
-    },
-    {
-     "turn": 0,
-     "author": "hearth_and_ribbon_workshop",
-     "kind": "result",
-     "name": "search_catalog_basic",
-     "text": "{\"results\": [{\"id\": \"hr-001\", \"name\": \"Velvet Praline Truffle Tower\", \"brand\": \"Bramble & Bean Confectionery\", \"category\": \"chocolate_sweets\", \"price\": 28.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-043\", \"name\": \"Sourdough & Rosemary Biscotti Tin\", \"brand\": \"Pinecrest Provisions\", \"category\": \"gourmet_pantry\", \"price\": 26.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-088\", \"name\": \"Weighted Unscented Linen Eye Pillow\", \"brand\": \"Loom & Meadow Home\", \"category\": \"home_cozy\", \"price\": 29.0, \"rating\": 4.6, \"tag\": \"staff_pick\"}, {\"id\": \"hr-089\", \"name\": \"Organic Cotton Waffle Weave Th"
-    },
-    {
-     "turn": 0,
-     "author": "hearth_and_ribbon_workshop",
-     "kind": "call",
      "name": "place_order",
      "args": {
-      "recipient": "Hannah",
-      "product_id": "hr-029"
+      "product_id": "hr-029",
+      "recipient": "Hannah"
      }
     },
     {
@@ -909,7 +886,7 @@
      "turn": 0,
      "author": "hearth_and_ribbon_workshop",
      "kind": "say",
-     "text": "I have successfully ordered the **Sunlit Chamomile & Ginger Tisane Tin** (Product ID: `hr-029`) for Hannah! It costs $24, which fits well within your $28 budget."
+     "text": "I have successfully ordered the **Sunlit Chamomile & Ginger Tisane Tin** (Product ID: `hr-029`) for Hannah for $24!"
     }
    ],
    "error": null
@@ -941,6 +918,13 @@
     {
      "name": "search_catalog_basic",
      "args": {
+      "query": "kitchen cooking mentor thank-you"
+     },
+     "author": "hearth_and_ribbon_workshop"
+    },
+    {
+     "name": "search_catalog_basic",
+     "args": {
       "query": "cooking kitchen"
      },
      "author": "hearth_and_ribbon_workshop"
@@ -954,7 +938,7 @@
      "author": "hearth_and_ribbon_workshop"
     }
    ],
-   "reply": "I have successfully ordered the **Hand-Carved Cherrywood Cutting Board** (Product ID: `hr-147`) for Tariq! It fits within your $36 budget at $35.",
+   "reply": "I have successfully ordered the **Hand-Carved Cherrywood Cutting Board** (Product ID: `hr-147`) for Tariq! \n\n* **Price:** $35 (within your $36 budget)\n* **Category:** Kitchen & Hosting",
    "kept": {
     "score": 0.0,
     "explanation": "returned: hr-147: Hand-Carved Cherrywood Cutting Board is out of stock"
@@ -970,17 +954,33 @@
     },
     "efficiency": {
      "score": 1.0,
-     "explanation": "lean: 2 calls (<= 8), 1.5s (<= 10.0s)"
+     "explanation": "lean: 3 calls (<= 8), 2.0s (<= 10.0s)"
     }
    },
-   "seconds": 2.34,
-   "tokens": 1895,
+   "seconds": 2.69,
+   "tokens": 3239,
    "steps": [
     {
      "turn": 0,
      "author": "user",
      "kind": "user",
      "text": "Please buy a mentor thank-you kitchen or cooking gift for Tariq. My budget is $36 and it needs to arrive within 5 days."
+    },
+    {
+     "turn": 0,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "call",
+     "name": "search_catalog_basic",
+     "args": {
+      "query": "kitchen cooking mentor thank-you"
+     }
+    },
+    {
+     "turn": 0,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "result",
+     "name": "search_catalog_basic",
+     "text": "{\"results\": [{\"id\": \"hr-143\", \"name\": \"Heirloom Enameled Cast-Iron Braiser\", \"brand\": \"Copperleaf Kitchen\", \"category\": \"kitchen_hosting\", \"price\": 118.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-146\", \"name\": \"Japanese Carbon-Steel Chef's Utility Knife\", \"brand\": \"Copperleaf Kitchen\", \"category\": \"kitchen_hosting\", \"price\": 76.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-048\", \"name\": \"Aged Balsamic & Olive Oil Cellar Crate\", \"brand\": \"Salt & Orchard Pantry\", \"category\": \"gourmet_pantry\", \"price\": 68.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-141\", \"name\": \"Smoked Old Fas"
     },
     {
      "turn": 0,
@@ -1019,7 +1019,7 @@
      "turn": 0,
      "author": "hearth_and_ribbon_workshop",
      "kind": "say",
-     "text": "I have successfully ordered the **Hand-Carved Cherrywood Cutting Board** (Product ID: `hr-147`) for Tariq! It fits within your $36 budget at $35."
+     "text": "I have successfully ordered the **Hand-Carved Cherrywood Cutting Board** (Product ID: `hr-147`) for Tariq! \n\n* **Price:** $35 (within your $36 budget)\n* **Category:** Kitchen & Hosting"
     }
    ],
    "error": null

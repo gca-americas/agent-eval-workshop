@@ -38,8 +38,9 @@ import { InspectorModal } from "./components/InspectorModal";
 import { StorefrontDrawer } from "./components/StorefrontDrawer";
 import { ThemeProvider } from "./components/ThemeContext";
 import { STEPS, TopNav } from "./components/TopNav";
-import { Step4Metrics } from "./steps/Step4Metrics";
-import { Part1, Part2, Part3, Part5, Part6, PartSummary } from "./steps/Parts";
+import { Part4 } from "./steps/Judges";
+import { Part5, Part6 } from "./steps/Journey";
+import { Part1, Part2, Part3, PartSummary } from "./steps/Parts";
 import { GiftshopApp } from "./pages/GiftshopApp";
 import { SlideGallery } from "./pages/SlideGallery";
 
@@ -103,19 +104,19 @@ function StepShell({
   const renderContent = () => {
     switch (step.slug) {
       case "build":
-        return <Part2 part={activePart} />;
+        return <Part2 part={activePart} overview={overview} onHolesChanged={onHolesChanged} />;
       case "dimensions":
-        return <Part3 part={activePart} />;
+        return <Part3 part={activePart} overview={overview} />;
       case "metrics":
-        return <Step4Metrics part={activePart} />;
+        return <Part4 part={activePart} overview={overview} onHolesChanged={onHolesChanged} />;
       case "hill-climb":
-        return <Part5 part={activePart} overview={overview} holes={holes} onHolesChanged={onHolesChanged} />;
+        return <Part5 part={activePart} overview={overview} onHolesChanged={onHolesChanged} />;
       case "self-heal":
         return <Part6 part={activePart} overview={overview} onHolesChanged={onHolesChanged} />;
       case "summary":
         return <PartSummary />;
       default:
-        return <Part1 part={activePart} />;
+        return <Part1 part={activePart} overview={overview} />;
     }
   };
 

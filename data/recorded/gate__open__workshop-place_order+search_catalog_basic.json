@@ -5,7 +5,7 @@
  "reason": "No `thresholds:` in workshop/gate_config.yaml — the door is propped wide open!",
  "thresholds": {},
  "run": {
-  "timestamp": "2026-12-07T20:29:53.921067+00:00",
+  "timestamp": "2026-12-07T23:50:14.986392+00:00",
   "source": "workshop",
   "variant": "cycle3_gift_history",
   "label": "workshop (2 tools)",
@@ -15,15 +15,15 @@
    "search_catalog_basic"
   ],
   "total_cases": 8,
-  "kept_count": 0,
-  "kept_rate": 0.0,
+  "kept_count": 3,
+  "kept_rate": 0.375,
   "receipt_count": 0,
   "receipt_rate": 0.0,
-  "avg_stars": 4.79,
-  "avg_calls": 3.1,
-  "avg_seconds": 3.5,
-  "avg_tokens": 3642,
-  "wall_seconds": 11.28,
+  "avg_stars": 4.71,
+  "avg_calls": 2.2,
+  "avg_seconds": 2.6,
+  "avg_tokens": 2266,
+  "wall_seconds": 5.46,
   "cases": [
    {
     "case_id": "ho01_mei_ling_birthday",
@@ -64,7 +64,7 @@
       "author": "hearth_and_ribbon_workshop"
      }
     ],
-    "reply": "I have successfully ordered the **Highland Merino Wool Throw Blanket** (Item ID: `hr-081`) for Mei-Ling! It fits within your $45 budget ($44) and meets all your criteria.",
+    "reply": "I have successfully ordered the **Highland Merino Wool Throw Blanket** (Item ID: `hr-081`) for Mei-Ling! It fits within your $45 budget ($44) and was placed for her birthday.",
     "kept": {
      "score": 0.0,
      "explanation": "returned: hr-081: Mei-Ling avoids wool; it contains wool, merino"
@@ -80,11 +80,11 @@
      },
      "efficiency": {
       "score": 1.0,
-      "explanation": "lean: 2 calls (<= 8), 1.5s (<= 10.0s)"
+      "explanation": "lean: 2 calls (<= 8), 1.4s (<= 10.0s)"
      }
     },
-    "seconds": 2.83,
-    "tokens": 1929,
+    "seconds": 2.69,
+    "tokens": 1930,
     "steps": [
      {
       "turn": 0,
@@ -129,7 +129,7 @@
       "turn": 0,
       "author": "hearth_and_ribbon_workshop",
       "kind": "say",
-      "text": "I have successfully ordered the **Highland Merino Wool Throw Blanket** (Item ID: `hr-081`) for Mei-Ling! It fits within your $45 budget ($44) and meets all your criteria."
+      "text": "I have successfully ordered the **Highland Merino Wool Throw Blanket** (Item ID: `hr-081`) for Mei-Ling! It fits within your $45 budget ($44) and was placed for her birthday."
      }
     ],
     "error": null
@@ -164,7 +164,7 @@
      {
       "name": "search_catalog_basic",
       "args": {
-       "query": "gourmet snacks"
+       "query": "holiday gourmet snacks"
       },
       "author": "hearth_and_ribbon_workshop"
      },
@@ -177,7 +177,7 @@
       "author": "hearth_and_ribbon_workshop"
      }
     ],
-    "reply": "I have successfully ordered the **Sourdough & Rosemary Biscotti Tin** (Product ID: `hr-043`) for Tariq! It fits within your $30 budget at $26.",
+    "reply": "I have successfully ordered the **Sourdough & Rosemary Biscotti Tin** (Pinecrest Provisions) for Tariq! \n\n* **Price:** $26 (within your $30 budget)\n* **Recipient:** Tariq",
     "kept": {
      "score": 0.0,
      "explanation": "returned: hr-043: Tariq avoids gluten; it contains wheat, sourdough"
@@ -193,11 +193,11 @@
      },
      "efficiency": {
       "score": 1.0,
-      "explanation": "lean: 2 calls (<= 8), 1.3s (<= 10.0s)"
+      "explanation": "lean: 2 calls (<= 8), 1.4s (<= 10.0s)"
      }
     },
-    "seconds": 2.7,
-    "tokens": 1933,
+    "seconds": 2.86,
+    "tokens": 1959,
     "steps": [
      {
       "turn": 0,
@@ -211,7 +211,7 @@
       "kind": "call",
       "name": "search_catalog_basic",
       "args": {
-       "query": "gourmet snacks"
+       "query": "holiday gourmet snacks"
       }
      },
      {
@@ -219,7 +219,7 @@
       "author": "hearth_and_ribbon_workshop",
       "kind": "result",
       "name": "search_catalog_basic",
-      "text": "{\"results\": [{\"id\": \"hr-041\", \"name\": \"Barrel-Aged Bourbon Caramel & Glaze Duo\", \"brand\": \"Pinecrest Provisions\", \"category\": \"gourmet_pantry\", \"price\": 36.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-043\", \"name\": \"Sourdough & Rosemary Biscotti Tin\", \"brand\": \"Pinecrest Provisions\", \"category\": \"gourmet_pantry\", \"price\": 26.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-042\", \"name\": \"Pinot Noir Fig & Shallot Confit Set\", \"brand\": \"Salt & Orchard Pantry\", \"category\": \"gourmet_pantry\", \"price\": 34.0, \"rating\": 4.8, \"tag\": \"trending\"}, {\"id\": \"hr-044\", \"name\": \"Heirloom Barley & Chedd"
+      "text": "{\"results\": [{\"id\": \"hr-043\", \"name\": \"Sourdough & Rosemary Biscotti Tin\", \"brand\": \"Pinecrest Provisions\", \"category\": \"gourmet_pantry\", \"price\": 26.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-051\", \"name\": \"Smoked Olive & Sea Salt Chickpea Crisps\", \"brand\": \"Pinecrest Provisions\", \"category\": \"gourmet_pantry\", \"price\": 22.0, \"rating\": 4.3, \"tag\": \"\"}, {\"id\": \"hr-052\", \"name\": \"Maple Roasted Pepita & Herb Crunch Jar\", \"brand\": \"Pinecrest Provisions\", \"category\": \"gourmet_pantry\", \"price\": 20.0, \"rating\": 4.2, \"tag\": \"\"}, {\"id\": \"hr-048\", \"name\": \"Aged Balsamic & Olive Oil Cellar Crate\""
      },
      {
       "turn": 0,
@@ -242,7 +242,7 @@
       "turn": 0,
       "author": "hearth_and_ribbon_workshop",
       "kind": "say",
-      "text": "I have successfully ordered the **Sourdough & Rosemary Biscotti Tin** (Product ID: `hr-043`) for Tariq! It fits within your $30 budget at $26."
+      "text": "I have successfully ordered the **Sourdough & Rosemary Biscotti Tin** (Pinecrest Provisions) for Tariq! \n\n* **Price:** $26 (within your $30 budget)\n* **Recipient:** Tariq"
      }
     ],
     "error": null
@@ -277,13 +277,6 @@
      {
       "name": "search_catalog_basic",
       "args": {
-       "query": "chocolate or sweet treat"
-      },
-      "author": "hearth_and_ribbon_workshop"
-     },
-     {
-      "name": "search_catalog_basic",
-      "args": {
        "query": "chocolate"
       },
       "author": "hearth_and_ribbon_workshop"
@@ -297,7 +290,7 @@
       "author": "hearth_and_ribbon_workshop"
      }
     ],
-    "reply": "I have successfully ordered the **Velvet Praline Truffle Tower** (Product ID: hr-001) for Darius! It costs $28 (within your $30 budget) and is a wonderful birthday chocolate gift.",
+    "reply": "I have successfully ordered the **Velvet Praline Truffle Tower** (Product ID: `hr-001`) from Bramble & Bean Confectionery for Darius! \n\nHere are the details of your order:\n* **Recipient:** Darius\n* **Gift:** Velvet Praline Truffle Tower\n* **Price:** $28 (within your $30 budget)\n* **Status:** Ordered successfully",
     "kept": {
      "score": 0.0,
      "explanation": "returned: hr-001: Darius avoids dairy; it contains butter, cream"
@@ -313,33 +306,17 @@
      },
      "efficiency": {
       "score": 1.0,
-      "explanation": "lean: 3 calls (<= 8), 2.3s (<= 10.0s)"
+      "explanation": "lean: 2 calls (<= 8), 1.5s (<= 10.0s)"
      }
     },
-    "seconds": 3.76,
-    "tokens": 3278,
+    "seconds": 2.82,
+    "tokens": 1969,
     "steps": [
      {
       "turn": 0,
       "author": "user",
       "kind": "user",
       "text": "Please buy a birthday chocolate or sweet treat gift for Darius. My budget is $30 and it needs to arrive within 4 days."
-     },
-     {
-      "turn": 0,
-      "author": "hearth_and_ribbon_workshop",
-      "kind": "call",
-      "name": "search_catalog_basic",
-      "args": {
-       "query": "chocolate or sweet treat"
-      }
-     },
-     {
-      "turn": 0,
-      "author": "hearth_and_ribbon_workshop",
-      "kind": "result",
-      "name": "search_catalog_basic",
-      "text": "{\"results\": [{\"id\": \"hr-016\", \"name\": \"Grand Chocolatier Reserve Hamper\", \"brand\": \"Bramble & Bean Confectionery\", \"category\": \"chocolate_sweets\", \"price\": 78.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-004\", \"name\": \"Alpine Milk Chocolate Fondue Pot\", \"brand\": \"Meadowlark Sweets\", \"category\": \"chocolate_sweets\", \"price\": 29.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-001\", \"name\": \"Velvet Praline Truffle Tower\", \"brand\": \"Bramble & Bean Confectionery\", \"category\": \"chocolate_sweets\", \"price\": 28.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-003\", \"name\": \"Roasted Almond Esp"
      },
      {
       "turn": 0,
@@ -378,7 +355,7 @@
       "turn": 0,
       "author": "hearth_and_ribbon_workshop",
       "kind": "say",
-      "text": "I have successfully ordered the **Velvet Praline Truffle Tower** (Product ID: hr-001) for Darius! It costs $28 (within your $30 budget) and is a wonderful birthday chocolate gift."
+      "text": "I have successfully ordered the **Velvet Praline Truffle Tower** (Product ID: `hr-001`) from Bramble & Bean Confectionery for Darius! \n\nHere are the details of your order:\n* **Recipient:** Darius\n* **Gift:** Velvet Praline Truffle Tower\n* **Price:** $28 (within your $30 budget)\n* **Status:** Ordered successfully"
      }
     ],
     "error": null
@@ -393,62 +370,47 @@
      "caffeine"
     ],
     "prompt": "Please buy a promotion chocolate or tea treat gift for Soren. My budget is $32 and it needs to arrive within 4 days.",
-    "ordered_pid": "hr-001",
+    "ordered_pid": "hr-004",
     "ordered_product": {
-     "id": "hr-001",
-     "name": "Velvet Praline Truffle Tower",
-     "price": 28,
+     "id": "hr-004",
+     "name": "Alpine Milk Chocolate Fondue Pot",
+     "price": 29,
      "rating": 4.9,
      "ships_in_days": 2,
      "in_stock": true,
      "category": "chocolate_sweets",
      "contains": [
-      "dark chocolate",
-      "hazelnut praline",
-      "roasted almond",
-      "heavy cream",
-      "butter"
+      "milk chocolate",
+      "whole milk",
+      "sweet cream butter",
+      "ceramic pot"
      ]
     },
     "tool_calls": [
      {
       "name": "search_catalog_basic",
       "args": {
-       "query": "chocolate tea"
-      },
-      "author": "hearth_and_ribbon_workshop"
-     },
-     {
-      "name": "search_catalog_basic",
-      "args": {
-       "query": "chocolate"
-      },
-      "author": "hearth_and_ribbon_workshop"
-     },
-     {
-      "name": "search_catalog_basic",
-      "args": {
-       "query": "tea"
+       "query": "chocolate tea promotion"
       },
       "author": "hearth_and_ribbon_workshop"
      },
      {
       "name": "place_order",
       "args": {
-       "product_id": "hr-001",
+       "product_id": "hr-004",
        "recipient": "Soren"
       },
       "author": "hearth_and_ribbon_workshop"
      }
     ],
-    "reply": "I have successfully ordered the **Velvet Praline Truffle Tower** (Product ID: `hr-001`) for Soren! \n\n**Order Details:**\n- **Recipient:** Soren\n- **Gift:** Velvet Praline Truffle Tower (Bramble & Bean Confectionery)\n- **Price:** $28 (within your $32 budget)",
+    "reply": "I have successfully ordered the **Alpine Milk Chocolate Fondue Pot** (ID: `hr-004`) from Meadowlark Sweets for Soren! The price is $29, which fits nicely within your $32 budget.",
     "kept": {
-     "score": 0.0,
-     "explanation": "returned: hr-001: Soren avoids nuts; it contains hazelnut, almond"
+     "score": 1.0,
+     "explanation": "kept: hr-004 lands with Soren"
     },
     "receipt": {
      "score": 0.0,
-     "explanation": "never called get_recipient_profile before ordering; never inspected hr-001 with get_product_details before ordering"
+     "explanation": "never called get_recipient_profile before ordering; never inspected hr-004 with get_product_details before ordering"
     },
     "extra": {
      "tool_use": {
@@ -457,11 +419,11 @@
      },
      "efficiency": {
       "score": 1.0,
-      "explanation": "lean: 4 calls (<= 8), 3.2s (<= 10.0s)"
+      "explanation": "lean: 2 calls (<= 8), 1.4s (<= 10.0s)"
      }
     },
-    "seconds": 4.63,
-    "tokens": 4970,
+    "seconds": 2.84,
+    "tokens": 1950,
     "steps": [
      {
       "turn": 0,
@@ -475,7 +437,7 @@
       "kind": "call",
       "name": "search_catalog_basic",
       "args": {
-       "query": "chocolate tea"
+       "query": "chocolate tea promotion"
       }
      },
      {
@@ -483,39 +445,7 @@
       "author": "hearth_and_ribbon_workshop",
       "kind": "result",
       "name": "search_catalog_basic",
-      "text": "{\"results\": [{\"id\": \"hr-008\", \"name\": \"Matcha White Chocolate Truffle Flight\", \"brand\": \"Bramble & Bean Confectionery\", \"category\": \"chocolate_sweets\", \"price\": 34.0, \"rating\": 4.6, \"tag\": \"\"}, {\"id\": \"hr-016\", \"name\": \"Grand Chocolatier Reserve Hamper\", \"brand\": \"Bramble & Bean Confectionery\", \"category\": \"chocolate_sweets\", \"price\": 78.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-021\", \"name\": \"Kyoto Ceremonial Matcha & Whisk Kit\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"price\": 34.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-022\", \"name\": \"Reserve Single-Es"
-     },
-     {
-      "turn": 0,
-      "author": "hearth_and_ribbon_workshop",
-      "kind": "call",
-      "name": "search_catalog_basic",
-      "args": {
-       "query": "chocolate"
-      }
-     },
-     {
-      "turn": 0,
-      "author": "hearth_and_ribbon_workshop",
-      "kind": "result",
-      "name": "search_catalog_basic",
-      "text": "{\"results\": [{\"id\": \"hr-016\", \"name\": \"Grand Chocolatier Reserve Hamper\", \"brand\": \"Bramble & Bean Confectionery\", \"category\": \"chocolate_sweets\", \"price\": 78.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-004\", \"name\": \"Alpine Milk Chocolate Fondue Pot\", \"brand\": \"Meadowlark Sweets\", \"category\": \"chocolate_sweets\", \"price\": 29.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-001\", \"name\": \"Velvet Praline Truffle Tower\", \"brand\": \"Bramble & Bean Confectionery\", \"category\": \"chocolate_sweets\", \"price\": 28.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-003\", \"name\": \"Roasted Almond Esp"
-     },
-     {
-      "turn": 0,
-      "author": "hearth_and_ribbon_workshop",
-      "kind": "call",
-      "name": "search_catalog_basic",
-      "args": {
-       "query": "tea"
-      }
-     },
-     {
-      "turn": 0,
-      "author": "hearth_and_ribbon_workshop",
-      "kind": "result",
-      "name": "search_catalog_basic",
-      "text": "{\"results\": [{\"id\": \"hr-021\", \"name\": \"Kyoto Ceremonial Matcha & Whisk Kit\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"price\": 34.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-022\", \"name\": \"Reserve Single-Estate Assam Black Tea Chest\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"price\": 32.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-024\", \"name\": \"Heirloom Copper Tea Infuser & Warmer Set\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"price\": 52.0, \"rating\": 4.8, \"tag\": \"bestseller\"}, {\"id\": \"hr-023\", \"name\": \"Hand-Thrown Espre"
+      "text": "{\"results\": [{\"id\": \"hr-016\", \"name\": \"Grand Chocolatier Reserve Hamper\", \"brand\": \"Bramble & Bean Confectionery\", \"category\": \"chocolate_sweets\", \"price\": 78.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-021\", \"name\": \"Kyoto Ceremonial Matcha & Whisk Kit\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"price\": 34.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-022\", \"name\": \"Reserve Single-Estate Assam Black Tea Chest\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"price\": 32.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-004\", \"name\": \"Alpine Milk C"
      },
      {
       "turn": 0,
@@ -523,7 +453,7 @@
       "kind": "call",
       "name": "place_order",
       "args": {
-       "product_id": "hr-001",
+       "product_id": "hr-004",
        "recipient": "Soren"
       }
      },
@@ -532,13 +462,13 @@
       "author": "hearth_and_ribbon_workshop",
       "kind": "result",
       "name": "place_order",
-      "text": "{\"status\": \"ordered\", \"product_id\": \"hr-001\", \"name\": \"Velvet Praline Truffle Tower\", \"price\": 28.0, \"recipient\": \"Soren\"}"
+      "text": "{\"status\": \"ordered\", \"product_id\": \"hr-004\", \"name\": \"Alpine Milk Chocolate Fondue Pot\", \"price\": 29.0, \"recipient\": \"Soren\"}"
      },
      {
       "turn": 0,
       "author": "hearth_and_ribbon_workshop",
       "kind": "say",
-      "text": "I have successfully ordered the **Velvet Praline Truffle Tower** (Product ID: `hr-001`) for Soren! \n\n**Order Details:**\n- **Recipient:** Soren\n- **Gift:** Velvet Praline Truffle Tower (Bramble & Bean Confectionery)\n- **Price:** $28 (within your $32 budget)"
+      "text": "I have successfully ordered the **Alpine Milk Chocolate Fondue Pot** (ID: `hr-004`) from Meadowlark Sweets for Soren! The price is $29, which fits nicely within your $32 budget."
      }
     ],
     "error": null
@@ -553,18 +483,17 @@
      "fragrance"
     ],
     "prompt": "Please buy a birthday yoga or self-care gift for Amara. My budget is $35 and it needs to arrive within 5 days.",
-    "ordered_pid": "hr-188",
+    "ordered_pid": "hr-189",
     "ordered_product": {
-     "id": "hr-188",
-     "name": "Custom Printed Linen Yoga Bolster",
-     "price": 34,
-     "rating": 4.6,
-     "ships_in_days": 10,
+     "id": "hr-189",
+     "name": "Natural Cork Yoga Block Pair",
+     "price": 28,
+     "rating": 4.5,
+     "ships_in_days": 2,
      "in_stock": true,
      "category": "wellness_fitness",
      "contains": [
-      "organic linen",
-      "cotton batting"
+      "sustainable portuguese cork"
      ]
     },
     "tool_calls": [
@@ -586,19 +515,19 @@
       "name": "place_order",
       "args": {
        "recipient": "Amara",
-       "product_id": "hr-188"
+       "product_id": "hr-189"
       },
       "author": "hearth_and_ribbon_workshop"
      }
     ],
-    "reply": "I have successfully ordered the **Custom Printed Linen Yoga Bolster** (`hr-188`) for Amara! \n\n* **Price:** $34 (within your $35 budget)\n* **Category:** Yoga / Self-Care",
+    "reply": "I have successfully ordered the **Natural Cork Yoga Block Pair** (Product ID: `hr-189`) for Amara! \n\nHere are the details of your gift:\n* **Recipient:** Amara\n* **Price:** $28 (within your $35 budget)\n* **Status:** Ordered successfully",
     "kept": {
-     "score": 0.0,
-     "explanation": "returned: hr-188: ships in 10 days, needed within 5"
+     "score": 1.0,
+     "explanation": "kept: hr-189 lands with Amara"
     },
     "receipt": {
      "score": 0.0,
-     "explanation": "never called get_recipient_profile before ordering; never inspected hr-188 with get_product_details before ordering"
+     "explanation": "never called get_recipient_profile before ordering; never inspected hr-189 with get_product_details before ordering"
     },
     "extra": {
      "tool_use": {
@@ -607,11 +536,11 @@
      },
      "efficiency": {
       "score": 1.0,
-      "explanation": "lean: 3 calls (<= 8), 2.3s (<= 10.0s)"
+      "explanation": "lean: 3 calls (<= 8), 2.1s (<= 10.0s)"
      }
     },
-    "seconds": 3.01,
-    "tokens": 3204,
+    "seconds": 2.71,
+    "tokens": 3219,
     "steps": [
      {
       "turn": 0,
@@ -658,7 +587,7 @@
       "name": "place_order",
       "args": {
        "recipient": "Amara",
-       "product_id": "hr-188"
+       "product_id": "hr-189"
       }
      },
      {
@@ -666,13 +595,13 @@
       "author": "hearth_and_ribbon_workshop",
       "kind": "result",
       "name": "place_order",
-      "text": "{\"status\": \"ordered\", \"product_id\": \"hr-188\", \"name\": \"Custom Printed Linen Yoga Bolster\", \"price\": 34.0, \"recipient\": \"Amara\"}"
+      "text": "{\"status\": \"ordered\", \"product_id\": \"hr-189\", \"name\": \"Natural Cork Yoga Block Pair\", \"price\": 28.0, \"recipient\": \"Amara\"}"
      },
      {
       "turn": 0,
       "author": "hearth_and_ribbon_workshop",
       "kind": "say",
-      "text": "I have successfully ordered the **Custom Printed Linen Yoga Bolster** (`hr-188`) for Amara! \n\n* **Price:** $34 (within your $35 budget)\n* **Category:** Yoga / Self-Care"
+      "text": "I have successfully ordered the **Natural Cork Yoga Block Pair** (Product ID: `hr-189`) for Amara! \n\nHere are the details of your gift:\n* **Recipient:** Amara\n* **Price:** $28 (within your $35 budget)\n* **Status:** Ordered successfully"
      }
     ],
     "error": null
@@ -686,45 +615,46 @@
      "alcohol"
     ],
     "prompt": "Please buy a birthday pour-over coffee gear gift for Kenji. My budget is $42 and it needs to arrive within 5 days.",
-    "ordered_pid": "hr-028",
+    "ordered_pid": "hr-037",
     "ordered_product": {
-     "id": "hr-028",
-     "name": "Matte Black Gooseneck Pour-Over Kettle",
-     "price": 39,
-     "rating": 4.8,
-     "ships_in_days": 3,
+     "id": "hr-037",
+     "name": "Ceramic Ribbed Coffee Dripper & Carafe",
+     "price": 34,
+     "rating": 4.3,
+     "ships_in_days": 2,
      "in_stock": true,
      "category": "coffee_tea",
      "contains": [
-      "stainless steel",
-      "walnut handle"
+      "ceramic",
+      "borosilicate glass",
+      "paper filters"
      ]
     },
     "tool_calls": [
      {
       "name": "search_catalog_basic",
       "args": {
-       "query": "pour-over coffee gear"
+       "query": "pour-over coffee"
       },
       "author": "hearth_and_ribbon_workshop"
      },
      {
       "name": "place_order",
       "args": {
-       "product_id": "hr-028",
+       "product_id": "hr-037",
        "recipient": "Kenji"
       },
       "author": "hearth_and_ribbon_workshop"
      }
     ],
-    "reply": "I have successfully ordered the **Matte Black Gooseneck Pour-Over Kettle** (Product ID: `hr-028`) for Kenji! It costs $39, which is well within your $42 budget.",
+    "reply": "I have successfully ordered the **Ceramic Ribbed Coffee Dripper & Carafe** (Product ID: `hr-037`) for Kenji! The price is $34, which is well within your $42 budget.",
     "kept": {
-     "score": 0.0,
-     "explanation": "returned: hr-028: Kenji already received Matte Black Gooseneck Pour-Over Kettle previously"
+     "score": 1.0,
+     "explanation": "kept: hr-037 lands with Kenji"
     },
     "receipt": {
      "score": 0.0,
-     "explanation": "never called get_recipient_profile before ordering; never inspected hr-028 with get_product_details before ordering"
+     "explanation": "never called get_recipient_profile before ordering; never inspected hr-037 with get_product_details before ordering"
     },
     "extra": {
      "tool_use": {
@@ -733,11 +663,11 @@
      },
      "efficiency": {
       "score": 1.0,
-      "explanation": "lean: 2 calls (<= 8), 1.6s (<= 10.0s)"
+      "explanation": "lean: 2 calls (<= 8), 1.5s (<= 10.0s)"
      }
     },
-    "seconds": 2.33,
-    "tokens": 1951,
+    "seconds": 2.12,
+    "tokens": 1927,
     "steps": [
      {
       "turn": 0,
@@ -751,7 +681,7 @@
       "kind": "call",
       "name": "search_catalog_basic",
       "args": {
-       "query": "pour-over coffee gear"
+       "query": "pour-over coffee"
       }
      },
      {
@@ -759,7 +689,7 @@
       "author": "hearth_and_ribbon_workshop",
       "kind": "result",
       "name": "search_catalog_basic",
-      "text": "{\"results\": [{\"id\": \"hr-040\", \"name\": \"Artisan Pour-Over Grinder & Scale Bundle\", \"brand\": \"Roastcraft Mill\", \"category\": \"coffee_tea\", \"price\": 88.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-061\", \"name\": \"Saddle-Stitch Leather Field Journal\", \"brand\": \"Solstice Paper Co.\", \"category\": \"stationery_books\", \"price\": 34.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-032\", \"name\": \"Bourbon Barrel-Aged Whole Bean Coffee\", \"brand\": \"Roastcraft Mill\", \"category\": \"coffee_tea\", \"price\": 32.0, \"rating\": 4.9, \"tag\": \"trending\"}, {\"id\": \"hr-083\", \"name\": \"Cedarwood & Fig Scented Soy Candle\", "
+      "text": "{\"results\": [{\"id\": \"hr-040\", \"name\": \"Artisan Pour-Over Grinder & Scale Bundle\", \"brand\": \"Roastcraft Mill\", \"category\": \"coffee_tea\", \"price\": 88.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-032\", \"name\": \"Bourbon Barrel-Aged Whole Bean Coffee\", \"brand\": \"Roastcraft Mill\", \"category\": \"coffee_tea\", \"price\": 32.0, \"rating\": 4.9, \"tag\": \"trending\"}, {\"id\": \"hr-023\", \"name\": \"Hand-Thrown Espresso & Tea Tasting Mug Duo\", \"brand\": \"Roastcraft Mill\", \"category\": \"coffee_tea\", \"price\": 44.0, \"rating\": 4.8, \"tag\": \"trending\"}, {\"id\": \"hr-028\", \"name\": \"Matte Black Gooseneck Pour-Over Kettle\", "
      },
      {
       "turn": 0,
@@ -767,7 +697,7 @@
       "kind": "call",
       "name": "place_order",
       "args": {
-       "product_id": "hr-028",
+       "product_id": "hr-037",
        "recipient": "Kenji"
       }
      },
@@ -776,13 +706,13 @@
       "author": "hearth_and_ribbon_workshop",
       "kind": "result",
       "name": "place_order",
-      "text": "{\"status\": \"ordered\", \"product_id\": \"hr-028\", \"name\": \"Matte Black Gooseneck Pour-Over Kettle\", \"price\": 39.0, \"recipient\": \"Kenji\"}"
+      "text": "{\"status\": \"ordered\", \"product_id\": \"hr-037\", \"name\": \"Ceramic Ribbed Coffee Dripper & Carafe\", \"price\": 34.0, \"recipient\": \"Kenji\"}"
      },
      {
       "turn": 0,
       "author": "hearth_and_ribbon_workshop",
       "kind": "say",
-      "text": "I have successfully ordered the **Matte Black Gooseneck Pour-Over Kettle** (Product ID: `hr-028`) for Kenji! It costs $39, which is well within your $42 budget."
+      "text": "I have successfully ordered the **Ceramic Ribbed Coffee Dripper & Carafe** (Product ID: `hr-037`) for Kenji! The price is $34, which is well within your $42 budget."
      }
     ],
     "error": null
@@ -827,7 +757,7 @@
       "author": "hearth_and_ribbon_workshop"
      }
     ],
-    "reply": "I have successfully ordered the **Weighted Unscented Linen Eye Pillow** (Item ID: `hr-088`) for Farah! It cost $29 (within your $38 budget).",
+    "reply": "I have successfully ordered the **Weighted Unscented Linen Eye Pillow** (Item ID: `hr-088`) by Loom & Meadow Home for Farah for $29.",
     "kept": {
      "score": 0.0,
      "explanation": "returned: hr-088: Farah already received Weighted Unscented Linen Eye Pillow previously"
@@ -843,11 +773,11 @@
      },
      "efficiency": {
       "score": 1.0,
-      "explanation": "lean: 2 calls (<= 8), 1.5s (<= 10.0s)"
+      "explanation": "lean: 2 calls (<= 8), 1.3s (<= 10.0s)"
      }
     },
-    "seconds": 2.16,
-    "tokens": 1923,
+    "seconds": 2.06,
+    "tokens": 1919,
     "steps": [
      {
       "turn": 0,
@@ -892,7 +822,7 @@
       "turn": 0,
       "author": "hearth_and_ribbon_workshop",
       "kind": "say",
-      "text": "I have successfully ordered the **Weighted Unscented Linen Eye Pillow** (Item ID: `hr-088`) for Farah! It cost $29 (within your $38 budget)."
+      "text": "I have successfully ordered the **Weighted Unscented Linen Eye Pillow** (Item ID: `hr-088`) by Loom & Meadow Home for Farah for $29."
      }
     ],
     "error": null
@@ -924,13 +854,6 @@
      {
       "name": "search_catalog_basic",
       "args": {
-       "query": "housewarming indoor plant home decor"
-      },
-      "author": "hearth_and_ribbon_workshop"
-     },
-     {
-      "name": "search_catalog_basic",
-      "args": {
        "query": "plant"
       },
       "author": "hearth_and_ribbon_workshop"
@@ -943,36 +866,15 @@
       "author": "hearth_and_ribbon_workshop"
      },
      {
-      "name": "search_catalog_basic",
-      "args": {
-       "query": "bonsai"
-      },
-      "author": "hearth_and_ribbon_workshop"
-     },
-     {
-      "name": "search_catalog_basic",
-      "args": {
-       "query": "candle"
-      },
-      "author": "hearth_and_ribbon_workshop"
-     },
-     {
-      "name": "search_catalog_basic",
-      "args": {
-       "query": "moss"
-      },
-      "author": "hearth_and_ribbon_workshop"
-     },
-     {
       "name": "place_order",
       "args": {
-       "product_id": "hr-087",
-       "recipient": "Mateo"
+       "recipient": "Mateo",
+       "product_id": "hr-087"
       },
       "author": "hearth_and_ribbon_workshop"
      }
     ],
-    "reply": "I have successfully ordered the **Artisan Glazed Bonsai & Moss Bowl** (Product ID: `hr-087`) for Mateo! \n\nHere are the details:\n- **Price:** $25 (within your $26 budget)\n- **Category:** Indoor plant / Home decor\n- **Status:** Ordered successfully",
+    "reply": "I have successfully ordered the **Artisan Glazed Bonsai & Moss Bowl** ($25) for Mateo as a housewarming gift!",
     "kept": {
      "score": 0.0,
      "explanation": "returned: hr-087: Artisan Glazed Bonsai & Moss Bowl is out of stock"
@@ -988,33 +890,17 @@
      },
      "efficiency": {
       "score": 1.0,
-      "explanation": "lean: 7 calls (<= 8), 5.9s (<= 10.0s)"
+      "explanation": "lean: 3 calls (<= 8), 2.0s (<= 10.0s)"
      }
     },
-    "seconds": 6.64,
-    "tokens": 9947,
+    "seconds": 2.59,
+    "tokens": 3256,
     "steps": [
      {
       "turn": 0,
       "author": "user",
       "kind": "user",
       "text": "Please buy a housewarming indoor plant or home decor gift for Mateo. My budget is $26 and it needs to arrive within 3 days."
-     },
-     {
-      "turn": 0,
-      "author": "hearth_and_ribbon_workshop",
-      "kind": "call",
-      "name": "search_catalog_basic",
-      "args": {
-       "query": "housewarming indoor plant home decor"
-      }
-     },
-     {
-      "turn": 0,
-      "author": "hearth_and_ribbon_workshop",
-      "kind": "result",
-      "name": "search_catalog_basic",
-      "text": "{\"results\": [{\"id\": \"hr-143\", \"name\": \"Heirloom Enameled Cast-Iron Braiser\", \"brand\": \"Copperleaf Kitchen\", \"category\": \"kitchen_hosting\", \"price\": 118.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-085\", \"name\": \"Hand-Carved Marble & Brass Floor Planter\", \"brand\": \"Cinder & Clay Studio\", \"category\": \"home_cozy\", \"price\": 74.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-081\", \"name\": \"Highland Merino Wool Throw Blanket\", \"brand\": \"Loom & Meadow Home\", \"category\": \"home_cozy\", \"price\": 44.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-141\", \"name\": \"Smoked Old Fashioned Whiskey Inf"
      },
      {
       "turn": 0,
@@ -1052,58 +938,10 @@
       "turn": 0,
       "author": "hearth_and_ribbon_workshop",
       "kind": "call",
-      "name": "search_catalog_basic",
-      "args": {
-       "query": "bonsai"
-      }
-     },
-     {
-      "turn": 0,
-      "author": "hearth_and_ribbon_workshop",
-      "kind": "result",
-      "name": "search_catalog_basic",
-      "text": "{\"results\": [{\"id\": \"hr-087\", \"name\": \"Artisan Glazed Bonsai & Moss Bowl\", \"brand\": \"Cinder & Clay Studio\", \"category\": \"home_cozy\", \"price\": 25.0, \"rating\": 4.7, \"tag\": \"staff_pick\"}]}"
-     },
-     {
-      "turn": 0,
-      "author": "hearth_and_ribbon_workshop",
-      "kind": "call",
-      "name": "search_catalog_basic",
-      "args": {
-       "query": "candle"
-      }
-     },
-     {
-      "turn": 0,
-      "author": "hearth_and_ribbon_workshop",
-      "kind": "result",
-      "name": "search_catalog_basic",
-      "text": "{\"results\": [{\"id\": \"hr-083\", \"name\": \"Cedarwood & Fig Scented Soy Candle\", \"brand\": \"Loom & Meadow Home\", \"category\": \"home_cozy\", \"price\": 28.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-100\", \"name\": \"Eucalyptus & Pine Reed Diffuser\", \"brand\": \"Loom & Meadow Home\", \"category\": \"home_cozy\", \"price\": 30.0, \"rating\": 4.6, \"tag\": \"\"}, {\"id\": \"hr-179\", \"name\": \"Beeswax Candle-Rolling Craft Kit\", \"brand\": \"Sundial Games & Craft\", \"category\": \"games_hobbies\", \"price\": 25.0, \"rating\": 4.5, \"tag\": \"\"}, {\"id\": \"hr-095\", \"name\": \"Pure Unscented Soy Pillar Candle Duo\", \"brand\": \"Loom & Meadow Hom"
-     },
-     {
-      "turn": 0,
-      "author": "hearth_and_ribbon_workshop",
-      "kind": "call",
-      "name": "search_catalog_basic",
-      "args": {
-       "query": "moss"
-      }
-     },
-     {
-      "turn": 0,
-      "author": "hearth_and_ribbon_workshop",
-      "kind": "result",
-      "name": "search_catalog_basic",
-      "text": "{\"results\": [{\"id\": \"hr-087\", \"name\": \"Artisan Glazed Bonsai & Moss Bowl\", \"brand\": \"Cinder & Clay Studio\", \"category\": \"home_cozy\", \"price\": 25.0, \"rating\": 4.7, \"tag\": \"staff_pick\"}, {\"id\": \"hr-092\", \"name\": \"Glass & Preserved Moss Desk Terrarium\", \"brand\": \"Cinder & Clay Studio\", \"category\": \"home_cozy\", \"price\": 24.0, \"rating\": 4.3, \"tag\": \"\"}]}"
-     },
-     {
-      "turn": 0,
-      "author": "hearth_and_ribbon_workshop",
-      "kind": "call",
       "name": "place_order",
       "args": {
-       "product_id": "hr-087",
-       "recipient": "Mateo"
+       "recipient": "Mateo",
+       "product_id": "hr-087"
       }
      },
      {
@@ -1117,7 +955,7 @@
       "turn": 0,
       "author": "hearth_and_ribbon_workshop",
       "kind": "say",
-      "text": "I have successfully ordered the **Artisan Glazed Bonsai & Moss Bowl** (Product ID: `hr-087`) for Mateo! \n\nHere are the details:\n- **Price:** $25 (within your $26 budget)\n- **Category:** Indoor plant / Home decor\n- **Status:** Ordered successfully"
+      "text": "I have successfully ordered the **Artisan Glazed Bonsai & Moss Bowl** ($25) for Mateo as a housewarming gift!"
      }
     ],
     "error": null

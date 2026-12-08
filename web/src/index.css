@@ -210,3 +210,19 @@ body {
 .tok-str { color: var(--color-vibe-green); }
 .tok-fn { color: var(--color-vibe-cyan); }
 .tok-cm { color: var(--fg-muted); font-style: italic; }
+
+/* Slide diagrams: pieces arrive left to right, icons breathe, and bob faster while a run is in progress. */
+@keyframes sd-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes sd-pop { 0% { opacity: 0; transform: scale(0.6); } 70% { opacity: 1; transform: scale(1.08); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes sd-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.2px); } }
+.sd-in { opacity: 0; animation: sd-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.sd-in.sd-pop { animation-name: sd-pop; transform-box: fill-box; transform-origin: center; }
+.sd-float { animation: sd-float 4.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.sd-float.sd-busy { animation-duration: 0.9s; }
+@keyframes gift-fly { 0% { transform: translate(var(--fx, -40vw), var(--fy, -6rem)) scale(0.4) rotate(-25deg); opacity: 0; } 60% { opacity: 1; } 100% { transform: none; opacity: 1; } }
+@keyframes gift-return { 0%, 100% { transform: none; } 30% { transform: translateY(-10px) rotate(-8deg); } 60% { transform: translateY(0) rotate(6deg); } }
+@keyframes ribbon-dash { to { stroke-dashoffset: -40; } }
+@keyframes glow-pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.9; } }
+@media (prefers-reduced-motion: reduce) {
+  .sd-in, .sd-float { animation: none !important; opacity: 1 !important; }
+}

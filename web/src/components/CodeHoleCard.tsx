@@ -134,8 +134,8 @@ export function CodeHoleCard({
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline bg-card-soft px-5 py-3.5">
         <div className="min-w-0 flex-1 space-y-1">
           <div className="flex flex-wrap items-center gap-2.5">
-            <span
-              className="inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 text-xs font-extrabold"
+            {holeNames.length > 0 && <span
+              className="inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 text-sm font-extrabold"
               style={{
                 background: allFilled
                   ? "color-mix(in srgb, var(--kept) 20%, transparent)"
@@ -144,15 +144,15 @@ export function CodeHoleCard({
               }}
             >
               {allFilled ? <Check size={14} strokeWidth={3} /> : <Sparkles size={14} />}
-              {allFilled ? "Active ✓" : "Needs 1-Click Activate"}
-            </span>
-            <span className="font-mono text-sm font-bold text-fg">{title || path}</span>
+              {allFilled ? "Done ✓" : "Your turn: one edit"}
+            </span>}
+            <span className="text-xl font-bold text-fg">{title || path}</span>
           </div>
-          {summary && <p className="text-sm font-semibold text-fg-muted">{summary}</p>}
+          {summary && <p className="text-lg text-fg-muted">{summary}</p>}
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          {!allFilled && (
+          {holeNames.length > 0 && !allFilled && (
             <button
               onClick={fillAll}
               disabled={busyHole}
@@ -160,7 +160,7 @@ export function CodeHoleCard({
               style={{ background: accent }}
             >
               {busyHole ? <Loader2 size={16} className="animate-spin" /> : <Sparkles size={16} />}
-              Activate (Auto-Fill)
+              Fill it in for me
             </button>
           )}
           <button

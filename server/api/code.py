@@ -22,7 +22,6 @@ EDITABLE_FILES: dict[str, str] = {
     "workshop/split_config.py": "Level 11 · Train vs. Holdout split config",
     "workshop/agent.py": "Level 12 · 3-cycle agent capabilities (Context → Tools → Memory)",
     "workshop/gate_config.yaml": "Level 15 · Release gate thresholds",
-    "workshop/live_agent.py": "Level 16 · 1-line swap to live Google Search",
 }
 
 
