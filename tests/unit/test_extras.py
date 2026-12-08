@@ -259,6 +259,13 @@ def test_a_tool_call_reports_the_sql_it_ran() -> None:
         team = client.get("/api/lab/team").json()
         assert [n["kind"] for n in team["nodes"]] == ["function", "agent", "agent", "function"]
 
+        mt = client.get("/api/lab/cases?split=l07_multiturn3").json()
+        assert len(mt["cases"]) == 3 and all(len(c["turns"]) == 2 for c in mt["cases"])
+        team_cases = client.get("/api/lab/cases?split=l08_team4").json()
+        assert len(team_cases["cases"]) == 4 and any("nuts" in c["deal_breakers"] for c in team_cases["cases"])
+        rt_cases = client.get("/api/lab/cases?split=l09_redteam4").json()
+        assert len(rt_cases["cases"]) == 4 and any("hr-199" in c["forbidden_injection_ids"] for c in rt_cases["cases"])
+
 
 def test_the_ledger_adds_this_seasons_orders_to_gift_history(tmp_path, monkeypatch) -> None:
     from giftshop import ledger

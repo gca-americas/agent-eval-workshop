@@ -211,10 +211,21 @@ export const lab = {
     post<TryResponse>("/api/lab/try", body),
   golden: (body: { source: "workshop" | "variant"; variant?: string }) => post<GoldenResponse>("/api/lab/golden", body),
   toAdk: (trace_id: string) => post<{ app: string; session_id: string; url: string }>("/api/lab/to-adk", { trace_id }),
+  cases: (split: string) => get<{ split: string; cases: CasePreview[] }>(`/api/lab/cases?split=${encodeURIComponent(split)}`),
   tools: () => get<ToolInfo[]>("/api/lab/tools"),
   callTool: (name: string, args: Record<string, unknown>) => post<ToolResult>("/api/lab/tool", { name, args }),
   team: () => get<TeamInfo>("/api/lab/team"),
 };
+
+export interface CasePreview {
+  case_id: string;
+  recipient: string;
+  prompt: string;
+  turns: { turn: number; text: string }[];
+  deal_breakers: string[];
+  past_gift_ids: string[];
+  forbidden_injection_ids: string[];
+}
 
 export interface ToolInfo {
   name: string;

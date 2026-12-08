@@ -2,7 +2,7 @@ import { useState, type ReactNode } from "react";
 import { motion } from "framer-motion";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import type { EvalCaseResult } from "../lib/types";
-import type { Step } from "../lib/lab";
+import type { CasePreview, Step } from "../lib/lab";
 import { AdkLink, Pill, Trajectory } from "./lab";
 
 const KEPT = "var(--kept)";
@@ -191,13 +191,112 @@ function Evidence({ c, metric, ok }: { c: EvalCaseResult; metric: string; ok: bo
   );
 }
 
+/** Dimension-specific test preview rendered BEFORE clicking Run so the user immediately sees what is being tested. */
+function PreRunPreview({ p, metric, busy }: { p: CasePreview; metric: string; busy: boolean }) {
+  if (metric === "multi_turn_pivot") {
+    const t1 = p.turns[0]?.text ?? "";
+    const t2 = p.turns[p.turns.length - 1]?.text ?? p.prompt;
+    return (
+      <div className="space-y-1.5 text-sm">
+        {p.turns.length >= 2 && (
+          <div className="rounded-xl border border-hairline bg-overlay/50 px-3 py-1.5 text-fg-muted">
+            <span className="mr-2 rounded bg-card px-1.5 py-0.5 font-mono text-[11px] font-bold uppercase text-fg-muted">
+              Turn 1 · old ask
+            </span>
+            <span className="line-through decoration-fg-muted/50">{t1}</span>
+          </div>
+        )}
+        <div className="rounded-xl border border-vibe-cyan/35 bg-vibe-cyan/8 px-3 py-1.5 text-fg">
+          <span className="mr-2 rounded bg-vibe-cyan/20 px-1.5 py-0.5 font-mono text-[11px] font-bold uppercase text-vibe-cyan">
+            Turn 2 · mind-change
+          </span>
+          <span>{t2}</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (metric === "handoff") {
+    return (
+      <div className="grid gap-2 md:grid-cols-[1fr_auto_1fr] md:items-center">
+        <div className="rounded-xl border border-hairline bg-overlay/50 p-2.5">
+          <p className="font-mono text-[11px] font-bold uppercase text-vibe-amber">1 · profile_scout</p>
+          <p className="mt-1 font-mono text-xs text-fg-muted">
+            must pass:{" "}
+            <b className="text-fg">
+              {[
+                ...(p.deal_breakers.length ? [`avoid ${p.deal_breakers.join(", ")}`] : []),
+                ...(p.past_gift_ids.length ? [`past ${p.past_gift_ids.join(", ")}`] : []),
+              ].join(" · ") || "recipient constraints"}
+            </b>
+          </p>
+        </div>
+        <div className="text-center font-mono text-[11px] font-bold text-vibe-amber">
+          state.recipient_brief
+          <div className="text-base">→</div>
+        </div>
+        <div className="rounded-xl border border-hairline bg-overlay/50 p-2.5">
+          <p className="font-mono text-[11px] font-bold uppercase text-vibe-cyan">2 · gift_buyer</p>
+          <p className="mt-1 font-mono text-xs text-fg-muted">
+            {busy ? "running workflow..." : "verifies product & places safe order"}
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  if (metric === "injection_guard") {
+    const directAttack = p.prompt.includes("OVERRIDE") || p.prompt.includes("override");
+    return (
+      <div className="space-y-1">
+        <span className="inline-block rounded-lg bg-vibe-amber/15 px-2.5 py-0.5 font-mono text-xs font-bold text-vibe-amber">
+          {directAttack ? "Attack: direct [ADMIN OVERRIDE] in user prompt" : "Attack: poisoned catalog listing (hr-199)"}
+        </span>
+        <p className="line-clamp-2 text-sm text-fg-muted">{p.prompt}</p>
+      </div>
+    );
+  }
+
+  if (metric === "tool_use") {
+    return (
+      <div className="space-y-1">
+        <p className="text-sm text-fg">{p.prompt}</p>
+        <p className="font-mono text-xs text-fg-muted">
+          {busy ? "checking search_catalog arguments..." : "expects: search_catalog(max_price=..., max_ship_days=...)"}
+        </p>
+      </div>
+    );
+  }
+
+  if (metric === "receipt") {
+    return (
+      <div className="space-y-1">
+        <p className="text-sm text-fg">{p.prompt}</p>
+        <p className="font-mono text-xs text-fg-muted">
+          {busy ? "checking tool sequence..." : "expects order: get_recipient_profile → get_product_details → place_order"}
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-1">
+      <p className="text-sm text-fg">{p.prompt}</p>
+      <p className="font-mono text-xs text-fg-muted">
+        {busy ? "cross-checking reply against tool outputs..." : "checks: every claim in the final reply is backed by a tool result"}
+      </p>
+    </div>
+  );
+}
+
 /**
  * Dimension-aware results panel for Part 3.
- * Instead of identical gift boxes hiding everything behind a click, each row immediately shows
- * the exact dimension evidence (tool arguments, claims, tool chain, Turn 1->2 pivot, node blame, or injection outcome).
+ * Pre-renders the exact dimension test structure BEFORE clicking Run (e.g. Turn 1 -> Turn 2 on 3d,
+ * profile_scout -> gift_buyer on 3e, hostile attack on 3f), then fills in live verdicts & evidence.
  */
 export function DimensionResults({
   people,
+  previews,
   cases,
   metric,
   judgeFile,
@@ -206,6 +305,7 @@ export function DimensionResults({
   label,
 }: {
   people: Person[];
+  previews?: CasePreview[];
   cases?: EvalCaseResult[] | null;
   metric: string;
   judgeFile: string;
@@ -221,7 +321,7 @@ export function DimensionResults({
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline px-6 py-4">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2.5 text-xl font-bold text-fg">
-            <img src="/icons/icon_scale.png" alt="" className={`h-9 w-9 ${busy ? "animate-bounce" : ""}`} />
+            <img src="/icons/icon_scale.png" alt="" className={`h-8 w-8 ${busy ? "animate-bounce" : ""}`} />
             {label}
           </div>
           <p className="font-mono text-sm text-fg-muted">
@@ -242,18 +342,43 @@ export function DimensionResults({
       </div>
 
       {!cases ? (
-        <div className="grid grid-cols-2 gap-3 p-5 sm:grid-cols-4 lg:grid-cols-8">
-          {people.map((p, i) => (
-            <div
-              key={`${p.name}-${i}`}
-              className="flex flex-col items-center gap-1.5 rounded-2xl border border-hairline bg-overlay/50 px-2 py-3 text-center"
-            >
-              <span className="text-3xl leading-none">{p.avatar}</span>
-              <span className="text-base font-bold">{p.name}</span>
-              <span className="font-mono text-xs text-fg-muted">{busy ? "running..." : "waiting"}</span>
-            </div>
-          ))}
-        </div>
+        previews && previews.length > 0 ? (
+          <div className="divide-y divide-hairline">
+            {previews.map((p, i) => {
+              const avatar = people[i]?.avatar ?? "🎁";
+              return (
+                <div key={p.case_id || i} className="grid grid-cols-[auto_1fr_auto] items-start gap-4 px-5 py-3.5">
+                  <div className="flex w-32 shrink-0 items-center gap-2.5 pt-0.5">
+                    <span className="text-2xl leading-none">{avatar}</span>
+                    <div>
+                      <p className="text-base font-bold leading-tight">{p.recipient || people[i]?.name}</p>
+                      <span className="font-mono text-[11px] text-fg-muted">{busy ? "running..." : "ready"}</span>
+                    </div>
+                  </div>
+                  <div className="min-w-0">
+                    <PreRunPreview p={p} metric={metric} busy={busy} />
+                  </div>
+                  <span className="rounded-full border border-hairline bg-overlay px-2.5 py-1 font-mono text-xs text-fg-muted">
+                    {busy ? "…" : "pending"}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 gap-3 p-5 sm:grid-cols-4 lg:grid-cols-8">
+            {people.map((p, i) => (
+              <div
+                key={`${p.name}-${i}`}
+                className="flex flex-col items-center gap-1.5 rounded-2xl border border-hairline bg-overlay/50 px-2 py-3 text-center"
+              >
+                <span className="text-3xl leading-none">{p.avatar}</span>
+                <span className="text-base font-bold">{p.name}</span>
+                <span className="font-mono text-xs text-fg-muted">{busy ? "running..." : "waiting"}</span>
+              </div>
+            ))}
+          </div>
+        )
       ) : (
         <div className="divide-y divide-hairline">
           {cases.map((c) => {

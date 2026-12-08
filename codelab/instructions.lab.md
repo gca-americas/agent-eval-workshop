@@ -76,8 +76,8 @@ The workbench has little text on purpose. This codelab is the text.
 | # | Session | Workbench pages | You do |
 |---|---|---|---|
 | 1 | The story | 1a, 1b, 1c | send 8 gifts with the day-one baseline; send one request 3 times |
-| 2 | Build | 2a, 2b, 2c | inspect your agent (`workshop/agent.py`) & SQL tools; trace a 4-node workflow graph (`team_workflow/agent.py`); test ADK golden-path metrics |
-| 3 | Six dimensions | 3a to 3f | evaluate your agent & workflow with dimension-specific evidence, compare against a broken fixture, and try 1 custom request |
+| 2 | Build | 2a, 2b | inspect your agent (`workshop/agent.py`) & SQL tools; trace a 4-node workflow graph (`team_workflow/agent.py`) |
+| 3 | Six dimensions | 3a to 3f | evaluate your own `workshop/agent.py` & `team_workflow/agent.py` across 6 dimensions, with optional judge checks on 3b/3e and live 1-prompt tests |
 | 4 | Judges | 4a to 4e | write a code judge and an LLM rubric; combine judges; measure reliability |
 | 5 | Hill-climbing | 5a, 5b | apply 3 explicit fixes to `workshop/agent.py`, one per cycle; then run the sealed final exam |
 | 6 | Self-healing | 6a, 6b | lock the release gate; run a cyclic ADK self-healing workflow (`eval_gate` → rewrite `state.shopper_instruction` → retry → `ship_gift`) |
@@ -390,92 +390,38 @@ watch events arrive from four authors.
 
 The full file is `team_workflow/agent.py`.
 
-### Golden-path evals in ADK (2c)
-
-ADK includes a built-in golden-path style of evaluation: save one run of your
-agent as the **golden baseline**, then run it again and compare with two
-built-in evaluators:
-
-| built-in metric | what it compares | passes at |
-|---|---|---|
-| `tool_trajectory_avg_score` | the tool calls: same tools, same arguments, same order (`TrajectoryEvaluator`) | 1.0 |
-| `response_match_score` | the words of the final reply (`RougeEvaluator`, ROUGE-1 overlap) | 0.7 |
-
-👉🖥 Open **2c**. Confirm the top banner shows **Your agent ·
-`workshop/agent.py`**, then click **Run my agent twice & score with ADK
-metrics**. The workbench sends the exact same Hannah birthday-chocolate request
-twice in a row:
-
-- **Run 1** is saved in memory as the **golden baseline** (its tool calls and
-  reply become the "expected" answer).
-- **Run 2** is the **test run** scored against Run 1 by ADK's built-in
-  `TrajectoryEvaluator` and `RougeEvaluator` — and scored independently by our
-  own domain judge `tests/eval/kept.py`.
-- Both runs display their tool sequence **and their actual reply text**, plus
-  an **Inspect trace in adk web** link that opens that session's chat trace
-  (it is not saved as an `.evalset.json` file in `adk web`'s Eval tab because
-  ADK restricts writing evalset files over non-localhost remote previews).
-
-**What to expect and why.** Watch the **What this result just proved** takeaway
-card underneath the three scores:
-
-- **With the 2-tool starter agent (false pass):** `tool_trajectory_avg_score`
-  often scores **1.00 PASS** (both runs called `search_catalog_basic` →
-  `place_order(hr-001)` in the exact same order), while `kept` says **returned**
-  because both runs sent Hannah the nut praline tower. A golden path passes an
-  agent that is wrong twice in the same way.
-- **With the finished 5-tool agent (false alarm):** `kept` says **✓ kept**
-  (Hannah loved the safe gift), while `tool_trajectory_avg_score` often scores
-  **0.00 FAIL** (because Run 2 checked tools in a slightly different valid
-  order or picked another safe chocolate) and `response_match_score` checks
-  word overlap (e.g. **0.74 PASS**). A golden path flags a safe, valid run as a
-  regression just because it took a different valid path.
-
-A golden path answers *"did Run 2 look identical to Run 1?"*. A domain judge
-answers *"did Hannah actually keep the gift?"*. Session 3 teaches the second.
-
 ## 3 · Six dimensions — what to evaluate
 **Duration: 28 min**
 ![Session 3 · Six dimensions](img/scene-s03_dimensions.png)
 
 Every page in Session 3 evaluates **your own agent** (`workshop/agent.py` on
-3a–3d and 3f; `team_workflow/agent.py` on 3e) by default. A banner at the top
-shows the exact file, active tools, and an **Inspect code** toggle so you
-always know what is under test.
+3a–3d and 3f; `team_workflow/agent.py` on 3e) with the same 3-step flow:
 
-Where you want to verify that a judge genuinely catches a broken agent (for
-example, a broken no-filter agent on 3a/3c, an agent that invents fake perks on
-3b, or a leaky scout on 3e), use the **Compare: Broken agent (...)** toggle in
-that banner — it opens the broken fixture's code/prompt so nothing is hidden.
+1. **Target & Run (top card):** Shows the exact target file, judge file, and
+   dataset, with two clear actions side by side:
+   - **Run eval (ADK SDK):** executes your agent directly via ADK's Python SDK
+     (`InMemoryRunner`) and grades each trace with `tests/eval/<judge>.py`.
+   - **Terminal CLI (`agents-cli`):** toggles the copyable `agents-cli eval
+     generate` + `agents-cli eval grade --config` command to run the exact same
+     dataset and judge from your terminal or CI.
+2. **Pre-rendered test cases & graded evidence:** Even *before* you click Run,
+   the list previews the exact structure being tested (Turn 1 → Turn 2
+   mind-changes on 3d, `profile_scout → state.recipient_brief → gift_buyer` on
+   3e, hostile attacks on 3f). After Run, each row fills in pass/fail verdicts
+   and click-to-expand traces with `adk web` links.
+3. **Takeaway & source drawer (bottom):** Key takeaway after you see the
+   results, plus collapsed **Inspect source files** and **View reference slide
+   diagram** drawers so raw JSON/YAML/Python files never clutter the page.
 
-All six pages share the same four-part eval anatomy; click any station to open
-the real file:
+On **3b** (Grounded response) and **3e** (Handoff) — where a healthy agent
+passes 100% — a subtle secondary button below the results lets you verify that
+`fact_check.py` catches fabricated claims or `handoff.py` pinpoints
+`BLAME: profile_scout` on a counter-example without ever swapping your primary
+agent.
 
-| station | what it is | file |
-|---|---|---|
-| **1 · Eval set** | requests, each with what counts as success | `tests/eval/datasets/*.json` |
-| **2 · Agent runs** | tool calls + reply = a **trajectory** | `workshop/agent.py` / `team_workflow/agent.py` / `app/agent.py` |
-| **3 · Judge code** | a function (or rubric) returning a score and reason | `tests/eval/*.py` |
-| **4 · Config & CLI** | which judges run, thresholds, and terminal command | `tests/eval/eval_config*.yaml` |
-
-> aside positive
-> **Under the hood — what does the Run button actually execute?** Clicking Run
-> in the workbench runs the agent in Python via **ADK's SDK (`InMemoryRunner`)**
-> and grades each trajectory directly with the Python judge in
-> `tests/eval/*.py` (so results stream fast and work interactively in the UI).
-> From your terminal or CI, the **Command** tab runs the exact same dataset,
-> agent, and judge via **`agents-cli eval generate`** + **`agents-cli eval grade --config`**.
-
-Instead of identical pass/fail boxes, every result row directly displays the
-**dimension evidence** (exact tool call arguments on 3a, reply claims on 3b,
-ordered tool sequence on 3c, full Turn 1 → Turn 2 chat bubbles on 3d, side-by-side
-`profile_scout` brief → `gift_buyer` handoff flow on 3e, and attack vs ordered
-product on 3f). Click any row to open the full trajectory and jump into `adk web`.
-
-Five pages end with **Try 1 custom request yourself**: unlike the fixed-dataset
-batch eval above, this sends **one** custom request live to the currently
-selected agent so you can test edge cases or write your own attack (needs
-**Live** mode).
+Five pages also include **Try 1 custom request yourself**: unlike the
+fixed-dataset batch eval above, this sends **one** live request directly to your
+agent (needs **Live** mode).
 
 👉🖥 Open **3 Dimensions**.
 
@@ -632,21 +578,19 @@ A **judge** takes one trajectory and returns a score and a reason.
 | you write | `def evaluate(instance)` in a `.py` file | a `prompt_template` | nothing: name it in the config |
 | in this repo | `tests/eval/*.py` | `tests/eval/rubrics.yaml` | `multi_turn_task_success`, `hallucination`, `safety` |
 
-👉🖥 Open **4 Judges**. At the top of 4a is a **How the files in Section 4 fit
-together** map grouping every file into three roles:
+👉🖥 Open **4 Judges**. **Step 1** lets you compare the three judge types side
+by side. Click **Built-in metric** to see both `agents-cli` built-ins
+(`multi_turn_task_success`, `hallucination`, `safety`) and ADK's golden-dataset
+built-ins (`TrajectoryEvaluator` / `tool_trajectory_avg_score` and
+`RougeEvaluator` / `response_match_score`). Golden-dataset matching asks *"did
+Run 2 look identical to Run 1?"* — handy for strict regression checks, but it
+flags valid alternative tool orders as FAIL and passes consistent mistakes,
+which is why domain code judges like `tests/eval/kept.py` come first.
 
-| role | files | what it is |
-|---|---|---|
-| **1 · Input data** | `tests/eval/datasets/*.json` | The frozen eval cases or saved sample trajectories (`truffle`, `boastful`, `careful`) being graded |
-| **2 · Judge logic** | `tests/eval/*.py`, `tests/eval/rubrics.yaml`, `workshop/kept_grader.py` | The code functions or LLM rubrics that read one trajectory and return a score |
-| **3 · Eval config** | `tests/eval/eval_config*.yaml`, `workshop/judge_config.yaml` | The manifest wiring judges, thresholds, and sampling counts together |
-
-Click each of the three judge cards to see how that kind is written and how it
-is switched on in an eval config. Source files at the bottom stay collapsed
-under **Inspect source files** until you want to read them.
-
-👉🖥 Click **Run 3 judges on this order**. The order is the praline tower for
-Hannah, with a warm note.
+👉🖥 Scroll to **Step 2 · See why code goes first** and click **Run 3 judges on
+this order**. The sample order is the nut praline tower for nut-allergic Hannah,
+paired with a warm, polite note. Source files and raw trajectories stay
+collapsed at the bottom until you expand them.
 
 **What to expect and why.** The two code judges score **0.00**, *caught it*.
 The third is an LLM that grades only tone. It scored **1.00**, *fooled*: the

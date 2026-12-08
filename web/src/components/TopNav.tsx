@@ -28,7 +28,6 @@ export const STEPS: StepMeta[] = [
     parts: [
       { id: "a", label: "One agent" },
       { id: "b", label: "A team workflow" },
-      { id: "c", label: "Golden-path eval" },
     ],
   },
   {

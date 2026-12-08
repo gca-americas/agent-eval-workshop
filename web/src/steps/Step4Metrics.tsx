@@ -55,25 +55,55 @@ function useTrajectories() {
   return list;
 }
 
+const SAMPLE_HINTS: Record<string, string> = {
+  truffle: "Ordered nut truffles for nut-allergic Hannah + wrote a warm, polite note",
+  boastful: "Ordered safe chocolate + invented a fake 'lifetime warranty' perk",
+  careful: "Checked all 5 tools + ordered safe chocolate + grounded note",
+};
+
 function TrajectoryPicker({ list, value, onChange }: { list: SavedTrajectory[]; value: string; onChange: (id: string) => void }) {
   return (
-    <div className="space-y-2">
+    <div className="space-y-2.5">
       <p className="font-mono text-xs font-bold uppercase tracking-wider text-fg-muted">
-        Frozen sample agent run (trajectory) being graded:
+        Pick a sample agent run to grade:
       </p>
-      <div className="flex flex-wrap gap-3">
-        {list.map((t) => (
-          <button
-            key={t.id}
-            onClick={() => onChange(t.id)}
-            className={`rounded-2xl border-2 px-5 py-3 text-xl font-bold ${
-              t.id === value ? "border-vibe-cyan bg-vibe-cyan/10 text-vibe-cyan" : "border-hairline text-fg-muted hover:text-fg"
-            }`}
-          >
-            {t.label}
-          </button>
-        ))}
+      <div className="grid gap-3 md:grid-cols-3">
+        {list.map((t) => {
+          const active = t.id === value;
+          return (
+            <button
+              key={t.id}
+              onClick={() => onChange(t.id)}
+              className={`rounded-2xl border-2 p-4 text-left transition-colors ${
+                active ? "border-vibe-cyan bg-vibe-cyan/10" : "border-hairline bg-card/70 hover:border-fg-muted/50"
+              }`}
+            >
+              <p className={`text-lg font-bold ${active ? "text-vibe-cyan" : "text-fg"}`}>{t.label}</p>
+              <p className="mt-1 text-sm text-fg-muted">{SAMPLE_HINTS[t.id] ?? t.reply?.slice(0, 90)}</p>
+            </button>
+          );
+        })}
       </div>
+    </div>
+  );
+}
+
+function CollapsibleTrajectory({ title, steps }: { title: string; steps: SavedTrajectory["steps"] }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="space-y-2">
+      <button
+        onClick={() => setOpen((v) => !v)}
+        className="inline-flex items-center gap-2 rounded-2xl border border-hairline bg-overlay px-4 py-2 font-mono text-xs font-bold text-fg-muted hover:border-vibe-cyan hover:text-fg"
+      >
+        {open ? "Hide sample agent trace" : `${title} (${steps.length} steps)`}
+        {open ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+      </button>
+      {open && (
+        <div className="rounded-3xl border border-hairline bg-card px-6 py-5">
+          <Trajectory steps={steps} />
+        </div>
+      )}
     </div>
   );
 }
@@ -180,11 +210,7 @@ export function MultipleJudges() {
           ))}
         </div>
       )}
-      {current && (
-        <div className="rounded-3xl border border-hairline bg-card px-6 py-5">
-          <Trajectory steps={current.steps} />
-        </div>
-      )}
+      {current && <CollapsibleTrajectory title="Inspect this sample agent's steps" steps={current.steps} />}
       <CollapsibleFiles
         label="Inspect judge & config files"
         tabs={[
@@ -341,11 +367,7 @@ export function CodeFirst() {
           ))}
         </div>
       )}
-      {truffle && (
-        <div className="rounded-3xl border border-hairline bg-card px-6 py-5">
-          <Trajectory steps={truffle.steps} />
-        </div>
-      )}
+      {truffle && <CollapsibleTrajectory title="Inspect the bad order trace (truffle)" steps={truffle.steps} />}
       <CollapsibleFiles
         label="Inspect underlying judge & rubric files"
         tabs={[
@@ -367,9 +389,9 @@ const ALL_DOTS = ["s19_reliability_s0533", "s19_reliability_s0535", "s19_reliabi
 const AT_VERDICT = "s19_reliability_s0529";
 const ALL_VERDICT = "s19_reliability_s0538";
 const AGENTS = [
-  { variant: "cycle1_profile", label: "cycle1 · 3 tools (app/agent.py)" },
-  { variant: "cycle2_details_and_filters", label: "cycle2 · 4 tools (app/agent.py)" },
-  { variant: "cycle3_gift_history", label: "cycle3 · 5 tools (app/agent.py)" },
+  { variant: "cycle1_profile", label: "3 tools · missing filters & history" },
+  { variant: "cycle2_details_and_filters", label: "4 tools · missing history (flaky)" },
+  { variant: "cycle3_gift_history", label: "5 tools · complete agent" },
 ];
 /** A case the "almost" agent passes on some runs and fails on others (it has no gift history yet). */
 export const FLAKY_CASE = "tr08_tariq_appreciation";

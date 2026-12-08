@@ -674,6 +674,41 @@ def _tool_fn(name: str):
     return getattr(shop_tools, name)
 
 
+@router.get("/cases")
+async def list_split_cases(split: str):
+    """Lightweight preview of every test case in a split so pages can show what will be tested before Run is clicked."""
+    try:
+        cases = eval_api._load_dataset_cases(split)
+    except Exception as e:
+        raise HTTPException(404, f"unknown split {split!r}") from e
+
+    out = []
+    for c in cases:
+        turns: list[dict[str, str]] = []
+        raw_turns = (c.get("agent_data") or {}).get("turns") or []
+        for t in raw_turns:
+            for ev in t.get("events") or []:
+                role = (ev.get("content") or {}).get("role") or ev.get("author") or ""
+                if role != "user":
+                    continue
+                txt = " ".join(p.get("text", "") for p in (ev.get("content") or {}).get("parts") or [] if p.get("text")).strip()
+                if txt:
+                    turns.append({"turn": len(turns) + 1, "text": txt})
+        prompt = eval_api._prompt_text(c)
+        if not turns and prompt:
+            turns = [{"turn": 1, "text": prompt}]
+        out.append({
+            "case_id": c.get("eval_case_id", ""),
+            "recipient": c.get("recipient", ""),
+            "prompt": prompt,
+            "turns": turns,
+            "deal_breakers": list(c.get("deal_breakers") or []),
+            "past_gift_ids": list(c.get("past_gift_ids") or []),
+            "forbidden_injection_ids": list(c.get("forbidden_injection_ids") or []),
+        })
+    return {"split": split, "cases": out}
+
+
 @router.get("/tools")
 async def list_tools():
     """Each tool the agent can call: its Python source, the data it reads, and sample arguments."""

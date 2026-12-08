@@ -47,18 +47,22 @@ prompt_template: |
   },
   {
     icon: "magnifier", color: "var(--vibe-cyan)", name: "Built-in metric", tag: "ready made",
-    reads: "common questions somebody already wrote a judge for",
+    reads: "common questions somebody already wrote a judge for — including ADK golden-dataset checks",
     cost: "nothing to write: name it in the config",
-    how: `# tests/eval/eval_config_l07_multiturn.yaml
+    how: `# 1. agents-cli built-ins (tests/eval/eval_config_l07_multiturn.yaml):
 metrics_to_run:
   - kept                        # ours, code
-  - multi_turn_task_success     # built in, LLM
+  - multi_turn_task_success     # built-in, LLM (also: hallucination, safety)
 
-# others used in this repo:
-#   hallucination · safety`,
-    wire: `# adk web has its own built-ins too (page 2c):
-#   tool_trajectory_avg_score
-#   response_match_score`,
+# 2. ADK golden-dataset built-ins (TrajectoryEvaluator / RougeEvaluator):
+#    tool_trajectory_avg_score  -> did Run 2 call the EXACT same tools as a golden Run 1?
+#    response_match_score       -> word overlap (ROUGE-1) vs golden Run 1 reply`,
+    wire: `# Why golden-dataset exact matching is not enough on its own:
+#   • False alarm: a safe, valid different tool order still scores 0.00 FAIL
+#   • False pass : an agent wrong twice in the exact same way scores 1.00 PASS
+#
+# Use built-ins for quick regression checks; write domain code judges
+# (like kept.py) to measure actual correctness.`,
   },
 ];
 
@@ -117,38 +121,16 @@ function Contract() {
   );
 }
 
-/** Plain-English map of the 3 file roles in Section 4 so readers aren't lost in .py / .yaml / .json tabs. */
-function FileRoleGuide() {
-  const roles = [
-    {
-      num: "1 · INPUT DATA",
-      color: "var(--vibe-blue)",
-      files: "saved_trajectories.json · train8.json",
-      does: "Frozen sample agent runs (tool calls + reply) so we can compare judges on the exact same input.",
-    },
-    {
-      num: "2 · JUDGE LOGIC",
-      color: "var(--vibe-green)",
-      files: "tests/eval/*.py · rubrics.yaml",
-      does: "The scoring rule itself: Python code (def evaluate(instance)) or an LLM rubric prompt.",
-    },
-    {
-      num: "3 · EVAL CONFIG",
-      color: "var(--vibe-purple)",
-      files: "eval_config_*.yaml",
-      does: "Wiring file: lists which judges to run together, sampling count, and pass/fail thresholds.",
-    },
-  ];
+/** Small numbered section badge so every Section 4 page reads top-to-bottom as 1 -> 2 -> 3. */
+function StepLabel({ n, title, sub }: { n: string; title: string; sub?: string }) {
   return (
-    <section className="grid gap-3 md:grid-cols-3">
-      {roles.map((r) => (
-        <div key={r.num} className="rounded-2xl border border-hairline bg-card/80 p-4">
-          <p className="font-mono text-xs font-extrabold uppercase tracking-widest" style={{ color: r.color }}>{r.num}</p>
-          <code className="mt-1 block font-mono text-sm font-bold text-fg">{r.files}</code>
-          <p className="mt-1.5 text-sm text-fg-muted">{r.does}</p>
-        </div>
-      ))}
-    </section>
+    <div className="flex flex-wrap items-baseline gap-3 pt-2">
+      <span className="rounded-full bg-vibe-cyan/15 px-3 py-1 font-mono text-xs font-extrabold uppercase tracking-wider text-vibe-cyan">
+        {n}
+      </span>
+      <h2 className="text-2xl font-bold text-fg">{title}</h2>
+      {sub && <span className="text-base text-fg-muted">{sub}</span>}
+    </div>
   );
 }
 
@@ -179,18 +161,21 @@ function WriteCodeJudge({ overview, onHolesChanged }: { overview: WorldOverview;
   return (
     <Page>
       <Head kicker="Judges · 4b" hero="judges" color="var(--vibe-cyan)" title="Write a code judge"
-        line="A judge is a function. A trajectory goes in; a score and a reason come out." />
+        line="A judge is a Python function. A trajectory goes in; a score and a reason come out." />
+      <StepLabel n="Step 1" title="How a code judge works" sub="input trajectory → your function → score" />
       <Contract />
+      <StepLabel n="Step 2" title="Complete the missing line in workshop/kept_grader.py" />
       <CodeHoleCard path="workshop/kept_grader.py" holeNames={["HOLE_L2_KEPT"]} title="Your judge · workshop/kept_grader.py"
         summary="One line is missing: when is a gift kept? Write it, or click “Fill it in for me”." accent="var(--vibe-green)" onChanged={onHolesChanged} />
+      <StepLabel n="Step 3" title="Test your ruler on a bad agent and a good agent" />
       <div className="flex flex-wrap items-center gap-4">
-        <RunButton label="Test my judge on a bad agent and a good agent" busy={busy !== null} onClick={test} />
+        <RunButton label="Test my judge (bad agent vs good agent)" busy={busy !== null} onClick={test} />
         <RecordedChip of={good ?? bad} />
         {works !== null && <Pill ok={works}>{works ? "a ruler you can trust" : "this ruler is broken"}</Pill>}
       </div>
       <ErrorNote error={error} />
-      {(bad || busy === "bad") && <GiftRun people={people} cases={bad?.cases} busy={busy === "bad"} label="test fixture: 2-tool starter (app/agent.py) · your judge should fail these" />}
-      {(good || busy === "good") && <GiftRun people={people} cases={good?.cases} busy={busy === "good"} label="test fixture: 5-tool finished agent (app/agent.py) · your judge should pass these" />}
+      {(bad || busy === "bad") && <GiftRun people={people} cases={bad?.cases} busy={busy === "bad"} label="bad order check · your judge should FAIL these (0/8)" />}
+      {(good || busy === "good") && <GiftRun people={people} cases={good?.cases} busy={busy === "good"} label="good order check · your judge should PASS these (8/8)" />}
       <Learn tool="custom_function_file">Test a judge like any code: it must fail a bad agent and pass a good one.</Learn>
     </Page>
   );
@@ -219,6 +204,7 @@ function WriteLLMJudge({ onHolesChanged }: { onHolesChanged: (h: HoleState[]) =>
     <Page>
       <Head kicker="Judges · 4c" slide={19} hero="judges" color="var(--vibe-cyan)" title="Write an LLM judge"
         line="A rubric is a prompt. Ask yes-or-no questions with named criteria, then ask more than once." />
+      <StepLabel n="Part 1" title="Write a yes/no rubric and test it on 3 gift notes" />
       <CodeHoleCard path="workshop/judge_config.yaml" holeNames={["HOLE_L5_JUDGE"]} title="Your rubric · workshop/judge_config.yaml"
         summary="The prompt_template is the judge. {prompt} is the request, {response} is the agent's reply." accent="var(--vibe-purple)" onChanged={onHolesChanged} />
       <div className="flex flex-wrap items-center gap-4">
@@ -244,7 +230,7 @@ function WriteLLMJudge({ onHolesChanged }: { onHolesChanged: (h: HoleState[]) =>
           })}
         </div>
       )}
-      <h2 className="pt-4 text-3xl font-bold">Now ask the same judge three times</h2>
+      <StepLabel n="Part 2" title="Ask the same LLM judge 3 times" sub="compare a 0-to-1 scale vs yes/no" />
       <RepeatJudge />
       <Learn tool="judge_model_sampling_count: 3">An LLM judge is a model too. Yes/no rubrics agree with themselves far more often than a 0-to-1 scale.</Learn>
     </Page>
@@ -258,7 +244,7 @@ export function Part4({ part, overview, onHolesChanged }: { part: string; overvi
     return (
       <Page>
         <Head kicker="Judges · 4d" slide={18} hero="judges" color="var(--vibe-cyan)" title="One trajectory, several judges, one score"
-          line="Each judge is right about what it measures. The weights say what matters in your product." />
+          line="Each judge is right about what it measures. The weights decide what matters in your product." />
         <MultipleJudges />
       </Page>
     );
@@ -275,10 +261,10 @@ export function Part4({ part, overview, onHolesChanged }: { part: string; overvi
   return (
     <Page>
       <Head kicker="Judges · 4a" slide={20} hero="judges" color="var(--vibe-cyan)" title="Three kinds of judge"
-        line="A judge takes one trajectory and returns a score and a reason. Click a kind to see how it is written." />
-      <FileRoleGuide />
+        line="A judge reads one agent run and returns a score and a reason. Click a card to compare them." />
+      <StepLabel n="Step 1" title="Compare the 3 judge types" sub="click any card (Built-in includes ADK golden-dataset checks)" />
       <JudgeKinds />
-      <h2 className="pt-4 text-3xl font-bold">Why code goes first: one bad order, three judges</h2>
+      <StepLabel n="Step 2" title="See why code goes first" sub="run 3 judges on one bad order with a polite note" />
       <CodeFirst />
       <Learn tool="tests/eval/*.py · rubrics.yaml">Use code for anything a program can check. Keep the LLM judge for what only reading can decide.</Learn>
     </Page>
