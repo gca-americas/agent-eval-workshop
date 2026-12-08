@@ -193,19 +193,15 @@ Starting Hearth & Ribbon Eval Workbench on http://0.0.0.0:4700
 
 👉🖥 Look at the chip in the top bar. **Ready** means the store is there, the
 credentials are set, and the model answered a test call. If it says **Setup
-problem**, click it: each row says what is missing.
-
-Three more controls sit in the top bar. **Giftshop** opens the store the
-agent shops in, so you can look up any product ID you see in a result.
-**adk web** opens ADK's own developer UI on the same agents. **Live |
-Recorded** chooses what the Run buttons do.
+problem**, click it: each row says what is missing. Next to it, **adk web**
+opens ADK's developer UI on the same agents.
 
 > aside positive
-> **No model access, or slow wifi?** Switch the top bar to **Recorded**.
-> Every Run button then shows a run we saved earlier, marked *recorded run*
-> with its date, and the model is not called. If a live run fails, the
-> workbench also falls back to the recorded run by itself and tells you why.
-> The Try-your-own boxes need **Live**. To make fresh recordings with your
+> **No model access, or slow wifi?** Click **Ready** in the top bar and switch
+> **Run mode** to **Recorded**. Every Run button then replays a saved run
+> instantly (marked *recorded run* with its date) without calling the model. If
+> a live run fails, the workbench also falls back automatically and tells you
+> why. The Try-your-own boxes need **Live**. To refresh recordings with your
 > own model access, run `uv run python scripts/record_runs.py`.
 
 ### Repository layout
@@ -248,8 +244,7 @@ the agent made: `search_catalog_basic`, then `place_order`. It never looked
 up who the gift was for. **Open in adk web** copies that exact run into adk
 web so you can step through its events.
 
-👉🖥 Below, the four panels are the whole workshop in one row, and **Open
-the Giftshop** lets you browse the store and shop with the agent by hand.
+👉🖥 Below, the four panels show the whole workshop in one row.
 
 **What to expect and why.** We got **0 / 8**. The day-one agent has two
 tools, a search with no filters and an order button. It cannot know about

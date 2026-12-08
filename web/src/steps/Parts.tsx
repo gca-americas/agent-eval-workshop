@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, Check, ChevronDown, ChevronUp, Copy, FileCode2, ShieldAlert, Store, Terminal } from "lucide-react";
+import { Check, ChevronDown, ChevronUp, Copy, FileCode2, ShieldAlert, Terminal } from "lucide-react";
 import { api } from "../lib/api";
 import {
   lab, type AgentInfo, type CasePreview, type Preflight, type RepeatResponse, type TeamInfo, type ToolInfo, type ToolResult, type TryResponse,
@@ -9,7 +9,7 @@ import {
 import { setRunMode, useRunMode } from "../lib/mode";
 import type { EvalRunResult, HoleState, WorldOverview } from "../lib/types";
 import {
-  AdkLink, DiagramCard, ErrorNote, FileTabs, GREEN, Page, Pill, RecordedChip, RED, RunButton, Trajectory, type FileTab,
+  AdkLink, DiagramCard, ErrorNote, FileTabs, GREEN, ModeSwitch, Page, Pill, RecordedChip, RED, RunButton, Trajectory, type FileTab,
 } from "../components/lab";
 import { AdkFrame, GiftRun, Head, Hero, Learn } from "../components/gift";
 import { AgentIdentityBar } from "../components/AgentBanner";
@@ -69,11 +69,6 @@ function GiftCrisis({ overview }: { overview: WorldOverview }) {
       <GiftRun people={people} cases={run?.cases} busy={busy} label="baseline: day_one (app/agent.py · 2 tools) · click a friend to see why" />
       <StorylineDiagram />
       <AppVsWorkbenchDiagram />
-      <div className="flex justify-center">
-        <Link to="/shop" className="inline-flex items-center gap-3 rounded-full border-2 border-vibe-amber/50 bg-vibe-amber/10 px-7 py-3.5 text-xl font-bold text-vibe-amber hover:bg-vibe-amber/20">
-          <Store size={22} /> Open the Giftshop and shop with the agent yourself <ArrowRight size={20} />
-        </Link>
-      </div>
     </Page>
   );
 }
@@ -551,7 +546,7 @@ function TryOwn({
         <RunButton label="Run 1 custom test" busy={busy} disabled={mode === "recorded" || !text.trim()} onClick={run} />
       </div>
       {mode === "recorded" && (
-        <p className="font-mono text-sm text-fg-muted">Testing your own typed text calls the live model — switch the top bar to Live.</p>
+        <p className="font-mono text-sm text-fg-muted">Testing your own typed text calls the live model — click Ready in the top bar and switch to Live.</p>
       )}
       <ErrorNote error={err} />
       {res && (
@@ -812,6 +807,7 @@ export function PartSummary() {
 export function PreflightChip() {
   const [state, setState] = useState<Preflight | null>(null);
   const [open, setOpen] = useState(false);
+  const mode = useRunMode();
   useEffect(() => {
     lab.preflight().then(
       (p) => {
@@ -831,18 +827,27 @@ export function PreflightChip() {
         style={{ color: state ? (ok ? "var(--kept)" : "var(--returned)") : GRAY }}
       >
         <span className="h-2.5 w-2.5 rounded-full" style={{ background: state ? (ok ? "#34a853" : "#ea4335") : "#d9d9de" }} />
-        {state ? (ok ? "Ready" : "Setup problem") : "Checking"}
+        {state ? (ok ? (mode === "recorded" ? "Ready · Recorded" : "Ready") : "Setup problem") : "Checking"}
       </button>
       {open && state && (
-        <div className="absolute right-0 top-full z-50 mt-2 w-[26rem] rounded-2xl border border-hairline bg-card p-4 shadow-xl">
-          {state.rows.map((r) => (
-            <p key={r.name} className="flex gap-3 py-1 font-mono text-base">
-              <span style={{ color: r.ok ? "var(--kept)" : "var(--returned)" }}>{r.ok ? "✓" : "✗"}</span>
-              <span>
-                <b>{r.name}</b> <span className="text-fg-muted">{r.detail}</span>
-              </span>
-            </p>
-          ))}
+        <div className="absolute right-0 top-full z-50 mt-2 w-[26rem] space-y-3 rounded-2xl border border-hairline bg-card p-4 shadow-xl">
+          <div>
+            {state.rows.map((r) => (
+              <p key={r.name} className="flex gap-3 py-1 font-mono text-sm">
+                <span style={{ color: r.ok ? "var(--kept)" : "var(--returned)" }}>{r.ok ? "✓" : "✗"}</span>
+                <span>
+                  <b>{r.name}</b> <span className="text-fg-muted">{r.detail}</span>
+                </span>
+              </p>
+            ))}
+          </div>
+          <div className="flex items-center justify-between gap-3 border-t border-hairline pt-3">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-fg-muted">Run mode</p>
+              <p className="text-xs text-fg-muted">Live calls Gemini; Recorded replays saved runs instantly.</p>
+            </div>
+            <ModeSwitch />
+          </div>
         </div>
       )}
     </div>
