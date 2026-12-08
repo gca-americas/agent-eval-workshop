@@ -298,9 +298,12 @@ fi
 # ── 7 · build UI, start workbench in background, start GiftStudio deploy ─────
 say "6 · Starting EvalStudio Workbench & background GiftStudio deploy"
 mkdir -p runs
-(cd web && ([ -d node_modules ] || npm install --no-fund --no-audit >/dev/null 2>&1) && npm run build >/dev/null 2>&1) || die \
+# scripts/build_web.sh repairs a partial node_modules and prints the reason when it fails.
+scripts/build_web.sh || die \
     "The Workbench UI did not build." \
-    "Run it by hand to see why:  cd web && npm install && npm run build"
+    "The reason is printed above, and the full output is in runs/web_build.log." \
+    "To see everything as it runs:  VERBOSE=1 scripts/build_web.sh" \
+    "Then re-run:  ./setup_codelab.sh"
 tick "built Workbench UI (web/dist)"
 
 PORT="$PORT" scripts/restart.sh >/dev/null || die \

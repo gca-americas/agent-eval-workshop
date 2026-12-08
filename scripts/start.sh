@@ -15,7 +15,7 @@ mkdir -p runs
 
 if [ ! -f web/dist/index.html ]; then
   echo "Building Workbench UI (web/dist)..."
-  (cd web && ([ -d node_modules ] || npm install --no-fund --no-audit) && npm run build)
+  scripts/build_web.sh
 fi
 
 echo "$$" > runs/lab.pid

@@ -7,7 +7,7 @@ PORT="${1:-${PORT:-4700}}"
 
 if [ ! -f web/dist/index.html ]; then
   echo "Building visual frontend (web/dist)..."
-  (cd web && npm install && npm run build)
+  scripts/build_web.sh
 fi
 
 echo "Starting Hearth & Ribbon Eval Workbench on http://0.0.0.0:${PORT}"

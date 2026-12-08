@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { motion } from "framer-motion";
+import { motion, type MotionProps } from "framer-motion";
 import { CheckCircle2, Circle, Code2, Sparkles } from "lucide-react";
 import { api } from "../lib/api";
 import type { EvalCaseResult, EvalRunResult, HoleState, WorldOverview } from "../lib/types";
@@ -17,6 +17,15 @@ import type { Override } from "../components/SlideDiagram";
 
 const KEPT = "var(--kept)";
 const RETURNED = "var(--returned)";
+
+/**
+ * How much of an SVG path is drawn, 0 to 1, for framer-motion's `initial` and `animate`.
+ * framer-motion animates `pathLength` as a number. csstype 3.2 added a CSS property of the same
+ * name typed as a string, and the two types cannot both hold, so with that version `tsc` rejects
+ * the plain object. The value is the same at run time under every version.
+ */
+const drawnFrom = (pathLength: number) => ({ pathLength }) as unknown as MotionProps["initial"];
+const drawnTo = (pathLength: number) => ({ pathLength }) as unknown as MotionProps["animate"];
 
 function trainPeople(overview: WorldOverview, split: "train8" | "holdout8" = "train8") {
   return overview[split].map((r) => ({ name: r.recipient_name, avatar: r.avatar }));
@@ -121,8 +130,8 @@ function Mountain({ runs, busy }: { runs: (EvalRunResult | null)[]; busy: boolea
             stroke="var(--vibe-green)"
             strokeWidth="5"
             strokeLinecap="round"
-            initial={{ pathLength: (pts.length - 2) / Math.max(1, pts.length - 1) }}
-            animate={{ pathLength: 1 }}
+            initial={drawnFrom((pts.length - 2) / Math.max(1, pts.length - 1))}
+            animate={drawnTo(1)}
             transition={{ duration: 0.9 }}
           />
         </>

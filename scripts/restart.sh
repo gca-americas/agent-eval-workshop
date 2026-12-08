@@ -6,16 +6,19 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 PORT="${PORT:-4700}"
+PULLED=0
 
 if [ "${1:-}" = "--pull" ]; then
   git pull --ff-only
+  PULLED=1
 fi
 
 scripts/stop.sh "$PORT" >/dev/null 2>&1 || true
 
 mkdir -p runs
-if [ ! -f web/dist/index.html ]; then
-  (cd web && ([ -d node_modules ] || npm install --no-fund --no-audit >/dev/null 2>&1) && npm run build >/dev/null 2>&1)
+# The built page is not in git: build it when it is missing, and again after a pull.
+if [ "$PULLED" -eq 1 ] || [ ! -f web/dist/index.html ]; then
+  scripts/build_web.sh
 fi
 
 PORT="$PORT" nohup scripts/start.sh "$PORT" > runs/lab.log 2>&1 &

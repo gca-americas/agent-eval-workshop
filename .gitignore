@@ -240,3 +240,6 @@ package-lock.json
 /runs/
 /giftstudio/_bundle/
 /workshop/.carved
+
+# Written by every `tsc -b`; tracking it leaves the checkout modified after each build
+*.tsbuildinfo
