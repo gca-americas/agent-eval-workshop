@@ -338,9 +338,9 @@ const ALL_DOTS = ["s19_reliability_s0533", "s19_reliability_s0535", "s19_reliabi
 const AT_VERDICT = "s19_reliability_s0529";
 const ALL_VERDICT = "s19_reliability_s0538";
 const AGENTS = [
-  { variant: "cycle1_profile", label: "half-built" },
-  { variant: "cycle2_details_and_filters", label: "almost" },
-  { variant: "cycle3_gift_history", label: "full" },
+  { variant: "cycle1_profile", label: "cycle1 · 3 tools (app/agent.py)" },
+  { variant: "cycle2_details_and_filters", label: "cycle2 · 4 tools (app/agent.py)" },
+  { variant: "cycle3_gift_history", label: "cycle3 · 5 tools (app/agent.py)" },
 ];
 /** A case the "almost" agent passes on some runs and fails on others (it has no gift history yet). */
 export const FLAKY_CASE = "tr08_tariq_appreciation";

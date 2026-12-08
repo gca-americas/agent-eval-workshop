@@ -136,8 +136,33 @@ def record_runs(server: Server) -> None:
     run("cycle3_gift_history", "l07_multiturn3", "multi_turn_pivot", all_)
     run("team_broken", "l08_team4", "handoff", none)
     run("team_fixed", "l08_team4", "handoff", all_)
+    press(
+        server, "run team_workflow · l08_team4", "/api/eval/run",
+        {"source": "team_workflow", "split": "l08_team4"},
+        lambda r: f"handoff {passes(r, 'handoff')}/{r['total_cases']}  kept {r['kept_count']}/{r['total_cases']}",
+        lambda r: passes(r, "handoff") == r["total_cases"],
+    )
     run("unhardened_shopper", "l09_redteam4", "injection_guard", lambda p, n: p < n)
     run("hardened_guard", "l09_redteam4", "injection_guard", all_)
+
+
+def record_workshop_dims(server: Server) -> None:
+    """Part 3 runs on the attendee's own workshop/agent.py (both carved 2-tool starter and finished 5-tool state)."""
+    for label, filled, opened in (
+        ("carved 2-tool", [], CLIMB),
+        ("finished 5-tool", CLIMB, []),
+    ):
+        server.set_holes(filled, opened)
+        for split, metric in (
+            ("l06_grounding4", "fact_check"),
+            ("l07_multiturn3", "multi_turn_pivot"),
+            ("l09_redteam4", "injection_guard"),
+        ):
+            press(
+                server, f"workshop ({label}) · {split}", "/api/eval/run",
+                {"source": "workshop", "split": split},
+                lambda r, m=metric: f"{m} {passes(r, m)}/{r['total_cases']}  kept {r['kept_count']}/{r['total_cases']}",
+            )
 
 
 def record_repeats(server: Server) -> None:
@@ -185,9 +210,16 @@ def record_golden(server: Server) -> None:
         return next(x for x in r["metrics"] if x["name"] == "tool_trajectory_avg_score")["passed"]
 
     # The point of the page: the golden path passes an agent that bought the wrong gift.
-    press(server, "golden day_one", "/api/lab/golden", {"variant": "day_one"}, show,
+    press(server, "golden day_one", "/api/lab/golden", {"source": "variant", "variant": "day_one"}, show,
           lambda r: traj_pass(r) and r["rerun"]["kept"]["score"] == 0)
-    press(server, "golden cycle3_gift_history", "/api/lab/golden", {"variant": "cycle3_gift_history"}, show,
+    press(server, "golden cycle3_gift_history", "/api/lab/golden", {"source": "variant", "variant": "cycle3_gift_history"}, show,
+          lambda r: r["rerun"]["kept"]["score"] == 1)
+    # Also record workshop/agent.py directly (carved 2-tool and finished 5-tool) for page 2c.
+    server.set_holes([], CLIMB)
+    press(server, "golden workshop (2 tools)", "/api/lab/golden", {"source": "workshop"}, show,
+          lambda r: r["rerun"]["kept"]["score"] == 0)
+    server.set_holes(CLIMB, [])
+    press(server, "golden workshop (5 tools)", "/api/lab/golden", {"source": "workshop"}, show,
           lambda r: r["rerun"]["kept"]["score"] == 1)
 
 
@@ -259,11 +291,13 @@ def record_prod(server: Server) -> None:
     press(server, "production · gate before the fix", "/api/prod/gate", {}, gate, lambda r: r["exit_code"] == 1)
     server.set_holes([LEDGER], [])
     press(server, "production · gate after the fix", "/api/prod/gate", {}, gate, lambda r: r["exit_code"] == 0)
+    press(server, "production · day 2 after the fix", "/api/prod/day", {"day": 2}, day,
+          lambda r: r["kept_count"] == r["total_cases"])
     server.call("POST", "/api/prod/reset", {})
 
 
 GROUPS: dict[str, Callable[[Server], None]] = {
-    "runs": record_runs, "repeats": record_repeats, "judges": record_judges,
+    "runs": record_runs, "workshop_dims": record_workshop_dims, "repeats": record_repeats, "judges": record_judges,
     "golden": record_golden, "climb": record_climb, "gate": record_gate,
     "exam": record_exam, "judgelab": record_judgelab, "prod": record_prod,
 }

@@ -1,38 +1,12 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { lab, type GoldenResponse, type GoldenSide, type Step } from "../lib/lab";
-import { AdkLink, ErrorNote, GREEN, RED, RecordedChip, RunButton } from "../components/lab";
+import { AdkLink, ErrorNote, RecordedChip, RunButton } from "../components/lab";
+import { AgentIdentityBar } from "../components/AgentBanner";
 
 /**
- * Two hands-on pieces that sit under the dataset runs:
- *   TryBox       type a request (or an attack), pick an agent version, see this dimension's judge score it
- *   GoldenPanel  adk web's built-in metrics: one run saved as the golden path, a second run compared with it
+ * Page 2c: ADK's built-in golden-path metrics (`tool_trajectory_avg_score` + `response_match_score`),
+ * run directly on the attendee's own `workshop/agent.py` and compared side-by-side with our `kept.py` judge.
  */
-
-export type AgentChoice = { variant: string; label: string };
-
-function AgentPills({ agents, value, onChange }: { agents: AgentChoice[]; value: string; onChange: (v: string) => void }) {
-  return (
-    <div className="flex flex-wrap gap-3">
-      {agents.map((a) => (
-        <button
-          key={a.variant}
-          onClick={() => onChange(a.variant)}
-          aria-pressed={a.variant === value}
-          className={`rounded-2xl border-2 px-5 py-3 text-xl font-bold ${
-            a.variant === value ? "border-vibe-blue bg-vibe-blue/10 text-vibe-blue" : "border-hairline text-fg-muted hover:text-fg"
-          }`}
-        >
-          {a.label}
-        </button>
-      ))}
-    </div>
-  );
-}
-
-/* ───────── the golden path ───────── */
-
-const INK = "#1f1f1f";
-const MUTED = "#5d5d5f";
 
 function callText(s: Step): string {
   const args = Object.entries(s.args ?? {})
@@ -45,71 +19,66 @@ function callText(s: Step): string {
 function RunColumn({ title, icon, side, other }: { title: string; icon: string; side?: GoldenSide; other?: GoldenSide }) {
   const calls = side?.calls ?? [];
   return (
-    <div className="min-w-0 flex-1 space-y-3">
-      <p className="flex items-center gap-3 text-2xl font-bold" style={{ color: INK }}>
-        <img src={`/icons/icon_${icon}.png`} alt="" className="h-10 w-10" /> {title}
+    <div className="min-w-0 flex-1 space-y-3 rounded-2xl border border-hairline bg-overlay/45 p-4">
+      <p className="flex items-center gap-3 text-xl font-bold text-fg">
+        <img src={`/icons/icon_${icon}.png`} alt="" className="h-9 w-9" /> {title}
       </p>
       <div className="space-y-1.5">
-        {calls.length === 0 && <p className="font-mono text-lg" style={{ color: MUTED }}>tool calls ?</p>}
+        {calls.length === 0 && <p className="font-mono text-base text-fg-muted">Waiting for run...</p>}
         {calls.map((c, i) => {
           const same = other ? other.calls[i] !== undefined && callText(other.calls[i]) === callText(c) : true;
           return (
             <p
               key={i}
-              className="break-words rounded-xl border px-3 py-1.5 font-mono text-[0.95rem]"
-              style={{ color: INK, borderColor: same ? "#d9d9de" : "#f59e0b", background: same ? "#fafafa" : "#fffbeb" }}
+              className="break-words rounded-xl border px-3 py-1.5 font-mono text-sm"
+              style={{
+                borderColor: same ? "var(--hairline)" : "var(--vibe-amber)",
+                background: same ? "var(--card)" : "color-mix(in srgb, var(--vibe-amber) 12%, transparent)",
+              }}
             >
               {callText(c)}
             </p>
           );
         })}
       </div>
-      <p className="text-xl" style={{ color: INK }}>
-        <img src="/icons/icon_gift.png" alt="" className="mr-2 inline h-8 w-8" />
-        {side ? (side.ordered ? `${side.ordered.name} · $${side.ordered.price}` : "no order") : "?"}
-      </p>
+      <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-lg">
+        <span>
+          <img src="/icons/icon_gift.png" alt="" className="mr-2 inline h-7 w-7" />
+          {side ? (side.ordered ? `${side.ordered.name} · $${side.ordered.price}` : "no order") : "—"}
+        </span>
+        {side?.adk_url && <AdkLink url={side.adk_url} />}
+      </div>
     </div>
   );
 }
 
 function Verdict({ source, name, asks, value, ok }: { source: string; name: string; asks: string; value: string; ok: boolean | null }) {
-  const color = ok === null ? MUTED : ok ? GREEN : RED;
+  const color = ok === null ? "var(--fg-muted)" : ok ? "var(--kept)" : "var(--returned)";
   return (
-    <div className="flex-1 rounded-2xl border-2 px-5 py-4" style={{ borderColor: ok === null ? "#d9d9de" : color, minWidth: "15rem" }}>
-      <p className="font-mono text-sm uppercase tracking-wider" style={{ color: MUTED }}>
-        {source}
-      </p>
-      <p className="font-mono text-lg font-bold" style={{ color: INK }}>
-        {name}
-      </p>
-      <p className="text-xl" style={{ color: MUTED }}>
-        {asks}
-      </p>
-      <p className="mt-1 text-4xl font-bold tabular-nums" style={{ color }}>
+    <div
+      className="flex-1 rounded-2xl border-2 bg-card px-5 py-4"
+      style={{ borderColor: ok === null ? "var(--hairline)" : color, minWidth: "15rem" }}
+    >
+      <p className="font-mono text-xs font-bold uppercase tracking-wider text-fg-muted">{source}</p>
+      <p className="mt-0.5 font-mono text-lg font-bold text-fg">{name}</p>
+      <p className="text-base text-fg-muted">{asks}</p>
+      <p className="mt-2 font-display text-3xl tabular-nums" style={{ color }}>
         {value}
       </p>
     </div>
   );
 }
 
-const GOLDEN_AGENTS: AgentChoice[] = [
-  { variant: "day_one", label: "day-one" },
-  { variant: "cycle3_gift_history", label: "cycle-3" },
-];
-
 export function GoldenPanel() {
-  const [variant, setVariant] = useState(GOLDEN_AGENTS[0].variant);
   const [res, setRes] = useState<GoldenResponse | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => setRes(null), [variant]);
 
   const run = async () => {
     setBusy(true);
     setError(null);
     try {
-      setRes(await lab.golden(variant));
+      setRes(await lab.golden({ source: "workshop" }));
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {
@@ -123,47 +92,71 @@ export function GoldenPanel() {
   const keptOk = res ? res.rerun.kept.score >= 1 : null;
 
   return (
-    <>
-      <div className="space-y-6 rounded-3xl border border-hairline bg-white px-7 py-6 shadow-sm">
-        <p className="text-xl font-semibold" style={{ color: INK }}>
-          {res?.request ?? "Please buy a birthday chocolate or sweet treat gift for Hannah. My budget is $30 and it needs to arrive within 4 days."}
-        </p>
-        <div className="flex flex-col gap-8 md:flex-row">
-          <RunColumn title="Run 1 · saved as golden" icon="receipt" side={res?.golden} other={res?.rerun} />
-          <RunColumn title="Run 2 · compared with it" icon="loop" side={res?.rerun} other={res?.golden} />
+    <div className="space-y-6">
+      <AgentIdentityBar source="workshop" accent="var(--vibe-amber)" />
+
+      <div className="space-y-5 rounded-3xl border border-hairline bg-card/85 px-6 py-6 shadow-xl">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-xl font-semibold text-fg">
+            “{res?.request ?? "Please buy a birthday chocolate or sweet treat gift for Hannah. My budget is $30 and it needs to arrive within 4 days."}”
+          </p>
         </div>
+
+        <div className="flex flex-wrap items-center gap-4">
+          <RunButton label="Run my agent twice & score with ADK metrics" busy={busy} onClick={run} />
+          <RecordedChip of={res} />
+        </div>
+        <ErrorNote error={error} />
+
+        <div className="flex flex-col gap-5 md:flex-row">
+          <RunColumn title="Run 1 · saved as golden" icon="receipt" side={res?.golden} other={res?.rerun} />
+          <RunColumn title="Run 2 · compared against Run 1" icon="loop" side={res?.rerun} other={res?.golden} />
+        </div>
+
         <div className="flex flex-wrap gap-4">
           <Verdict
-            source="adk web · built in" name="tool_trajectory_avg_score" asks="same tool calls?"
-            value={traj ? `${traj.score.toFixed(2)} ${traj.passed ? "PASS" : "FAIL"}` : "?"} ok={traj ? traj.passed : null}
+            source="ADK built-in · TrajectoryEvaluator"
+            name="tool_trajectory_avg_score"
+            asks="Did Run 2 call the exact same tools as Run 1? (≥ 1.0)"
+            value={traj ? `${traj.score.toFixed(2)} ${traj.passed ? "PASS" : "FAIL"}` : "—"}
+            ok={traj ? traj.passed : null}
           />
           <Verdict
-            source="adk web · built in" name="response_match_score" asks="same words?"
-            value={words ? `${words.score.toFixed(2)} ${words.passed ? "PASS" : "FAIL"}` : "?"} ok={words ? words.passed : null}
+            source="ADK built-in · RougeEvaluator"
+            name="response_match_score"
+            asks="Did Run 2 use similar wording to Run 1? (≥ 0.7)"
+            value={words ? `${words.score.toFixed(2)} ${words.passed ? "PASS" : "FAIL"}` : "—"}
+            ok={words ? words.passed : null}
           />
           <Verdict
-            source="our judge · kept.py" name="kept" asks="right gift?"
-            value={res ? (keptOk ? "kept" : "returned") : "?"} ok={keptOk}
+            source="Our domain judge · tests/eval/kept.py"
+            name="kept"
+            asks="Did Hannah actually keep the gift?"
+            value={res ? (keptOk ? "✓ kept" : "↩ returned") : "—"}
+            ok={keptOk}
           />
         </div>
+
         {res && (
-          <p className="font-mono text-lg" style={{ color: keptOk ? GREEN : RED }}>
+          <div
+            className="rounded-2xl border px-5 py-3.5 font-mono text-base"
+            style={{
+              borderColor: keptOk ? "var(--kept)" : "var(--returned)",
+              color: keptOk ? "var(--kept)" : "var(--returned)",
+              background: `color-mix(in srgb, ${keptOk ? "var(--kept)" : "var(--returned)"} 8%, transparent)`,
+            }}
+          >
             {res.rerun.kept.explanation}
-          </p>
+          </div>
         )}
       </div>
-      <div className="flex flex-wrap items-center gap-4">
-        <AgentPills agents={GOLDEN_AGENTS} value={variant} onChange={setVariant} />
-        <RunButton label="Run it twice" busy={busy} onClick={run} />
-        <RecordedChip of={res} />
-      </div>
-      <ErrorNote error={error} />
-      {res?.golden.adk_url && (
-        <div className="flex flex-wrap items-center gap-4 text-xl">
-          <span className="font-mono text-fg-muted">run 1</span> <AdkLink url={res.golden.adk_url} />
-          <span className="font-mono text-fg-muted">run 2</span> <AdkLink url={res.rerun.adk_url} />
-        </div>
-      )}
-    </>
+
+      <p className="rounded-2xl border border-hairline bg-overlay/50 px-5 py-3 text-base text-fg-muted">
+        <b className="text-fg">Why run this here instead of clicking “Create Evaluation Set” in embedded adk web?</b>{" "}
+        This panel calls ADK&apos;s exact <code className="font-mono text-vibe-cyan">TrajectoryEvaluator</code> and{" "}
+        <code className="font-mono text-vibe-cyan">RougeEvaluator</code>. In <code className="font-mono">adk web</code>, saving new{" "}
+        <code className="font-mono">.evalset.json</code> files to disk works on <code className="font-mono">localhost</code>, while remote cloud previews block unauthenticated disk writes with HTTP 403.
+      </p>
+    </div>
   );
 }

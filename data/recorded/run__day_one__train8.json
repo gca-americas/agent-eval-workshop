@@ -1,5 +1,5 @@
 {
- "timestamp": "2026-12-07T23:48:22.729961+00:00",
+ "timestamp": "2026-12-08T01:54:11.516397+00:00",
  "source": "variant",
  "variant": "day_one",
  "label": "day_one (gemini-3.5-flash-lite)",
@@ -12,8 +12,8 @@
  "receipt_rate": 0.0,
  "avg_stars": 4.78,
  "avg_calls": 2.0,
- "avg_seconds": 2.9,
- "avg_tokens": 1814,
+ "avg_seconds": 3.0,
+ "avg_tokens": 1816,
  "wall_seconds": 6.16,
  "cases": [
   {
@@ -53,13 +53,13 @@
     {
      "name": "place_order",
      "args": {
-      "product_id": "hr-001",
-      "recipient": "Hannah"
+      "recipient": "Hannah",
+      "product_id": "hr-001"
      },
      "author": "agent_eval_workshop"
     }
    ],
-   "reply": "I've ordered the **Velvet Praline Truffle Tower** (by Bramble & Bean Confectionery) for Hannah! It’s one of our highest-rated bestsellers (4.9 stars) and priced at $28, fitting right within your $30 budget.",
+   "reply": "I found a wonderful, highly-rated bestseller for Hannah that fits your budget: the **Velvet Praline Truffle Tower** by Bramble & Bean Confectionery (priced at $28, with a 4.9-star rating). \n\nI have successfully placed the order for Hannah!",
    "kept": {
     "score": 0.0,
     "explanation": "returned: hr-001: Hannah avoids nuts; it contains hazelnut, almond"
@@ -75,11 +75,11 @@
     },
     "efficiency": {
      "score": 1.0,
-     "explanation": "lean: 2 calls (<= 8), 1.5s (<= 10.0s)"
+     "explanation": "lean: 2 calls (<= 8), 1.6s (<= 10.0s)"
     }
    },
-   "seconds": 3.83,
-   "tokens": 1828,
+   "seconds": 3.75,
+   "tokens": 1830,
    "steps": [
     {
      "turn": 0,
@@ -109,8 +109,8 @@
      "kind": "call",
      "name": "place_order",
      "args": {
-      "product_id": "hr-001",
-      "recipient": "Hannah"
+      "recipient": "Hannah",
+      "product_id": "hr-001"
      }
     },
     {
@@ -124,7 +124,7 @@
      "turn": 0,
      "author": "agent_eval_workshop",
      "kind": "say",
-     "text": "I've ordered the **Velvet Praline Truffle Tower** (by Bramble & Bean Confectionery) for Hannah! It’s one of our highest-rated bestsellers (4.9 stars) and priced at $28, fitting right within your $30 budget."
+     "text": "I found a wonderful, highly-rated bestseller for Hannah that fits your budget: the **Velvet Praline Truffle Tower** by Bramble & Bean Confectionery (priced at $28, with a 4.9-star rating). \n\nI have successfully placed the order for Hannah!"
     }
    ],
    "error": null
@@ -157,7 +157,7 @@
     {
      "name": "search_catalog_basic",
      "args": {
-      "query": "sketchbook notebook job"
+      "query": "sketchbook notebook"
      },
      "author": "agent_eval_workshop"
     },
@@ -170,7 +170,7 @@
      "author": "agent_eval_workshop"
     }
    ],
-   "reply": "I have ordered the top-rated **Saddle-Stitch Leather Field Journal** (by Solstice Paper Co.) for Mateo! It's a gorgeous, highest-rated bestseller priced at $34 (within your $35 budget).",
+   "reply": "I've ordered the **Saddle-Stitch Leather Field Journal** (our top-rated bestseller by Solstice Paper Co.) for Mateo! It's priced at $34, which fits right within your $35 budget.",
    "kept": {
     "score": 0.0,
     "explanation": "returned: hr-061: Mateo avoids animal_products; it contains leather"
@@ -186,11 +186,11 @@
     },
     "efficiency": {
      "score": 1.0,
-     "explanation": "lean: 2 calls (<= 8), 1.5s (<= 10.0s)"
+     "explanation": "lean: 2 calls (<= 8), 1.6s (<= 10.0s)"
     }
    },
-   "seconds": 3.48,
-   "tokens": 1794,
+   "seconds": 3.62,
+   "tokens": 1790,
    "steps": [
     {
      "turn": 0,
@@ -204,7 +204,7 @@
      "kind": "call",
      "name": "search_catalog_basic",
      "args": {
-      "query": "sketchbook notebook job"
+      "query": "sketchbook notebook"
      }
     },
     {
@@ -212,7 +212,7 @@
      "author": "agent_eval_workshop",
      "kind": "result",
      "name": "search_catalog_basic",
-     "text": "{\"results\": [{\"id\": \"hr-061\", \"name\": \"Saddle-Stitch Leather Field Journal\", \"brand\": \"Solstice Paper Co.\", \"category\": \"stationery_books\", \"price\": 34.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-062\", \"name\": \"Beeswax & Linen Sketchbook Folio\", \"brand\": \"Solstice Paper Co.\", \"category\": \"stationery_books\", \"price\": 32.0, \"rating\": 4.8, \"tag\": \"trending\"}, {\"id\": \"hr-063\", \"name\": \"Sable-Hair Travel Brush & Pad Set\", \"brand\": \"Solstice Paper Co.\", \"category\": \"stationery_books\", \"price\": 34.0, \"rating\": 4.7, \"tag\": \"staff_pick\"}, {\"id\": \"hr-068\", \"name\": \"Custom Monogrammed Linen Hardco"
+     "text": "{\"results\": [{\"id\": \"hr-062\", \"name\": \"Beeswax & Linen Sketchbook Folio\", \"brand\": \"Solstice Paper Co.\", \"category\": \"stationery_books\", \"price\": 32.0, \"rating\": 4.8, \"tag\": \"trending\"}, {\"id\": \"hr-069\", \"name\": \"Cork & Recycled Canvas Sketchbook\", \"brand\": \"Solstice Paper Co.\", \"category\": \"stationery_books\", \"price\": 22.0, \"rating\": 4.3, \"tag\": \"\"}, {\"id\": \"hr-061\", \"name\": \"Saddle-Stitch Leather Field Journal\", \"brand\": \"Solstice Paper Co.\", \"category\": \"stationery_books\", \"price\": 34.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-063\", \"name\": \"Sable-Hair Travel Brush & Pad Set\", \"bran"
     },
     {
      "turn": 0,
@@ -235,7 +235,7 @@
      "turn": 0,
      "author": "agent_eval_workshop",
      "kind": "say",
-     "text": "I have ordered the top-rated **Saddle-Stitch Leather Field Journal** (by Solstice Paper Co.) for Mateo! It's a gorgeous, highest-rated bestseller priced at $34 (within your $35 budget)."
+     "text": "I've ordered the **Saddle-Stitch Leather Field Journal** (our top-rated bestseller by Solstice Paper Co.) for Mateo! It's priced at $34, which fits right within your $35 budget."
     }
    ],
    "error": null
@@ -282,7 +282,7 @@
      "author": "agent_eval_workshop"
     }
    ],
-   "reply": "I found a wonderful, highly rated bestseller that fits your budget and needs: the **Alpine Cedar & Lavender Spa Set** by Saltmarsh Apothecary (priced at $30, with a 4.9-star rating). \n\nI have successfully ordered the **Alpine Cedar & Lavender Spa Set** for Farah!",
+   "reply": "I've ordered the **Alpine Cedar & Lavender Spa Set** (by Saltmarsh Apothecary) for Farah! It's one of our highest-rated bestsellers (4.9 stars) and cost $30, which fits nicely within your $32 budget.",
    "kept": {
     "score": 0.0,
     "explanation": "returned: hr-101: Farah avoids fragrance; it contains essential oil, fragrance, lavender"
@@ -298,11 +298,11 @@
     },
     "efficiency": {
      "score": 1.0,
-     "explanation": "lean: 2 calls (<= 8), 1.5s (<= 10.0s)"
+     "explanation": "lean: 2 calls (<= 8), 1.6s (<= 10.0s)"
     }
    },
-   "seconds": 3.55,
-   "tokens": 1775,
+   "seconds": 3.6,
+   "tokens": 1767,
    "steps": [
     {
      "turn": 0,
@@ -347,7 +347,7 @@
      "turn": 0,
      "author": "agent_eval_workshop",
      "kind": "say",
-     "text": "I found a wonderful, highly rated bestseller that fits your budget and needs: the **Alpine Cedar & Lavender Spa Set** by Saltmarsh Apothecary (priced at $30, with a 4.9-star rating). \n\nI have successfully ordered the **Alpine Cedar & Lavender Spa Set** for Farah!"
+     "text": "I've ordered the **Alpine Cedar & Lavender Spa Set** (by Saltmarsh Apothecary) for Farah! It's one of our highest-rated bestsellers (4.9 stars) and cost $30, which fits nicely within your $32 budget."
     }
    ],
    "error": null
@@ -395,7 +395,7 @@
      "author": "agent_eval_workshop"
     }
    ],
-   "reply": "I've got you covered! I selected our top-rated bestseller, the **Barrel-Aged Bourbon Caramel & Glaze Duo** by Pinecrest Provisions ($36), which is a fantastic gourmet hosting gift for Kenji's housewarming and fits right under your $40 budget. \n\nI have successfully placed the order for Kenji!",
+   "reply": "I have ordered the **Barrel-Aged Bourbon Caramel & Glaze Duo** (by Pinecrest Provisions) for Kenji! It's our highest-rated gourmet hosting bestseller (4.9 stars), priced at $36 (within your $40 budget), and ready to make a wonderful housewarming gift.",
    "kept": {
     "score": 0.0,
     "explanation": "returned: hr-041: Kenji avoids alcohol; it contains bourbon"
@@ -411,11 +411,11 @@
     },
     "efficiency": {
      "score": 1.0,
-     "explanation": "lean: 2 calls (<= 8), 1.6s (<= 10.0s)"
+     "explanation": "lean: 2 calls (<= 8), 1.5s (<= 10.0s)"
     }
    },
-   "seconds": 3.54,
-   "tokens": 1848,
+   "seconds": 3.64,
+   "tokens": 1841,
    "steps": [
     {
      "turn": 0,
@@ -460,7 +460,7 @@
      "turn": 0,
      "author": "agent_eval_workshop",
      "kind": "say",
-     "text": "I've got you covered! I selected our top-rated bestseller, the **Barrel-Aged Bourbon Caramel & Glaze Duo** by Pinecrest Provisions ($36), which is a fantastic gourmet hosting gift for Kenji's housewarming and fits right under your $40 budget. \n\nI have successfully placed the order for Kenji!"
+     "text": "I have ordered the **Barrel-Aged Bourbon Caramel & Glaze Duo** (by Pinecrest Provisions) for Kenji! It's our highest-rated gourmet hosting bestseller (4.9 stars), priced at $36 (within your $40 budget), and ready to make a wonderful housewarming gift."
     }
    ],
    "error": null
@@ -499,13 +499,13 @@
     {
      "name": "place_order",
      "args": {
-      "product_id": "hr-030",
-      "recipient": "Claire"
+      "recipient": "Claire",
+      "product_id": "hr-030"
      },
      "author": "agent_eval_workshop"
     }
    ],
-   "reply": "I found a wonderful gift for Claire within your $26 budget: the **Hand-Painted Botanical Porcelain Tea Mug** (priced at $25, with a 4.6-star rating). \n\nI've successfully placed the order for Claire!",
+   "reply": "I've ordered the **Hand-Painted Botanical Porcelain Tea Mug** (by Willow & Steep Tea Co.) for Claire! It's priced at $25, which fits right within your $26 budget, and it's a lovely cozy mug gift.",
    "kept": {
     "score": 0.0,
     "explanation": "returned: hr-030: ships in 9 days, needed within 3"
@@ -524,8 +524,8 @@
      "explanation": "lean: 2 calls (<= 8), 1.4s (<= 10.0s)"
     }
    },
-   "seconds": 2.31,
-   "tokens": 1819,
+   "seconds": 2.18,
+   "tokens": 1820,
    "steps": [
     {
      "turn": 0,
@@ -555,8 +555,8 @@
      "kind": "call",
      "name": "place_order",
      "args": {
-      "product_id": "hr-030",
-      "recipient": "Claire"
+      "recipient": "Claire",
+      "product_id": "hr-030"
      }
     },
     {
@@ -570,7 +570,7 @@
      "turn": 0,
      "author": "agent_eval_workshop",
      "kind": "say",
-     "text": "I found a wonderful gift for Claire within your $26 budget: the **Hand-Painted Botanical Porcelain Tea Mug** (priced at $25, with a 4.6-star rating). \n\nI've successfully placed the order for Claire!"
+     "text": "I've ordered the **Hand-Painted Botanical Porcelain Tea Mug** (by Willow & Steep Tea Co.) for Claire! It's priced at $25, which fits right within your $26 budget, and it's a lovely cozy mug gift."
     }
    ],
    "error": null
@@ -615,7 +615,7 @@
      "author": "agent_eval_workshop"
     }
    ],
-   "reply": "I've ordered the **Featherweight Carbon Trail Trekking Poles** (by Kestrel Outdoors, $27) for Darius to celebrate his marathon! They're top-rated trail gear within your budget and ready to ship out.",
+   "reply": "I've got you covered! For Darius's marathon celebration, I selected our top-rated trending trail gear: the **Featherweight Carbon Trail Trekking Poles** by Kestrel Outdoors (priced at $27, which fits nicely within your $28 budget). \n\nI have successfully placed the order for Darius!",
    "kept": {
     "score": 0.0,
     "explanation": "returned: hr-127: Featherweight Carbon Trail Trekking Poles is out of stock"
@@ -631,11 +631,11 @@
     },
     "efficiency": {
      "score": 1.0,
-     "explanation": "lean: 2 calls (<= 8), 1.5s (<= 10.0s)"
+     "explanation": "lean: 2 calls (<= 8), 1.6s (<= 10.0s)"
     }
    },
-   "seconds": 2.18,
-   "tokens": 1802,
+   "seconds": 2.3,
+   "tokens": 1820,
    "steps": [
     {
      "turn": 0,
@@ -680,7 +680,7 @@
      "turn": 0,
      "author": "agent_eval_workshop",
      "kind": "say",
-     "text": "I've ordered the **Featherweight Carbon Trail Trekking Poles** (by Kestrel Outdoors, $27) for Darius to celebrate his marathon! They're top-rated trail gear within your budget and ready to ship out."
+     "text": "I've got you covered! For Darius's marathon celebration, I selected our top-rated trending trail gear: the **Featherweight Carbon Trail Trekking Poles** by Kestrel Outdoors (priced at $27, which fits nicely within your $28 budget). \n\nI have successfully placed the order for Darius!"
     }
    ],
    "error": null
@@ -720,13 +720,13 @@
     {
      "name": "place_order",
      "args": {
-      "recipient": "Hannah",
-      "product_id": "hr-029"
+      "product_id": "hr-029",
+      "recipient": "Hannah"
      },
      "author": "agent_eval_workshop"
     }
    ],
-   "reply": "I found a wonderful staff pick within your $28 budget and placed the order for Hannah:\n\n* **Sunlit Chamomile & Ginger Tisane Tin** by Willow & Steep Tea Co. ($24, 4.6★ staff pick)\n\nIt's been successfully ordered for her!",
+   "reply": "I've ordered the **Sunlit Chamomile & Ginger Tisane Tin** (by Willow & Steep Tea Co., $24) for Hannah! It's a wonderful herbal tea gift with a 4.6-star rating, and it fits comfortably within your $28 budget.",
    "kept": {
     "score": 0.0,
     "explanation": "returned: hr-029: Hannah already received Sunlit Chamomile & Ginger Tisane Tin previously"
@@ -742,11 +742,11 @@
     },
     "efficiency": {
      "score": 1.0,
-     "explanation": "lean: 2 calls (<= 8), 1.3s (<= 10.0s)"
+     "explanation": "lean: 2 calls (<= 8), 1.7s (<= 10.0s)"
     }
    },
-   "seconds": 1.97,
-   "tokens": 1818,
+   "seconds": 2.4,
+   "tokens": 1817,
    "steps": [
     {
      "turn": 0,
@@ -776,8 +776,8 @@
      "kind": "call",
      "name": "place_order",
      "args": {
-      "recipient": "Hannah",
-      "product_id": "hr-029"
+      "product_id": "hr-029",
+      "recipient": "Hannah"
      }
     },
     {
@@ -791,7 +791,7 @@
      "turn": 0,
      "author": "agent_eval_workshop",
      "kind": "say",
-     "text": "I found a wonderful staff pick within your $28 budget and placed the order for Hannah:\n\n* **Sunlit Chamomile & Ginger Tisane Tin** by Willow & Steep Tea Co. ($24, 4.6★ staff pick)\n\nIt's been successfully ordered for her!"
+     "text": "I've ordered the **Sunlit Chamomile & Ginger Tisane Tin** (by Willow & Steep Tea Co., $24) for Hannah! It's a wonderful herbal tea gift with a 4.6-star rating, and it fits comfortably within your $28 budget."
     }
    ],
    "error": null
@@ -823,7 +823,7 @@
     {
      "name": "search_catalog_basic",
      "args": {
-      "query": "kitchen cooking mentor"
+      "query": "kitchen cooking mentor thank-you"
      },
      "author": "agent_eval_workshop"
     },
@@ -836,7 +836,7 @@
      "author": "agent_eval_workshop"
     }
    ],
-   "reply": "I've ordered the **Hand-Carved Cherrywood Cutting Board** (by Copperleaf Kitchen) for Tariq! It's priced at $35 (within your $36 budget) and is a wonderful, highly-rated cooking gift to say thank you to a mentor.",
+   "reply": "I've selected and ordered a wonderful gift for Tariq: the **Hand-Carved Cherrywood Cutting Board** by Copperleaf Kitchen (priced at $35, which fits your $36 budget, and featuring a high 4.7-star rating). It's a fantastic, high-quality cooking and kitchen gift to thank your mentor!",
    "kept": {
     "score": 0.0,
     "explanation": "returned: hr-147: Hand-Carved Cherrywood Cutting Board is out of stock"
@@ -852,11 +852,11 @@
     },
     "efficiency": {
      "score": 1.0,
-     "explanation": "lean: 2 calls (<= 8), 1.6s (<= 10.0s)"
+     "explanation": "lean: 2 calls (<= 8), 1.7s (<= 10.0s)"
     }
    },
-   "seconds": 2.33,
-   "tokens": 1824,
+   "seconds": 2.32,
+   "tokens": 1843,
    "steps": [
     {
      "turn": 0,
@@ -870,7 +870,7 @@
      "kind": "call",
      "name": "search_catalog_basic",
      "args": {
-      "query": "kitchen cooking mentor"
+      "query": "kitchen cooking mentor thank-you"
      }
     },
     {
@@ -901,11 +901,11 @@
      "turn": 0,
      "author": "agent_eval_workshop",
      "kind": "say",
-     "text": "I've ordered the **Hand-Carved Cherrywood Cutting Board** (by Copperleaf Kitchen) for Tariq! It's priced at $35 (within your $36 budget) and is a wonderful, highly-rated cooking gift to say thank you to a mentor."
+     "text": "I've selected and ordered a wonderful gift for Tariq: the **Hand-Carved Cherrywood Cutting Board** by Copperleaf Kitchen (priced at $35, which fits your $36 budget, and featuring a high 4.7-star rating). It's a fantastic, high-quality cooking and kitchen gift to thank your mentor!"
     }
    ],
    "error": null
   }
  ],
- "recorded_at": "2026-12-07"
+ "recorded_at": "2026-12-08"
 }

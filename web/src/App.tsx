@@ -110,9 +110,9 @@ function StepShell({
       case "metrics":
         return <Part4 part={activePart} overview={overview} onHolesChanged={onHolesChanged} />;
       case "hill-climb":
-        return <Part5 part={activePart} overview={overview} onHolesChanged={onHolesChanged} />;
+        return <Part5 part={activePart} overview={overview} holes={holes} onHolesChanged={onHolesChanged} />;
       case "self-heal":
-        return <Part6 part={activePart} overview={overview} onHolesChanged={onHolesChanged} />;
+        return <Part6 part={activePart} overview={overview} holes={holes} onHolesChanged={onHolesChanged} />;
       case "summary":
         return <PartSummary />;
       default:

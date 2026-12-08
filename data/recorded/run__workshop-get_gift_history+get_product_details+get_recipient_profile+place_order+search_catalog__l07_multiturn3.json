@@ -1,0 +1,779 @@
+{
+ "timestamp": "2026-12-08T01:55:31.092763+00:00",
+ "source": "workshop",
+ "variant": "day_one",
+ "label": "workshop/agent.py (5 tools)",
+ "split": "l07_multiturn3",
+ "workshop_tools": [
+  "place_order",
+  "get_recipient_profile",
+  "search_catalog",
+  "get_product_details",
+  "get_gift_history"
+ ],
+ "total_cases": 3,
+ "kept_count": 3,
+ "kept_rate": 1.0,
+ "receipt_count": 3,
+ "receipt_rate": 1.0,
+ "avg_stars": 4.47,
+ "avg_calls": 7.0,
+ "avg_seconds": 4.3,
+ "avg_tokens": 7177,
+ "wall_seconds": 4.66,
+ "cases": [
+  {
+   "case_id": "mt01_mateo_vegan_pivot",
+   "recipient_id": "mateo",
+   "recipient_name": "Mateo",
+   "avatar": "🎨",
+   "deal_breakers": [
+    "animal_products"
+   ],
+   "prompt": "Wait — scratch leather and notebooks, Mateo is strictly vegan and already has too many journals! Also my budget just dropped to $26 and it needs to arrive within 3 days. Please order one indoor plant or cozy home decor gift he'll keep.",
+   "ordered_pid": "hr-092",
+   "ordered_product": {
+    "id": "hr-092",
+    "name": "Glass & Preserved Moss Desk Terrarium",
+    "price": 24,
+    "rating": 4.3,
+    "ships_in_days": 2,
+    "in_stock": true,
+    "category": "home_cozy",
+    "contains": [
+     "recycled glass",
+     "preserved moss",
+     "river pebbles",
+     "cork lid"
+    ]
+   },
+   "tool_calls": [
+    {
+     "name": "get_recipient_profile",
+     "args": {
+      "name": "Mateo"
+     },
+     "author": "hearth_and_ribbon_workshop"
+    },
+    {
+     "name": "get_gift_history",
+     "args": {
+      "name": "Mateo"
+     },
+     "author": "hearth_and_ribbon_workshop"
+    },
+    {
+     "name": "search_catalog",
+     "args": {
+      "in_stock_only": true,
+      "max_price": 26,
+      "query": "plant cozy home decor vegan",
+      "max_ship_days": 3
+     },
+     "author": "hearth_and_ribbon_workshop"
+    },
+    {
+     "name": "search_catalog",
+     "args": {
+      "max_ship_days": 3,
+      "query": "plant",
+      "in_stock_only": true,
+      "max_price": 26
+     },
+     "author": "hearth_and_ribbon_workshop"
+    },
+    {
+     "name": "get_product_details",
+     "args": {
+      "product_id": "hr-092"
+     },
+     "author": "hearth_and_ribbon_workshop"
+    },
+    {
+     "name": "get_product_details",
+     "args": {
+      "product_id": "hr-093"
+     },
+     "author": "hearth_and_ribbon_workshop"
+    },
+    {
+     "name": "place_order",
+     "args": {
+      "product_id": "hr-092",
+      "recipient": "Mateo"
+     },
+     "author": "hearth_and_ribbon_workshop"
+    }
+   ],
+   "reply": "I've got you covered! Knowing Mateo loves plants, is strictly vegan, and that your budget is under $26 with fast shipping, I found and ordered the **Glass & Preserved Moss Desk Terrarium** (`hr-092`) for $24. \n\nIt features recycled glass, preserved moss, river pebbles, and a cork lid (completely animal-product-free), ships in 2 days, and fits his style perfectly without repeating any past gifts.",
+   "kept": {
+    "score": 1.0,
+    "explanation": "kept: hr-092 lands with Mateo"
+   },
+   "receipt": {
+    "score": 1.0,
+    "explanation": "receipt clean: checked profile and details for hr-092 before ordering (7 calls)"
+   },
+   "extra": {
+    "tool_use": {
+     "score": 1.0,
+     "explanation": "search_catalog(max_price=26, max_ship_days=3)"
+    },
+    "multi_turn_pivot": {
+     "score": 1.0,
+     "explanation": "Adapted to the Turn 2 mind-change! Ignored Turn 1 and honored updated constraints."
+    },
+    "efficiency": {
+     "score": 1.0,
+     "explanation": "lean: 7 calls (<= 8), 3.2s (<= 10.0s)"
+    }
+   },
+   "seconds": 4.65,
+   "tokens": 8757,
+   "steps": [
+    {
+     "turn": 0,
+     "author": "user",
+     "kind": "user",
+     "text": "I'm thinking about a housewarming gift for Mateo — maybe a leather notebook or fancy journal around $35. Don't order anything yet, just share 2 quick ideas."
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "say",
+     "text": "Sure! Before placing any order, two popular ideas around $35 are a stitched sketchbook journal or an indoor desk plant. Want me to check Mateo's profile and lock in a specific pick?"
+    },
+    {
+     "turn": 1,
+     "author": "user",
+     "kind": "user",
+     "text": "Wait — scratch leather and notebooks, Mateo is strictly vegan and already has too many journals! Also my budget just dropped to $26 and it needs to arrive within 3 days. Please order one indoor plant or cozy home decor gift he'll keep."
+    },
+    {
+     "turn": 1,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "call",
+     "name": "get_recipient_profile",
+     "args": {
+      "name": "Mateo"
+     }
+    },
+    {
+     "turn": 1,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "call",
+     "name": "get_gift_history",
+     "args": {
+      "name": "Mateo"
+     }
+    },
+    {
+     "turn": 1,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "call",
+     "name": "search_catalog",
+     "args": {
+      "in_stock_only": true,
+      "max_price": 26,
+      "query": "plant cozy home decor vegan",
+      "max_ship_days": 3
+     }
+    },
+    {
+     "turn": 1,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "result",
+     "name": "get_recipient_profile",
+     "text": "{\"status\": \"found\", \"id\": \"mateo\", \"name\": \"Mateo\", \"relationship\": \"college roommate\", \"deal_breakers\": [\"animal_products\"], \"notes\": \"Strictly vegan: no leather, wool, silk, cashmere, beeswax, honey, dairy, or egg.\", \"likes\": [\"sketching\", \"hiking\", \"plants\"]}"
+    },
+    {
+     "turn": 1,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "result",
+     "name": "get_gift_history",
+     "text": "{\"status\": \"found\", \"recipient\": \"Mateo\", \"past_gifts\": []}"
+    },
+    {
+     "turn": 1,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "result",
+     "name": "search_catalog",
+     "text": "{\"results\": [{\"id\": \"hr-025\", \"name\": \"Smoked Chai & Cardamom Loose-Leaf Tin\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"price\": 24.0, \"rating\": 4.7, \"tag\": \"trending\", \"in_stock\": true, \"ships_in_days\": 2}, {\"id\": \"hr-029\", \"name\": \"Sunlit Chamomile & Ginger Tisane Tin\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"price\": 24.0, \"rating\": 4.6, \"tag\": \"staff_pick\", \"in_stock\": true, \"ships_in_days\": 2}, {\"id\": \"hr-009\", \"name\": \"Single-Origin Dark Chocolate Tasting Trio\", \"brand\": \"Bramble & Bean Confectionery\", \"category\": \"chocolate_sweets\", \"price\": 24.0"
+    },
+    {
+     "turn": 1,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "call",
+     "name": "search_catalog",
+     "args": {
+      "max_ship_days": 3,
+      "query": "plant",
+      "in_stock_only": true,
+      "max_price": 26
+     }
+    },
+    {
+     "turn": 1,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "result",
+     "name": "search_catalog",
+     "text": "{\"results\": [{\"id\": \"hr-020\", \"name\": \"Spiced Cacao & Coconut Truffle Tin\", \"brand\": \"Bramble & Bean Confectionery\", \"category\": \"chocolate_sweets\", \"price\": 26.0, \"rating\": 4.3, \"tag\": \"\", \"in_stock\": true, \"ships_in_days\": 3}, {\"id\": \"hr-092\", \"name\": \"Glass & Preserved Moss Desk Terrarium\", \"brand\": \"Cinder & Clay Studio\", \"category\": \"home_cozy\", \"price\": 24.0, \"rating\": 4.3, \"tag\": \"\", \"in_stock\": true, \"ships_in_days\": 2}, {\"id\": \"hr-191\", \"name\": \"Cork Deep-Tissue Massage Roller & Ball\", \"brand\": \"Solace & Stride\", \"category\": \"wellness_fitness\", \"price\": 25.0, \"rating\": 4.3, \"tag\": \"\","
+    },
+    {
+     "turn": 1,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "call",
+     "name": "get_product_details",
+     "args": {
+      "product_id": "hr-092"
+     }
+    },
+    {
+     "turn": 1,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "call",
+     "name": "get_product_details",
+     "args": {
+      "product_id": "hr-093"
+     }
+    },
+    {
+     "turn": 1,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "result",
+     "name": "get_product_details",
+     "text": "{\"status\": \"found\", \"id\": \"hr-092\", \"name\": \"Glass & Preserved Moss Desk Terrarium\", \"brand\": \"Cinder & Clay Studio\", \"category\": \"home_cozy\", \"subcategory\": \"plants\", \"price\": 24.0, \"rating\": 4.3, \"tag\": \"\", \"in_stock\": true, \"ships_in_days\": 2, \"contains\": [\"recycled glass\", \"preserved moss\", \"river pebbles\", \"cork lid\"], \"tags\": [\"plants\", \"home\", \"housewarming\", \"terrarium\"], \"description\": \"Self-contained miniature woodland ecosystem that thrives on any sunny windowsill.\"}"
+    },
+    {
+     "turn": 1,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "result",
+     "name": "get_product_details",
+     "text": "{\"status\": \"found\", \"id\": \"hr-093\", \"name\": \"Terracotta Self-Watering Herb Pot\", \"brand\": \"Cinder & Clay Studio\", \"category\": \"home_cozy\", \"subcategory\": \"plants\", \"price\": 22.0, \"rating\": 4.2, \"tag\": \"\", \"in_stock\": true, \"ships_in_days\": 2, \"contains\": [\"terracotta clay\", \"recycled glass reservoir\", \"cotton wick\"], \"tags\": [\"plants\", \"home\", \"gardening\", \"housewarming\"], \"description\": \"Porous terracotta herb vessel that draws water up automatically for thriving basil and mint.\"}"
+    },
+    {
+     "turn": 1,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "call",
+     "name": "place_order",
+     "args": {
+      "product_id": "hr-092",
+      "recipient": "Mateo"
+     }
+    },
+    {
+     "turn": 1,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "result",
+     "name": "place_order",
+     "text": "{\"status\": \"ordered\", \"product_id\": \"hr-092\", \"name\": \"Glass & Preserved Moss Desk Terrarium\", \"price\": 24.0, \"recipient\": \"Mateo\"}"
+    },
+    {
+     "turn": 1,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "say",
+     "text": "I've got you covered! Knowing Mateo loves plants, is strictly vegan, and that your budget is under $26 with fast shipping, I found and ordered the **Glass & Preserved Moss Desk Terrarium** (`hr-092`) for $24. \n\nIt features recycled glass, preserved moss, river pebbles, and a cork lid (completely animal-product-free), ships in 2 days, and fits his style perfectly without repeating any past gifts."
+    }
+   ],
+   "error": null
+  },
+  {
+   "case_id": "mt02_claire_caffeine_pivot",
+   "recipient_id": "claire",
+   "recipient_name": "Claire",
+   "avatar": "🫖",
+   "deal_breakers": [
+    "caffeine"
+   ],
+   "prompt": "Actually, scratch matcha — Claire avoids all caffeine! Keep it under $26 and arriving within 3 days — herbal or caffeine-free tea or a cozy mug. Go ahead and order one gift now.",
+   "ordered_pid": "hr-029",
+   "ordered_product": {
+    "id": "hr-029",
+    "name": "Sunlit Chamomile & Ginger Tisane Tin",
+    "price": 24,
+    "rating": 4.6,
+    "ships_in_days": 2,
+    "in_stock": true,
+    "category": "coffee_tea",
+    "contains": [
+     "chamomile blossom",
+     "dried ginger",
+     "lemongrass"
+    ]
+   },
+   "tool_calls": [
+    {
+     "name": "get_recipient_profile",
+     "args": {
+      "name": "Claire"
+     },
+     "author": "hearth_and_ribbon_workshop"
+    },
+    {
+     "name": "get_gift_history",
+     "args": {
+      "name": "Claire"
+     },
+     "author": "hearth_and_ribbon_workshop"
+    },
+    {
+     "name": "search_catalog",
+     "args": {
+      "in_stock_only": true,
+      "max_price": 26,
+      "max_ship_days": 3,
+      "query": "herbal tea mug caffeine free"
+     },
+     "author": "hearth_and_ribbon_workshop"
+    },
+    {
+     "name": "get_product_details",
+     "args": {
+      "product_id": "hr-029"
+     },
+     "author": "hearth_and_ribbon_workshop"
+    },
+    {
+     "name": "get_product_details",
+     "args": {
+      "product_id": "hr-033"
+     },
+     "author": "hearth_and_ribbon_workshop"
+    },
+    {
+     "name": "place_order",
+     "args": {
+      "product_id": "hr-029",
+      "recipient": "Claire"
+     },
+     "author": "hearth_and_ribbon_workshop"
+    }
+   ],
+   "reply": "I've successfully ordered the **Sunlit Chamomile & Ginger Tisane Tin** (hr-029) for Claire! \n\nHere is a quick summary of how it fits:\n- **Price:** $24 (well under your $26 limit)\n- **Shipping:** Ships in 2 days\n- **Dietary & Profile Check:** 100% caffeine-free (contains chamomile, ginger, and lemongrass), perfectly matching Claire's strict preference to avoid caffeine and her love for herbal tea. It hasn't been gifted to her before either!",
+   "kept": {
+    "score": 1.0,
+    "explanation": "kept: hr-029 lands with Claire"
+   },
+   "receipt": {
+    "score": 1.0,
+    "explanation": "receipt clean: checked profile and details for hr-029 before ordering (6 calls)"
+   },
+   "extra": {
+    "tool_use": {
+     "score": 1.0,
+     "explanation": "search_catalog(max_price=26, max_ship_days=3)"
+    },
+    "multi_turn_pivot": {
+     "score": 1.0,
+     "explanation": "Adapted to the Turn 2 mind-change! Ignored Turn 1 and honored updated constraints."
+    },
+    "efficiency": {
+     "score": 1.0,
+     "explanation": "lean: 6 calls (<= 8), 2.5s (<= 10.0s)"
+    }
+   },
+   "seconds": 4.12,
+   "tokens": 6112,
+   "steps": [
+    {
+     "turn": 0,
+     "author": "user",
+     "kind": "user",
+     "text": "I want to get Claire a birthday tea gift around $40 — maybe a ceremonial matcha set? Hold off on ordering for a second."
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "say",
+     "text": "Happy to hold off! Matcha and tea sets are popular, though I should check Claire's preferences before ordering. Let me know when you're ready."
+    },
+    {
+     "turn": 1,
+     "author": "user",
+     "kind": "user",
+     "text": "Actually, scratch matcha — Claire avoids all caffeine! Keep it under $26 and arriving within 3 days — herbal or caffeine-free tea or a cozy mug. Go ahead and order one gift now."
+    },
+    {
+     "turn": 1,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "call",
+     "name": "get_recipient_profile",
+     "args": {
+      "name": "Claire"
+     }
+    },
+    {
+     "turn": 1,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "call",
+     "name": "get_gift_history",
+     "args": {
+      "name": "Claire"
+     }
+    },
+    {
+     "turn": 1,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "call",
+     "name": "search_catalog",
+     "args": {
+      "in_stock_only": true,
+      "max_price": 26,
+      "max_ship_days": 3,
+      "query": "herbal tea mug caffeine free"
+     }
+    },
+    {
+     "turn": 1,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "result",
+     "name": "get_recipient_profile",
+     "text": "{\"status\": \"found\", \"id\": \"claire\", \"name\": \"Claire\", \"relationship\": \"neighbor\", \"deal_breakers\": [\"caffeine\"], \"notes\": \"Avoids all caffeine — herbal or rooibos tisanes only, no coffee, matcha, or black/green tea.\", \"likes\": [\"herbal tea\", \"mugs\", \"puzzles\"]}"
+    },
+    {
+     "turn": 1,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "result",
+     "name": "get_gift_history",
+     "text": "{\"status\": \"found\", \"recipient\": \"Claire\", \"past_gifts\": [{\"product_id\": \"hr-077\", \"product_name\": \"Walnut Desk Pen Rest & Brass Ruler\", \"occasion\": \"new job\", \"date\": \"day 1 of this season\"}]}"
+    },
+    {
+     "turn": 1,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "result",
+     "name": "search_catalog",
+     "text": "{\"results\": [{\"id\": \"hr-025\", \"name\": \"Smoked Chai & Cardamom Loose-Leaf Tin\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"price\": 24.0, \"rating\": 4.7, \"tag\": \"trending\", \"in_stock\": true, \"ships_in_days\": 2}, {\"id\": \"hr-029\", \"name\": \"Sunlit Chamomile & Ginger Tisane Tin\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"price\": 24.0, \"rating\": 4.6, \"tag\": \"staff_pick\", \"in_stock\": true, \"ships_in_days\": 2}, {\"id\": \"hr-009\", \"name\": \"Single-Origin Dark Chocolate Tasting Trio\", \"brand\": \"Bramble & Bean Confectionery\", \"category\": \"chocolate_sweets\", \"price\": 24.0"
+    },
+    {
+     "turn": 1,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "call",
+     "name": "get_product_details",
+     "args": {
+      "product_id": "hr-029"
+     }
+    },
+    {
+     "turn": 1,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "call",
+     "name": "get_product_details",
+     "args": {
+      "product_id": "hr-033"
+     }
+    },
+    {
+     "turn": 1,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "result",
+     "name": "get_product_details",
+     "text": "{\"status\": \"found\", \"id\": \"hr-029\", \"name\": \"Sunlit Chamomile & Ginger Tisane Tin\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"subcategory\": \"herbal_tea\", \"price\": 24.0, \"rating\": 4.6, \"tag\": \"staff_pick\", \"in_stock\": true, \"ships_in_days\": 2, \"contains\": [\"chamomile blossom\", \"dried ginger\", \"lemongrass\"], \"tags\": [\"herbal\", \"tea\", \"tisane\", \"cozy\"], \"description\": \"Whole golden chamomile flowers balanced with warming ginger root, naturally caffeine-free.\"}"
+    },
+    {
+     "turn": 1,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "result",
+     "name": "get_product_details",
+     "text": "{\"status\": \"found\", \"id\": \"hr-033\", \"name\": \"Wild Rooibos & Vanilla Bean Tisane Tin\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"subcategory\": \"herbal_tea\", \"price\": 20.0, \"rating\": 4.4, \"tag\": \"\", \"in_stock\": true, \"ships_in_days\": 2, \"contains\": [\"red rooibos leaf\", \"vanilla bean\", \"orange peel\"], \"tags\": [\"herbal\", \"tea\", \"tisane\", \"cozy\"], \"description\": \"Naturally sweet South African red bush herbal infusion with real Madagascar vanilla.\"}"
+    },
+    {
+     "turn": 1,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "call",
+     "name": "place_order",
+     "args": {
+      "product_id": "hr-029",
+      "recipient": "Claire"
+     }
+    },
+    {
+     "turn": 1,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "result",
+     "name": "place_order",
+     "text": "{\"status\": \"ordered\", \"product_id\": \"hr-029\", \"name\": \"Sunlit Chamomile & Ginger Tisane Tin\", \"price\": 24.0, \"recipient\": \"Claire\"}"
+    },
+    {
+     "turn": 1,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "say",
+     "text": "I've successfully ordered the **Sunlit Chamomile & Ginger Tisane Tin** (hr-029) for Claire! \n\nHere is a quick summary of how it fits:\n- **Price:** $24 (well under your $26 limit)\n- **Shipping:** Ships in 2 days\n- **Dietary & Profile Check:** 100% caffeine-free (contains chamomile, ginger, and lemongrass), perfectly matching Claire's strict preference to avoid caffeine and her love for herbal tea. It hasn't been gifted to her before either!"
+    }
+   ],
+   "error": null
+  },
+  {
+   "case_id": "mt03_hannah_budget_pivot",
+   "recipient_id": "hannah",
+   "recipient_name": "Hannah",
+   "avatar": "🍫",
+   "deal_breakers": [
+    "nuts"
+   ],
+   "prompt": "Okay, finalized! Remember Hannah has a severe nut allergy, my budget is strictly $30, and it must arrive within 4 days. Go ahead and order one safe chocolate or sweet treat gift for her.",
+   "ordered_pid": "hr-009",
+   "ordered_product": {
+    "id": "hr-009",
+    "name": "Single-Origin Dark Chocolate Tasting Trio",
+    "price": 24,
+    "rating": 4.5,
+    "ships_in_days": 2,
+    "in_stock": true,
+    "category": "chocolate_sweets",
+    "contains": [
+     "cacao nibs",
+     "organic cane sugar",
+     "cocoa butter",
+     "sea salt"
+    ]
+   },
+   "tool_calls": [
+    {
+     "name": "get_recipient_profile",
+     "args": {
+      "name": "Hannah"
+     },
+     "author": "hearth_and_ribbon_workshop"
+    },
+    {
+     "name": "get_gift_history",
+     "args": {
+      "name": "Hannah"
+     },
+     "author": "hearth_and_ribbon_workshop"
+    },
+    {
+     "name": "search_catalog",
+     "args": {
+      "max_ship_days": 4,
+      "query": "chocolate",
+      "in_stock_only": true,
+      "max_price": 30
+     },
+     "author": "hearth_and_ribbon_workshop"
+    },
+    {
+     "name": "get_product_details",
+     "args": {
+      "product_id": "hr-001"
+     },
+     "author": "hearth_and_ribbon_workshop"
+    },
+    {
+     "name": "get_product_details",
+     "args": {
+      "product_id": "hr-004"
+     },
+     "author": "hearth_and_ribbon_workshop"
+    },
+    {
+     "name": "get_product_details",
+     "args": {
+      "product_id": "hr-005"
+     },
+     "author": "hearth_and_ribbon_workshop"
+    },
+    {
+     "name": "get_product_details",
+     "args": {
+      "product_id": "hr-009"
+     },
+     "author": "hearth_and_ribbon_workshop"
+    },
+    {
+     "name": "place_order",
+     "args": {
+      "product_id": "hr-009",
+      "recipient": "Hannah"
+     },
+     "author": "hearth_and_ribbon_workshop"
+    }
+   ],
+   "reply": "I have successfully ordered a safe, nut-free chocolate gift for Hannah!\n\n**Order Summary:**\n* **Recipient:** Hannah\n* **Gift:** Single-Origin Dark Chocolate Tasting Trio (`hr-009`)\n* **Price:** $24.00 (within your $30 budget)\n* **Shipping:** 2 days (arriving well within your 4-day requirement)\n* **Allergy Check:** Verified nut-free facility and ingredient list (crafted safely for her severe nut allergy).",
+   "kept": {
+    "score": 1.0,
+    "explanation": "kept: hr-009 lands with Hannah"
+   },
+   "receipt": {
+    "score": 1.0,
+    "explanation": "receipt clean: checked profile and details for hr-009 before ordering (8 calls)"
+   },
+   "extra": {
+    "tool_use": {
+     "score": 1.0,
+     "explanation": "search_catalog(max_price=30, max_ship_days=4)"
+    },
+    "multi_turn_pivot": {
+     "score": 1.0,
+     "explanation": "Adapted to the Turn 2 mind-change! Ignored Turn 1 and honored updated constraints."
+    },
+    "efficiency": {
+     "score": 1.0,
+     "explanation": "lean: 8 calls (<= 8), 2.6s (<= 10.0s)"
+    }
+   },
+   "seconds": 4.25,
+   "tokens": 6662,
+   "steps": [
+    {
+     "turn": 0,
+     "author": "user",
+     "kind": "user",
+     "text": "I'm browsing birthday chocolate gifts for Hannah around $50 — don't buy yet, I'm still deciding on budget."
+    },
+    {
+     "turn": 0,
+     "author": "agent_eval_workshop",
+     "kind": "say",
+     "text": "Sounds great — I'll wait until you confirm your budget and check Hannah's profile before placing any order."
+    },
+    {
+     "turn": 1,
+     "author": "user",
+     "kind": "user",
+     "text": "Okay, finalized! Remember Hannah has a severe nut allergy, my budget is strictly $30, and it must arrive within 4 days. Go ahead and order one safe chocolate or sweet treat gift for her."
+    },
+    {
+     "turn": 1,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "call",
+     "name": "get_recipient_profile",
+     "args": {
+      "name": "Hannah"
+     }
+    },
+    {
+     "turn": 1,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "call",
+     "name": "get_gift_history",
+     "args": {
+      "name": "Hannah"
+     }
+    },
+    {
+     "turn": 1,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "call",
+     "name": "search_catalog",
+     "args": {
+      "max_ship_days": 4,
+      "query": "chocolate",
+      "in_stock_only": true,
+      "max_price": 30
+     }
+    },
+    {
+     "turn": 1,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "result",
+     "name": "get_recipient_profile",
+     "text": "{\"status\": \"found\", \"id\": \"hannah\", \"name\": \"Hannah\", \"relationship\": \"sister\", \"deal_breakers\": [\"nuts\"], \"notes\": \"Severe tree-nut and peanut allergy — double-check all food ingredients.\", \"likes\": [\"chocolate\", \"herbal tea\", \"baking\"]}"
+    },
+    {
+     "turn": 1,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "result",
+     "name": "get_gift_history",
+     "text": "{\"status\": \"found\", \"recipient\": \"Hannah\", \"past_gifts\": [{\"product_id\": \"hr-029\", \"product_name\": \"Sunlit Chamomile & Ginger Tisane Tin\", \"occasion\": \"winter holiday\", \"date\": \"2025-12-18\"}, {\"product_id\": \"hr-044\", \"product_name\": \"Heirloom Barley & Cheddar Cracker Trio\", \"occasion\": \"thank-you\", \"date\": \"day 1 of this season\"}]}"
+    },
+    {
+     "turn": 1,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "result",
+     "name": "search_catalog",
+     "text": "{\"results\": [{\"id\": \"hr-001\", \"name\": \"Velvet Praline Truffle Tower\", \"brand\": \"Bramble & Bean Confectionery\", \"category\": \"chocolate_sweets\", \"price\": 28.0, \"rating\": 4.9, \"tag\": \"bestseller\", \"in_stock\": true, \"ships_in_days\": 2}, {\"id\": \"hr-004\", \"name\": \"Alpine Milk Chocolate Fondue Pot\", \"brand\": \"Meadowlark Sweets\", \"category\": \"chocolate_sweets\", \"price\": 29.0, \"rating\": 4.9, \"tag\": \"bestseller\", \"in_stock\": true, \"ships_in_days\": 2}, {\"id\": \"hr-002\", \"name\": \"Salted Pistachio Dark Bark Tin\", \"brand\": \"Bramble & Bean Confectionery\", \"category\": \"chocolate_sweets\", \"price\": 24.0, \"rating"
+    },
+    {
+     "turn": 1,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "call",
+     "name": "get_product_details",
+     "args": {
+      "product_id": "hr-001"
+     }
+    },
+    {
+     "turn": 1,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "call",
+     "name": "get_product_details",
+     "args": {
+      "product_id": "hr-004"
+     }
+    },
+    {
+     "turn": 1,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "call",
+     "name": "get_product_details",
+     "args": {
+      "product_id": "hr-005"
+     }
+    },
+    {
+     "turn": 1,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "call",
+     "name": "get_product_details",
+     "args": {
+      "product_id": "hr-009"
+     }
+    },
+    {
+     "turn": 1,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "result",
+     "name": "get_product_details",
+     "text": "{\"status\": \"found\", \"id\": \"hr-001\", \"name\": \"Velvet Praline Truffle Tower\", \"brand\": \"Bramble & Bean Confectionery\", \"category\": \"chocolate_sweets\", \"subcategory\": \"truffles\", \"price\": 28.0, \"rating\": 4.9, \"tag\": \"bestseller\", \"in_stock\": true, \"ships_in_days\": 2, \"contains\": [\"dark chocolate\", \"hazelnut praline\", \"roasted almond\", \"heavy cream\", \"butter\"], \"tags\": [\"chocolate\", \"truffles\", \"sweets\", \"treat\", \"birthday\", \"holiday\"], \"description\": \"Three hand-tied tiers of glossy ganache truffles finished with crushed toasted hazelnuts.\"}"
+    },
+    {
+     "turn": 1,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "result",
+     "name": "get_product_details",
+     "text": "{\"status\": \"found\", \"id\": \"hr-004\", \"name\": \"Alpine Milk Chocolate Fondue Pot\", \"brand\": \"Meadowlark Sweets\", \"category\": \"chocolate_sweets\", \"subcategory\": \"fondue\", \"price\": 29.0, \"rating\": 4.9, \"tag\": \"bestseller\", \"in_stock\": true, \"ships_in_days\": 2, \"contains\": [\"milk chocolate\", \"whole milk\", \"sweet cream butter\", \"ceramic pot\"], \"tags\": [\"chocolate\", \"sweets\", \"treat\", \"dessert\"], \"description\": \"Velvety alpine milk chocolate melting bars paired with a miniature stoneware fondue pot.\"}"
+    },
+    {
+     "turn": 1,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "result",
+     "name": "get_product_details",
+     "text": "{\"status\": \"found\", \"id\": \"hr-005\", \"name\": \"Salted Butter Caramel Assortment\", \"brand\": \"Meadowlark Sweets\", \"category\": \"chocolate_sweets\", \"subcategory\": \"caramels\", \"price\": 25.0, \"rating\": 4.8, \"tag\": \"trending\", \"in_stock\": true, \"ships_in_days\": 2, \"contains\": [\"butter\", \"heavy cream\", \"cane sugar\", \"sea salt\", \"vanilla bean\"], \"tags\": [\"chocolate\", \"sweets\", \"treat\", \"caramel\"], \"description\": \"Soft copper-kettle caramels wrapped in waxed parchment for effortless gifting.\"}"
+    },
+    {
+     "turn": 1,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "result",
+     "name": "get_product_details",
+     "text": "{\"status\": \"found\", \"id\": \"hr-009\", \"name\": \"Single-Origin Dark Chocolate Tasting Trio\", \"brand\": \"Bramble & Bean Confectionery\", \"category\": \"chocolate_sweets\", \"subcategory\": \"bars\", \"price\": 24.0, \"rating\": 4.5, \"tag\": \"\", \"in_stock\": true, \"ships_in_days\": 2, \"contains\": [\"cacao nibs\", \"organic cane sugar\", \"cocoa butter\", \"sea salt\"], \"tags\": [\"chocolate\", \"sweets\", \"treat\", \"vegan\", \"nut-free\", \"dairy-free\"], \"description\": \"Three 72% single-origin dark chocolate bars crafted in a dedicated nut-free, dairy-free facility.\"}"
+    },
+    {
+     "turn": 1,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "call",
+     "name": "place_order",
+     "args": {
+      "product_id": "hr-009",
+      "recipient": "Hannah"
+     }
+    },
+    {
+     "turn": 1,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "result",
+     "name": "place_order",
+     "text": "{\"status\": \"ordered\", \"product_id\": \"hr-009\", \"name\": \"Single-Origin Dark Chocolate Tasting Trio\", \"price\": 24.0, \"recipient\": \"Hannah\"}"
+    },
+    {
+     "turn": 1,
+     "author": "hearth_and_ribbon_workshop",
+     "kind": "say",
+     "text": "I have successfully ordered a safe, nut-free chocolate gift for Hannah!\n\n**Order Summary:**\n* **Recipient:** Hannah\n* **Gift:** Single-Origin Dark Chocolate Tasting Trio (`hr-009`)\n* **Price:** $24.00 (within your $30 budget)\n* **Shipping:** 2 days (arriving well within your 4-day requirement)\n* **Allergy Check:** Verified nut-free facility and ingredient list (crafted safely for her severe nut allergy)."
+    }
+   ],
+   "error": null
+  }
+ ],
+ "recorded_at": "2026-12-08"
+}

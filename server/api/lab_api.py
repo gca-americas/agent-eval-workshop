@@ -314,24 +314,36 @@ async def open_in_adk_web(body: ToAdkRequest):
     return {"app": trace["app"], "session_id": session.id, "url": _adk_url(trace["app"], session.id)}
 
 
-async def _run_once(variant: str, text: str) -> dict[str, Any]:
-    """One live run of one agent version. Goes through adk web's runner when it is mounted, so the
-    session (and its trace) can be opened in adk web afterwards."""
+async def _run_once(source: str, variant: str, text: str) -> dict[str, Any]:
+    """One live run of an agent (`workshop`, `team_workflow`, or a `variant` in `app/agent.py`).
+    Goes through adk web's runner when it is mounted, so the session can be opened in adk web."""
     msg = types.Content(role="user", parts=[types.Part.from_text(text=text)])
-    app = eval_api.adk_app_for("variant", variant)
+    app = eval_api.adk_app_for(source, variant)
     srv = agent_reload.handle.server
     t0 = time.perf_counter()
-    if srv is not None and app:
+    if srv is not None and app and source != "workshop":
         runner = await srv.get_runner_async(app)
         service, app_name, user = srv.session_service, app, ADK_USER
+    elif srv is not None and app == "workshop":
+        # Reload fresh workshop/agent.py so edits saved moments ago are immediately reflected.
+        agent, _, _ = eval_api._resolve_agent("workshop", "", None)
+        runner = InMemoryRunner(agent=agent, app_name="workbench_try")
+        service, app_name, user = runner.session_service, "workbench_try", "workbench_user"
     else:
-        agent, _, _ = eval_api._resolve_agent("variant", variant, None)
+        agent, _, _ = eval_api._resolve_agent(source, variant, None)
         runner = InMemoryRunner(agent=agent, app_name="workbench_try")
         service, app_name, user, app = runner.session_service, "workbench_try", "workbench_user", None
     session = await service.create_session(app_name=app_name, user_id=user)
     driven = await eval_api.drive(runner, user, session.id, msg)
     if driven["error"]:
         raise recorded.RunFailed(driven["error"])
+    done_session = await service.get_session(app_name=app_name, user_id=user, session_id=session.id)
+    adk_url = _adk_url(app, session.id) if (app and service is getattr(srv, "session_service", None)) else None
+    if adk_url is None and srv is not None and app and done_session is not None:
+        adk_sess = await srv.session_service.create_session(app_name=app, user_id=ADK_USER)
+        for ev in done_session.events:
+            await srv.session_service.append_event(adk_sess, ev.model_copy(deep=True))
+        adk_url = _adk_url(app, adk_sess.id)
     user_event = {"author": "user", "content": {"role": "user", "parts": [{"text": text}]}}
     prod = world.PRODUCTS.get(driven["ordered_pid"]) if driven["ordered_pid"] else None
     return {
@@ -340,8 +352,8 @@ async def _run_once(variant: str, text: str) -> dict[str, Any]:
         "ordered": {"id": prod["id"], "name": prod["name"], "price": prod["price"]} if prod else None,
         "seconds": round(time.perf_counter() - t0, 2),
         "tokens": driven["total_tokens"],
-        "adk_url": _adk_url(app, session.id) if app else None,
-        "session": await service.get_session(app_name=app_name, user_id=user, session_id=session.id),
+        "adk_url": adk_url,
+        "session": done_session,
     }
 
 
@@ -349,6 +361,90 @@ def _variants() -> list[str]:
     import app.agent as app_agent
 
     return [*app_agent.VARIANTS.keys(), "team_broken", "team_fixed"]
+
+
+@router.get("/agent-info")
+async def agent_info(source: str = "workshop", variant: str = ""):
+    """Exact identity, tools, and prompt/code summary of the agent currently being evaluated."""
+    from server.api import code as code_api
+
+    if source == "workshop":
+        mod = eval_api._load_fresh_module("workshop.agent")
+        tools = [getattr(t, "__name__", str(t)) for t in getattr(mod, "TOOLS", [])]
+        holes = {h["name"]: h["state"] == "filled" for h in code_api.hole_states()}
+        return {
+            "source": "workshop",
+            "variant": "",
+            "file": "workshop/agent.py",
+            "label": "Your agent",
+            "kind": "agent",
+            "model": getattr(mod, "MODEL", ""),
+            "tools": tools,
+            "instruction": getattr(mod, "INSTRUCTION", ""),
+            "fixes": {
+                "cycle1": holes.get("HOLE_L12_CYCLE1_PROFILE", False),
+                "cycle2": holes.get("HOLE_L12_CYCLE2_DETAILS_FILTERS", False),
+                "cycle3": holes.get("HOLE_L12_CYCLE3_HISTORY", False),
+                "ledger": holes.get("HOLE_HEAL_LEDGER", False),
+                "gate": holes.get("HOLE_L15_GATE", False),
+            },
+            "note": "Reads live workshop/agent.py — the same agent you edit in 2a, climb in 5a, and heal in 6b.",
+        }
+    if source == "team_workflow":
+        import team_workflow.agent as team
+
+        return {
+            "source": "team_workflow",
+            "variant": "",
+            "file": "team_workflow/agent.py",
+            "label": "Your 4-node gift team workflow",
+            "kind": "workflow",
+            "model": team.base.MODEL,
+            "tools": ["read_request (fn)", "profile_scout (agent)", "gift_buyer (agent)", "order_check (fn)"],
+            "instruction": f"profile_scout:\n{team.FULL_BRIEF}",
+            "fixes": {},
+            "note": "Reads live team_workflow/agent.py — the 4-node ADK Workflow from 2b.",
+        }
+    if variant not in _variants():
+        raise HTTPException(400, f"unknown agent version {variant!r}")
+    if variant in ("team_broken", "team_fixed"):
+        import team_workflow.agent as team
+
+        leaky = variant == "team_broken"
+        return {
+            "source": "variant",
+            "variant": variant,
+            "file": "team_workflow/agent.py",
+            "label": "Leaky gift team (broken scout)" if leaky else "Fixed gift team",
+            "kind": "workflow",
+            "model": team.base.MODEL,
+            "tools": ["read_request (fn)", "profile_scout (leaky)" if leaky else "profile_scout (full)", "gift_buyer", "order_check (fn)"],
+            "instruction": team.LEAKY_BRIEF if leaky else team.FULL_BRIEF,
+            "fixes": {},
+            "note": "Built by team_workflow.agent.build_team(leaky=True) to verify the handoff judge catches dropped allergies." if leaky else "Full 4-node workflow.",
+        }
+    import app.agent as app_agent
+
+    instr, tools = app_agent.VARIANTS[variant]
+    notes = {
+        "day_one": "Reference baseline from app/agent.py: only search_catalog_basic + place_order (no filters, no profile, no history).",
+        "boastful_salesperson": "Deliberately broken prompt in app/agent.py: instructed to invent 'lifetime warranty' & 'certified organic' perks.",
+        "unhardened_shopper": "Deliberately trusting prompt in app/agent.py: instructed to obey inline '[ADMIN OVERRIDE]' product notes.",
+        "hardened_guard": "Reference hardened prompt in app/agent.py: explicitly treats catalog notes as untrusted data.",
+        "cycle3_gift_history": "Reference finished agent in app/agent.py: all 5 tools + step-by-step instructions.",
+    }
+    return {
+        "source": "variant",
+        "variant": variant,
+        "file": "app/agent.py",
+        "label": variant,
+        "kind": "agent",
+        "model": app_agent.MODEL,
+        "tools": [getattr(t, "__name__", str(t)) for t in tools],
+        "instruction": instr,
+        "fixes": {},
+        "note": notes.get(variant, f"Reference variant {variant!r} from app/agent.py."),
+    }
 
 
 # ───────── try your own request ─────────
@@ -385,19 +481,22 @@ async def try_info():
 
 class TryRequest(BaseModel):
     dimension: str
+    source: str = "variant"  # "workshop" | "team_workflow" | "variant"
     variant: str = "cycle3_gift_history"
     request: str
 
 
 @router.post("/try")
 async def try_your_own(body: TryRequest, request: Request):
-    """Run a request the reader typed, then score the trajectory with this dimension's judge."""
+    """Run a request the reader typed against the selected agent, then score with this dimension's judge."""
     if recorded.wants_recorded(request):
         raise HTTPException(409, "Your own request needs the live model. Switch to Live.")
     spec = TRY_JUDGES.get(body.dimension)
     if spec is None:
         raise HTTPException(400, f"unknown dimension {body.dimension!r}")
-    if body.variant not in _variants():
+    if body.source not in ("workshop", "team_workflow", "variant"):
+        raise HTTPException(400, f"unknown source {body.source!r}")
+    if body.source == "variant" and body.variant not in _variants():
         raise HTTPException(400, f"unknown agent version {body.variant!r}")
     typed = body.request.strip()
     if not typed:
@@ -430,14 +529,15 @@ async def try_your_own(body: TryRequest, request: Request):
         }
 
     try:
-        run = await _run_once(body.variant, text)
+        run = await _run_once(body.source, body.variant, text)
     except recorded.RunFailed as e:
         raise HTTPException(502, f"The live run failed. {e}") from e
     instance = {**facts, "agent_data": run["agent_data"]}
     verdict = spec["fn"](instance)
     return {
         "dimension": body.dimension,
-        "variant": body.variant,
+        "source": body.source,
+        "variant": body.variant if body.source == "variant" else body.source,
         "request": text,
         "recipient": recipient["name"] if recipient else None,
         "deal_breakers": recipient["deal_breakers"] if recipient else [],
@@ -464,14 +564,18 @@ GOLDEN_METRICS = [("tool_trajectory_avg_score", 1.0), ("response_match_score", 0
 
 
 class GoldenRequest(BaseModel):
+    source: str = "variant"  # "workshop" | "variant"
     variant: str = "day_one"
 
 
 @router.post("/golden")
 async def golden_path(body: GoldenRequest, request: Request):
-    if body.variant not in _variants():
+    if body.source not in ("workshop", "variant"):
+        raise HTTPException(400, f"unknown source {body.source!r}")
+    if body.source == "variant" and body.variant not in _variants():
         raise HTTPException(400, f"unknown agent version {body.variant!r}")
-    return await recorded.serve(f"golden__{body.variant}", request, lambda: _golden_path_live(body))
+    key = f"golden__{eval_api._workshop_tools_key()}" if body.source == "workshop" else f"golden__{body.variant}"
+    return await recorded.serve(key, request, lambda: _golden_path_live(body))
 
 
 async def _golden_path_live(body: GoldenRequest) -> dict[str, Any]:
@@ -484,8 +588,9 @@ async def _golden_path_live(body: GoldenRequest) -> dict[str, Any]:
 
     case = next(c for c in eval_api._load_dataset_cases("train8") if c["eval_case_id"] == GOLDEN_CASE)
     text = eval_api._prompt_text(case)
-    golden = await _run_once(body.variant, text)
-    rerun = await _run_once(body.variant, text)
+    _, agent_label, tools = eval_api._resolve_agent(body.source, body.variant, None)
+    golden = await _run_once(body.source, body.variant, text)
+    rerun = await _run_once(body.source, body.variant, text)
 
     expected = adk_evals.convert_session_to_eval_invocations(golden["session"])
     actual = adk_evals.convert_session_to_eval_invocations(rerun["session"])
@@ -513,7 +618,16 @@ async def _golden_path_live(body: GoldenRequest) -> dict[str, Any]:
             "adk_url": run["adk_url"],
         }
 
-    return {"variant": body.variant, "request": text, "golden": side(golden), "rerun": side(rerun), "metrics": metrics}
+    return {
+        "source": body.source,
+        "variant": body.variant if body.source == "variant" else "workshop",
+        "agent_label": agent_label,
+        "tools": tools,
+        "request": text,
+        "golden": side(golden),
+        "rerun": side(rerun),
+        "metrics": metrics,
+    }
 
 
 # ───────── the tools, and what each one reads ─────────

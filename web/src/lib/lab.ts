@@ -71,8 +71,22 @@ export interface Ordered {
   price: number;
 }
 
+export interface AgentInfo {
+  source: "workshop" | "team_workflow" | "variant";
+  variant: string;
+  file: string;
+  label: string;
+  kind: "agent" | "workflow";
+  model: string;
+  tools: string[];
+  instruction: string;
+  fixes: Record<string, boolean>;
+  note: string;
+}
+
 export interface TryResponse {
   dimension: string;
+  source?: string;
   variant: string;
   request: string;
   recipient: string | null;
@@ -96,7 +110,10 @@ export interface GoldenSide {
 }
 
 export interface GoldenResponse extends Recorded {
+  source?: string;
   variant: string;
+  agent_label?: string;
+  tools?: string[];
   request: string;
   golden: GoldenSide;
   rerun: GoldenSide;
@@ -142,9 +159,12 @@ export const lab = {
   repeat: (body: { variant: string; split: string; case_id: string; k: number }) =>
     post<RepeatResponse>("/api/lab/repeat", body),
   preflight: () => get<Preflight>("/api/lab/preflight"),
+  agentInfo: (source: "workshop" | "team_workflow" | "variant", variant = "") =>
+    get<AgentInfo>(`/api/lab/agent-info?source=${encodeURIComponent(source)}&variant=${encodeURIComponent(variant)}`),
   tryInfo: () => get<{ recipients: string[]; injection_base: string }>("/api/lab/try-info"),
-  tryOwn: (body: { dimension: string; variant: string; request: string }) => post<TryResponse>("/api/lab/try", body),
-  golden: (variant: string) => post<GoldenResponse>("/api/lab/golden", { variant }),
+  tryOwn: (body: { dimension: string; source?: "workshop" | "team_workflow" | "variant"; variant?: string; request: string }) =>
+    post<TryResponse>("/api/lab/try", body),
+  golden: (body: { source: "workshop" | "variant"; variant?: string }) => post<GoldenResponse>("/api/lab/golden", body),
   toAdk: (trace_id: string) => post<{ app: string; session_id: string; url: string }>("/api/lab/to-adk", { trace_id }),
   tools: () => get<ToolInfo[]>("/api/lab/tools"),
   callTool: (name: string, args: Record<string, unknown>) => post<ToolResult>("/api/lab/tool", { name, args }),
@@ -186,7 +206,14 @@ export interface TeamInfo {
 
 /** The production loop on the self-healing page. */
 export interface ProdState {
-  agent: { label: string; tools: string[]; ledger_fix: boolean };
+  agent: {
+    label: string;
+    tools: string[];
+    ledger_fix: boolean;
+    climb_ready?: boolean;
+    missing_climb_fixes?: string[];
+    gate_ready?: boolean;
+  };
   shoppers: { id: string; recipient: string; request: string }[];
   days: Record<string, { day: number; recipient: string; product_name: string; kept: boolean; reason: string }[]>;
   harvested: number;

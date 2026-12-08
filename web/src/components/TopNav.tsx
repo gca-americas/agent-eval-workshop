@@ -28,7 +28,7 @@ export const STEPS: StepMeta[] = [
     parts: [
       { id: "a", label: "One agent" },
       { id: "b", label: "A team workflow" },
-      { id: "c", label: "Save a chat as a test" },
+      { id: "c", label: "Golden-path eval" },
     ],
   },
   {
@@ -64,7 +64,6 @@ export const STEPS: StepMeta[] = [
     parts: [
       { id: "a", label: "Release gate" },
       { id: "b", label: "Heal from production" },
-      { id: "c", label: "Auto-tune" },
     ],
   },
   { slug: "summary", label: "Summary", color: "var(--vibe-green)" },

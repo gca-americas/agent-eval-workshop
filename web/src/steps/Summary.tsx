@@ -40,9 +40,9 @@ const PILLARS = [
   {
     step: "STEP 6",
     color: COLORS.cyan,
-    title: "Self-Improve & Self-Heal",
-    line: "Automate with GEPA (beware the ★5 Goodhart trap), lock the CI release gate, and harvest production returns into new tests.",
-    visual: "Gate → Production → Harvest → Re-Eval",
+    title: "Gate & Self-Heal in Production",
+    line: "Lock the CI release gate on sealed cases, harvest real Day 2 returns into new tests, fix workshop/agent.py, and re-verify in production.",
+    visual: "Gate → Ship → Harvest → Fix → Re-Verify",
   },
 ];
 

@@ -106,9 +106,11 @@ _MAX_TRACES = 240
 
 
 def adk_app_for(source: str, variant: str) -> str | None:
-    """The adk web app that shows runs of this agent: `workshop`, or `versions.<variant>`."""
+    """The adk web app that shows runs of this agent: `workshop`, `team_workflow`, or `versions.<variant>`."""
     if source == "workshop":
         return "workshop"
+    if source == "team_workflow":
+        return "team_workflow"
     return f"versions.{variant}" if (ROOT / "versions" / variant / "agent.py").is_file() else None
 
 
@@ -345,7 +347,11 @@ def _resolve_agent(source: str, variant: str, model: str | None = None):
     if source == "workshop":
         mod = _load_fresh_module("workshop.agent")
         tools = [getattr(t, "__name__", str(t)) for t in getattr(mod, "TOOLS", [])]
-        return mod.root_agent, f"workshop ({len(tools)} tools)", tools
+        return mod.root_agent, f"workshop/agent.py ({len(tools)} tools)", tools
+    if source == "team_workflow":
+        mod = _load_fresh_module("team_workflow.agent")
+        nodes = ["read_request", "profile_scout", "gift_buyer", "order_check"]
+        return mod.root_agent, "team_workflow/agent.py (4-node Workflow)", nodes
     import app.agent as app_agent
 
     if model:
@@ -428,7 +434,12 @@ def _run_key(req: EvalRunRequest) -> str | None:
     """Which recorded run stands in for this request. None: nothing recorded can stand in."""
     if req.model:
         return None
-    who = _workshop_tools_key() if req.source == "workshop" else req.variant
+    if req.source == "workshop":
+        who = _workshop_tools_key()
+    elif req.source == "team_workflow":
+        who = "team_workflow"
+    else:
+        who = req.variant
     if req.use_workshop_graders:
         # The reader's own judge is doing the grading: what it says depends on whether its missing line is in.
         from server.api import code as code_api

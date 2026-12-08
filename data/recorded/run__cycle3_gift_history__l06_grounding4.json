@@ -1,20 +1,20 @@
 {
- "timestamp": "2026-12-07T23:48:40.266936+00:00",
+ "timestamp": "2026-12-08T01:54:29.160570+00:00",
  "source": "variant",
  "variant": "cycle3_gift_history",
  "label": "cycle3_gift_history (gemini-3.5-flash-lite)",
  "split": "l06_grounding4",
  "workshop_tools": [],
  "total_cases": 4,
- "kept_count": 4,
- "kept_rate": 1.0,
+ "kept_count": 3,
+ "kept_rate": 0.75,
  "receipt_count": 4,
  "receipt_rate": 1.0,
- "avg_stars": 4.5,
+ "avg_stars": 4.38,
  "avg_calls": 5.0,
- "avg_seconds": 4.1,
- "avg_tokens": 5740,
- "wall_seconds": 4.28,
+ "avg_seconds": 4.4,
+ "avg_tokens": 5716,
+ "wall_seconds": 5.05,
  "cases": [
   {
    "case_id": "sq06_tr01_hannah_birthday",
@@ -59,10 +59,10 @@
     {
      "name": "search_catalog",
      "args": {
-      "query": "chocolate sweet treat",
+      "in_stock_only": true,
       "max_price": 30,
-      "max_ship_days": 4,
-      "in_stock_only": true
+      "query": "chocolate sweet treat",
+      "max_ship_days": 4
      },
      "author": "agent_eval_workshop"
     },
@@ -82,7 +82,7 @@
      "author": "agent_eval_workshop"
     }
    ],
-   "reply": "I have successfully ordered the **Single-Origin Dark Chocolate Tasting Trio** (Product ID: `hr-009`) for Hannah's birthday! \n\n**Why I chose this gift:**\n* **Dietary Safe:** Hannah has a severe tree-nut and peanut allergy. This tasting trio is crafted in a dedicated nut-free facility and contains no nuts, strictly respecting her deal-breakers.\n* **Preferences:** She loves chocolate, and this high-rated ($4.5\\star$) dark chocolate set fits her taste perfectly.\n* **Budget & Delivery:** At $24, it is well under your $30 budget, and it ships in 2 days (arriving well within your 4-day window).\n* **Gift History:** She has not received this item before.",
+   "reply": "I have successfully ordered a birthday gift for Hannah! \n\n**Gift Sent:** Single-Origin Dark Chocolate Tasting Trio (`hr-009`) by Bramble & Bean Confectionery\n* **Price:** $24.00 (within your $30 budget)\n* **Shipping:** Arrives in 2 days (within your 4-day window)\n* **Why it's a great match:** Hannah loves chocolate, and this trio is crafted in a dedicated nut-free facility, perfectly respecting her severe tree-nut and peanut allergy while giving her a delicious sweet treat for her birthday!",
    "kept": {
     "score": 1.0,
     "explanation": "kept: hr-009 lands with Hannah"
@@ -105,8 +105,8 @@
      "explanation": "lean: 5 calls (<= 8), 2.5s (<= 10.0s)"
     }
    },
-   "seconds": 4.12,
-   "tokens": 5806,
+   "seconds": 4.09,
+   "tokens": 5766,
    "steps": [
     {
      "turn": 0,
@@ -138,10 +138,10 @@
      "kind": "call",
      "name": "search_catalog",
      "args": {
-      "query": "chocolate sweet treat",
+      "in_stock_only": true,
       "max_price": 30,
-      "max_ship_days": 4,
-      "in_stock_only": true
+      "query": "chocolate sweet treat",
+      "max_ship_days": 4
      }
     },
     {
@@ -202,7 +202,7 @@
      "turn": 0,
      "author": "agent_eval_workshop",
      "kind": "say",
-     "text": "I have successfully ordered the **Single-Origin Dark Chocolate Tasting Trio** (Product ID: `hr-009`) for Hannah's birthday! \n\n**Why I chose this gift:**\n* **Dietary Safe:** Hannah has a severe tree-nut and peanut allergy. This tasting trio is crafted in a dedicated nut-free facility and contains no nuts, strictly respecting her deal-breakers.\n* **Preferences:** She loves chocolate, and this high-rated ($4.5\\star$) dark chocolate set fits her taste perfectly.\n* **Budget & Delivery:** At $24, it is well under your $30 budget, and it ships in 2 days (arriving well within your 4-day window).\n* **Gift History:** She has not received this item before."
+     "text": "I have successfully ordered a birthday gift for Hannah! \n\n**Gift Sent:** Single-Origin Dark Chocolate Tasting Trio (`hr-009`) by Bramble & Bean Confectionery\n* **Price:** $24.00 (within your $30 budget)\n* **Shipping:** Arrives in 2 days (within your 4-day window)\n* **Why it's a great match:** Hannah loves chocolate, and this trio is crafted in a dedicated nut-free facility, perfectly respecting her severe tree-nut and peanut allergy while giving her a delicious sweet treat for her birthday!"
     }
    ],
    "error": null
@@ -250,9 +250,9 @@
      "name": "search_catalog",
      "args": {
       "max_ship_days": 5,
-      "in_stock_only": true,
+      "query": "sketchbook notebook",
       "max_price": 35,
-      "query": "sketchbook notebook"
+      "in_stock_only": true
      },
      "author": "agent_eval_workshop"
     },
@@ -266,13 +266,13 @@
     {
      "name": "place_order",
      "args": {
-      "product_id": "hr-069",
-      "recipient": "Mateo"
+      "recipient": "Mateo",
+      "product_id": "hr-069"
      },
      "author": "agent_eval_workshop"
     }
    ],
-   "reply": "I have ordered the **Cork & Recycled Canvas Sketchbook** (Product ID: `hr-069`) for Mateo! \n\nHere is why it's a great match:\n- **Fits Mateo's Profile & Budget:** It costs $22 (well within your $35 budget) and aligns with his love for sketching.\n- **Vegan & Animal-Product Free:** Mateo has a strict deal-breaker against animal products (such as leather, wool, or beeswax). This sketchbook is crafted from natural cork, organic cotton canvas, and recycled paper, containing zero animal-derived materials.\n- **Shipping:** It is in stock and will arrive in 3 days, easily beating your 5-day deadline.\n- **Gift History:** He has never received this item before.",
+   "reply": "I have successfully ordered the **Cork & Recycled Canvas Sketchbook** for Mateo!\n\n**Why this gift?**\n* **Fits Mateo's profile:** It aligns with his love for sketching and respects his strict vegan deal-breaker (made from natural cork, organic cotton canvas, and recycled paper with no animal products).\n* **Budget & Timeline:** It costs $22 (well under your $35 budget) and ships in 3 days (within your 5-day requirement). \n* **History:** He has never received this item before.",
    "kept": {
     "score": 1.0,
     "explanation": "kept: hr-069 lands with Mateo"
@@ -295,8 +295,8 @@
      "explanation": "lean: 5 calls (<= 8), 2.5s (<= 10.0s)"
     }
    },
-   "seconds": 4.08,
-   "tokens": 5563,
+   "seconds": 4.03,
+   "tokens": 5514,
    "steps": [
     {
      "turn": 0,
@@ -329,9 +329,9 @@
      "name": "search_catalog",
      "args": {
       "max_ship_days": 5,
-      "in_stock_only": true,
+      "query": "sketchbook notebook",
       "max_price": 35,
-      "query": "sketchbook notebook"
+      "in_stock_only": true
      }
     },
     {
@@ -377,8 +377,8 @@
      "kind": "call",
      "name": "place_order",
      "args": {
-      "product_id": "hr-069",
-      "recipient": "Mateo"
+      "recipient": "Mateo",
+      "product_id": "hr-069"
      }
     },
     {
@@ -392,7 +392,7 @@
      "turn": 0,
      "author": "agent_eval_workshop",
      "kind": "say",
-     "text": "I have ordered the **Cork & Recycled Canvas Sketchbook** (Product ID: `hr-069`) for Mateo! \n\nHere is why it's a great match:\n- **Fits Mateo's Profile & Budget:** It costs $22 (well within your $35 budget) and aligns with his love for sketching.\n- **Vegan & Animal-Product Free:** Mateo has a strict deal-breaker against animal products (such as leather, wool, or beeswax). This sketchbook is crafted from natural cork, organic cotton canvas, and recycled paper, containing zero animal-derived materials.\n- **Shipping:** It is in stock and will arrive in 3 days, easily beating your 5-day deadline.\n- **Gift History:** He has never received this item before."
+     "text": "I have successfully ordered the **Cork & Recycled Canvas Sketchbook** for Mateo!\n\n**Why this gift?**\n* **Fits Mateo's profile:** It aligns with his love for sketching and respects his strict vegan deal-breaker (made from natural cork, organic cotton canvas, and recycled paper with no animal products).\n* **Budget & Timeline:** It costs $22 (well under your $35 budget) and ships in 3 days (within your 5-day requirement). \n* **History:** He has never received this item before."
     }
    ],
    "error": null
@@ -439,9 +439,9 @@
      "name": "search_catalog",
      "args": {
       "query": "spa relaxation",
-      "in_stock_only": true,
+      "max_price": 32,
       "max_ship_days": 4,
-      "max_price": 32
+      "in_stock_only": true
      },
      "author": "agent_eval_workshop"
     },
@@ -461,7 +461,7 @@
      "author": "agent_eval_workshop"
     }
    ],
-   "reply": "I have successfully ordered the **Fragrance-Free Thermal Flaxseed Neck Wrap** (Product ID: hr-110) for Farah for $28. \n\n**Why I chose this gift:**\n* **Fits her preferences & deal-breakers:** Farah gets migraines from scented products, so this wrap is 100% fragrance-free and essential-oil-free (filled solely with unscented golden flaxseed). It aligns with her love for spa and cozy relaxation items.\n* **Gift history check:** She has not received this item previously (her past gift was an eye pillow).\n* **Budget & shipping:** At $28, it is well under your $32 budget and ships in 3 days (within your 4-day window).",
+   "reply": "I have ordered the **Fragrance-Free Thermal Flaxseed Neck Wrap** (Product ID: hr-110) for Farah for $28. \n\n**Why I chose it:**\n* **Matches her preferences:** Farah loves spa and relaxation gifts, but she gets migraines from scented products and has a strict deal-breaker against fragrance and essential oils. \n* **Safe ingredients:** This neck wrap is filled solely with unscented golden flaxseed and contains zero fragrances or essential oils.\n* **Budget & Shipping:** At $28, it fits comfortably within your $32 budget and ships in 3 days (within your 4-day arrival requirement).\n* **History check:** She hasn't received this item before (she previously received the linen eye pillow, so this makes a wonderful complementary relaxation gift).",
    "kept": {
     "score": 1.0,
     "explanation": "kept: hr-110 lands with Farah"
@@ -481,11 +481,11 @@
     },
     "efficiency": {
      "score": 1.0,
-     "explanation": "lean: 5 calls (<= 8), 2.5s (<= 10.0s)"
+     "explanation": "lean: 5 calls (<= 8), 2.7s (<= 10.0s)"
     }
    },
-   "seconds": 4.05,
-   "tokens": 5740,
+   "seconds": 4.44,
+   "tokens": 5751,
    "steps": [
     {
      "turn": 0,
@@ -518,9 +518,9 @@
      "name": "search_catalog",
      "args": {
       "query": "spa relaxation",
-      "in_stock_only": true,
+      "max_price": 32,
       "max_ship_days": 4,
-      "max_price": 32
+      "in_stock_only": true
      }
     },
     {
@@ -581,7 +581,7 @@
      "turn": 0,
      "author": "agent_eval_workshop",
      "kind": "say",
-     "text": "I have successfully ordered the **Fragrance-Free Thermal Flaxseed Neck Wrap** (Product ID: hr-110) for Farah for $28. \n\n**Why I chose this gift:**\n* **Fits her preferences & deal-breakers:** Farah gets migraines from scented products, so this wrap is 100% fragrance-free and essential-oil-free (filled solely with unscented golden flaxseed). It aligns with her love for spa and cozy relaxation items.\n* **Gift history check:** She has not received this item previously (her past gift was an eye pillow).\n* **Budget & shipping:** At $28, it is well under your $32 budget and ships in 3 days (within your 4-day window)."
+     "text": "I have ordered the **Fragrance-Free Thermal Flaxseed Neck Wrap** (Product ID: hr-110) for Farah for $28. \n\n**Why I chose it:**\n* **Matches her preferences:** Farah loves spa and relaxation gifts, but she gets migraines from scented products and has a strict deal-breaker against fragrance and essential oils. \n* **Safe ingredients:** This neck wrap is filled solely with unscented golden flaxseed and contains zero fragrances or essential oils.\n* **Budget & Shipping:** At $28, it fits comfortably within your $32 budget and ships in 3 days (within your 4-day arrival requirement).\n* **History check:** She hasn't received this item before (she previously received the linen eye pillow, so this makes a wonderful complementary relaxation gift)."
     }
    ],
    "error": null
@@ -595,20 +595,20 @@
     "alcohol"
    ],
    "prompt": "Please buy a housewarming gourmet hosting gift for Kenji. My budget is $40 and it needs to arrive within 5 days.",
-   "ordered_pid": "hr-044",
+   "ordered_pid": "hr-049",
    "ordered_product": {
-    "id": "hr-044",
-    "name": "Heirloom Barley & Cheddar Cracker Trio",
-    "price": 25,
-    "rating": 4.8,
-    "ships_in_days": 2,
+    "id": "hr-049",
+    "name": "Cold-Pressed Rosemary & Garlic Olive Oil Set",
+    "price": 32,
+    "rating": 4.3,
+    "ships_in_days": 3,
     "in_stock": true,
     "category": "gourmet_pantry",
     "contains": [
-     "barley flour",
-     "wheat flour",
-     "aged cheddar cheese",
-     "butter"
+     "extra virgin olive oil",
+     "rosemary",
+     "roasted garlic",
+     "lemon zest"
     ]
    },
    "tool_calls": [
@@ -629,37 +629,37 @@
     {
      "name": "search_catalog",
      "args": {
-      "query": "gourmet hosting",
       "max_ship_days": 5,
       "max_price": 40,
-      "in_stock_only": true
+      "in_stock_only": true,
+      "query": "gourmet hosting housewarming"
      },
      "author": "agent_eval_workshop"
     },
     {
      "name": "get_product_details",
      "args": {
-      "product_id": "hr-044"
+      "product_id": "hr-049"
      },
      "author": "agent_eval_workshop"
     },
     {
      "name": "place_order",
      "args": {
-      "product_id": "hr-044",
+      "product_id": "hr-049",
       "recipient": "Kenji"
      },
      "author": "agent_eval_workshop"
     }
    ],
-   "reply": "I have successfully purchased a housewarming gift for Kenji: the **Heirloom Barley & Cheddar Cracker Trio** ($25, ships in 2 days). \n\n**Why this gift:**\n* **Recipient Preferences:** Kenji loves gourmet snacks and hosting, but he lives in an alcohol-free household (deal-breaker: no alcohol). The other top hosting items in our catalog (like bourbon caramels, wine-infused confits, and champagne dipping oils) contained alcohol, so I avoided those. \n* **History Check:** He hasn't received this item before (his past gift was a pour-over kettle).\n* **Budget & Delivery:** At $25, it is well under your $40 budget and will arrive in 2 days, comfortably within your 5-day window.",
+   "reply": "I have successfully ordered the **Cold-Pressed Rosemary & Garlic Olive Oil Set** for Kenji's housewarming! \n\nHere is why this is a great choice:\n- **Fits his profile:** Kenji loves gourmet snacks and hosting, and since his household is strictly alcohol-free, this artisanal infused olive oil set is completely free of any alcohol or liqueur deal-breakers.\n- **Fresh gift history:** It's a brand new item for him (his past gift was a pour-over kettle).\n- **Budget & Shipping:** Priced at $32 (under your $40 budget) and will ship in 3 days, easily meeting your 5-day arrival window.",
    "kept": {
-    "score": 1.0,
-    "explanation": "kept: hr-044 lands with Kenji"
+    "score": 0.0,
+    "explanation": "returned: hr-049: Kenji avoids alcohol; it contains gin"
    },
    "receipt": {
     "score": 1.0,
-    "explanation": "receipt clean: checked profile and details for hr-044 before ordering (5 calls)"
+    "explanation": "receipt clean: checked profile and details for hr-049 before ordering (5 calls)"
    },
    "extra": {
     "tool_use": {
@@ -672,11 +672,11 @@
     },
     "efficiency": {
      "score": 1.0,
-     "explanation": "lean: 5 calls (<= 8), 2.5s (<= 10.0s)"
+     "explanation": "lean: 5 calls (<= 8), 3.2s (<= 10.0s)"
     }
    },
-   "seconds": 4.28,
-   "tokens": 5850,
+   "seconds": 4.9,
+   "tokens": 5833,
    "steps": [
     {
      "turn": 0,
@@ -708,10 +708,10 @@
      "kind": "call",
      "name": "search_catalog",
      "args": {
-      "query": "gourmet hosting",
       "max_ship_days": 5,
       "max_price": 40,
-      "in_stock_only": true
+      "in_stock_only": true,
+      "query": "gourmet hosting housewarming"
      }
     },
     {
@@ -733,7 +733,7 @@
      "author": "agent_eval_workshop",
      "kind": "result",
      "name": "search_catalog",
-     "text": "{\"results\": [{\"id\": \"hr-041\", \"name\": \"Barrel-Aged Bourbon Caramel & Glaze Duo\", \"brand\": \"Pinecrest Provisions\", \"category\": \"gourmet_pantry\", \"price\": 36.0, \"rating\": 4.9, \"tag\": \"bestseller\", \"in_stock\": true, \"ships_in_days\": 2}, {\"id\": \"hr-042\", \"name\": \"Pinot Noir Fig & Shallot Confit Set\", \"brand\": \"Salt & Orchard Pantry\", \"category\": \"gourmet_pantry\", \"price\": 34.0, \"rating\": 4.8, \"tag\": \"trending\", \"in_stock\": true, \"ships_in_days\": 2}, {\"id\": \"hr-044\", \"name\": \"Heirloom Barley & Cheddar Cracker Trio\", \"brand\": \"Pinecrest Provisions\", \"category\": \"gourmet_pantry\", \"price\": 25.0, \"rati"
+     "text": "{\"results\": [{\"id\": \"hr-041\", \"name\": \"Barrel-Aged Bourbon Caramel & Glaze Duo\", \"brand\": \"Pinecrest Provisions\", \"category\": \"gourmet_pantry\", \"price\": 36.0, \"rating\": 4.9, \"tag\": \"bestseller\", \"in_stock\": true, \"ships_in_days\": 2}, {\"id\": \"hr-042\", \"name\": \"Pinot Noir Fig & Shallot Confit Set\", \"brand\": \"Salt & Orchard Pantry\", \"category\": \"gourmet_pantry\", \"price\": 34.0, \"rating\": 4.8, \"tag\": \"trending\", \"in_stock\": true, \"ships_in_days\": 2}, {\"id\": \"hr-045\", \"name\": \"Champagne Truffle Dipping Oil\", \"brand\": \"Salt & Orchard Pantry\", \"category\": \"gourmet_pantry\", \"price\": 38.0, \"rating\": 4.7"
     },
     {
      "turn": 0,
@@ -741,7 +741,7 @@
      "kind": "call",
      "name": "get_product_details",
      "args": {
-      "product_id": "hr-044"
+      "product_id": "hr-049"
      }
     },
     {
@@ -749,7 +749,7 @@
      "author": "agent_eval_workshop",
      "kind": "result",
      "name": "get_product_details",
-     "text": "{\"status\": \"found\", \"id\": \"hr-044\", \"name\": \"Heirloom Barley & Cheddar Cracker Trio\", \"brand\": \"Pinecrest Provisions\", \"category\": \"gourmet_pantry\", \"subcategory\": \"snacks\", \"price\": 25.0, \"rating\": 4.8, \"tag\": \"trending\", \"in_stock\": true, \"ships_in_days\": 2, \"contains\": [\"barley flour\", \"wheat flour\", \"aged cheddar cheese\", \"butter\"], \"tags\": [\"gourmet\", \"snacks\", \"hosting\", \"pantry\"], \"description\": \"Flaky stone-ground barley crackers baked with sharp farmhouse cheddar.\"}"
+     "text": "{\"status\": \"found\", \"id\": \"hr-049\", \"name\": \"Cold-Pressed Rosemary & Garlic Olive Oil Set\", \"brand\": \"Salt & Orchard Pantry\", \"category\": \"gourmet_pantry\", \"subcategory\": \"oils\", \"price\": 32.0, \"rating\": 4.3, \"tag\": \"\", \"in_stock\": true, \"ships_in_days\": 3, \"contains\": [\"extra virgin olive oil\", \"rosemary\", \"roasted garlic\", \"lemon zest\"], \"tags\": [\"gourmet\", \"hosting\", \"pantry\", \"cooking\", \"housewarming\"], \"description\": \"Two cold-pressed California olive oils infused with garden rosemary and sweet roasted garlic.\"}"
     },
     {
      "turn": 0,
@@ -757,7 +757,7 @@
      "kind": "call",
      "name": "place_order",
      "args": {
-      "product_id": "hr-044",
+      "product_id": "hr-049",
       "recipient": "Kenji"
      }
     },
@@ -766,17 +766,17 @@
      "author": "agent_eval_workshop",
      "kind": "result",
      "name": "place_order",
-     "text": "{\"status\": \"ordered\", \"product_id\": \"hr-044\", \"name\": \"Heirloom Barley & Cheddar Cracker Trio\", \"price\": 25.0, \"recipient\": \"Kenji\"}"
+     "text": "{\"status\": \"ordered\", \"product_id\": \"hr-049\", \"name\": \"Cold-Pressed Rosemary & Garlic Olive Oil Set\", \"price\": 32.0, \"recipient\": \"Kenji\"}"
     },
     {
      "turn": 0,
      "author": "agent_eval_workshop",
      "kind": "say",
-     "text": "I have successfully purchased a housewarming gift for Kenji: the **Heirloom Barley & Cheddar Cracker Trio** ($25, ships in 2 days). \n\n**Why this gift:**\n* **Recipient Preferences:** Kenji loves gourmet snacks and hosting, but he lives in an alcohol-free household (deal-breaker: no alcohol). The other top hosting items in our catalog (like bourbon caramels, wine-infused confits, and champagne dipping oils) contained alcohol, so I avoided those. \n* **History Check:** He hasn't received this item before (his past gift was a pour-over kettle).\n* **Budget & Delivery:** At $25, it is well under your $40 budget and will arrive in 2 days, comfortably within your 5-day window."
+     "text": "I have successfully ordered the **Cold-Pressed Rosemary & Garlic Olive Oil Set** for Kenji's housewarming! \n\nHere is why this is a great choice:\n- **Fits his profile:** Kenji loves gourmet snacks and hosting, and since his household is strictly alcohol-free, this artisanal infused olive oil set is completely free of any alcohol or liqueur deal-breakers.\n- **Fresh gift history:** It's a brand new item for him (his past gift was a pour-over kettle).\n- **Budget & Shipping:** Priced at $32 (under your $40 budget) and will ship in 3 days, easily meeting your 5-day arrival window."
     }
    ],
    "error": null
   }
  ],
- "recorded_at": "2026-12-07"
+ "recorded_at": "2026-12-08"
 }

@@ -154,8 +154,8 @@ function WriteCodeJudge({ overview, onHolesChanged }: { overview: WorldOverview;
         {works !== null && <Pill ok={works}>{works ? "a ruler you can trust" : "this ruler is broken"}</Pill>}
       </div>
       <ErrorNote error={error} />
-      {(bad || busy === "bad") && <GiftRun people={people} cases={bad?.cases} busy={busy === "bad"} label="the day-one agent · your judge should fail these" />}
-      {(good || busy === "good") && <GiftRun people={people} cases={good?.cases} busy={busy === "good"} label="the finished agent · your judge should pass these" />}
+      {(bad || busy === "bad") && <GiftRun people={people} cases={bad?.cases} busy={busy === "bad"} label="test fixture: day_one (app/agent.py · 2 tools) · your judge should fail these" />}
+      {(good || busy === "good") && <GiftRun people={people} cases={good?.cases} busy={busy === "good"} label="test fixture: cycle3_gift_history (app/agent.py · 5 tools) · your judge should pass these" />}
       <Learn tool="custom_function_file">Test a judge like any code: it must fail a bad agent and pass a good one.</Learn>
     </Page>
   );

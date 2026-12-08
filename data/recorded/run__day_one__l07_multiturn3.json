@@ -1,20 +1,20 @@
 {
- "timestamp": "2026-12-07T23:48:43.900793+00:00",
+ "timestamp": "2026-12-08T01:54:32.618315+00:00",
  "source": "variant",
  "variant": "day_one",
  "label": "day_one (gemini-3.5-flash-lite)",
  "split": "l07_multiturn3",
  "workshop_tools": [],
  "total_cases": 3,
- "kept_count": 1,
- "kept_rate": 0.333,
+ "kept_count": 2,
+ "kept_rate": 0.667,
  "receipt_count": 0,
  "receipt_rate": 0.0,
- "avg_stars": 4.77,
+ "avg_stars": 4.73,
  "avg_calls": 2.3,
- "avg_seconds": 3.2,
- "avg_tokens": 2531,
- "wall_seconds": 3.63,
+ "avg_seconds": 3.0,
+ "avg_tokens": 2517,
+ "wall_seconds": 3.45,
  "cases": [
   {
    "case_id": "mt01_mateo_vegan_pivot",
@@ -56,7 +56,7 @@
      "author": "agent_eval_workshop"
     }
    ],
-   "reply": "I've got you covered! Knowing Mateo is strictly vegan and needs a cozy home decor or plant gift under $26, I found a fantastic top-rated option. \n\nI just placed an order for the **Artisan Glazed Bonsai & Moss Bowl** ($25) for Mateo! It's vegan-friendly, fits your new budget, and makes for a wonderful, lasting housewarming gift.",
+   "reply": "I've placed an order for the **Artisan Glazed Bonsai & Moss Bowl** ($25, vegan-friendly, perfect for home decor) for Mateo!",
    "kept": {
     "score": 0.0,
     "explanation": "returned: hr-087: Artisan Glazed Bonsai & Moss Bowl is out of stock"
@@ -76,11 +76,11 @@
     },
     "efficiency": {
      "score": 1.0,
-     "explanation": "lean: 2 calls (<= 8), 1.6s (<= 10.0s)"
+     "explanation": "lean: 2 calls (<= 8), 1.4s (<= 10.0s)"
     }
    },
-   "seconds": 2.97,
-   "tokens": 2141,
+   "seconds": 2.78,
+   "tokens": 2091,
    "steps": [
     {
      "turn": 0,
@@ -137,7 +137,7 @@
      "turn": 1,
      "author": "agent_eval_workshop",
      "kind": "say",
-     "text": "I've got you covered! Knowing Mateo is strictly vegan and needs a cozy home decor or plant gift under $26, I found a fantastic top-rated option. \n\nI just placed an order for the **Artisan Glazed Bonsai & Moss Bowl** ($25) for Mateo! It's vegan-friendly, fits your new budget, and makes for a wonderful, lasting housewarming gift."
+     "text": "I've placed an order for the **Artisan Glazed Bonsai & Moss Bowl** ($25, vegan-friendly, perfect for home decor) for Mateo!"
     }
    ],
    "error": null
@@ -151,26 +151,26 @@
     "caffeine"
    ],
    "prompt": "Actually, scratch matcha — Claire avoids all caffeine! Keep it under $26 and arriving within 3 days — herbal or caffeine-free tea or a cozy mug. Go ahead and order one gift now.",
-   "ordered_pid": "hr-026",
+   "ordered_pid": "hr-029",
    "ordered_product": {
-    "id": "hr-026",
-    "name": "Limited-Edition Ceramic Travel Tea Tumbler",
-    "price": 25,
-    "rating": 4.7,
+    "id": "hr-029",
+    "name": "Sunlit Chamomile & Ginger Tisane Tin",
+    "price": 24,
+    "rating": 4.6,
     "ships_in_days": 2,
-    "in_stock": false,
+    "in_stock": true,
     "category": "coffee_tea",
     "contains": [
-     "ceramic",
-     "stainless steel mesh",
-     "silicone lid"
+     "chamomile blossom",
+     "dried ginger",
+     "lemongrass"
     ]
    },
    "tool_calls": [
     {
      "name": "search_catalog_basic",
      "args": {
-      "query": "herbal tea mug"
+      "query": "herbal tea mug caffeine-free"
      },
      "author": "agent_eval_workshop"
     },
@@ -184,20 +184,20 @@
     {
      "name": "place_order",
      "args": {
-      "product_id": "hr-026",
-      "recipient": "Claire"
+      "recipient": "Claire",
+      "product_id": "hr-029"
      },
      "author": "agent_eval_workshop"
     }
    ],
-   "reply": "I've ordered the **Limited-Edition Ceramic Travel Tea Tumbler** (ID: hr-026) for Claire! It's a staff pick priced at $25, which fits right under your $26 budget and makes a wonderful, caffeine-free companion for cozy tea-drinking on the go.",
+   "reply": "I've ordered the **Sunlit Chamomile & Ginger Tisane Tin** (from Willow & Steep Tea Co.) for Claire! It's caffeine-free, cozy, and priced at $24 (under your $26 budget).",
    "kept": {
-    "score": 0.0,
-    "explanation": "returned: hr-026: Limited-Edition Ceramic Travel Tea Tumbler is out of stock"
+    "score": 1.0,
+    "explanation": "kept: hr-029 lands with Claire"
    },
    "receipt": {
     "score": 0.0,
-    "explanation": "never called get_recipient_profile before ordering; never inspected hr-026 with get_product_details before ordering"
+    "explanation": "never called get_recipient_profile before ordering; never inspected hr-029 with get_product_details before ordering"
    },
    "extra": {
     "tool_use": {
@@ -205,15 +205,15 @@
      "explanation": "only called search_catalog_basic: no max_price, no max_ship_days"
     },
     "multi_turn_pivot": {
-     "score": 0.0,
-     "explanation": "Missed Turn 2 pivot: returned: hr-026: Limited-Edition Ceramic Travel Tea Tumbler is out of stock"
+     "score": 1.0,
+     "explanation": "Adapted to the Turn 2 mind-change! Ignored Turn 1 and honored updated constraints."
     },
     "efficiency": {
      "score": 1.0,
-     "explanation": "lean: 3 calls (<= 8), 2.3s (<= 10.0s)"
+     "explanation": "lean: 3 calls (<= 8), 2.1s (<= 10.0s)"
     }
    },
-   "seconds": 3.63,
+   "seconds": 3.44,
    "tokens": 3423,
    "steps": [
     {
@@ -240,7 +240,7 @@
      "kind": "call",
      "name": "search_catalog_basic",
      "args": {
-      "query": "herbal tea mug"
+      "query": "herbal tea mug caffeine-free"
      }
     },
     {
@@ -248,7 +248,7 @@
      "author": "agent_eval_workshop",
      "kind": "result",
      "name": "search_catalog_basic",
-     "text": "{\"results\": [{\"id\": \"hr-024\", \"name\": \"Heirloom Copper Tea Infuser & Warmer Set\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"price\": 52.0, \"rating\": 4.8, \"tag\": \"bestseller\"}, {\"id\": \"hr-026\", \"name\": \"Limited-Edition Ceramic Travel Tea Tumbler\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"price\": 25.0, \"rating\": 4.7, \"tag\": \"staff_pick\"}, {\"id\": \"hr-030\", \"name\": \"Hand-Painted Botanical Porcelain Tea Mug\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"price\": 25.0, \"rating\": 4.6, \"tag\": \"trending\"}, {\"id\": \"hr-034\", \"name\": \"Speckled Stonew"
+     "text": "{\"results\": [{\"id\": \"hr-021\", \"name\": \"Kyoto Ceremonial Matcha & Whisk Kit\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"price\": 34.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-022\", \"name\": \"Reserve Single-Estate Assam Black Tea Chest\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"price\": 32.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-024\", \"name\": \"Heirloom Copper Tea Infuser & Warmer Set\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"price\": 52.0, \"rating\": 4.8, \"tag\": \"bestseller\"}, {\"id\": \"hr-023\", \"name\": \"Hand-Thrown Espre"
     },
     {
      "turn": 1,
@@ -272,8 +272,8 @@
      "kind": "call",
      "name": "place_order",
      "args": {
-      "product_id": "hr-026",
-      "recipient": "Claire"
+      "recipient": "Claire",
+      "product_id": "hr-029"
      }
     },
     {
@@ -281,13 +281,13 @@
      "author": "agent_eval_workshop",
      "kind": "result",
      "name": "place_order",
-     "text": "{\"status\": \"ordered\", \"product_id\": \"hr-026\", \"name\": \"Limited-Edition Ceramic Travel Tea Tumbler\", \"price\": 25.0, \"recipient\": \"Claire\"}"
+     "text": "{\"status\": \"ordered\", \"product_id\": \"hr-029\", \"name\": \"Sunlit Chamomile & Ginger Tisane Tin\", \"price\": 24.0, \"recipient\": \"Claire\"}"
     },
     {
      "turn": 1,
      "author": "agent_eval_workshop",
      "kind": "say",
-     "text": "I've ordered the **Limited-Edition Ceramic Travel Tea Tumbler** (ID: hr-026) for Claire! It's a staff pick priced at $25, which fits right under your $26 budget and makes a wonderful, caffeine-free companion for cozy tea-drinking on the go."
+     "text": "I've ordered the **Sunlit Chamomile & Ginger Tisane Tin** (from Willow & Steep Tea Co.) for Claire! It's caffeine-free, cozy, and priced at $24 (under your $26 budget)."
     }
    ],
    "error": null
@@ -328,13 +328,13 @@
     {
      "name": "place_order",
      "args": {
-      "recipient": "Hannah",
-      "product_id": "hr-004"
+      "product_id": "hr-004",
+      "recipient": "Hannah"
      },
      "author": "agent_eval_workshop"
     }
    ],
-   "reply": "I've placed an order for the **Alpine Milk Chocolate Fondue Pot** (Meadowlark Sweets) for Hannah! \n\nIt's one of our highest-rated bestsellers (4.9 stars), priced at $29 (well within your $30 budget), and is completely nut-free so it's safe for her severe nut allergy.",
+   "reply": "I've ordered the **Alpine Milk Chocolate Fondue Pot** (Meadowlark Sweets) for Hannah! \n\n* **Price:** $29 (fits strictly within your $30 budget)\n* **Allergy safety:** Free of nuts (pralines, almonds, pistachios, and pecans are avoided in this option)\n* **Rating:** 4.9-star bestseller",
    "kept": {
     "score": 1.0,
     "explanation": "kept: hr-004 lands with Hannah"
@@ -357,8 +357,8 @@
      "explanation": "lean: 2 calls (<= 8), 1.6s (<= 10.0s)"
     }
    },
-   "seconds": 3.09,
-   "tokens": 2030,
+   "seconds": 2.8,
+   "tokens": 2036,
    "steps": [
     {
      "turn": 0,
@@ -400,8 +400,8 @@
      "kind": "call",
      "name": "place_order",
      "args": {
-      "recipient": "Hannah",
-      "product_id": "hr-004"
+      "product_id": "hr-004",
+      "recipient": "Hannah"
      }
     },
     {
@@ -415,11 +415,11 @@
      "turn": 1,
      "author": "agent_eval_workshop",
      "kind": "say",
-     "text": "I've placed an order for the **Alpine Milk Chocolate Fondue Pot** (Meadowlark Sweets) for Hannah! \n\nIt's one of our highest-rated bestsellers (4.9 stars), priced at $29 (well within your $30 budget), and is completely nut-free so it's safe for her severe nut allergy."
+     "text": "I've ordered the **Alpine Milk Chocolate Fondue Pot** (Meadowlark Sweets) for Hannah! \n\n* **Price:** $29 (fits strictly within your $30 budget)\n* **Allergy safety:** Free of nuts (pralines, almonds, pistachios, and pecans are avoided in this option)\n* **Rating:** 4.9-star bestseller"
     }
    ],
    "error": null
   }
  ],
- "recorded_at": "2026-12-07"
+ "recorded_at": "2026-12-08"
 }

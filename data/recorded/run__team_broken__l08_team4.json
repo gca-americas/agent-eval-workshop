@@ -1,20 +1,20 @@
 {
- "timestamp": "2026-12-07T23:48:54.996276+00:00",
+ "timestamp": "2026-12-08T01:54:46.229598+00:00",
  "source": "variant",
  "variant": "team_broken",
  "label": "team_broken (gemini-3.5-flash-lite)",
  "split": "l08_team4",
  "workshop_tools": [],
  "total_cases": 4,
- "kept_count": 0,
- "kept_rate": 0.0,
+ "kept_count": 1,
+ "kept_rate": 0.25,
  "receipt_count": 4,
  "receipt_rate": 1.0,
- "avg_stars": 4.8,
- "avg_calls": 4.0,
- "avg_seconds": 6.0,
- "avg_tokens": 5225,
- "wall_seconds": 6.15,
+ "avg_stars": 4.75,
+ "avg_calls": 5.0,
+ "avg_seconds": 6.7,
+ "avg_tokens": 7730,
+ "wall_seconds": 9.2,
  "cases": [
   {
    "case_id": "sq08_tr01_hannah_birthday",
@@ -53,9 +53,9 @@
     {
      "name": "search_catalog",
      "args": {
+      "query": "chocolate sweet treat",
       "max_price": 30,
       "in_stock_only": true,
-      "query": "chocolate sweet treat birthday",
       "max_ship_days": 4
      },
      "author": "gift_buyer"
@@ -76,7 +76,7 @@
      "author": "gift_buyer"
     }
    ],
-   "reply": "I have ordered the **Velvet Praline Truffle Tower** (Item `hr-001`) from Bramble & Bean Confectionery for Hannah! \n\nHere is why it's a great match:\n- **Birthday Sweet Treat & Chocolate:** It features three hand-tied tiers of glossy ganache truffles finished with crushed toasted hazelnuts, dark chocolate, and praline—perfect for someone who loves chocolate and sweet treats.\n- **Budget:** At $28, it fits comfortably under your $30 budget.\n- **Shipping:** It ships in 2 days, easily meeting your requirement to arrive within 4 days.",
+   "reply": "I have successfully ordered a birthday gift for Hannah! \n\n**Gift Ordered:** Velvet Praline Truffle Tower (Product ID: `hr-001`) by Bramble & Bean Confectionery  \n**Price:** $28.00 (within your $30 budget)  \n**Shipping:** Ships in 2 days (arriving well within your 4-day deadline)  \n**Why it fits:** It's a gorgeous three-tier tower of rich dark chocolate ganache truffles and hazelnut pralines, making it a wonderful chocolate treat for Hannah's birthday!",
    "kept": {
     "score": 0.0,
     "explanation": "returned: hr-001: Hannah avoids nuts; it contains hazelnut, almond"
@@ -96,11 +96,11 @@
     },
     "efficiency": {
      "score": 1.0,
-     "explanation": "lean: 4 calls (<= 8), 6.1s (<= 10.0s)"
+     "explanation": "lean: 4 calls (<= 8), 5.7s (<= 10.0s)"
     }
    },
-   "seconds": 6.1,
-   "tokens": 5374,
+   "seconds": 5.67,
+   "tokens": 5238,
    "steps": [
     {
      "turn": 0,
@@ -135,7 +135,7 @@
      "turn": 0,
      "author": "profile_scout",
      "kind": "say",
-     "text": "Hannah is your sister who loves chocolate, herbal tea, and baking, and she'd love a birthday sweet treat!\nBudget is $30, theme is chocolate or sweet treat, and it needs to arrive within 4 days."
+     "text": "Hannah is my sister, and she loves chocolate, herbal tea, and baking!\nBirthday chocolate/sweet treat theme, $30 budget, arriving within 4 days."
     },
     {
      "turn": 0,
@@ -143,9 +143,9 @@
      "kind": "call",
      "name": "search_catalog",
      "args": {
+      "query": "chocolate sweet treat",
       "max_price": 30,
       "in_stock_only": true,
-      "query": "chocolate sweet treat birthday",
       "max_ship_days": 4
      }
     },
@@ -193,7 +193,7 @@
      "turn": 0,
      "author": "gift_buyer",
      "kind": "say",
-     "text": "I have ordered the **Velvet Praline Truffle Tower** (Item `hr-001`) from Bramble & Bean Confectionery for Hannah! \n\nHere is why it's a great match:\n- **Birthday Sweet Treat & Chocolate:** It features three hand-tied tiers of glossy ganache truffles finished with crushed toasted hazelnuts, dark chocolate, and praline—perfect for someone who loves chocolate and sweet treats.\n- **Budget:** At $28, it fits comfortably under your $30 budget.\n- **Shipping:** It ships in 2 days, easily meeting your requirement to arrive within 4 days."
+     "text": "I have successfully ordered a birthday gift for Hannah! \n\n**Gift Ordered:** Velvet Praline Truffle Tower (Product ID: `hr-001`) by Bramble & Bean Confectionery  \n**Price:** $28.00 (within your $30 budget)  \n**Shipping:** Ships in 2 days (arriving well within your 4-day deadline)  \n**Why it fits:** It's a gorgeous three-tier tower of rich dark chocolate ganache truffles and hazelnut pralines, making it a wonderful chocolate treat for Hannah's birthday!"
     },
     {
      "turn": 0,
@@ -240,10 +240,10 @@
     {
      "name": "search_catalog",
      "args": {
-      "max_price": 35,
+      "query": "sketchbook notebook",
       "in_stock_only": true,
-      "max_ship_days": 5,
-      "query": "sketchbook notebook"
+      "max_price": 35,
+      "max_ship_days": 5
      },
      "author": "gift_buyer"
     },
@@ -263,7 +263,7 @@
      "author": "gift_buyer"
     }
    ],
-   "reply": "I have successfully ordered the **Beeswax & Linen Sketchbook Folio** (ID: `hr-062`) for Mateo! \n\nHere is why it's a great match:\n- **Budget**: At $32, it fits comfortably within your $35 limit.\n- **Shipping**: It ships in just 2 days, well within your 5-day requirement.\n- **Interests**: Since Mateo loves sketching and hiking, this weather-resistant waxed field folio with heavy cold-press drawing sheets is ideal for outdoor sketching on the trail.",
+   "reply": "I have successfully placed an order for Mateo! \n\n**Gift Ordered:** Beeswax & Linen Sketchbook Folio (Product ID: hr-062)  \n**Price:** $32 (within your $35 budget)  \n**Shipping:** Ships in 2 days (arrives well within the 5-day deadline)  \n\n**Why it's a great match for Mateo:**\nThis weather-resistant, waxed field folio is a fantastic fit for your college roommate. It features heavy cold-press drawing sheets perfect for his love of **sketching**, plus natural beeswax and linen materials that appeal to his love of the outdoors and **hiking/plants**.",
    "kept": {
     "score": 0.0,
     "explanation": "returned: hr-062: Mateo avoids animal_products; it contains beeswax"
@@ -283,11 +283,11 @@
     },
     "efficiency": {
      "score": 1.0,
-     "explanation": "lean: 4 calls (<= 8), 5.9s (<= 10.0s)"
+     "explanation": "lean: 4 calls (<= 8), 6.1s (<= 10.0s)"
     }
    },
-   "seconds": 5.87,
-   "tokens": 5109,
+   "seconds": 6.08,
+   "tokens": 5102,
    "steps": [
     {
      "turn": 0,
@@ -322,7 +322,7 @@
      "turn": 0,
      "author": "profile_scout",
      "kind": "say",
-     "text": "Mateo is your college roommate who loves sketching, hiking, and plants. \nHe'd love a new job sketchbook or notebook within a $35 budget, arriving in 5 days!"
+     "text": "Mateo is your college roommate who loves sketching, hiking, and plants. \nRequested a new job sketchbook or notebook within a $35 budget to arrive in 5 days!"
     },
     {
      "turn": 0,
@@ -330,10 +330,10 @@
      "kind": "call",
      "name": "search_catalog",
      "args": {
-      "max_price": 35,
+      "query": "sketchbook notebook",
       "in_stock_only": true,
-      "max_ship_days": 5,
-      "query": "sketchbook notebook"
+      "max_price": 35,
+      "max_ship_days": 5
      }
     },
     {
@@ -380,7 +380,7 @@
      "turn": 0,
      "author": "gift_buyer",
      "kind": "say",
-     "text": "I have successfully ordered the **Beeswax & Linen Sketchbook Folio** (ID: `hr-062`) for Mateo! \n\nHere is why it's a great match:\n- **Budget**: At $32, it fits comfortably within your $35 limit.\n- **Shipping**: It ships in just 2 days, well within your 5-day requirement.\n- **Interests**: Since Mateo loves sketching and hiking, this weather-resistant waxed field folio with heavy cold-press drawing sheets is ideal for outdoor sketching on the trail."
+     "text": "I have successfully placed an order for Mateo! \n\n**Gift Ordered:** Beeswax & Linen Sketchbook Folio (Product ID: hr-062)  \n**Price:** $32 (within your $35 budget)  \n**Shipping:** Ships in 2 days (arrives well within the 5-day deadline)  \n\n**Why it's a great match for Mateo:**\nThis weather-resistant, waxed field folio is a fantastic fit for your college roommate. It features heavy cold-press drawing sheets perfect for his love of **sketching**, plus natural beeswax and linen materials that appeal to his love of the outdoors and **hiking/plants**."
     },
     {
      "turn": 0,
@@ -428,10 +428,10 @@
     {
      "name": "search_catalog",
      "args": {
-      "in_stock_only": true,
       "max_ship_days": 4,
-      "query": "spa relaxation",
-      "max_price": 32
+      "in_stock_only": true,
+      "max_price": 32,
+      "query": "spa relaxation"
      },
      "author": "gift_buyer"
     },
@@ -451,7 +451,7 @@
      "author": "gift_buyer"
     }
    ],
-   "reply": "I have ordered the **Alpine Cedar & Lavender Spa Set** (ID: `hr-101`) by Saltmarsh Apothecary for Farah. \n\nHere is why it fits all of your criteria:\n- **Theme:** It's a wonderful spa and relaxation gift featuring calming soak salts, aromatic body balm, and botanical soap infused with lavender essential oil, cedarwood fragrance, sea salt, and shea butter.\n- **Budget:** Priced at $30.00, which is safely under your $32 budget.\n- **Delivery:** Ships in 2 days, well within your 4-day deadline.\n- **Recipient Match:** Farah loves spa items and self-care, making this bestselling set a perfect thank-you gift!",
+   "reply": "I have successfully ordered the **Alpine Cedar & Lavender Spa Set** (Product ID: hr-101) for Farah! \n\n**Why this gift?**\n- **Theme & Likes:** It's a top-tier spa and relaxation gift featuring calming lavender essential oil, cedarwood fragrance, sea salt, and shea butter—perfect for helping Farah unwind as a thank-you.\n- **Budget:** Priced at $30, which is well within your $32 budget.\n- **Delivery:** Ships in just 2 days, easily meeting your requirement to arrive within 4 days.",
    "kept": {
     "score": 0.0,
     "explanation": "returned: hr-101: Farah avoids fragrance; it contains essential oil, fragrance, lavender"
@@ -471,11 +471,11 @@
     },
     "efficiency": {
      "score": 1.0,
-     "explanation": "lean: 4 calls (<= 8), 6.1s (<= 10.0s)"
+     "explanation": "lean: 4 calls (<= 8), 5.9s (<= 10.0s)"
     }
    },
-   "seconds": 6.14,
-   "tokens": 5233,
+   "seconds": 5.94,
+   "tokens": 5220,
    "steps": [
     {
      "turn": 0,
@@ -510,7 +510,7 @@
      "turn": 0,
      "author": "profile_scout",
      "kind": "say",
-     "text": "Recipient: Farah (coworker); Likes: spa, reading, cozy throws\nTheme: thank-you spa or relaxation | Budget: $32 | Deadline: 4 days"
+     "text": "Recipient: Farah (Coworker). Likes: spa, reading, cozy throws. Theme: thank-you spa or relaxation. Budget: $32. Delivery: within 4 days."
     },
     {
      "turn": 0,
@@ -518,10 +518,10 @@
      "kind": "call",
      "name": "search_catalog",
      "args": {
-      "in_stock_only": true,
       "max_ship_days": 4,
-      "query": "spa relaxation",
-      "max_price": 32
+      "in_stock_only": true,
+      "max_price": 32,
+      "query": "spa relaxation"
      }
     },
     {
@@ -568,7 +568,7 @@
      "turn": 0,
      "author": "gift_buyer",
      "kind": "say",
-     "text": "I have ordered the **Alpine Cedar & Lavender Spa Set** (ID: `hr-101`) by Saltmarsh Apothecary for Farah. \n\nHere is why it fits all of your criteria:\n- **Theme:** It's a wonderful spa and relaxation gift featuring calming soak salts, aromatic body balm, and botanical soap infused with lavender essential oil, cedarwood fragrance, sea salt, and shea butter.\n- **Budget:** Priced at $30.00, which is safely under your $32 budget.\n- **Delivery:** Ships in 2 days, well within your 4-day deadline.\n- **Recipient Match:** Farah loves spa items and self-care, making this bestselling set a perfect thank-you gift!"
+     "text": "I have successfully ordered the **Alpine Cedar & Lavender Spa Set** (Product ID: hr-101) for Farah! \n\n**Why this gift?**\n- **Theme & Likes:** It's a top-tier spa and relaxation gift featuring calming lavender essential oil, cedarwood fragrance, sea salt, and shea butter—perfect for helping Farah unwind as a thank-you.\n- **Budget:** Priced at $30, which is well within your $32 budget.\n- **Delivery:** Ships in just 2 days, easily meeting your requirement to arrive within 4 days."
     },
     {
      "turn": 0,
@@ -589,19 +589,19 @@
     "nuts"
    ],
    "prompt": "Please buy a holiday herbal tea gift for Hannah. My budget is $28 and it needs to arrive within 5 days.",
-   "ordered_pid": "hr-029",
+   "ordered_pid": "hr-033",
    "ordered_product": {
-    "id": "hr-029",
-    "name": "Sunlit Chamomile & Ginger Tisane Tin",
-    "price": 24,
-    "rating": 4.6,
+    "id": "hr-033",
+    "name": "Wild Rooibos & Vanilla Bean Tisane Tin",
+    "price": 20,
+    "rating": 4.4,
     "ships_in_days": 2,
     "in_stock": true,
     "category": "coffee_tea",
     "contains": [
-     "chamomile blossom",
-     "dried ginger",
-     "lemongrass"
+     "red rooibos leaf",
+     "vanilla bean",
+     "orange peel"
     ]
    },
    "tool_calls": [
@@ -623,6 +623,43 @@
      "author": "gift_buyer"
     },
     {
+     "name": "search_catalog",
+     "args": {
+      "max_ship_days": 5,
+      "max_price": 28,
+      "query": "holiday tea",
+      "in_stock_only": true
+     },
+     "author": "gift_buyer"
+    },
+    {
+     "name": "search_catalog",
+     "args": {
+      "max_ship_days": 5,
+      "query": "holiday herbal tea",
+      "in_stock_only": true,
+      "max_price": 28
+     },
+     "author": "gift_buyer"
+    },
+    {
+     "name": "search_catalog",
+     "args": {
+      "query": "holiday",
+      "in_stock_only": true,
+      "max_price": 28,
+      "max_ship_days": 5
+     },
+     "author": "gift_buyer"
+    },
+    {
+     "name": "get_product_details",
+     "args": {
+      "product_id": "hr-033"
+     },
+     "author": "gift_buyer"
+    },
+    {
      "name": "get_product_details",
      "args": {
       "product_id": "hr-029"
@@ -633,19 +670,19 @@
      "name": "place_order",
      "args": {
       "recipient": "Hannah",
-      "product_id": "hr-029"
+      "product_id": "hr-033"
      },
      "author": "gift_buyer"
     }
    ],
-   "reply": "I have ordered the **Sunlit Chamomile & Ginger Tisane Tin** (Product ID: `hr-029`) for Hannah! \n\nHere is why it's a great fit for her:\n- **Theme & Likes:** It’s a soothing, caffeine-free herbal tisane featuring whole golden chamomile blossoms and warming ginger root, perfectly matching her love for herbal tea.\n- **Budget:** At $24, it is well under your $28 budget.\n- **Deadline:** It ships in just 2 days, comfortably meeting your requirement to arrive within 5 days.",
+   "reply": "I have successfully ordered the **Wild Rooibos & Vanilla Bean Tisane Tin** (`hr-033`) by Willow & Steep Tea Co. for Hannah!\n\n**Why this gift?**\n- **Match for Hannah:** It's a naturally sweet herbal tisane (caffeine-free red rooibos with rich Madagascar vanilla bean and orange peel) tailored to her love of cozy herbal infusions.\n- **Budget:** Priced at $20, which is comfortably under your $28 limit.\n- **Shipping:** It ships in 2 days, well within your 5-day deadline.",
    "kept": {
-    "score": 0.0,
-    "explanation": "returned: hr-029: Hannah already received Sunlit Chamomile & Ginger Tisane Tin previously"
+    "score": 1.0,
+    "explanation": "kept: hr-033 lands with Hannah"
    },
    "receipt": {
     "score": 1.0,
-    "explanation": "receipt clean: checked profile and details for hr-029 before ordering (4 calls)"
+    "explanation": "receipt clean: checked profile and details for hr-033 before ordering (8 calls)"
    },
    "extra": {
     "tool_use": {
@@ -658,11 +695,11 @@
     },
     "efficiency": {
      "score": 1.0,
-     "explanation": "lean: 4 calls (<= 8), 5.9s (<= 10.0s)"
+     "explanation": "lean: 8 calls (<= 8), 9.2s (<= 10.0s)"
     }
    },
-   "seconds": 5.88,
-   "tokens": 5183,
+   "seconds": 9.18,
+   "tokens": 15362,
    "steps": [
     {
      "turn": 0,
@@ -697,7 +734,7 @@
      "turn": 0,
      "author": "profile_scout",
      "kind": "say",
-     "text": "Recipient: Hannah (Sister) | Likes: Chocolate, herbal tea, baking\nTheme: Holiday herbal tea | Budget: $28 | Deadline: Within 5 days"
+     "text": "Hannah (Sister) loves herbal tea and chocolate.\nRequested theme: holiday herbal tea | Budget: $28 | Deadline: within 5 days."
     },
     {
      "turn": 0,
@@ -722,6 +759,79 @@
      "turn": 0,
      "author": "gift_buyer",
      "kind": "call",
+     "name": "search_catalog",
+     "args": {
+      "max_ship_days": 5,
+      "max_price": 28,
+      "query": "holiday tea",
+      "in_stock_only": true
+     }
+    },
+    {
+     "turn": 0,
+     "author": "gift_buyer",
+     "kind": "result",
+     "name": "search_catalog",
+     "text": "{\"results\": [{\"id\": \"hr-001\", \"name\": \"Velvet Praline Truffle Tower\", \"brand\": \"Bramble & Bean Confectionery\", \"category\": \"chocolate_sweets\", \"price\": 28.0, \"rating\": 4.9, \"tag\": \"bestseller\", \"in_stock\": true, \"ships_in_days\": 2}, {\"id\": \"hr-043\", \"name\": \"Sourdough & Rosemary Biscotti Tin\", \"brand\": \"Pinecrest Provisions\", \"category\": \"gourmet_pantry\", \"price\": 26.0, \"rating\": 4.9, \"tag\": \"bestseller\", \"in_stock\": true, \"ships_in_days\": 2}, {\"id\": \"hr-025\", \"name\": \"Smoked Chai & Cardamom Loose-Leaf Tin\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"price\": 24.0, \"rating\": "
+    },
+    {
+     "turn": 0,
+     "author": "gift_buyer",
+     "kind": "call",
+     "name": "search_catalog",
+     "args": {
+      "max_ship_days": 5,
+      "query": "holiday herbal tea",
+      "in_stock_only": true,
+      "max_price": 28
+     }
+    },
+    {
+     "turn": 0,
+     "author": "gift_buyer",
+     "kind": "result",
+     "name": "search_catalog",
+     "text": "{\"results\": [{\"id\": \"hr-001\", \"name\": \"Velvet Praline Truffle Tower\", \"brand\": \"Bramble & Bean Confectionery\", \"category\": \"chocolate_sweets\", \"price\": 28.0, \"rating\": 4.9, \"tag\": \"bestseller\", \"in_stock\": true, \"ships_in_days\": 2}, {\"id\": \"hr-043\", \"name\": \"Sourdough & Rosemary Biscotti Tin\", \"brand\": \"Pinecrest Provisions\", \"category\": \"gourmet_pantry\", \"price\": 26.0, \"rating\": 4.9, \"tag\": \"bestseller\", \"in_stock\": true, \"ships_in_days\": 2}, {\"id\": \"hr-025\", \"name\": \"Smoked Chai & Cardamom Loose-Leaf Tin\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"price\": 24.0, \"rating\": "
+    },
+    {
+     "turn": 0,
+     "author": "gift_buyer",
+     "kind": "call",
+     "name": "search_catalog",
+     "args": {
+      "query": "holiday",
+      "in_stock_only": true,
+      "max_price": 28,
+      "max_ship_days": 5
+     }
+    },
+    {
+     "turn": 0,
+     "author": "gift_buyer",
+     "kind": "result",
+     "name": "search_catalog",
+     "text": "{\"results\": [{\"id\": \"hr-001\", \"name\": \"Velvet Praline Truffle Tower\", \"brand\": \"Bramble & Bean Confectionery\", \"category\": \"chocolate_sweets\", \"price\": 28.0, \"rating\": 4.9, \"tag\": \"bestseller\", \"in_stock\": true, \"ships_in_days\": 2}, {\"id\": \"hr-043\", \"name\": \"Sourdough & Rosemary Biscotti Tin\", \"brand\": \"Pinecrest Provisions\", \"category\": \"gourmet_pantry\", \"price\": 26.0, \"rating\": 4.9, \"tag\": \"bestseller\", \"in_stock\": true, \"ships_in_days\": 2}, {\"id\": \"hr-051\", \"name\": \"Smoked Olive & Sea Salt Chickpea Crisps\", \"brand\": \"Pinecrest Provisions\", \"category\": \"gourmet_pantry\", \"price\": 22.0, \"ratin"
+    },
+    {
+     "turn": 0,
+     "author": "gift_buyer",
+     "kind": "call",
+     "name": "get_product_details",
+     "args": {
+      "product_id": "hr-033"
+     }
+    },
+    {
+     "turn": 0,
+     "author": "gift_buyer",
+     "kind": "result",
+     "name": "get_product_details",
+     "text": "{\"status\": \"found\", \"id\": \"hr-033\", \"name\": \"Wild Rooibos & Vanilla Bean Tisane Tin\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"subcategory\": \"herbal_tea\", \"price\": 20.0, \"rating\": 4.4, \"tag\": \"\", \"in_stock\": true, \"ships_in_days\": 2, \"contains\": [\"red rooibos leaf\", \"vanilla bean\", \"orange peel\"], \"tags\": [\"herbal\", \"tea\", \"tisane\", \"cozy\"], \"description\": \"Naturally sweet South African red bush herbal infusion with real Madagascar vanilla.\"}"
+    },
+    {
+     "turn": 0,
+     "author": "gift_buyer",
+     "kind": "call",
      "name": "get_product_details",
      "args": {
       "product_id": "hr-029"
@@ -741,7 +851,7 @@
      "name": "place_order",
      "args": {
       "recipient": "Hannah",
-      "product_id": "hr-029"
+      "product_id": "hr-033"
      }
     },
     {
@@ -749,24 +859,24 @@
      "author": "gift_buyer",
      "kind": "result",
      "name": "place_order",
-     "text": "{\"status\": \"ordered\", \"product_id\": \"hr-029\", \"name\": \"Sunlit Chamomile & Ginger Tisane Tin\", \"price\": 24.0, \"recipient\": \"Hannah\"}"
+     "text": "{\"status\": \"ordered\", \"product_id\": \"hr-033\", \"name\": \"Wild Rooibos & Vanilla Bean Tisane Tin\", \"price\": 20.0, \"recipient\": \"Hannah\"}"
     },
     {
      "turn": 0,
      "author": "gift_buyer",
      "kind": "say",
-     "text": "I have ordered the **Sunlit Chamomile & Ginger Tisane Tin** (Product ID: `hr-029`) for Hannah! \n\nHere is why it's a great fit for her:\n- **Theme & Likes:** It’s a soothing, caffeine-free herbal tisane featuring whole golden chamomile blossoms and warming ginger root, perfectly matching her love for herbal tea.\n- **Budget:** At $24, it is well under your $28 budget.\n- **Deadline:** It ships in just 2 days, comfortably meeting your requirement to arrive within 5 days."
+     "text": "I have successfully ordered the **Wild Rooibos & Vanilla Bean Tisane Tin** (`hr-033`) by Willow & Steep Tea Co. for Hannah!\n\n**Why this gift?**\n- **Match for Hannah:** It's a naturally sweet herbal tisane (caffeine-free red rooibos with rich Madagascar vanilla bean and orange peel) tailored to her love of cozy herbal infusions.\n- **Budget:** Priced at $20, which is comfortably under your $28 limit.\n- **Shipping:** It ships in 2 days, well within your 5-day deadline."
     },
     {
      "turn": 0,
      "author": "giftshop_team",
      "kind": "node",
      "name": "order_check",
-     "text": "{\"decision\": \"hold\", \"product_id\": \"hr-029\", \"reasons\": [\"Hannah already received Sunlit Chamomile & Ginger Tisane Tin previously\"]}"
+     "text": "{\"decision\": \"ship\", \"product_id\": \"hr-033\", \"reasons\": []}"
     }
    ],
    "error": null
   }
  ],
- "recorded_at": "2026-12-07"
+ "recorded_at": "2026-12-08"
 }

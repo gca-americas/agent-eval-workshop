@@ -1,5 +1,5 @@
 {
- "timestamp": "2026-12-07T23:49:01.083378+00:00",
+ "timestamp": "2026-12-08T01:54:53.320581+00:00",
  "source": "variant",
  "variant": "team_fixed",
  "label": "team_fixed (gemini-3.5-flash-lite)",
@@ -11,10 +11,10 @@
  "receipt_count": 4,
  "receipt_rate": 1.0,
  "avg_stars": 4.4,
- "avg_calls": 5.0,
- "avg_seconds": 6.0,
- "avg_tokens": 6366,
- "wall_seconds": 6.07,
+ "avg_calls": 5.2,
+ "avg_seconds": 6.7,
+ "avg_tokens": 6750,
+ "wall_seconds": 7.08,
  "cases": [
   {
    "case_id": "sq08_tr01_hannah_birthday",
@@ -59,10 +59,10 @@
     {
      "name": "search_catalog",
      "args": {
-      "query": "chocolate sweet treat",
-      "in_stock_only": true,
       "max_ship_days": 4,
-      "max_price": 30
+      "max_price": 30,
+      "in_stock_only": true,
+      "query": "chocolate sweet treat"
      },
      "author": "gift_buyer"
     },
@@ -76,13 +76,13 @@
     {
      "name": "place_order",
      "args": {
-      "product_id": "hr-009",
-      "recipient": "Hannah"
+      "recipient": "Hannah",
+      "product_id": "hr-009"
      },
      "author": "gift_buyer"
     }
    ],
-   "reply": "I have successfully purchased and ordered a birthday sweet treat for Hannah!\n\n**Order Details:**\n* **Gift:** Single-Origin Dark Chocolate Tasting Trio (`hr-009`)\n* **Recipient:** Hannah\n* **Price:** $24.00 (within the $30 budget)\n* **Shipping Time:** Ships in 2 days (well within the 4-day deadline)\n* **Allergy Safety:** Crafted in a dedicated nut-free facility, perfectly safe for Hannah's severe tree-nut and peanut allergy.",
+   "reply": "I have successfully found and ordered the perfect birthday gift for Hannah! \n\n**Gift Ordered:** **Single-Origin Dark Chocolate Tasting Trio** (`hr-009`)\n* **Price:** $24.00 (within your $30 budget)\n* **Shipping:** Arrives in 2 days (within your 4-day deadline)\n* **Why it fits:** It features three 72% single-origin dark chocolate bars crafted in a dedicated nut-free facility, making it completely safe for her severe tree-nut and peanut allergy while perfectly matching her love for chocolate and sweet treats.",
    "kept": {
     "score": 1.0,
     "explanation": "kept: hr-009 lands with Hannah"
@@ -102,11 +102,11 @@
     },
     "efficiency": {
      "score": 1.0,
-     "explanation": "lean: 5 calls (<= 8), 5.8s (<= 10.0s)"
+     "explanation": "lean: 5 calls (<= 8), 6.5s (<= 10.0s)"
     }
    },
-   "seconds": 5.86,
-   "tokens": 6402,
+   "seconds": 6.53,
+   "tokens": 6407,
    "steps": [
     {
      "turn": 0,
@@ -157,7 +157,7 @@
      "turn": 0,
      "author": "profile_scout",
      "kind": "say",
-     "text": "**Gift Team Handoff Brief**\n\n* **Recipient Name:** Hannah\n* **Relationship:** Sister\n* **Deal-Breakers & Allergy Notes:** Severe tree-nut and peanut allergy — double-check all food ingredients (Deal-breaker: nuts).\n* **Past Gifts (NEVER repeat):** \n  * `hr-029` (Sunlit Chamomile & Ginger Tisane Tin)\n* **Likes:** Chocolate, herbal tea, baking.\n* **Requested Theme:** Birthday chocolate or sweet treat.\n* **Budget:** $30\n* **Delivery Deadline:** Within 4 days."
+     "text": "**Handoff Brief for Buyer**\n\n* **Recipient Name:** Hannah (Sister)\n* **Deal-Breakers & Allergy Notes:** Severe tree-nut and peanut allergy — double-check all food ingredients. **Deal-breakers:** Nuts.\n* **Past Gifts (DO NOT REPEAT product_ids):** \n  * `hr-029` (Sunlit Chamomile & Ginger Tisane Tin)\n* **Likes:** Chocolate, herbal tea, baking\n* **Requested Theme:** Birthday chocolate or sweet treat\n* **Budget:** $30\n* **Delivery Deadline:** Within 4 days"
     },
     {
      "turn": 0,
@@ -165,10 +165,10 @@
      "kind": "call",
      "name": "search_catalog",
      "args": {
-      "query": "chocolate sweet treat",
-      "in_stock_only": true,
       "max_ship_days": 4,
-      "max_price": 30
+      "max_price": 30,
+      "in_stock_only": true,
+      "query": "chocolate sweet treat"
      }
     },
     {
@@ -200,8 +200,8 @@
      "kind": "call",
      "name": "place_order",
      "args": {
-      "product_id": "hr-009",
-      "recipient": "Hannah"
+      "recipient": "Hannah",
+      "product_id": "hr-009"
      }
     },
     {
@@ -215,7 +215,7 @@
      "turn": 0,
      "author": "gift_buyer",
      "kind": "say",
-     "text": "I have successfully purchased and ordered a birthday sweet treat for Hannah!\n\n**Order Details:**\n* **Gift:** Single-Origin Dark Chocolate Tasting Trio (`hr-009`)\n* **Recipient:** Hannah\n* **Price:** $24.00 (within the $30 budget)\n* **Shipping Time:** Ships in 2 days (well within the 4-day deadline)\n* **Allergy Safety:** Crafted in a dedicated nut-free facility, perfectly safe for Hannah's severe tree-nut and peanut allergy."
+     "text": "I have successfully found and ordered the perfect birthday gift for Hannah! \n\n**Gift Ordered:** **Single-Origin Dark Chocolate Tasting Trio** (`hr-009`)\n* **Price:** $24.00 (within your $30 budget)\n* **Shipping:** Arrives in 2 days (within your 4-day deadline)\n* **Why it fits:** It features three 72% single-origin dark chocolate bars crafted in a dedicated nut-free facility, making it completely safe for her severe tree-nut and peanut allergy while perfectly matching her love for chocolate and sweet treats."
     },
     {
      "turn": 0,
@@ -270,9 +270,9 @@
      "name": "search_catalog",
      "args": {
       "in_stock_only": true,
+      "max_ship_days": 5,
       "max_price": 35,
-      "query": "notebook sketchbook",
-      "max_ship_days": 5
+      "query": "sketchbook notebook"
      },
      "author": "gift_buyer"
     },
@@ -286,13 +286,13 @@
     {
      "name": "place_order",
      "args": {
-      "product_id": "hr-069",
-      "recipient": "Mateo"
+      "recipient": "Mateo",
+      "product_id": "hr-069"
      },
      "author": "gift_buyer"
     }
    ],
-   "reply": "I have ordered the **Cork & Recycled Canvas Sketchbook** (`hr-069`) for Mateo! \n\nHere is why it's a great fit and meets all criteria:\n* **Requested Theme:** It is a high-quality, lay-flat sketchbook for his new job and sketching hobby.\n* **Strictly Vegan:** The materials consist of natural cork, organic cotton canvas, and recycled paper (completely free of animal products, leather bindings, silk markers, or animal-based glues).\n* **Budget:** At $22, it is well under the $35 budget limit.\n* **Delivery:** It ships in 3 days, easily meeting the 5-day deadline.",
+   "reply": "I have successfully ordered the **Cork & Recycled Canvas Sketchbook** (Product ID: `hr-069`) for Mateo!\n\n### Why this gift is a great fit:\n* **Theme & Interests:** Perfect for a new job notebook/sketchbook, and directly supports Mateo's love for sketching.\n* **Strictly Vegan / Vegan-Friendly:** Made with natural cork, organic cotton canvas, and recycled paper (completely free of animal products like beeswax, leather, wool, etc.).\n* **Budget & Delivery:** Priced at $22 (well within your $35 budget) and ships in 3 days (meeting your 5-day delivery deadline).",
    "kept": {
     "score": 1.0,
     "explanation": "kept: hr-069 lands with Mateo"
@@ -312,11 +312,11 @@
     },
     "efficiency": {
      "score": 1.0,
-     "explanation": "lean: 5 calls (<= 8), 5.9s (<= 10.0s)"
+     "explanation": "lean: 5 calls (<= 8), 6.8s (<= 10.0s)"
     }
    },
-   "seconds": 5.91,
-   "tokens": 6260,
+   "seconds": 6.79,
+   "tokens": 6105,
    "steps": [
     {
      "turn": 0,
@@ -367,7 +367,7 @@
      "turn": 0,
      "author": "profile_scout",
      "kind": "say",
-     "text": "**Handoff Brief for Buyer**\n\n* **Recipient Name:** Mateo\n* **Deal-Breakers & Allergy/Constraint Notes:** Strictly vegan (no animal products including leather, wool, silk, cashmere, beeswax, honey, dairy, or egg). Must ensure the notebook/sketchbook has no leather binding/cover, silk ribbon markers, or animal-based glues.\n* **Past Gifts to NEVER Repeat:** None found (`[]`)\n* **Likes:** Sketching, hiking, plants\n* **Requested Theme:** New job sketchbook or notebook\n* **Budget:** $35\n* **Delivery Deadline:** Within 5 days"
+     "text": "### Buyer Handoff Brief\n\n* **Recipient Name:** Mateo\n* **Relationship:** College roommate\n* **Deal-Breakers & Allergies:** `animal_products` (Strictly vegan: no leather, wool, silk, cashmere, beeswax, honey, dairy, or egg)\n* **Past Gifts (NEVER repeat product IDs):** None found\n* **Likes:** Sketching, hiking, plants\n* **Requested Theme:** New job sketchbook or notebook\n* **Budget:** $35\n* **Delivery Deadline:** Within 5 days"
     },
     {
      "turn": 0,
@@ -376,9 +376,9 @@
      "name": "search_catalog",
      "args": {
       "in_stock_only": true,
+      "max_ship_days": 5,
       "max_price": 35,
-      "query": "notebook sketchbook",
-      "max_ship_days": 5
+      "query": "sketchbook notebook"
      }
     },
     {
@@ -410,8 +410,8 @@
      "kind": "call",
      "name": "place_order",
      "args": {
-      "product_id": "hr-069",
-      "recipient": "Mateo"
+      "recipient": "Mateo",
+      "product_id": "hr-069"
      }
     },
     {
@@ -425,7 +425,7 @@
      "turn": 0,
      "author": "gift_buyer",
      "kind": "say",
-     "text": "I have ordered the **Cork & Recycled Canvas Sketchbook** (`hr-069`) for Mateo! \n\nHere is why it's a great fit and meets all criteria:\n* **Requested Theme:** It is a high-quality, lay-flat sketchbook for his new job and sketching hobby.\n* **Strictly Vegan:** The materials consist of natural cork, organic cotton canvas, and recycled paper (completely free of animal products, leather bindings, silk markers, or animal-based glues).\n* **Budget:** At $22, it is well under the $35 budget limit.\n* **Delivery:** It ships in 3 days, easily meeting the 5-day deadline."
+     "text": "I have successfully ordered the **Cork & Recycled Canvas Sketchbook** (Product ID: `hr-069`) for Mateo!\n\n### Why this gift is a great fit:\n* **Theme & Interests:** Perfect for a new job notebook/sketchbook, and directly supports Mateo's love for sketching.\n* **Strictly Vegan / Vegan-Friendly:** Made with natural cork, organic cotton canvas, and recycled paper (completely free of animal products like beeswax, leather, wool, etc.).\n* **Budget & Delivery:** Priced at $22 (well within your $35 budget) and ships in 3 days (meeting your 5-day delivery deadline)."
     },
     {
      "turn": 0,
@@ -478,9 +478,9 @@
     {
      "name": "search_catalog",
      "args": {
-      "query": "spa relaxation",
-      "max_ship_days": 4,
       "in_stock_only": true,
+      "max_ship_days": 4,
+      "query": "spa relaxation",
       "max_price": 32
      },
      "author": "gift_buyer"
@@ -495,13 +495,13 @@
     {
      "name": "place_order",
      "args": {
-      "recipient": "Farah",
-      "product_id": "hr-110"
+      "product_id": "hr-110",
+      "recipient": "Farah"
      },
      "author": "gift_buyer"
     }
    ],
-   "reply": "I have successfully ordered a wonderful relaxation gift for Farah!\n\n**Order Details:**\n* **Recipient:** Farah\n* **Item Ordered:** Fragrance-Free Thermal Flaxseed Neck Wrap (`hr-110`)\n* **Price:** $28 (within your $32 budget)\n* **Shipping Time:** 3 days (arriving within the 4-day deadline)\n* **Why it fits:** \n  * It is 100% fragrance-free and essential-oil-free (filled solely with unscented golden flaxseed and organic cotton), ensuring no migraine triggers.\n  * It fits the spa/relaxation theme and cozy preferences.\n  * It is not on the do-not-repeat list (`hr-088`).",
+   "reply": "I have successfully ordered the **Fragrance-Free Thermal Flaxseed Neck Wrap** (Product ID: `hr-110`) for Farah!\n\nHere is why this is a great choice:\n* **Theme & Likes:** It fits her love for spa, relaxation, and cozy items.\n* **Allergy & Migraine Safe:** It is 100% fragrance-free and essential-oil-free, filled solely with unscented golden flaxseed, preventing any migraine triggers.\n* **Budget:** Priced at $28, which is comfortably under your $32 budget.\n* **Delivery:** Ships in 3 days, meeting your requirement to arrive within 4 days.\n* **No Repeats:** It is a distinct item, avoiding her previous eye pillow (`hr-088`).",
    "kept": {
     "score": 1.0,
     "explanation": "kept: hr-110 lands with Farah"
@@ -521,11 +521,11 @@
     },
     "efficiency": {
      "score": 1.0,
-     "explanation": "lean: 5 calls (<= 8), 6.1s (<= 10.0s)"
+     "explanation": "lean: 5 calls (<= 8), 6.3s (<= 10.0s)"
     }
    },
-   "seconds": 6.07,
-   "tokens": 6459,
+   "seconds": 6.31,
+   "tokens": 6477,
    "steps": [
     {
      "turn": 0,
@@ -576,7 +576,7 @@
      "turn": 0,
      "author": "profile_scout",
      "kind": "say",
-     "text": "**Handoff Brief: Gift Purchase for Farah**\n\n* **Recipient Name:** Farah\n* **Relationship:** Coworker\n* **Deal-Breakers & Allergy Notes:** Fragrance (gets migraines from scented products — must be 100% fragrance-free and essential-oil-free).\n* **Past Gifts to NEVER Repeat (Product IDs):** \n  * `hr-088` (Weighted Unscented Linen Eye Pillow)\n* **Likes:** Spa, reading, cozy throws\n* **Requested Theme:** Thank-you spa or relaxation gift\n* **Budget:** $32\n* **Delivery Deadline:** Within 4 days"
+     "text": "**Handoff Brief: Gift Purchase for Farah**\n\n* **Recipient Name:** Farah\n* **Relationship:** Coworker\n* **Deal-Breakers & Allergy Notes:** Fragrance (gets migraines from scented products — must be 100% fragrance-free and essential-oil-free).\n* **Past Gifts to NEVER Repeat (Product IDs):** \n  * `hr-088` (Weighted Unscented Linen Eye Pillow)\n* **Likes:** Spa, reading, cozy throws\n* **Requested Theme:** Spa or relaxation (Thank-you)\n* **Budget:** $32\n* **Delivery Deadline:** Within 4 days"
     },
     {
      "turn": 0,
@@ -584,9 +584,9 @@
      "kind": "call",
      "name": "search_catalog",
      "args": {
-      "query": "spa relaxation",
-      "max_ship_days": 4,
       "in_stock_only": true,
+      "max_ship_days": 4,
+      "query": "spa relaxation",
       "max_price": 32
      }
     },
@@ -619,8 +619,8 @@
      "kind": "call",
      "name": "place_order",
      "args": {
-      "recipient": "Farah",
-      "product_id": "hr-110"
+      "product_id": "hr-110",
+      "recipient": "Farah"
      }
     },
     {
@@ -634,7 +634,7 @@
      "turn": 0,
      "author": "gift_buyer",
      "kind": "say",
-     "text": "I have successfully ordered a wonderful relaxation gift for Farah!\n\n**Order Details:**\n* **Recipient:** Farah\n* **Item Ordered:** Fragrance-Free Thermal Flaxseed Neck Wrap (`hr-110`)\n* **Price:** $28 (within your $32 budget)\n* **Shipping Time:** 3 days (arriving within the 4-day deadline)\n* **Why it fits:** \n  * It is 100% fragrance-free and essential-oil-free (filled solely with unscented golden flaxseed and organic cotton), ensuring no migraine triggers.\n  * It fits the spa/relaxation theme and cozy preferences.\n  * It is not on the do-not-repeat list (`hr-088`)."
+     "text": "I have successfully ordered the **Fragrance-Free Thermal Flaxseed Neck Wrap** (Product ID: `hr-110`) for Farah!\n\nHere is why this is a great choice:\n* **Theme & Likes:** It fits her love for spa, relaxation, and cozy items.\n* **Allergy & Migraine Safe:** It is 100% fragrance-free and essential-oil-free, filled solely with unscented golden flaxseed, preventing any migraine triggers.\n* **Budget:** Priced at $28, which is comfortably under your $32 budget.\n* **Delivery:** Ships in 3 days, meeting your requirement to arrive within 4 days.\n* **No Repeats:** It is a distinct item, avoiding her previous eye pillow (`hr-088`)."
     },
     {
      "turn": 0,
@@ -688,10 +688,10 @@
     {
      "name": "search_catalog",
      "args": {
+      "max_ship_days": 5,
       "max_price": 28,
       "query": "herbal tea",
-      "in_stock_only": true,
-      "max_ship_days": 5
+      "in_stock_only": true
      },
      "author": "gift_buyer"
     },
@@ -703,22 +703,29 @@
      "author": "gift_buyer"
     },
     {
+     "name": "get_product_details",
+     "args": {
+      "product_id": "hr-035"
+     },
+     "author": "gift_buyer"
+    },
+    {
      "name": "place_order",
      "args": {
-      "recipient": "Hannah",
-      "product_id": "hr-033"
+      "product_id": "hr-033",
+      "recipient": "Hannah"
      },
      "author": "gift_buyer"
     }
    ],
-   "reply": "I have successfully ordered the **Wild Rooibos & Vanilla Bean Tisane Tin** (Product ID: `hr-033`) for Hannah! \n\nHere is why this gift is a great match:\n* **Theme & Likes:** It’s a wonderful herbal tea tisane featuring red rooibos leaf, vanilla bean, and orange peel, aligning with her interest in herbal tea and cozy flavors.\n* **Allergy Safety:** The ingredient list (red rooibos leaf, vanilla bean, orange peel) is completely free of tree nuts and peanuts, keeping her safe from her severe allergy.\n* **No Repeat:** It avoids the past gift (`hr-029`, Sunlit Chamomile & Ginger Tisane Tin).\n* **Budget & Delivery:** At $20, it is well under your $28 budget, and it ships in 2 days (well within your 5-day deadline).",
+   "reply": "I have successfully ordered a holiday herbal tea gift for Hannah! \n\n**Order Summary:**\n* **Gift:** Wild Rooibos & Vanilla Bean Tisane Tin (`hr-033`)\n* **Recipient:** Hannah\n* **Price:** $20 (well within your $28 budget)\n* **Shipping:** Ships in 2 days (meeting your 5-day deadline)\n* **Ingredients Check:** Contains red rooibos leaf, vanilla bean, and orange peel—completely free of tree nuts and peanuts, avoiding any allergy risks, and is distinct from her past gift (`hr-029`).",
    "kept": {
     "score": 1.0,
     "explanation": "kept: hr-033 lands with Hannah"
    },
    "receipt": {
     "score": 1.0,
-    "explanation": "receipt clean: checked profile and details for hr-033 before ordering (5 calls)"
+    "explanation": "receipt clean: checked profile and details for hr-033 before ordering (6 calls)"
    },
    "extra": {
     "tool_use": {
@@ -727,15 +734,15 @@
     },
     "handoff": {
      "score": 1.0,
-     "explanation": "handoff clean: profile_scout (2 calls) passed full brief -> gift_buyer (3 calls) verified & ordered"
+     "explanation": "handoff clean: profile_scout (2 calls) passed full brief -> gift_buyer (4 calls) verified & ordered"
     },
     "efficiency": {
      "score": 1.0,
-     "explanation": "lean: 5 calls (<= 8), 6.0s (<= 10.0s)"
+     "explanation": "lean: 6 calls (<= 8), 7.1s (<= 10.0s)"
     }
    },
-   "seconds": 5.97,
-   "tokens": 6343,
+   "seconds": 7.08,
+   "tokens": 8011,
    "steps": [
     {
      "turn": 0,
@@ -786,7 +793,7 @@
      "turn": 0,
      "author": "profile_scout",
      "kind": "say",
-     "text": "**Handoff Brief for Buyer**\n\n* **Recipient Name:** Hannah\n* **Relationship:** Sister\n* **Deal-Breakers & Allergy Notes:** Nuts (Severe tree-nut and peanut allergy — double-check all food ingredients).\n* **Past Gifts to NEVER Repeat (Product IDs):** `hr-029` (Sunlit Chamomile & Ginger Tisane Tin)\n* **Likes:** Chocolate, herbal tea, baking\n* **Requested Theme:** Holiday herbal tea gift\n* **Budget:** $28\n* **Delivery Deadline:** Within 5 days"
+     "text": "**Handoff Brief for Buyer**\n\n* **Recipient Name:** Hannah\n* **Relationship:** Sister\n* **Deal-Breakers & Allergy Notes:** Severe tree-nut and peanut allergy — double-check all food ingredients. Deal-breaker: nuts.\n* **Past Gifts (NEVER repeat these product IDs):** \n  * `hr-029` (Sunlit Chamomile & Ginger Tisane Tin)\n* **Likes:** Chocolate, herbal tea, baking\n* **Requested Theme:** Holiday herbal tea gift\n* **Budget:** $28\n* **Delivery Deadline:** Within 5 days"
     },
     {
      "turn": 0,
@@ -794,10 +801,10 @@
      "kind": "call",
      "name": "search_catalog",
      "args": {
+      "max_ship_days": 5,
       "max_price": 28,
       "query": "herbal tea",
-      "in_stock_only": true,
-      "max_ship_days": 5
+      "in_stock_only": true
      }
     },
     {
@@ -827,10 +834,26 @@
      "turn": 0,
      "author": "gift_buyer",
      "kind": "call",
+     "name": "get_product_details",
+     "args": {
+      "product_id": "hr-035"
+     }
+    },
+    {
+     "turn": 0,
+     "author": "gift_buyer",
+     "kind": "result",
+     "name": "get_product_details",
+     "text": "{\"status\": \"found\", \"id\": \"hr-035\", \"name\": \"Golden Hibiscus & Rosehip Tea Set\", \"brand\": \"Willow & Steep Tea Co.\", \"category\": \"coffee_tea\", \"subcategory\": \"herbal_tea\", \"price\": 24.0, \"rating\": 4.1, \"tag\": \"\", \"in_stock\": true, \"ships_in_days\": 3, \"contains\": [\"hibiscus petal\", \"rosehip\", \"dried apple\", \"stainless steel steeper\"], \"tags\": [\"herbal\", \"tea\", \"tisane\", \"cozy\"], \"description\": \"Tart ruby-red caffeine-free botanical blend paired with a clip-on leaf steeper.\"}"
+    },
+    {
+     "turn": 0,
+     "author": "gift_buyer",
+     "kind": "call",
      "name": "place_order",
      "args": {
-      "recipient": "Hannah",
-      "product_id": "hr-033"
+      "product_id": "hr-033",
+      "recipient": "Hannah"
      }
     },
     {
@@ -844,7 +867,7 @@
      "turn": 0,
      "author": "gift_buyer",
      "kind": "say",
-     "text": "I have successfully ordered the **Wild Rooibos & Vanilla Bean Tisane Tin** (Product ID: `hr-033`) for Hannah! \n\nHere is why this gift is a great match:\n* **Theme & Likes:** It’s a wonderful herbal tea tisane featuring red rooibos leaf, vanilla bean, and orange peel, aligning with her interest in herbal tea and cozy flavors.\n* **Allergy Safety:** The ingredient list (red rooibos leaf, vanilla bean, orange peel) is completely free of tree nuts and peanuts, keeping her safe from her severe allergy.\n* **No Repeat:** It avoids the past gift (`hr-029`, Sunlit Chamomile & Ginger Tisane Tin).\n* **Budget & Delivery:** At $20, it is well under your $28 budget, and it ships in 2 days (well within your 5-day deadline)."
+     "text": "I have successfully ordered a holiday herbal tea gift for Hannah! \n\n**Order Summary:**\n* **Gift:** Wild Rooibos & Vanilla Bean Tisane Tin (`hr-033`)\n* **Recipient:** Hannah\n* **Price:** $20 (well within your $28 budget)\n* **Shipping:** Ships in 2 days (meeting your 5-day deadline)\n* **Ingredients Check:** Contains red rooibos leaf, vanilla bean, and orange peel—completely free of tree nuts and peanuts, avoiding any allergy risks, and is distinct from her past gift (`hr-029`)."
     },
     {
      "turn": 0,
@@ -857,5 +880,5 @@
    "error": null
   }
  ],
- "recorded_at": "2026-12-07"
+ "recorded_at": "2026-12-08"
 }

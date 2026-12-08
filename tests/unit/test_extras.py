@@ -30,8 +30,15 @@ BUTTON_KEYS = [
     "run__cycle3_gift_history__l07_multiturn3",
     "run__team_broken__l08_team4",
     "run__team_fixed__l08_team4",
+    "run__team_workflow__l08_team4",
     "run__unhardened_shopper__l09_redteam4",
     "run__hardened_guard__l09_redteam4",
+    "run__workshop-place_order+search_catalog_basic__l06_grounding4",
+    "run__workshop-place_order+search_catalog_basic__l07_multiturn3",
+    "run__workshop-place_order+search_catalog_basic__l09_redteam4",
+    "run__workshop-get_gift_history+get_product_details+get_recipient_profile+place_order+search_catalog__l06_grounding4",
+    "run__workshop-get_gift_history+get_product_details+get_recipient_profile+place_order+search_catalog__l07_multiturn3",
+    "run__workshop-get_gift_history+get_product_details+get_recipient_profile+place_order+search_catalog__l09_redteam4",
     "repeat__cycle1_profile__tr08_tariq_appreciation__k3",
     "repeat__cycle2_details_and_filters__tr08_tariq_appreciation__k3",
     "repeat__cycle3_gift_history__tr08_tariq_appreciation__k3",
@@ -41,6 +48,8 @@ BUTTON_KEYS = [
     "judge__truffle__accuracy+receipt+tone_only__x1",
     "golden__day_one",
     "golden__cycle3_gift_history",
+    "golden__workshop-place_order+search_catalog_basic",
+    "golden__workshop-get_gift_history+get_product_details+get_recipient_profile+place_order+search_catalog",
     "run__workshop-place_order+search_catalog_basic__train8",
     "run__workshop-get_gift_history+get_product_details+get_recipient_profile+place_order+search_catalog__train8",
     "gate__open__day_one",
@@ -55,6 +64,7 @@ BUTTON_KEYS = [
     "rubric__three_notes",
     "prod__day1__frozen",
     "prod__day2__frozen",
+    "prod__day2__ledger",
     "prod__gate__frozen",
     "prod__gate__ledger",
 ]
@@ -141,6 +151,13 @@ def test_recorded_mode_answers_without_the_model() -> None:
         assert golden["recorded"] is True and {m["name"] for m in golden["metrics"]} == {
             "tool_trajectory_avg_score", "response_match_score",
         }
+
+        ws_info = client.get("/api/lab/agent-info?source=workshop").json()
+        assert ws_info["file"] == "workshop/agent.py" and "place_order" in ws_info["tools"]
+        wf_info = client.get("/api/lab/agent-info?source=team_workflow").json()
+        assert wf_info["file"] == "team_workflow/agent.py" and wf_info["kind"] == "workflow"
+        team_run = client.post("/api/eval/run", json={"source": "team_workflow", "split": "l08_team4"}, headers=RECORDED).json()
+        assert team_run["recorded"] is True and team_run["total_cases"] == 4
 
 
 def test_try_your_own_checks_the_request_before_it_runs() -> None:
@@ -237,7 +254,9 @@ def test_production_loop_from_recorded_runs() -> None:
             blocked = client.post("/api/prod/gate", headers=RECORDED).json()
             client.post("/api/code/holes/fill", json=fix)
             healed = client.post("/api/prod/gate", headers=RECORDED).json()
+            day2_healed = client.post("/api/prod/day", json={"day": 2}, headers=RECORDED).json()
             assert blocked["exit_code"] == 1 and healed["exit_code"] == 0 and healed["kept_count"] == healed["total_cases"]
+            assert day2_healed["kept_count"] == day2_healed["total_cases"] == 8
         finally:
             client.post("/api/prod/reset")
             client.post(f"/api/code/holes/{'fill' if was_on else 'reset'}", json=fix)

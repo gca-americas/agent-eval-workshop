@@ -33,10 +33,30 @@ router = APIRouter(prefix="/api/prod", tags=["production"])
 SHOPPERS = json.loads((ROOT / "data" / "production_shoppers.json").read_text())
 HARVESTED = ROOT / "tests" / "eval" / "datasets" / "harvested.json"
 LEDGER_FIX = "HOLE_HEAL_LEDGER"
+CLIMB_HOLES = ["HOLE_L12_CYCLE1_PROFILE", "HOLE_L12_CYCLE2_DETAILS_FILTERS", "HOLE_L12_CYCLE3_HISTORY"]
+GATE_HOLE = "HOLE_L15_GATE"
+
+
+def _hole_map() -> dict[str, bool]:
+    return {h["name"]: h["state"] == "filled" for h in code_api.hole_states()}
 
 
 def _fix_on() -> bool:
-    return any(h["name"] == LEDGER_FIX and h["state"] == "filled" for h in code_api.hole_states())
+    return _hole_map().get(LEDGER_FIX, False)
+
+
+def _missing_climb_fixes() -> list[str]:
+    hm = _hole_map()
+    return [name for name in CLIMB_HOLES if not hm.get(name, False)]
+
+
+def _trim_ledger_before(day: int) -> None:
+    """Keep only orders from earlier days before running `day`, so re-running Day 2 after the fix
+    sees Day 1's real orders without stale Day 2 returns."""
+    earlier = [o for o in ledger.orders() if o["day"] < day]
+    ledger.clear()
+    for order in earlier:
+        ledger.record(order)
 
 
 def _case_for(shopper: dict[str, Any], day: int) -> dict[str, Any]:
@@ -79,8 +99,16 @@ def _harvested_cases() -> list[dict[str, Any]]:
 @router.get("/state")
 async def state():
     _, label, tools = eval_api._resolve_agent("workshop", "", None)
+    missing = _missing_climb_fixes()
     return {
-        "agent": {"label": label, "tools": tools, "ledger_fix": _fix_on()},
+        "agent": {
+            "label": label,
+            "tools": tools,
+            "ledger_fix": _fix_on(),
+            "climb_ready": not missing,
+            "missing_climb_fixes": missing,
+            "gate_ready": _hole_map().get(GATE_HOLE, False),
+        },
         "shoppers": [{"id": s["id"], "recipient": world.RECIPIENTS[s["recipient"]]["name"], "request": world.prompt_for(s)} for s in SHOPPERS],
         "days": _days(),
         "harvested": len(_harvested_cases()),
@@ -92,6 +120,14 @@ class DayRequest(BaseModel):
 
 
 async def _run_day_live(day: int) -> dict[str, Any]:
+    missing = _missing_climb_fixes()
+    if missing:
+        raise HTTPException(
+            409,
+            f"workshop/agent.py is missing Step 5a fixes ({', '.join(missing)}). Load all 3 hill-climbing fixes before opening the shop.",
+        )
+    # Re-running Day 2 after applying HOLE_HEAL_LEDGER must see ONLY Day 1's orders in ledger.json.
+    _trim_ledger_before(day)
     agent, label, _ = eval_api._resolve_agent("workshop", "", None)
     sem = asyncio.Semaphore(4)
     cases = [_case_for(s, day) for s in SHOPPERS]

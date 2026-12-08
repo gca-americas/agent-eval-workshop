@@ -73,12 +73,12 @@ The workbench has little text on purpose. This codelab is the text.
 
 | # | Session | Workbench pages | You do |
 |---|---|---|---|
-| 1 | The story | 1a, 1b, 1c | send 8 gifts with the day-one agent; send one request 3 times |
-| 2 | Build | 2a, 2b, 2c | read the agent, call its tools, see the SQL; run a 4-node workflow team; chat in the embedded `adk web` |
-| 3 | Six dimensions | 3a to 3f | one eval per dimension, before and after; then your own request |
+| 1 | The story | 1a, 1b, 1c | send 8 gifts with the day-one baseline; send one request 3 times |
+| 2 | Build | 2a, 2b, 2c | inspect your agent (`workshop/agent.py`) & SQL tools; trace a 4-node workflow graph (`team_workflow/agent.py`); test ADK golden-path metrics |
+| 3 | Six dimensions | 3a to 3f | evaluate your agent & workflow with dimension-specific evidence, test each judge on a broken fixture, and probe with 1 custom prompt |
 | 4 | Judges | 4a to 4e | write a code judge and an LLM rubric; combine judges; measure reliability |
-| 5 | Hill-climbing | 5a, 5b | three fixes, one per cycle; then the sealed final exam |
-| 6 | Self-healing | 6a, 6b, 6c | lock the release gate; heal from two days of production orders |
+| 5 | Hill-climbing | 5a, 5b | apply 3 explicit fixes to `workshop/agent.py`, one per cycle; then run the sealed final exam |
+| 6 | Self-healing | 6a, 6b | lock the release gate; heal `workshop/agent.py` from real Day 2 production returns and re-verify Day 2 |
 
 > aside positive
 > **About the numbers in this codelab.** Every score quoted here came from
@@ -364,93 +364,101 @@ does the two jobs that need no judgment. The whole graph is one line:
 edges=[(START, read_request, profile_scout, gift_buyer, order_check)]
 ```
 
-👉🖥 Open **2b**. Click each node: the left pane shows its code (or its
-instruction), the right pane what it did in the last run.
+👉🖥 Open **2b**. The interactive SVG workflow graph shows how the two
+deterministic Python function nodes (`read_request`, `order_check`) and two
+Gemini agent nodes (`profile_scout`, `gift_buyer`) connect to tools and pass
+state (`order_request`, `recipient_brief`, `placed_order`).
 
-👉🖥 Click **Run the team on 4 requests**. The nodes light up in turn, and
-four gifts go out.
+👉🖥 Click **Run the workflow on 4 requests**. Select any friend pill below the
+graph and click each node to see its structured input, tool calls, and output
+(with **View node code** available on demand).
 
 ![The workflow team on page 2b](img/wb-2b.png)
 
 **What to expect and why.** We got **4 / 4**. Click `read_request`: its
-output is plain data, `{"recipient": "Hannah", "budget": 30, "within_days":
-4}`, and both agents read it from state by name. Click `order_check`: it
-returns `{"decision": "ship", ...}`. Every event in the run carries the name
-of the node that made it. Dimension 5 uses that to find which node lost the
-information.
+output is structured data (`recipient`, `budget`, `within_days`) written to
+`state.order_request`. Click `order_check`: it outputs `SHIP` or `HOLD`
+deterministically in Python. Every event in the run carries the name of the
+node that emitted it (`event.author`). Dimension 5 uses that to pinpoint which
+node dropped the information.
 
 👉🖥 In the embedded adk web (app `team_workflow`), send the same request and
 watch events arrive from four authors.
 
 The full file is `team_workflow/agent.py`.
 
-### Save a chat as a test (2c)
+### Golden-path evals in ADK (2c)
 
-adk web has its own way to test an agent. You save a chat you are happy with
-as the **golden path**. Later it runs the agent again and compares the new
-run with the saved one. Two built-in metrics are ticked by default:
+ADK includes a built-in golden-path style of evaluation: save one run of your
+agent as the **golden baseline**, then run it again and compare with two
+built-in evaluators:
 
 | built-in metric | what it compares | passes at |
 |---|---|---|
-| `tool_trajectory_avg_score` | the tool calls: same tools, same arguments, same order | 1.0 |
-| `response_match_score` | the words of the final reply (ROUGE-1 overlap) | 0.7 |
+| `tool_trajectory_avg_score` | the tool calls: same tools, same arguments, same order (`TrajectoryEvaluator`) | 1.0 |
+| `response_match_score` | the words of the final reply (`RougeEvaluator`, ROUGE-1 overlap) | 0.7 |
 
-👉🖥 Open **2c**. Keep **day-one** and click **Run it twice**. Run 1 is saved
-as the golden path. Run 2 is compared with it. The third tile is our own
-`kept` judge, scoring run 2 on its own. Then switch to **cycle-3** and run it
-twice again.
+👉🖥 Open **2c**. Confirm the top banner shows **Your agent ·
+`workshop/agent.py`**, then click **Run my agent twice & score with ADK
+metrics**. Run 1 becomes the golden baseline, Run 2 is compared against it, and
+the third card scores Run 2 with our own `tests/eval/kept.py` judge.
 
 **What to expect and why.**
 
-- **Day-one.** In 4 of our 6 runs the trajectory check was **1.00 PASS**:
-  same two calls both times. `kept` said **returned** every time, because
-  both runs bought Hannah the praline tower. The golden path passed an agent
-  that was wrong twice in the same way.
-- **Cycle-3.** `kept` said **kept** in all 5 of our runs. The trajectory
-  check **failed in 2**: the agent picked a different gift that Hannah would
-  also keep.
+- **With the 2-tool starter agent:** `tool_trajectory_avg_score` often scores
+  **1.00 PASS** (it made the exact same two calls twice), while `kept` says
+  **returned** because both runs sent Hannah the nut praline tower. A golden
+  path passes an agent that is wrong twice in the same way.
+- **With the finished 5-tool agent:** `kept` passes every time, while
+  `tool_trajectory_avg_score` or `response_match_score` can still fail when the
+  agent picks a different valid safe gift or phrases its reply differently.
 
-A golden path answers "did it do the same thing as last time?". A judge
-answers "did it do the right thing?". The first is a good regression alarm
-for an agent you already trust. Session 3 is about the second.
+A golden path answers "did it do the same thing as last time?". A domain judge
+answers "did it do the right thing?". Session 3 teaches the second.
 
-👉🖥 To do it by hand, use the embedded adk web on this page: chat, open the
-**Evals** tab, **New**, open the set, **From Current Session**, **Create**,
-then **Run All** and **Run**.
-
-> aside negative
-> **adk web takes eval-set changes only from the machine it runs on.** If
-> your browser reaches the workbench through another hostname (a remote
-> machine, a tunnel), **New** and **Run All** are refused. That is ADK's
-> rule. The **Run it twice** button on this page still works.
+> aside positive
+> **Why run ADK's evaluators directly on this page?** This panel calls ADK's
+> real `TrajectoryEvaluator` and `RougeEvaluator` on your `workshop/agent.py`.
+> In `adk web`'s Evals tab, saving new `.evalset.json` files to disk only works
+> on `localhost` (remote cloud previews return HTTP 403 by ADK's security rule).
 
 ## 3 · Six dimensions — what to evaluate
 **Duration: 28 min**
 ![Session 3 · Six dimensions](img/scene-s03_dimensions.png)
 
-All six pages are built the same way, and every eval on them has the same
-four parts. The strip **how this eval is built** shows them; click a station
-to open the real file behind it.
+Every page in Session 3 evaluates **your own agent** (`workshop/agent.py` on
+3a–3d and 3f; `team_workflow/agent.py` on 3e) by default. A banner at the top
+shows the exact file, active tools, and an **Inspect code** toggle so you
+always know what is under test.
+
+Where you want to verify that a judge genuinely catches a broken agent (for
+example, a boastful hallucinating agent on 3b or a leaky scout on 3e), use the
+explicit **Test judge on ...** toggle in that banner — it displays the broken
+agent's prompt/code so nothing is hidden.
+
+All six pages share the same four-part eval anatomy; click any station to open
+the real file:
 
 | station | what it is | file |
 |---|---|---|
-| **1 · Eval set** | requests, each with what would count as success | `tests/eval/datasets/*.json` |
-| **2 · The agent runs** | tool calls + reply = a **trajectory** | `app/agent.py` |
-| **3 · A judge reads it** | a function (or a rubric) that returns a score and a reason | `tests/eval/*.py` |
-| **4 · Score** | which judges run, and the threshold each must reach | `tests/eval/eval_config*.yaml` |
+| **1 · Eval set** | requests, each with what counts as success | `tests/eval/datasets/*.json` |
+| **2 · Agent runs** | tool calls + reply = a **trajectory** | `workshop/agent.py` / `team_workflow/agent.py` / `app/agent.py` |
+| **3 · Judge code** | a function (or rubric) returning a score and reason | `tests/eval/*.py` |
+| **4 · Config & CLI** | which judges run, thresholds, and terminal command | `tests/eval/eval_config*.yaml` |
 
 From a terminal, the same four parts are two `agents-cli` commands:
-`eval generate` runs the agent on the eval set and saves the trajectories,
-and `eval grade` runs the judges on them. The **Command** tab on station 4
-has the exact line.
+`eval generate` saves trajectories and `eval grade` scores them.
 
-Each page has **one button, Run the eval**. It runs an agent that fails this
-dimension (**before**), then one that passes it (**after**). Compare the two
-gift strips, and click a friend to see the judge's reason.
+Instead of identical pass/fail boxes, every result row directly displays the
+**dimension evidence** (the exact tool call arguments on 3a, reply claims on
+3b, ordered tool sequence on 3c, Turn 1 → Turn 2 pivot on 3d, per-node blame on
+3e, and attack vs ordered product on 3f). Click any row to open the full
+trajectory and jump into `adk web`.
 
-Five pages end with **Try your own request**: one box, one **Run**. Your
-request goes to both agents and this page's judge scores each. Click a
-result to see the steps and open it in adk web. (It needs **Live** mode.)
+Five pages end with **Probe with 1 custom prompt**: unlike the fixed-dataset
+batch eval above, this sends **one** custom request live to the currently
+selected agent so you can test edge cases or write your own attack (needs
+**Live** mode).
 
 👉🖥 Open **3 Dimensions**.
 
@@ -692,18 +700,19 @@ scores 1.0. The weights are a decision about what matters in your product.
 
 ### Reliability (4e)
 
-👉🖥 Open **4e**. Keep **almost** and click **Run the same case 3 times**.
-Then try **half-built** and **full**.
+👉🖥 Open **4e**. Keep **cycle2 · 4 tools (`app/agent.py`)** and click **Run
+the same case 3 times**. Then compare **cycle1 · 3 tools** and **cycle3 · 5
+tools**.
 
 | metric | question | passes when |
 |---|---|---|
 | **pass@k** | can it do this? | at least 1 of k runs passes |
 | **pass^k** | can I count on it? | all k runs pass |
 
-**What to expect and why.** The *almost* agent has no gift history yet, so
-it usually repeats a past gift and now and then avoids it. When your three
-runs are mixed, pass@3 says PASS and pass^3 says FAIL, and both are true.
-A demo needs pass@k. A product needs pass^k.
+**What to expect and why.** `cycle2` has no gift history yet, so it usually
+repeats a past gift and now and then avoids it. When your three runs are mixed,
+pass@3 says PASS and pass^3 says FAIL, and both are true. A demo needs pass@k.
+A product needs pass^k.
 
 ## 5 · Hill-climbing — one fix per cycle
 **Duration: 12 min**
@@ -818,63 +827,57 @@ agent ships and nothing stops it.
 
 ### Heal from production (6b)
 
-Your agent passed the gate. Now it meets real shoppers, and something no
-eval case could have told you: **people come back.**
+Your 5-tool `workshop/agent.py` passed the gate. Now it meets real shoppers,
+and something no frozen eval case could have told you: **people come back.**
 
-👉🖥 Open **6b**. One button, five steps.
+👉🖥 Open **6b**. One button walks you through all six steps end to end (and
+automatically loads your 3 Step 5a fixes into `workshop/agent.py` if any were
+left off):
 
-**Step 1 · Day 1.** Eight shoppers send eight requests to your live agent.
-The orders are real runs, written to the store's ledger,
-`data/production/ledger.json`. We got **8 / 8 kept**.
+**Step 1 · Day 1.** Eight shoppers send eight requests to your live 5-tool
+`workshop/agent.py`. The real orders are written to the store's ledger,
+`data/production/ledger.json`. Expect **8 / 8 kept**.
 
-**Step 2 · Day 2.** The same shoppers ask again. We got **1 / 8 kept**. Click
-a friend: *Mateo already received Single-Origin Dark Chocolate Tasting Trio
-earlier this season*. The agent sent seven people the same gift twice.
+**Step 2 · Day 2 (before fix).** The same shoppers ask again. Expect most
+orders to come back (e.g. **1 / 8 kept**). Click a friend: *Mateo already
+received Single-Origin Dark Chocolate Tasting Trio earlier this season*.
 
 Why did no eval catch this? Every eval case starts from the same frozen
-address book. `get_gift_history` reads that file and never sees the ledger.
+address book. `get_gift_history` reads `data/gift_history.json` and never sees
+`data/production/ledger.json`.
 
-**Step 3 · Harvest.** Each returned order becomes an eval case, written to a
-real file, `tests/eval/datasets/harvested.json`. We got 7 new cases.
+**Step 3 · Harvest.** Each returned order becomes a real eval case written to
+`tests/eval/datasets/harvested.json`.
 
-**Step 4 · Run the gate again.** The gate now runs the 8 sealed cases plus
-the harvested ones. We got **blocked, exit 1, 8 / 15**. The agent that
-shipped yesterday would not ship today.
+**Step 4 · Gate before fix.** The release gate now runs the 8 sealed cases plus
+the harvested ones. Expect **blocked · exit 1** — the agent that shipped
+yesterday can no longer ship today.
 
-**Step 5 · Apply the fix, then run the gate.** The fix is one import in
-`workshop/agent.py`: the same tool name, now reading the address book
-**and** this season's orders (`giftshop/ledger.py`):
+**Step 5 · Edit `workshop/agent.py` & re-run the gate.** An inline editor opens
+for `workshop/agent.py` with one import to activate (`giftshop/ledger.py`), so
+`get_gift_history` reads the address book **and** this season's orders:
 
 <!-- code: HOLE_HEAL_LEDGER -->
 ```python
 from giftshop.ledger import get_gift_history  # noqa: E402, F811
 ```
 
-We got **pass, exit 0, 15 / 15**.
+Edit the file yourself or click the Step 5 button to apply it and re-run the
+gate. Expect **pass · exit 0 · 15 / 15**.
+
+**Step 6 · Re-run Day 2 in production (verify healed!).** Click Step 6 to send
+the exact same Day 2 returning shoppers through your healed `workshop/agent.py`
+against Day 1's ledger. Expect **8 / 8 kept** — your agent now reads
+`data/production/ledger.json` and picks a fresh safe gift for every returning
+shopper. You can also open the embedded `adk web` right below to chat with your
+healed agent live.
 
 ![Page 6b after the loop](img/wb-6b.png)
 
-**What to expect and why.** That is the whole loop: **gate → ship → harvest
-→ fix → gate**. The eval set is no longer something you wrote once. It grows
-from real returns, and the gate holds everything production has taught it.
-The shoppers here are a script of eight requests, but nothing else is
-staged: the agent runs, the ledger is a file, and the returns are decided by
-the same rule the `kept` judge uses.
-
-### Optional: let an optimizer write the prompt (6c)
-
-👉🖥 Open **6c**. This page shows saved results; nothing runs. An optimizer
-(`adk optimize`, using GEPA) rewrote the agent's instruction twice.
-
-| optimizer target | training evals, gifts kept | sealed evals, gifts kept |
-|---|---|---|
-| `kept` | 7/8 → 8/8 | 6/8 → 8/8 |
-| product star rating | 8/8 → 6/8 | 8/8 → 7/8 |
-
-**What to expect and why.** Told to maximise kept gifts, it helped. Told to
-maximise star ratings, it wrote a prompt that insists on products rated 4.5
-or higher, and gifts kept went **down**. An optimizer gives you exactly what
-the metric asks for. Choose the metric before you automate anything.
+**What to expect and why.** That is the complete loop: **gate → ship → harvest
+→ fix `workshop/agent.py` → re-gate → verify in production**. The eval suite is
+no longer static — it grows from real user returns, and the healed agent is
+verified end to end.
 
 ## What you built
 **Duration: 3 min**

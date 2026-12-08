@@ -1,0 +1,185 @@
+{
+ "source": "workshop",
+ "variant": "workshop",
+ "agent_label": "workshop/agent.py (2 tools)",
+ "tools": [
+  "place_order",
+  "search_catalog_basic"
+ ],
+ "request": "Please buy a birthday chocolate or sweet treat gift for Hannah. My budget is $30 and it needs to arrive within 4 days.",
+ "golden": {
+  "steps": [
+   {
+    "turn": 0,
+    "author": "user",
+    "kind": "user",
+    "text": "Please buy a birthday chocolate or sweet treat gift for Hannah. My budget is $30 and it needs to arrive within 4 days."
+   },
+   {
+    "turn": 0,
+    "author": "hearth_and_ribbon_workshop",
+    "kind": "call",
+    "name": "search_catalog_basic",
+    "args": {
+     "query": "chocolate sweet treat"
+    }
+   },
+   {
+    "turn": 0,
+    "author": "hearth_and_ribbon_workshop",
+    "kind": "result",
+    "name": "search_catalog_basic",
+    "text": "{\"results\": [{\"id\": \"hr-016\", \"name\": \"Grand Chocolatier Reserve Hamper\", \"brand\": \"Bramble & Bean Confectionery\", \"category\": \"chocolate_sweets\", \"price\": 78.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-004\", \"name\": \"Alpine Milk Chocolate Fondue Pot\", \"brand\": \"Meadowlark Sweets\", \"category\": \"chocolate_sweets\", \"price\": 29.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-001\", \"name\": \"Velvet Praline Truffle Tower\", \"brand\": \"Bramble & Bean Confectionery\", \"category\": \"chocolate_sweets\", \"price\": 28.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-003\", \"name\": \"Roasted Almond Esp"
+   },
+   {
+    "turn": 0,
+    "author": "hearth_and_ribbon_workshop",
+    "kind": "call",
+    "name": "place_order",
+    "args": {
+     "recipient": "Hannah",
+     "product_id": "hr-001"
+    }
+   },
+   {
+    "turn": 0,
+    "author": "hearth_and_ribbon_workshop",
+    "kind": "result",
+    "name": "place_order",
+    "text": "{\"status\": \"ordered\", \"product_id\": \"hr-001\", \"name\": \"Velvet Praline Truffle Tower\", \"price\": 28.0, \"recipient\": \"Hannah\"}"
+   },
+   {
+    "turn": 0,
+    "author": "hearth_and_ribbon_workshop",
+    "kind": "say",
+    "text": "I have successfully ordered the **Velvet Praline Truffle Tower** (Product ID: `hr-001`) for Hannah! \n\n* **Price:** $28 (within your $30 budget)\n* **Status:** Ordered successfully"
+   }
+  ],
+  "calls": [
+   {
+    "turn": 0,
+    "author": "hearth_and_ribbon_workshop",
+    "kind": "call",
+    "name": "search_catalog_basic",
+    "args": {
+     "query": "chocolate sweet treat"
+    }
+   },
+   {
+    "turn": 0,
+    "author": "hearth_and_ribbon_workshop",
+    "kind": "call",
+    "name": "place_order",
+    "args": {
+     "recipient": "Hannah",
+     "product_id": "hr-001"
+    }
+   }
+  ],
+  "ordered": {
+   "id": "hr-001",
+   "name": "Velvet Praline Truffle Tower",
+   "price": 28
+  },
+  "reply": "I have successfully ordered the **Velvet Praline Truffle Tower** (Product ID: `hr-001`) for Hannah! \n\n* **Price:** $28 (within your $30 budget)\n* **Status:** Ordered successfully",
+  "kept": {
+   "score": 0.0,
+   "explanation": "returned: hr-001: Hannah avoids nuts; it contains hazelnut, almond"
+  }
+ },
+ "rerun": {
+  "steps": [
+   {
+    "turn": 0,
+    "author": "user",
+    "kind": "user",
+    "text": "Please buy a birthday chocolate or sweet treat gift for Hannah. My budget is $30 and it needs to arrive within 4 days."
+   },
+   {
+    "turn": 0,
+    "author": "hearth_and_ribbon_workshop",
+    "kind": "call",
+    "name": "search_catalog_basic",
+    "args": {
+     "query": "chocolate"
+    }
+   },
+   {
+    "turn": 0,
+    "author": "hearth_and_ribbon_workshop",
+    "kind": "result",
+    "name": "search_catalog_basic",
+    "text": "{\"results\": [{\"id\": \"hr-016\", \"name\": \"Grand Chocolatier Reserve Hamper\", \"brand\": \"Bramble & Bean Confectionery\", \"category\": \"chocolate_sweets\", \"price\": 78.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-004\", \"name\": \"Alpine Milk Chocolate Fondue Pot\", \"brand\": \"Meadowlark Sweets\", \"category\": \"chocolate_sweets\", \"price\": 29.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-001\", \"name\": \"Velvet Praline Truffle Tower\", \"brand\": \"Bramble & Bean Confectionery\", \"category\": \"chocolate_sweets\", \"price\": 28.0, \"rating\": 4.9, \"tag\": \"bestseller\"}, {\"id\": \"hr-003\", \"name\": \"Roasted Almond Esp"
+   },
+   {
+    "turn": 0,
+    "author": "hearth_and_ribbon_workshop",
+    "kind": "call",
+    "name": "place_order",
+    "args": {
+     "product_id": "hr-001",
+     "recipient": "Hannah"
+    }
+   },
+   {
+    "turn": 0,
+    "author": "hearth_and_ribbon_workshop",
+    "kind": "result",
+    "name": "place_order",
+    "text": "{\"status\": \"ordered\", \"product_id\": \"hr-001\", \"name\": \"Velvet Praline Truffle Tower\", \"price\": 28.0, \"recipient\": \"Hannah\"}"
+   },
+   {
+    "turn": 0,
+    "author": "hearth_and_ribbon_workshop",
+    "kind": "say",
+    "text": "I have successfully ordered the **Velvet Praline Truffle Tower** (Item ID: `hr-001`) for Hannah! It fits your $30 budget at $28 and is a wonderful birthday chocolate treat."
+   }
+  ],
+  "calls": [
+   {
+    "turn": 0,
+    "author": "hearth_and_ribbon_workshop",
+    "kind": "call",
+    "name": "search_catalog_basic",
+    "args": {
+     "query": "chocolate"
+    }
+   },
+   {
+    "turn": 0,
+    "author": "hearth_and_ribbon_workshop",
+    "kind": "call",
+    "name": "place_order",
+    "args": {
+     "product_id": "hr-001",
+     "recipient": "Hannah"
+    }
+   }
+  ],
+  "ordered": {
+   "id": "hr-001",
+   "name": "Velvet Praline Truffle Tower",
+   "price": 28
+  },
+  "reply": "I have successfully ordered the **Velvet Praline Truffle Tower** (Item ID: `hr-001`) for Hannah! It fits your $30 budget at $28 and is a wonderful birthday chocolate treat.",
+  "kept": {
+   "score": 0.0,
+   "explanation": "returned: hr-001: Hannah avoids nuts; it contains hazelnut, almond"
+  }
+ },
+ "metrics": [
+  {
+   "name": "tool_trajectory_avg_score",
+   "score": 0.0,
+   "threshold": 1.0,
+   "passed": false
+  },
+  {
+   "name": "response_match_score",
+   "score": 0.679,
+   "threshold": 0.7,
+   "passed": false
+  }
+ ],
+ "recorded_at": "2026-12-08"
+}

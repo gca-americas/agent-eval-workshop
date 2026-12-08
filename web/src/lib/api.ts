@@ -78,7 +78,7 @@ export const api = {
     }),
 
   runEval: (body: {
-    source: "workshop" | "variant";
+    source: "workshop" | "team_workflow" | "variant";
     variant?: string;
     split: string;
     model?: string;
