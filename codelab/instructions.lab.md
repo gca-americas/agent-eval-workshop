@@ -91,11 +91,11 @@ Setup also deploys your personal **GiftStudio** agent to Cloud Run in the backgr
 > to do about it.
 
 ## 🧰 Setup
-**Duration: 5 min**
+**Duration: 8 min**
 
-- **What:** clone the repo, run the one-shot setup script, open the workbench.
-- **Why:** every Run button calls a real Gemini model over a real SQLite store, and setup deploys your personal `giftstudio` agent to Cloud Run so you can drop gifts under the shared **Ribbon Village** 3D tree.
-- **How:** three steps, about five minutes.
+- **What:** claim workshop credits (or a billing-enabled Google account), open Cloud Shell, create a Google Cloud project, and launch the workbench.
+- **Why:** every Run button calls Gemini through Vertex AI using your own credentials (no API key required), and setup deploys your personal `giftstudio` agent to Cloud Run so you can drop gifts under the shared **Ribbon Village** 3D tree.
+- **How:** open Cloud Shell, clone the repository, and run two scripts (`./setup_project.sh` then `./setup_codelab.sh`).
 
 > aside positive
 > **Which blocks do you type?** A block marked `bash` is a command for the
@@ -103,49 +103,107 @@ Setup also deploys your personal **GiftStudio** agent to Cloud Run in the backgr
 > block marked `python`, `yaml` or `json` is a file already in the repo,
 > printed so you can read it.
 
-### 1 · What you need  *(~1 min)*
+### 1 · Claim your workshop credits  *(~1 min)*
 
-- A Google Cloud project with billing enabled and Gemini access
-- Python 3.11, 3.12 or 3.13, [`uv`](https://docs.astral.sh/uv/), Node.js (`npm`), and the `gcloud` CLI (all pre-installed in Cloud Shell)
+If you are attending an instructor-led lab, redeem your Google Cloud credits
+using the link your instructor shares first — that creates a billing account
+(or a pre-provisioned `gdp-event-*` project) on your Google account.
 
-Make sure `gcloud` is signed in and pointing at your project:
+Working on your own? Any Google Cloud account with billing enabled works,
+including the [Google Cloud Free Trial](https://console.cloud.google.com/freetrial).
+
+### 2 · Open Cloud Shell  *(~1 min)*
+
+Cloud Shell is a browser-based environment with `gcloud`, Python, Node.js, and
+`git` preinstalled. Nothing needs to be installed on your laptop.
+
+1. Navigate to [Google Cloud Shell](https://shell.cloud.google.com/).
+2. If prompted to authorize Cloud Shell, click **Authorize**.
+3. Verify you are signed in with the Google account from Step 1:
 
 ```bash
-gcloud config set project YOUR_PROJECT_ID
-gcloud auth application-default login
+gcloud auth list
 ```
 
-### 2 · Clone and run one-shot setup  *(~3 min)*
+### 3 · Clone and create your project  *(~2 min)*
 
-👉💻 Clone the repo and run `./setup_codelab.sh`:
+👉💻 Clone the repository and run `./setup_project.sh`:
 
 ```bash
+cd ~
 git clone https://github.com/gca-americas/agent-eval-workshop
-cd agent-eval-workshop
+cd ~/agent-eval-workshop
+./setup_project.sh
+```
+
+Expect a `✓` for your billing account and project, ending with:
+
+```console
+Project ready: eval-studio-4271
+  Next:  ./setup_codelab.sh
+```
+
+What `./setup_project.sh` handles automatically (and safely on re-run):
+
+| step | what it does |
+|---|---|
+| **event project** | if you have an active billed `gdp-event-*` project from credit redemption, reuses it immediately |
+| **billing** | otherwise picks your newest `[YYYY-MM-DD] GDP Credit:` billing account (or any open billing account) |
+| **project** | creates `eval-studio-XXXX`, links billing, writes the ID to `~/project_id.txt`, and runs `gcloud config set project` |
+| **readiness** | waits up to two minutes for IAM propagation so `./setup_codelab.sh` does not hit `403 IAM_PERMISSION_DENIED` on a brand-new project |
+
+> aside positive
+> **Already have a project you want to reuse?** Put its ID in `~/project_id.txt`
+> (`echo YOUR_PROJECT_ID > ~/project_id.txt`) before running `./setup_project.sh`.
+> Want a fresh project after doing another lab? Run `rm -f ~/project_id.txt` first.
+
+### 4 · Install and launch EvalStudio  *(~3 min)*
+
+👉💻 Run `./setup_codelab.sh`:
+
+```bash
+cd ~/agent-eval-workshop
 ./setup_codelab.sh
 ```
 
-The script asks **two questions** — your event code (for example `devfest`) and the display name shown on your gift tags — then:
+The script asks **two questions** — press **Enter** to accept either default:
 
-1. Writes `.env` and enables the Google Cloud APIs (`run`, `cloudbuild`, `artifactregistry`, `aiplatform`) plus runtime account roles (`scripts/runtime_account.py`).
-2. Installs dependencies into `.venv` with `uv sync --dev --extra eval` and builds the workbench UI once.
-3. Runs `./verify.sh` and initializes `workshop/` to day one (`scripts/carve.py --live` on first run only — safe to re-run without losing edits).
-4. Starts a background Cloud Run deploy of `giftstudio/` (~1–2 min) and launches the workbench on port `4700`.
+- **Event code:** the Ribbon Village room code from your instructor (or press **Enter** for `devfest`).
+- **Display name:** the name shown on your gift tags (or press **Enter** to use your Google account name).
+
+Then `./setup_codelab.sh` completes the rest automatically:
+
+1. Installs `uv` if it is not yet in Cloud Shell and syncs `.venv` (`uv sync --dev --extra eval`, with automatic PyPI fallback).
+2. Reads the project from `~/project_id.txt`, enables and verifies `aiplatform`, `run`, `cloudbuild`, and `artifactregistry` APIs, and checks Cloud Run compute account roles (`scripts/runtime_account.py`).
+3. Writes `.env` (using Vertex AI via ADC — no API key needed; safe to re-run without losing custom edits) and runs a live Gemini check.
+4. Runs `./verify.sh` and initializes `workshop/` to day one (`scripts/carve.py --live` on first run only — your edits are never overwritten).
+5. Builds the Workbench UI, starts **EvalStudio Workbench** in the background on port `4700`, and starts the background Cloud Run deploy of `giftstudio/` (~1–2 min).
 
 > aside positive
 > **Stuck later?** `uv run python scripts/rescue.py --all` fills in every
 > edit for you. `uv run python scripts/rescue.py HOLE_L12_CYCLE1_PROFILE`
 > fills in one.
 
-### 3 · Open the workbench  *(~1 min)*
+### 5 · Open the workbench  *(~1 min)*
+
+The last lines of `./setup_codelab.sh` print the clickable link to open:
 
 ```console
-  Workbench UI     : http://localhost:4700
-  ADK Inspector    : http://localhost:4700/inspector/dev-ui/
-  Ribbon Village 3D: https://ribbon-village-680476413759.us-central1.run.app/e/devfest/tree
+Setup finished. EvalStudio Workbench is already running.
+
+  Open this and start at Session 1
+      https://4700-<your-cloud-shell-host>/step/foundation
+
+  Ribbon Village 3D tree: https://ribbon-village-680476413759.us-central1.run.app/e/devfest/tree
+
+  Background server controls:
+      log      runs/lab.log
+      stop     scripts/stop.sh
+      start    scripts/start.sh
+      restart  scripts/restart.sh
 ```
 
-👉🖥 Open `http://localhost:4700`. If port 4700 is taken, run `PORT=4701 ./setup_codelab.sh`.
+👉🖥 Click the printed link (or in Cloud Shell click **Web Preview → Change port → 4700**). Running locally on a laptop? Open `http://localhost:4700`.
 
 👉🖥 Check the three controls in the top bar:
 
@@ -165,7 +223,8 @@ The script asks **two questions** — your event code (for example `devfest`) an
 
 ```text
 agent-eval-workshop/
-├── setup_codelab.sh    one-shot setup: .env, uv sync, verify, workbench, background Cloud Run deploy
+├── setup_project.sh    creates/reuses a billed GCP project (GDP credits / gdp-event-*) & writes ~/project_id.txt
+├── setup_codelab.sh    one-shot setup: installs uv, enables APIs, writes .env, builds & starts workbench + Cloud Run deploy
 ├── giftstudio/         your Cloud Run gift agent (deployed automatically during setup)
 ├── giftshop/           the store: SQLite catalog, the tools the agent calls, the order ledger
 ├── data/               200 products, 10 recipients, their gift history
@@ -180,7 +239,7 @@ agent-eval-workshop/
 │   ├── *.py            code judges: kept, tool_use, receipt, fact_check, handoff, injection_guard
 │   ├── rubrics.yaml    rubrics for the LLM judges
 │   └── eval_config*.yaml   which judges run, and the thresholds
-├── scripts/            run_variant.sh, gate.sh, run_multirun.py, workbench.sh, runtime_account.py
+├── scripts/            start.sh, stop.sh, restart.sh, run_variant.sh, gate.sh, run_multirun.py, runtime_account.py
 ├── server/ and web/    the workbench (including the top-bar GiftDock drawer)
 └── codelab/            this file
 ```
@@ -948,10 +1007,11 @@ gifts!
 
 ### Clean up
 
-Stop the workbench with `Ctrl+C`, and delete your Cloud Run `giftstudio` service
-so it does not stay running after the lab:
+Stop the background workbench server and delete your Cloud Run `giftstudio`
+service so it does not stay running after the lab:
 
 ```bash
+scripts/stop.sh
 gcloud run services delete giftstudio --region us-central1 --quiet
 ```
 
