@@ -6,6 +6,7 @@ import { CodeHoleCard } from "../components/CodeHoleCard";
 import { ErrorNote, Page, Pill, RecordedChip, RunButton } from "../components/lab";
 import { GiftRun, Head, Learn } from "../components/gift";
 import { CodeFirst, MultipleJudges, Reliability, RepeatJudge } from "./Step4Metrics";
+import { JudgeMatrix } from "../components/TeachingInserts";
 
 /**
  * Part 04 · Judges.
@@ -264,6 +265,8 @@ export function Part4({ part, overview, onHolesChanged }: { part: string; overvi
         line="A judge reads one agent run and returns a score and a reason. Click a card to compare them." />
       <StepLabel n="Step 1" title="Compare the 3 judge types" sub="click any card (Built-in includes ADK golden-dataset checks)" />
       <JudgeKinds />
+      <StepLabel n="Step 1b" title="The same three on one page" sub="what · why · when · how" />
+      <JudgeMatrix />
       <StepLabel n="Step 2" title="See why code goes first" sub="run 3 judges on one bad order with a polite note" />
       <CodeFirst />
       <Learn tool="tests/eval/*.py · rubrics.yaml">Use code for anything a program can check. Keep the LLM judge for what only reading can decide.</Learn>
