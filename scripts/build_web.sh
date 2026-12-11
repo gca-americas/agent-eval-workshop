@@ -56,7 +56,10 @@ deps_ok() {
 }
 
 if ! deps_ok; then
-  run npm install --no-fund --no-audit || fail "npm install failed."
+  if ! run npm install --no-fund --no-audit; then
+    warn "configured npm registry failed; retrying directly against https://registry.npmjs.org"
+    run npm install --no-fund --no-audit --registry=https://registry.npmjs.org || fail "npm install failed."
+  fi
   deps_ok || fail "npm install finished, but packages named in web/package.json are still missing."
 fi
 
