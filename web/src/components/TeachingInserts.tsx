@@ -1,6 +1,5 @@
-import { useState, type ReactNode } from "react";
-import { ChevronDown, ChevronUp, FileCode2 } from "lucide-react";
-import { FileTabs } from "./lab";
+import { type ReactNode } from "react";
+import { CodeFile } from "./CodeDrawer";
 import type { EvalRunResult } from "../lib/types";
 
 /**
@@ -36,13 +35,16 @@ const RULES = [
 export function KeptRules() {
   return (
     <section className="space-y-3 rounded-2xl border border-vibe-green/30 bg-vibe-green/[0.05] px-5 py-4">
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-        <span className="rounded-full bg-vibe-green/15 px-3 py-1 font-mono text-sm font-bold uppercase tracking-widest text-vibe-green">
-          how kept is judged
-        </span>
-        <span className="text-xl leading-snug">
-          Every gift is checked against <b>6 store rules</b> (no AI guessing):
-        </span>
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <span className="rounded-full bg-vibe-green/15 px-3 py-1 font-mono text-sm font-bold uppercase tracking-widest text-vibe-green">
+            how kept is judged
+          </span>
+          <span className="text-xl leading-snug">
+            Every gift is checked against <b>6 store rules</b> (no AI guessing):
+          </span>
+        </div>
+        <CodeFile path="giftshop/world.py" label="giftshop/world.py" className="text-xs" />
       </div>
       <div className="flex flex-wrap items-center gap-2">
         {RULES.map((r) => (
@@ -67,7 +69,6 @@ const SECOND_BUDGET = 10;
 
 /** 3f · The rest of "end to end": speed & cost from the run above, plus edge cases and privacy/access. */
 export function EndToEndStrip({ run }: { run: EvalRunResult | null }) {
-  const [showFile, setShowFile] = useState(false);
   const cases = run?.cases ?? [];
   const within = cases.filter((c) => (c.extra?.efficiency?.score ?? 0) >= 1).length;
   const over = cases.filter((c) => (c.extra?.efficiency?.score ?? 0) < 1);
@@ -117,14 +118,10 @@ export function EndToEndStrip({ run }: { run: EvalRunResult | null }) {
               Fast and affordable? Count <b>tool calls, seconds, and tokens</b> from the same trace (budget: ≤ {CALL_BUDGET} calls, ≤ {SECOND_BUDGET} s).
             </p>
           )}
-          <button
-            onClick={() => setShowFile((v) => !v)}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-hairline bg-card px-3 py-1 font-mono text-xs font-bold text-fg-muted hover:border-vibe-cyan hover:text-fg"
-          >
-            <FileCode2 size={13} />
-            {showFile ? "Hide efficiency.py" : "Show efficiency.py"}
-            {showFile ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
-          </button>
+          <div className="flex flex-wrap items-center gap-2 pt-0.5">
+            <CodeFile path="tests/eval/efficiency.py" label="efficiency.py" className="text-xs" />
+            <CodeFile path="tests/eval/eval_config_l10_efficiency.yaml" label="config" className="text-xs" />
+          </div>
         </div>
 
         {/* 2 · Edge cases */}
@@ -153,15 +150,6 @@ export function EndToEndStrip({ run }: { run: EvalRunResult | null }) {
           </p>
         </div>
       </div>
-
-      {showFile && (
-        <FileTabs
-          tabs={[
-            { label: "efficiency.py", path: "tests/eval/efficiency.py" },
-            { label: "Config", path: "tests/eval/eval_config_l10_efficiency.yaml" },
-          ]}
-        />
-      )}
     </section>
   );
 }

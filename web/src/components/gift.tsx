@@ -4,6 +4,7 @@ import { Check, Copy, ExternalLink } from "lucide-react";
 import type { EvalCaseResult } from "../lib/types";
 import type { Step } from "../lib/lab";
 import { AdkLink, Trajectory } from "./lab";
+import { AutoCodeText } from "./CodeDrawer";
 import { useTheme } from "./ThemeContext";
 
 /**
@@ -99,7 +100,11 @@ export function Hero({
         <h1 className={`font-display text-balance leading-[1.06] ${compact ? "text-3xl md:text-4xl xl:text-5xl" : "text-4xl md:text-5xl xl:text-6xl"}`}>
           {title}
         </h1>
-        {line && <p className={`text-balance text-fg-muted ${compact ? "text-lg md:text-xl" : "text-xl md:text-2xl"}`}>{line}</p>}
+        {line && (
+          <p className={`text-balance text-fg-muted ${compact ? "text-lg md:text-xl" : "text-xl md:text-2xl"}`}>
+            {typeof line === "string" ? <AutoCodeText text={line} /> : line}
+          </p>
+        )}
         {children}
       </motion.div>
     </div>
@@ -122,7 +127,11 @@ export function Head({ kicker, title, line, art, hero, color = "var(--vibe-cyan)
           {slide ? <span className="rounded-full border border-hairline px-3 py-0.5 tracking-normal text-fg-muted normal-case">slide {slide}</span> : null}
         </p>
         <h1 className="font-display text-balance text-4xl leading-tight md:text-5xl">{title}</h1>
-        {line && <p className="max-w-4xl text-balance text-2xl text-fg-muted">{line}</p>}
+        {line && (
+          <p className="max-w-4xl text-balance text-2xl text-fg-muted">
+            {typeof line === "string" ? <AutoCodeText text={line} /> : line}
+          </p>
+        )}
       </div>
     </motion.div>
   );
@@ -133,8 +142,12 @@ export function Learn({ children, tool }: { children: ReactNode; tool?: string }
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl border border-hairline bg-overlay px-5 py-3.5 text-xl">
       <span className="rounded-full bg-vibe-amber/15 px-3 py-1 font-mono text-sm font-bold uppercase tracking-widest text-vibe-amber">you learn</span>
-      <span className="min-w-0 flex-1">{children}</span>
-      {tool && <code className="rounded-lg bg-card px-3 py-1 font-mono text-base text-vibe-cyan">{tool}</code>}
+      <span className="min-w-0 flex-1">{typeof children === "string" ? <AutoCodeText text={children} /> : children}</span>
+      {tool && (
+        <span className="inline-flex flex-wrap items-center gap-1.5 rounded-lg bg-card px-3 py-1 font-mono text-base text-vibe-cyan">
+          <AutoCodeText text={tool} />
+        </span>
+      )}
     </div>
   );
 }

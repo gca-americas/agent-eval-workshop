@@ -4,6 +4,7 @@ import { Code2 } from "lucide-react";
 import type { EvalCaseResult } from "../lib/types";
 import type { Step, TeamInfo } from "../lib/lab";
 import { AdkLink, Pill } from "./lab";
+import { CodeFile } from "./CodeDrawer";
 
 const NODE_POS = [
   { id: "read_request", x: 150, y: 78, w: 196, h: 108, kind: "function", sub: "Parse facts", color: "#a855f7" },
@@ -86,6 +87,7 @@ export function WorkflowDiagram({
           <span className="rounded-full bg-vibe-cyan/15 px-3 py-1 font-mono text-xs font-bold uppercase tracking-widest text-vibe-cyan">
             ADK Workflow graph
           </span>
+          <CodeFile path="team_workflow/agent.py" className="text-xs" />
           <code className="font-mono text-sm text-fg-muted">{team.edges}</code>
         </div>
         <div className="flex items-center gap-4 font-mono text-xs text-fg-muted">

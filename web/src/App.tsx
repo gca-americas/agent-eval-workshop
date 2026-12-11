@@ -34,6 +34,7 @@ class ErrorBoundary extends React.Component<
 import { api } from "./lib/api";
 import type { HoleState, WorldOverview } from "./lib/types";
 import { Ambience } from "./components/Ambience";
+import { CodeDrawerProvider } from "./components/CodeDrawer";
 import { GiftDockProvider } from "./components/GiftDock";
 import { InspectorModal } from "./components/InspectorModal";
 import { StorefrontDrawer } from "./components/StorefrontDrawer";
@@ -286,9 +287,11 @@ export default function App() {
   return (
     <ThemeProvider>
       <ErrorBoundary>
-        <GiftDockProvider>
-          <WorkbenchRoot />
-        </GiftDockProvider>
+        <CodeDrawerProvider>
+          <GiftDockProvider>
+            <WorkbenchRoot />
+          </GiftDockProvider>
+        </CodeDrawerProvider>
       </ErrorBoundary>
     </ThemeProvider>
   );

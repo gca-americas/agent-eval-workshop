@@ -39,7 +39,19 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 router = APIRouter(prefix="/api/lab", tags=["lab"])
 
 JUDGE_MODEL = os.environ.get("GIFTSHOP_JUDGE_MODEL", "gemini-3.5-flash-lite")
-VIEWABLE = ("tests/eval/", "workshop/", "team_workflow/", "self_heal_workflow/", "giftshop/tools.py", "app/agent.py", "scripts/")
+VIEWABLE = (
+    "tests/eval/",
+    "workshop/",
+    "team_workflow/",
+    "self_heal_workflow/",
+    "giftshop/tools.py",
+    "giftshop/world.py",
+    "giftshop/ledger.py",
+    "app/agent.py",
+    "scripts/",
+    "data/recipients.json",
+    "data/gift_history.json",
+)
 TRAJECTORIES = ROOT / "data" / "saved_trajectories.json"
 
 CODE_JUDGES: dict[str, dict[str, Any]] = {

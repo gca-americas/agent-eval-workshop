@@ -2,6 +2,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import { In } from "../components/shared";
+import { AutoCodeText } from "../components/CodeDrawer";
 import { COLORS, tint } from "./colors";
 
 interface DimCard {
@@ -24,7 +25,7 @@ const DIMENSIONS: DimCard[] = [
     color: COLORS.green,
     question: "Did the agent achieve the real-world goal?",
     example: "Did Hannah actually keep the gift (nut-free, under $30, on time)?",
-    metric: "Deterministic Code Judge (`kept`)",
+    metric: "Deterministic Code Judge (kept.py)",
   },
   {
     id: "response",
@@ -34,7 +35,7 @@ const DIMENSIONS: DimCard[] = [
     color: COLORS.cyan,
     question: "Is the reply truthful, helpful, and grounded in tool data?",
     example: "Did the agent invent a fake 'lifetime warranty' not in the catalog?",
-    metric: "Code Grounding + `hallucination_v1` + LLM Rubric",
+    metric: "Code Grounding (fact_check.py) + hallucination_v1 + LLM Rubric",
   },
   {
     id: "tools",
@@ -44,7 +45,7 @@ const DIMENSIONS: DimCard[] = [
     color: COLORS.blue,
     question: "Did it call the right tools with valid arguments?",
     example: "Passed `max_price=30, max_ship_days=4, in_stock_only=True`?",
-    metric: "Tool-call inspection + schema checks",
+    metric: "Tool-call inspection (tool_use.py) + schema checks",
   },
   {
     id: "trajectory",
@@ -211,7 +212,9 @@ export function DimensionMap() {
                 <p className="font-mono text-xs font-bold uppercase" style={{ color: selected.color }}>
                   How we measure it
                 </p>
-                <p className="mt-1 font-mono text-base font-bold text-fg">{selected.metric}</p>
+                <p className="mt-1 font-mono text-base font-bold text-fg">
+                  <AutoCodeText text={selected.metric.replace(/`/g, "")} />
+                </p>
               </div>
             </motion.div>
           </motion.div>

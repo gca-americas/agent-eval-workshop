@@ -17,6 +17,7 @@ import { DimensionBoard, viewFromCase, viewFromPreview, viewFromTry, type CaseVi
 import { WorkflowDiagram } from "../components/WorkflowDiagram";
 import { AppVsWorkbenchDiagram, StorylineDiagram } from "../components/EvalDiagrams";
 import { CodeHoleCard } from "../components/CodeHoleCard";
+import { AutoCodeText, CodeFile, useCodeDrawer } from "../components/CodeDrawer";
 import { EndToEndStrip, InPractice, KeptRules } from "../components/TeachingInserts";
 import type { Override } from "../components/SlideDiagram";
 import { DimensionMap } from "./DimensionMap";
@@ -67,7 +68,16 @@ function GiftCrisis({ overview }: { overview: WorldOverview }) {
         </div>
       </Hero>
       <ErrorNote error={error} />
-      <GiftRun people={people} cases={run?.cases} busy={busy} label="baseline: day_one (app/agent.py · 2 tools) · click a friend to see why" />
+      <GiftRun
+        people={people}
+        cases={run?.cases}
+        busy={busy}
+        label={
+          <>
+            baseline: day_one (<CodeFile path="app/agent.py" className="text-xs" /> · 2 tools) · click a friend to see why
+          </>
+        }
+      />
       <KeptRules />
       <StorylineDiagram />
       <AppVsWorkbenchDiagram />
@@ -607,6 +617,7 @@ const DIAGRAM_FIXES: Record<string, Record<string, Override>> = {
 };
 
 function DimensionPage({ dim, overview }: { dim: Dim; overview: WorldOverview }) {
+  const { openFile } = useCodeDrawer();
   const [info, setInfo] = useState<AgentInfo | null>(null);
   const [previews, setPreviews] = useState<CasePreview[]>([]);
   const [run, setRun] = useState<EvalRunResult | null>(null);
@@ -711,7 +722,7 @@ function DimensionPage({ dim, overview }: { dim: Dim; overview: WorldOverview })
 
   return (
     <Page>
-      <Head kicker={`Dimension ${dim.n} of 6`} slide={dim.slideN} hero="dimensions" color="var(--vibe-red)" title={dim.title} line={dim.line} />
+      <Head kicker={`Dimension ${dim.n} of 6`} slide={dim.slideN} hero="dimensions" color="var(--vibe-red)" title={dim.title} line={<AutoCodeText text={dim.line} />} />
 
       {/* The agent itself, with this dimension in the spotlight. Run fills the diagram in. */}
       <section ref={board} className="scroll-mt-40 space-y-4 rounded-3xl border border-hairline bg-card/85 p-5 shadow-xl">
@@ -736,20 +747,28 @@ function DimensionPage({ dim, overview }: { dim: Dim; overview: WorldOverview })
               {source === "team_workflow" ? "the team" : "the agent"} from {builtIn} ↗
             </Link>
             <span>·</span>
-            <span className="rounded-lg border border-vibe-green/35 bg-vibe-green/10 px-2 py-0.5 font-bold text-vibe-green">
+            <button
+              type="button"
+              onClick={() => openFile(dim.judge)}
+              title={`Click to view ${dim.judge}`}
+              className="inline-flex items-center gap-1 rounded-lg border border-vibe-green/40 bg-vibe-green/10 px-2 py-0.5 font-bold text-vibe-green transition-colors hover:border-vibe-green hover:bg-vibe-green/20"
+            >
+              <FileCode2 size={13} />
               code judge · {dim.judge.split("/").pop()}
-            </span>
+            </button>
             {dim.cliExtra && (
-              <span
-                className="rounded-lg border border-vibe-purple/35 bg-vibe-purple/10 px-2 py-0.5 font-bold text-vibe-purple"
-                title="Built-in LLM metric included in this dimension's CLI config (agents-cli)."
+              <button
+                type="button"
+                onClick={() => openFile(`tests/eval/${dim.config}`)}
+                className="inline-flex items-center gap-1 rounded-lg border border-vibe-purple/35 bg-vibe-purple/10 px-2 py-0.5 font-bold text-vibe-purple transition-colors hover:border-vibe-purple hover:bg-vibe-purple/20"
+                title={`Click to view tests/eval/${dim.config} (adds built-in ${dim.cliExtra})`}
               >
-                + {dim.cliExtra} (CLI)
-              </span>
+                <FileCode2 size={12} />+ {dim.cliExtra} (CLI)
+              </button>
             )}
             <span>·</span>
-            <span>
-              dataset <b className="text-fg">{dim.dataset}</b>
+            <span className="inline-flex items-center gap-1">
+              dataset <CodeFile split={dim.split} label={dim.dataset} className="text-xs" />
             </span>
           </p>
         </div>
@@ -791,9 +810,9 @@ function DimensionPage({ dim, overview }: { dim: Dim; overview: WorldOverview })
       {dim.judgeCheck && (
         <section className="space-y-4 rounded-3xl border border-hairline bg-card/55 px-5 py-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="flex items-center gap-2 text-sm text-fg-muted">
+            <p className="flex flex-wrap items-center gap-2 text-sm text-fg-muted">
               <ShieldAlert size={17} className="shrink-0 text-vibe-amber" />
-              <span>{dim.judgeCheck.promptText}</span>
+              <span><AutoCodeText text={dim.judgeCheck.promptText} /></span>
             </p>
             <div className="flex flex-wrap items-center gap-2.5">
               <button

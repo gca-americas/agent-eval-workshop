@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { ChevronDown, ChevronUp, Code2, Wrench } from "lucide-react";
 import { lab, type AgentInfo } from "../lib/lab";
+import { CodeFile } from "./CodeDrawer";
 
 export interface AgentSwitcher {
   mode: "mine" | "broken";
@@ -87,7 +88,7 @@ export function AgentIdentityBar({
                 {info?.label ?? (source === "workshop" ? "2a · Single Agent" : source === "team_workflow" ? "2b · Team Workflow (4 nodes)" : variant)}
               </span>
               {info?.file && (
-                <code className="rounded-lg bg-overlay px-2.5 py-0.5 font-mono text-sm text-vibe-cyan">{info.file}</code>
+                <CodeFile path={info.file} className="text-sm" />
               )}
               {info?.fixes?.ledger && (
                 <span className="rounded-full bg-vibe-green/15 px-2.5 py-0.5 font-mono text-xs font-bold text-vibe-green">

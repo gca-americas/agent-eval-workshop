@@ -6,6 +6,7 @@ import { CodeHoleCard } from "../components/CodeHoleCard";
 import { ErrorNote, Page, Pill, RecordedChip, RunButton } from "../components/lab";
 import { GiftRun, Head, Learn } from "../components/gift";
 import { CodeFirst, MultipleJudges, Reliability, RepeatJudge } from "./Step4Metrics";
+import { CodeFile } from "../components/CodeDrawer";
 import { InPractice, JudgeMatrix } from "../components/TeachingInserts";
 
 /**
@@ -88,9 +89,17 @@ function JudgeKinds() {
         ))}
       </div>
       <motion.div key={open} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-4 grid gap-3 lg:grid-cols-[3fr_2fr]">
-        <pre className="overflow-auto whitespace-pre-wrap rounded-2xl border border-hairline bg-overlay px-5 py-4 font-mono text-[0.95rem] leading-relaxed">
-          <span className="text-fg-muted">how you write one</span>{"\n"}{KINDS[open].how}
-        </pre>
+        <div className="overflow-auto rounded-2xl border border-hairline bg-overlay px-5 py-4">
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2 font-mono text-sm">
+            <span className="text-fg-muted">how you write one</span>
+            <CodeFile
+              path={open === 0 ? "tests/eval/tool_use.py" : open === 1 ? "tests/eval/rubrics.yaml" : "tests/eval/eval_config_l07_multiturn.yaml"}
+              label={open === 0 ? "Open tests/eval/tool_use.py" : open === 1 ? "Open tests/eval/rubrics.yaml" : "Open eval_config_l07_multiturn.yaml"}
+              className="text-xs"
+            />
+          </div>
+          <pre className="whitespace-pre-wrap font-mono text-[0.95rem] leading-relaxed">{KINDS[open].how}</pre>
+        </div>
         <pre className="overflow-auto whitespace-pre-wrap rounded-2xl border border-hairline bg-overlay px-5 py-4 font-mono text-[0.95rem] leading-relaxed">
           <span className="text-fg-muted">how you switch it on (eval config)</span>{"\n"}{KINDS[open].wire}
         </pre>
@@ -275,7 +284,7 @@ export function Part4({ part, overview, onHolesChanged }: { part: string; overvi
       <JudgeMatrix />
       <StepLabel n="Step 2" title="See why code goes first" sub="run 3 judges on one bad order with a polite note" />
       <CodeFirst />
-      <Learn tool="tests/eval/*.py · rubrics.yaml">Use code for anything a program can check. Keep the LLM judge for what only reading can decide.</Learn>
+      <Learn tool="tests/eval/kept.py · tests/eval/rubrics.yaml">Use code for anything a program can check. Keep the LLM judge for what only reading can decide.</Learn>
       <InPractice>
         Built-in metrics are ready-made—some run code, some run an AI. For example, <b>hallucination</b> checks the reply against tool outputs (it does not guess), and <b>multi_turn_task_success</b> grades the whole chat transcript.
       </InPractice>

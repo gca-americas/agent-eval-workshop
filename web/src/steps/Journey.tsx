@@ -4,6 +4,7 @@ import { CheckCircle2, Circle, Code2, Sparkles } from "lucide-react";
 import { api } from "../lib/api";
 import type { EvalCaseResult, EvalRunResult, HoleState, WorldOverview } from "../lib/types";
 import { AgentIdentityBar } from "../components/AgentBanner";
+import { CodeFile } from "../components/CodeDrawer";
 import { CodeHoleCard } from "../components/CodeHoleCard";
 import { DiagramCard, ErrorNote, Page, RecordedChip, RunButton } from "../components/lab";
 import { GiftRun, Head, Learn } from "../components/gift";
@@ -376,7 +377,13 @@ function Climb({
         people={trainPeople(overview)}
         cases={latest?.cases}
         busy={busy}
-        label={latest ? <>2a Single Agent (workshop/agent.py) · {latest.workshop_tools.length} tools on train8</> : <>2a Single Agent (workshop/agent.py) · train8 (8 study requests)</>}
+        label={
+          latest ? (
+            <>2a Single Agent (<CodeFile path="workshop/agent.py" className="text-xs" />) · {latest.workshop_tools.length} tools on <CodeFile split="train8" label="train8.json" className="text-xs" /></>
+          ) : (
+            <>2a Single Agent (<CodeFile path="workshop/agent.py" className="text-xs" />) · <CodeFile split="train8" label="train8.json" className="text-xs" /> (8 study requests)</>
+          )
+        }
       />
       <Learn tool="workshop/agent.py">When an agent fails, bucket the errors and add missing tools/context before rewriting the prompt.</Learn>
     </Page>
@@ -598,7 +605,12 @@ function Gate({
       {(mine || busy === "mine") && (
         <>
           {mine && banner("your 2a Single Agent (workshop/agent.py)", mine)}
-          <GiftRun people={trainPeople(overview, "holdout8")} cases={mine?.run.cases} busy={busy === "mine"} label="your 2a Single Agent (workshop/agent.py) at the gate" />
+          <GiftRun
+            people={trainPeople(overview, "holdout8")}
+            cases={mine?.run.cases}
+            busy={busy === "mine"}
+            label={<>your 2a Single Agent (<CodeFile path="workshop/agent.py" className="text-xs" />) at the gate (<CodeFile split="holdout8" label="holdout8.json" className="text-xs" />)</>}
+          />
         </>
       )}
       <Learn tool="scripts/gate.sh">A release gate is an eval with thresholds and an exit code. Put it in CI.</Learn>

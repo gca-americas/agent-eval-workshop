@@ -4,6 +4,7 @@ import { Code2, ExternalLink, RefreshCw } from "lucide-react";
 import { lab, type SelfHealInfo, type SelfHealResponse } from "../lib/lab";
 import { useRunMode } from "../lib/mode";
 import { AgentIdentityBar } from "./AgentBanner";
+import { CodeFile } from "./CodeDrawer";
 import { AdkFrame } from "./gift";
 import { ErrorNote, Pill, RecordedChip, RunButton, Trajectory } from "./lab";
 
@@ -95,7 +96,7 @@ export function SelfHealWorkflowLab() {
             <span className="rounded-full bg-vibe-purple/15 px-3 py-1 font-mono text-xs font-bold uppercase tracking-widest text-vibe-purple">
               ADK Workflow cyclic loop · state-controlled instruction
             </span>
-            <code className="font-mono text-xs text-fg-muted">self_heal_workflow/agent.py</code>
+            <CodeFile path="self_heal_workflow/agent.py" className="text-xs" />
           </div>
           <div className="flex items-center gap-4 font-mono text-xs text-fg-muted">
             <span className="flex items-center gap-1.5">

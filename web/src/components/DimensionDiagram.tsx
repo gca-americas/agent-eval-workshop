@@ -3,6 +3,7 @@ import { ChevronDown, ChevronUp } from "lucide-react";
 import type { EvalCaseResult } from "../lib/types";
 import type { CasePreview, Step, TryResponse } from "../lib/lab";
 import { AdkLink, Trajectory } from "./lab";
+import { useCodeDrawer } from "./CodeDrawer";
 
 /**
  * Part 3 draws every dimension on the SAME picture of the agent built in 2a
@@ -301,13 +302,28 @@ function Pill({ i, p }: { i: number; p: PillSpec }) {
 function DataCard({ y, h, icon, title, sub, tone = "n", dim, children }: {
   y: number; h: number; icon: string; title: string; sub?: string; tone?: Tone; dim?: boolean; children?: ReactNode;
 }) {
+  const { openFile } = useCodeDrawer();
   const color = TONE[tone];
+  const filePath = sub?.startsWith("data/recipients.json")
+    ? "data/recipients.json"
+    : sub?.startsWith("data/gift_history.json")
+      ? "data/gift_history.json"
+      : null;
   return (
-    <g opacity={dim ? 0.4 : 1}>
+    <g
+      opacity={dim ? 0.4 : 1}
+      onClick={filePath ? () => openFile(filePath) : undefined}
+      style={filePath ? { cursor: "pointer" } : undefined}
+    >
+      {filePath && <title>Click to view {filePath}</title>}
       <rect x={RX} y={y} width={RW} height={h} rx={18} strokeWidth={tone === "n" ? 1.6 : 2.2} style={{ fill: tone === "n" ? C.card : tint(color, 6), stroke: tone === "n" ? EDGE : color }} />
       <image href={`/icons/${icon}.png`} x={RX + 12} y={y + 10} width={34} height={34} />
       <text x={RX + 56} y={y + 26} fontSize={15} fontWeight={800} style={{ fill: C.fg }}>{title}</text>
-      {sub && <text x={RX + 56} y={y + 43} fontSize={11.5} fontFamily={MONO} style={{ fill: C.muted }}>{sub}</text>}
+      {sub && (
+        <text x={RX + 56} y={y + 43} fontSize={11.5} fontFamily={MONO} style={{ fill: filePath ? C.cyan : C.muted, textDecoration: filePath ? "underline" : undefined }}>
+          {sub}
+        </text>
+      )}
       {children}
     </g>
   );
@@ -323,6 +339,8 @@ const JUDGE: Record<DimKind, { file: string; reads: string }> = {
 };
 
 function JudgeCard({ x, y, w, h, kind, view, busy }: { x: number; y: number; w: number; h: number; kind: DimKind; view: CaseView; busy: boolean }) {
+  const { openFile } = useCodeDrawer();
+  const judgePath = `tests/eval/${JUDGE[kind].file}`;
   const ran = view.verdict != null && !busy;
   const pass = ran && (view.verdict?.score ?? 0) >= 1;
   const color = !ran ? C.focus : pass ? C.ok : C.bad;
@@ -330,8 +348,13 @@ function JudgeCard({ x, y, w, h, kind, view, busy }: { x: number; y: number; w: 
     <g>
       <rect x={x} y={y} width={w} height={h} rx={18} strokeWidth={ran ? 2.4 : 1.6} style={{ fill: ran ? tint(color, 7) : C.card, stroke: ran ? color : EDGE }} />
       <image href="/icons/icon_scale.png" x={x + 12} y={y + 10} width={36} height={36} className={busy ? "sd-float sd-busy" : undefined} />
-      <Caps x={x + 58} y={y + 24}>THE JUDGE</Caps>
-      <text x={x + 58} y={y + 43} fontSize={14.5} fontWeight={800} fontFamily={MONO} style={{ fill: C.fg }}>{JUDGE[kind].file}</text>
+      <g onClick={() => openFile(judgePath)} style={{ cursor: "pointer" }}>
+        <title>Click to view {judgePath}</title>
+        <Caps x={x + 58} y={y + 24}>THE JUDGE · VIEW CODE ↗</Caps>
+        <text x={x + 58} y={y + 43} fontSize={14.5} fontWeight={800} fontFamily={MONO} style={{ fill: C.cyan, textDecoration: "underline" }}>
+          {JUDGE[kind].file}
+        </text>
+      </g>
       <rect x={x + w - 112} y={y + 13} width={100} height={30} rx={15} strokeWidth={1.5} style={{ fill: ran ? color : "transparent", stroke: ran ? color : EDGE }} />
       <text x={x + w - 62} y={y + 33} fontSize={12.5} fontWeight={800} fontFamily={MONO} textAnchor="middle" style={{ fill: ran ? "#fff" : C.muted }}>
         {busy ? "running…" : !ran ? "not run yet" : pass ? "✓ PASS" : "✕ FAIL"}
@@ -530,13 +553,30 @@ function AgentScene({ kind, view, tools, model, agentTitle, agentFile, busy, uid
     });
   }
 
+  const { openFile } = useCodeDrawer();
+  const agentPath = agentFile.includes("app/agent.py")
+    ? "app/agent.py"
+    : agentFile.includes("team_workflow/agent.py")
+      ? "team_workflow/agent.py"
+      : "workshop/agent.py";
   /* shared pieces */
   const agentBox = (
     <g>
       <rect x={AX} y={AY} width={AW} height={AH} rx={24} strokeWidth={1.8} style={{ fill: tint(C.focus, 3.5), stroke: EDGE }} />
       <image href="/icons/icon_robot.png" x={AX + 18} y={AY + 14} width={54} height={54} className={busy ? "sd-float sd-busy" : undefined} />
       <text x={AX + 84} y={AY + 38} fontSize={19} fontWeight={800} style={{ fill: C.fg }}>{agentTitle}</text>
-      <text x={AX + 84} y={AY + 59} fontSize={13} fontFamily={MONO} fontWeight={600} style={{ fill: C.cyan }}>{agentFile}</text>
+      <text
+        x={AX + 84}
+        y={AY + 59}
+        fontSize={13}
+        fontFamily={MONO}
+        fontWeight={600}
+        onClick={() => openFile(agentPath)}
+        style={{ fill: C.cyan, cursor: "pointer", textDecoration: "underline" }}
+      >
+        <title>Click to view {agentPath}</title>
+        {agentFile} ↗
+      </text>
       <text x={AX + 84} y={AY + 78} fontSize={11.5} fontFamily={MONO} style={{ fill: C.muted }}>
         model {model || "gemini"}
       </text>
