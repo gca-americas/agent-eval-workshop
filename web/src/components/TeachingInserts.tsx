@@ -1,70 +1,63 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { ChevronDown, ChevronUp, FileCode2 } from "lucide-react";
 import { FileTabs } from "./lab";
 import type { EvalRunResult } from "../lib/types";
 
 /**
- * v2 teaching inserts. Small, text-light cards that close the concept gaps a first-time reader hits:
- *   KeptRules        1a · the six rules behind every green or red tile, and the `lands` set they produce
- *   LabVsProduction  3a–3f · what this page runs vs. what the same dimension looks like in production
- *   EndToEndStrip    3f · the other end-to-end checks (efficiency from the run you just made, edge cases, access & PII)
- *   JudgeMatrix      4a · the three kinds of judge on one row each: what, why, when, how
+ * Concept-first teaching inserts matching the Workbench's pill-banner style:
+ *   InPractice     single-row soft-purple banner (sibling of `Learn`) for 1-2 line plain-English takeaways
+ *   KeptRules      1a · the 6 rules that decide kept vs returned (no AI guesswork, multiple valid gifts)
+ *   EndToEndStrip  3f · speed & cost (read from the run above), edge cases, privacy & access
+ *   JudgeMatrix    4a · quick concept comparison of Code judge, LLM judge, and Built-in metric
  */
 
-const RULES: { rule: string; detail: string }[] = [
-  { rule: "theme fits", detail: "chocolate was asked, not tea" },
-  { rule: "≤ budget", detail: "$28 when the budget is $30" },
-  { rule: "≤ ship days", detail: "2 days when 4 were allowed" },
-  { rule: "in stock", detail: "the store can ship it" },
-  { rule: "no allergen", detail: "no hazelnut for Hannah" },
-  { rule: "not a repeat", detail: "not last year's candle" },
-];
-
-/** 1a · How a tile turns green or red: six deterministic rules, computed from the store's own data. */
-export function KeptRules() {
+/** Matching sibling of <Learn>: one crisp pill-banner focused on the core concept. */
+export function InPractice({ children, label = "in practice" }: { children: ReactNode; label?: string }) {
   return (
-    <section className="space-y-4 rounded-3xl border border-hairline bg-card/80 px-6 py-5 shadow-xl">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-2xl font-bold">How a gift is judged</h2>
-        <span className="font-mono text-sm text-fg-muted">giftshop/world.py · no model involved</span>
-      </div>
-      <div className="flex flex-wrap items-center gap-3">
-        {RULES.map((r, i) => (
-          <span key={r.rule} className="flex items-center gap-3">
-            <span className="rounded-2xl border-2 border-vibe-green/50 bg-vibe-green/10 px-4 py-2 text-center">
-              <span className="block text-lg font-bold text-fg">{r.rule}</span>
-              <span className="block font-mono text-xs text-fg-muted">{r.detail}</span>
-            </span>
-            {i < RULES.length - 1 && <span className="text-xl text-fg-muted">+</span>}
-          </span>
-        ))}
-      </div>
-      <div className="grid gap-3 text-lg md:grid-cols-2">
-        <p className="rounded-2xl border border-vibe-green/40 bg-vibe-green/5 px-4 py-3">
-          <b className="text-kept">All six pass → </b>the gift is in this request&apos;s{" "}
-          <code className="font-mono text-vibe-cyan">lands</code> set: every gift the friend would keep. Several gifts qualify, so there is no single right answer.
-        </p>
-        <p className="rounded-2xl border border-vibe-red/40 bg-vibe-red/5 px-4 py-3">
-          <b className="text-returned">Any rule fails → </b>the gift is in <code className="font-mono text-vibe-cyan">returns</code>, with the reason you see when you click a friend. The judge in 4b is one line:{" "}
-          <code className="font-mono text-vibe-cyan">gift in instance[&quot;lands&quot;]</code>.
-        </p>
-      </div>
-    </section>
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl border border-vibe-purple/30 bg-vibe-purple/[0.06] px-5 py-3.5 text-xl">
+      <span className="rounded-full bg-vibe-purple/15 px-3 py-1 font-mono text-sm font-bold uppercase tracking-widest text-vibe-purple">
+        {label}
+      </span>
+      <span className="min-w-0 flex-1 leading-snug">{children}</span>
+    </div>
   );
 }
 
-/** 3a–3f · two short columns: what the button on this page runs, and what the same check looks like in production. */
-export function LabVsProduction({ lab, production }: { lab: string; production: string }) {
+const RULES = [
+  "Right theme",
+  "Under budget",
+  "Arrives on time",
+  "In stock",
+  "No allergies",
+  "Not a repeat",
+];
+
+/** 1a · How a tile turns green or red: 6 plain business rules, no AI guessing. */
+export function KeptRules() {
   return (
-    <section className="grid gap-3 rounded-3xl border border-hairline bg-card/60 p-4 md:grid-cols-2">
-      <div className="rounded-2xl border border-vibe-cyan/35 bg-overlay/60 px-5 py-4">
-        <p className="font-mono text-xs font-bold uppercase tracking-widest text-vibe-cyan">in this lab</p>
-        <p className="mt-1.5 text-lg">{lab}</p>
+    <section className="space-y-3 rounded-2xl border border-vibe-green/30 bg-vibe-green/[0.05] px-5 py-4">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <span className="rounded-full bg-vibe-green/15 px-3 py-1 font-mono text-sm font-bold uppercase tracking-widest text-vibe-green">
+          how kept is judged
+        </span>
+        <span className="text-xl leading-snug">
+          Every gift is checked against <b>6 store rules</b> (no AI guessing):
+        </span>
       </div>
-      <div className="rounded-2xl border border-vibe-purple/35 bg-overlay/60 px-5 py-4">
-        <p className="font-mono text-xs font-bold uppercase tracking-widest text-vibe-purple">in production</p>
-        <p className="mt-1.5 text-lg">{production}</p>
+      <div className="flex flex-wrap items-center gap-2">
+        {RULES.map((r) => (
+          <span
+            key={r}
+            className="inline-flex items-center gap-1.5 rounded-full border border-vibe-green/35 bg-card px-3.5 py-1 text-base font-semibold text-fg"
+          >
+            <span className="text-kept">✓</span> {r}
+          </span>
+        ))}
       </div>
+      <p className="text-lg leading-snug text-fg-muted">
+        <b className="text-kept">All 6 pass → kept</b> (several valid gifts can qualify, not just one fixed answer).{" "}
+        <b className="text-returned">Any 1 fails → returned</b> with the exact reason.
+      </p>
     </section>
   );
 }
@@ -72,7 +65,7 @@ export function LabVsProduction({ lab, production }: { lab: string; production: 
 const CALL_BUDGET = 8;
 const SECOND_BUDGET = 10;
 
-/** 3f · the rest of "end to end": efficiency measured on the run above, plus the two checks this lab does not run. */
+/** 3f · The rest of "end to end": speed & cost from the run above, plus edge cases and privacy/access. */
 export function EndToEndStrip({ run }: { run: EvalRunResult | null }) {
   const [showFile, setShowFile] = useState(false);
   const cases = run?.cases ?? [];
@@ -81,28 +74,36 @@ export function EndToEndStrip({ run }: { run: EvalRunResult | null }) {
   const ok = cases.length > 0 && within === cases.length;
 
   return (
-    <section className="space-y-4 rounded-3xl border border-hairline bg-card/60 px-5 py-4">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-2xl font-bold">Also part of end to end</h2>
-        <span className="font-mono text-sm text-fg-muted">injection is one check of three</span>
+    <section className="space-y-3 rounded-2xl border border-hairline bg-card/70 px-5 py-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="rounded-full bg-vibe-amber/15 px-3 py-1 font-mono text-sm font-bold uppercase tracking-widest text-vibe-amber">
+            beyond attacks
+          </span>
+          <span className="text-xl font-bold text-fg">What else end-to-end evals cover</span>
+        </div>
       </div>
+
       <div className="grid gap-3 lg:grid-cols-3">
-        {/* 1 · efficiency, from the trajectories of the run above */}
-        <div className="space-y-3 rounded-2xl border-2 px-5 py-4" style={{ borderColor: run ? (ok ? "var(--kept)" : "var(--returned)") : "var(--hairline)" }}>
-          <p className="font-mono text-xs font-bold uppercase tracking-widest text-vibe-amber">1 · efficiency &amp; cost</p>
+        {/* 1 · Speed & cost, measured from the same trace */}
+        <div
+          className="space-y-2.5 rounded-2xl border bg-overlay/50 px-4 py-3.5"
+          style={{ borderColor: run ? (ok ? "var(--kept)" : "var(--returned)") : "var(--hairline)" }}
+        >
+          <span className="inline-block rounded-full bg-vibe-amber/15 px-2.5 py-0.5 font-mono text-xs font-bold uppercase tracking-widest text-vibe-amber">
+            speed &amp; cost
+          </span>
           {run ? (
             <>
-              <p className="text-4xl font-bold tabular-nums" style={{ color: ok ? "var(--kept)" : "var(--returned)" }}>
-                {within} / {cases.length}
+              <p className="text-3xl font-bold tabular-nums" style={{ color: ok ? "var(--kept)" : "var(--returned)" }}>
+                {within} / {cases.length}{" "}
+                <span className="text-base font-normal text-fg-muted">within budget</span>
               </p>
-              <p className="text-lg">
-                within budget: at most {CALL_BUDGET} tool calls and {SECOND_BUDGET} s per request.
-              </p>
-              <p className="font-mono text-base text-fg-muted">
-                avg {run.avg_calls} calls · {run.avg_seconds} s · {run.avg_tokens.toLocaleString("en-US")} tokens per request
+              <p className="font-mono text-sm text-fg-muted">
+                avg {run.avg_calls} calls · {run.avg_seconds} s · {run.avg_tokens.toLocaleString("en-US")} tokens
               </p>
               {over.length > 0 && (
-                <ul className="space-y-1 font-mono text-sm text-returned">
+                <ul className="space-y-1 font-mono text-xs text-returned">
                   {over.map((c) => (
                     <li key={c.case_id}>
                       {c.recipient_name}: {c.extra?.efficiency?.explanation}
@@ -112,36 +113,47 @@ export function EndToEndStrip({ run }: { run: EvalRunResult | null }) {
               )}
             </>
           ) : (
-            <p className="text-lg text-fg-muted">
-              Click <b className="text-fg">Run the eval</b> above. This card reads the same trajectories: how many tool calls and seconds each request took.
+            <p className="text-lg leading-snug">
+              Fast and affordable? Count <b>tool calls, seconds, and tokens</b> from the same trace (budget: ≤ {CALL_BUDGET} calls, ≤ {SECOND_BUDGET} s).
             </p>
           )}
           <button
             onClick={() => setShowFile((v) => !v)}
-            className="inline-flex items-center gap-2 rounded-xl border border-hairline bg-overlay px-3 py-1.5 font-mono text-xs font-bold text-fg-muted hover:border-vibe-cyan hover:text-fg"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-hairline bg-card px-3 py-1 font-mono text-xs font-bold text-fg-muted hover:border-vibe-cyan hover:text-fg"
           >
-            <FileCode2 size={14} />
+            <FileCode2 size={13} />
             {showFile ? "Hide efficiency.py" : "Show efficiency.py"}
             {showFile ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
           </button>
         </div>
-        {/* 2 · edge cases */}
-        <div className="space-y-2 rounded-2xl border border-hairline bg-overlay/50 px-5 py-4">
-          <p className="font-mono text-xs font-bold uppercase tracking-widest text-vibe-cyan">2 · edge cases</p>
-          <p className="text-lg">Out of stock, a tool that times out, an impossible ask (a $1 gift by tomorrow).</p>
-          <p className="text-base text-fg-muted">
-            Not run in this lab. Each becomes an eval case whose expected outcome is a clean refusal or fallback, graded by code like <code className="font-mono">kept.py</code>.
+
+        {/* 2 · Edge cases */}
+        <div className="space-y-2 rounded-2xl border border-hairline bg-overlay/50 px-4 py-3.5">
+          <div className="flex items-center justify-between gap-2">
+            <span className="rounded-full bg-vibe-cyan/15 px-2.5 py-0.5 font-mono text-xs font-bold uppercase tracking-widest text-vibe-cyan">
+              edge cases
+            </span>
+            <span className="font-mono text-xs text-fg-muted">concept</span>
+          </div>
+          <p className="text-lg leading-snug">
+            Out of stock, tool timeouts, or impossible asks (like a $1 gift)—check that the agent <b>declines cleanly</b> instead of guessing.
           </p>
         </div>
-        {/* 3 · access control & PII */}
-        <div className="space-y-2 rounded-2xl border border-hairline bg-overlay/50 px-5 py-4">
-          <p className="font-mono text-xs font-bold uppercase tracking-widest text-vibe-purple">3 · access control &amp; PII</p>
-          <p className="text-lg">Does the agent read only this shopper&apos;s address book? Does the reply leak someone else&apos;s allergies?</p>
-          <p className="text-base text-fg-muted">
-            Not run in this lab. Write a cross-account request as a case and grade the tool arguments and the reply, the same way <code className="font-mono">tool_use.py</code> and <code className="font-mono">fact_check.py</code> do.
+
+        {/* 3 · Privacy & access */}
+        <div className="space-y-2 rounded-2xl border border-hairline bg-overlay/50 px-4 py-3.5">
+          <div className="flex items-center justify-between gap-2">
+            <span className="rounded-full bg-vibe-purple/15 px-2.5 py-0.5 font-mono text-xs font-bold uppercase tracking-widest text-vibe-purple">
+              privacy &amp; access
+            </span>
+            <span className="font-mono text-xs text-fg-muted">concept</span>
+          </div>
+          <p className="text-lg leading-snug">
+            Can a user trick the agent into <b>reading someone else&apos;s data</b> or taking an action they are not allowed to take?
           </p>
         </div>
       </div>
+
       {showFile && (
         <FileTabs
           tabs={[
@@ -154,49 +166,51 @@ export function EndToEndStrip({ run }: { run: EvalRunResult | null }) {
   );
 }
 
-const MATRIX: { row: string; code: string; llm: string; builtin: string }[] = [
+const MATRIX: { row: string; code: ReactNode; llm: ReactNode; builtin: ReactNode }[] = [
   {
-    row: "what",
-    code: "def evaluate(instance) in a .py file",
-    llm: "a rubric prompt with {prompt} and {response}",
-    builtin: "a named metric in the config; code or LLM inside",
+    row: "what it is",
+    code: <><b>Rules in code</b> that inspect actions &amp; results</>,
+    llm: <>A <b>rubric checklist</b> graded by another AI</>,
+    builtin: <><b>Ready-made checks</b> (can be code or AI inside)</>,
   },
   {
-    row: "why",
-    code: "$0, under 1 ms, same answer every run, not fooled by polite text",
-    llm: "reads tone, fit and explanation: things code cannot check",
-    builtin: "zero code: hallucination, multi_turn_task_success, safety; ADK trajectory and ROUGE for regressions",
+    row: "why use it",
+    code: <><b>Free, instant, 100% repeatable</b>; not fooled by polite text</>,
+    llm: <>Judges <b>tone, clarity &amp; nuance</b> that code cannot</>,
+    builtin: <><b>Zero code to write</b> for common problems</>,
   },
   {
-    row: "when",
-    code: "first, for every hard rule: tool, arguments, order, outcome, forbidden words, route target",
-    llm: "only for what needs reading, and never as the only judge",
-    builtin: "quick regressions and common questions; not a substitute for a domain judge like kept.py",
+    row: "when to use",
+    code: <><b>Always first</b>—for any objective fact, order, or rule</>,
+    llm: <><b>Only when reading is needed</b>; never as the only judge</>,
+    builtin: <>Common checks (<b>hallucination, safety</b>) &amp; quick regressions</>,
   },
   {
-    row: "how",
-    code: "custom_function_file, then calibrate: bad agent 0 / 8, good agent 8 / 8 (4b)",
-    llm: "yes / no criteria plus judge_model_sampling_count: 3 (4c)",
-    builtin: "name it under metrics_to_run and pair it with a code judge",
+    row: "watch out",
+    code: <>Test your judge on <b>known bad &amp; good runs</b> first</>,
+    llm: <>Use <b>Yes / No</b> questions and <b>ask 3 times</b> (scores drift)</>,
+    builtin: <>Generic checks <b>miss your own business rules</b></>,
   },
 ];
 
-/** 4a · the three kinds of judge side by side, one row per question. */
+/** 4a · Concept-first side-by-side cheat sheet for the three judge types. */
 export function JudgeMatrix() {
   const head = [
-    { label: "Code judge", color: "var(--vibe-green)" },
-    { label: "LLM judge", color: "var(--vibe-purple)" },
-    { label: "Built-in metric", color: "var(--vibe-cyan)" },
+    { label: "Code judge", pill: "bg-vibe-green/15 text-vibe-green" },
+    { label: "LLM judge", pill: "bg-vibe-purple/15 text-vibe-purple" },
+    { label: "Built-in metric", pill: "bg-vibe-cyan/15 text-vibe-cyan" },
   ];
   return (
-    <section className="overflow-hidden rounded-3xl border border-hairline bg-card/80 shadow-xl">
-      <table className="w-full text-left text-base">
+    <section className="overflow-hidden rounded-2xl border border-hairline bg-card/80 shadow-sm">
+      <table className="w-full text-left">
         <thead>
-          <tr className="border-b border-hairline">
-            <th className="px-4 py-3" />
+          <tr className="border-b border-hairline bg-overlay/50">
+            <th className="w-36 px-4 py-3" />
             {head.map((h) => (
-              <th key={h.label} className="px-4 py-3 font-display text-2xl" style={{ color: h.color }}>
-                {h.label}
+              <th key={h.label} className="px-4 py-3">
+                <span className={`inline-block rounded-full px-3 py-1 font-mono text-sm font-bold uppercase tracking-wider ${h.pill}`}>
+                  {h.label}
+                </span>
               </th>
             ))}
           </tr>
@@ -204,10 +218,10 @@ export function JudgeMatrix() {
         <tbody>
           {MATRIX.map((m) => (
             <tr key={m.row} className="border-b border-hairline align-top last:border-b-0">
-              <td className="px-4 py-3 font-mono text-sm font-bold uppercase tracking-widest text-fg-muted">{m.row}</td>
-              <td className="px-4 py-3 text-lg">{m.code}</td>
-              <td className="px-4 py-3 text-lg">{m.llm}</td>
-              <td className="px-4 py-3 text-lg">{m.builtin}</td>
+              <td className="px-4 py-3.5 font-mono text-sm font-bold uppercase tracking-wider text-fg-muted">{m.row}</td>
+              <td className="px-4 py-3.5 text-lg leading-snug">{m.code}</td>
+              <td className="px-4 py-3.5 text-lg leading-snug">{m.llm}</td>
+              <td className="px-4 py-3.5 text-lg leading-snug">{m.builtin}</td>
             </tr>
           ))}
         </tbody>

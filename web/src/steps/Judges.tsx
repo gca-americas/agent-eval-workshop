@@ -6,7 +6,7 @@ import { CodeHoleCard } from "../components/CodeHoleCard";
 import { ErrorNote, Page, Pill, RecordedChip, RunButton } from "../components/lab";
 import { GiftRun, Head, Learn } from "../components/gift";
 import { CodeFirst, MultipleJudges, Reliability, RepeatJudge } from "./Step4Metrics";
-import { JudgeMatrix } from "../components/TeachingInserts";
+import { InPractice, JudgeMatrix } from "../components/TeachingInserts";
 
 /**
  * Part 04 · Judges.
@@ -178,6 +178,9 @@ function WriteCodeJudge({ overview, onHolesChanged }: { overview: WorldOverview;
       {(bad || busy === "bad") && <GiftRun people={people} cases={bad?.cases} busy={busy === "bad"} label="bad order check · your judge should FAIL these (0/8)" />}
       {(good || busy === "good") && <GiftRun people={people} cases={good?.cases} busy={busy === "good"} label="good order check · your judge should PASS these (8/8)" />}
       <Learn tool="custom_function_file">Test a judge like any code: it must fail a bad agent and pass a good one.</Learn>
+      <InPractice>
+        Remember the <b>6 store rules from 1a</b>? Every gift that passes all 6 is saved in <b>lands</b>—so a code judge only checks whether the ordered gift is in that set.
+      </InPractice>
     </Page>
   );
 }
@@ -234,6 +237,9 @@ function WriteLLMJudge({ onHolesChanged }: { onHolesChanged: (h: HoleState[]) =>
       <StepLabel n="Part 2" title="Ask the same LLM judge 3 times" sub="compare a 0-to-1 scale vs yes/no" />
       <RepeatJudge />
       <Learn tool="judge_model_sampling_count: 3">An LLM judge is a model too. Yes/no rubrics agree with themselves far more often than a 0-to-1 scale.</Learn>
+      <InPractice>
+        Use an LLM judge only for <b>what requires reading</b> (tone, clarity, helpfulness)—never to verify orders or hard facts. Always pair it with a code judge.
+      </InPractice>
     </Page>
   );
 }
@@ -265,11 +271,14 @@ export function Part4({ part, overview, onHolesChanged }: { part: string; overvi
         line="A judge reads one agent run and returns a score and a reason. Click a card to compare them." />
       <StepLabel n="Step 1" title="Compare the 3 judge types" sub="click any card (Built-in includes ADK golden-dataset checks)" />
       <JudgeKinds />
-      <StepLabel n="Step 1b" title="The same three on one page" sub="what · why · when · how" />
+      <StepLabel n="Step 1b" title="Quick cheat sheet" sub="what · why · when · watch out" />
       <JudgeMatrix />
       <StepLabel n="Step 2" title="See why code goes first" sub="run 3 judges on one bad order with a polite note" />
       <CodeFirst />
       <Learn tool="tests/eval/*.py · rubrics.yaml">Use code for anything a program can check. Keep the LLM judge for what only reading can decide.</Learn>
+      <InPractice>
+        Built-in metrics are ready-made—some run code, some run an AI. For example, <b>hallucination</b> checks the reply against tool outputs (it does not guess), and <b>multi_turn_task_success</b> grades the whole chat transcript.
+      </InPractice>
     </Page>
   );
 }
