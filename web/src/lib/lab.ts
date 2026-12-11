@@ -250,6 +250,7 @@ export interface TeamNode {
   role: string;
   tools: string[];
   source: string;
+  instruction?: string;
   writes: string | null;
   reads: string[];
 }
@@ -257,6 +258,8 @@ export interface TeamNode {
 export interface TeamInfo {
   file: string;
   edges: string;
+  workflow_source?: string;
+  full_source?: string;
   nodes: TeamNode[];
 }
 

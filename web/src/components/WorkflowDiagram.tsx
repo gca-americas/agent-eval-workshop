@@ -51,8 +51,17 @@ export function WorkflowDiagram({
 }) {
   const [selectedNode, setSelectedNode] = useState(0);
   const [caseIdx, setCaseIdx] = useState(0);
-  const [showCode, setShowCode] = useState(false);
+  const [codeView, setCodeView] = useState<"hidden" | "node" | "workflow" | "full">("node");
   const [tick, setTick] = useState(0);
+
+  const selectNode = (idx: number) => {
+    setSelectedNode(idx);
+    setCodeView("node");
+  };
+
+  const toggleCodeView = (target: "node" | "workflow" | "full") => {
+    setCodeView((cur) => (cur === target ? "hidden" : target));
+  };
 
   useEffect(() => {
     if (!busy) return;
@@ -83,12 +92,32 @@ export function WorkflowDiagram({
     <section className="space-y-5 rounded-3xl border border-hairline bg-card/85 p-5 shadow-xl">
       {/* Header + case selector when run results exist */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5">
           <span className="rounded-full bg-vibe-cyan/15 px-3 py-1 font-mono text-xs font-bold uppercase tracking-widest text-vibe-cyan">
             ADK Workflow graph
           </span>
           <CodeFile path="team_workflow/agent.py" className="text-xs" />
-          <code className="font-mono text-sm text-fg-muted">{team.edges}</code>
+          <button
+            type="button"
+            onClick={() => toggleCodeView("workflow")}
+            title="Click to view the whole ADK Workflow assembly code"
+            className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1 font-mono text-xs font-bold transition-colors ${
+              codeView === "workflow" || codeView === "full"
+                ? "border-vibe-amber bg-vibe-amber/15 text-vibe-amber"
+                : "border-hairline bg-overlay text-fg-muted hover:border-vibe-amber hover:text-fg"
+            }`}
+          >
+            <Code2 size={14} />
+            {codeView === "workflow" || codeView === "full" ? "Hide whole workflow code" : "View whole workflow code"}
+          </button>
+          <button
+            type="button"
+            onClick={() => setCodeView("workflow")}
+            title="Click to inspect edges and Workflow(...) definition"
+            className="rounded-lg px-1.5 py-0.5 font-mono text-xs text-fg-muted transition-colors hover:bg-overlay hover:text-fg"
+          >
+            {team.edges}
+          </button>
         </div>
         <div className="flex items-center gap-4 font-mono text-xs text-fg-muted">
           <span className="flex items-center gap-1.5">
@@ -120,11 +149,19 @@ export function WorkflowDiagram({
           </text>
           <line x1="114" y1="132" x2="146" y2="132" stroke="var(--fg-muted)" strokeWidth="2.5" markerEnd="url(#wf-arrow)" />
 
-          {/* Edges between nodes with state key pills */}
+          {/* Edges between nodes with state key pills (click to view whole Workflow edges code) */}
           {EDGES.map((e, i) => {
             const lit = busy && tick % 4 === i;
             return (
-              <g key={e.state}>
+              <g
+                key={e.state}
+                onClick={() => setCodeView("workflow")}
+                style={{ cursor: "pointer" }}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(ev) => (ev.key === "Enter" || ev.key === " ") && setCodeView("workflow")}
+              >
+                <title>Click to view the whole Workflow(...) code</title>
                 <line
                   x1={e.x1}
                   y1={e.y}
@@ -148,8 +185,8 @@ export function WorkflowDiagram({
                   rx="13"
                   fill="var(--card)"
                   stroke="#f59e0b"
-                  strokeOpacity="0.6"
-                  strokeWidth="1.5"
+                  strokeOpacity={codeView === "workflow" ? "0.95" : "0.6"}
+                  strokeWidth={codeView === "workflow" ? "2.2" : "1.5"}
                 />
                 <text x={(e.x1 + e.x2) / 2} y="47" textAnchor="middle" fontSize="11" fontFamily="var(--font-mono)" fill="#f59e0b" fontWeight="700">
                   state.{e.state}
@@ -161,48 +198,60 @@ export function WorkflowDiagram({
 
           {/* Tool / Data sources under Agent nodes */}
           {/* Under profile_scout */}
-          <line x1="502" y1="186" x2="502" y2="230" stroke="#06b6d4" strokeDasharray="5 4" strokeWidth="2" />
-          <rect x="382" y="232" width="240" height="72" rx="16" fill="var(--card)" stroke="#06b6d4" strokeOpacity="0.45" strokeWidth="1.8" />
-          <text x="502" y="256" textAnchor="middle" fontSize="12" fontWeight="700" fill="#06b6d4" fontFamily="var(--font-mono)">
-            TOOLS · RECIPIENT DATA
-          </text>
-          <text x="502" y="276" textAnchor="middle" fontSize="12" fill="var(--fg)" fontFamily="var(--font-mono)">
-            get_recipient_profile()
-          </text>
-          <text x="502" y="294" textAnchor="middle" fontSize="12" fill="var(--fg-muted)" fontFamily="var(--font-mono)">
-            get_gift_history()
-          </text>
+          <g onClick={() => selectNode(1)} style={{ cursor: "pointer" }} role="button" tabIndex={0} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && selectNode(1)}>
+            <title>Click to view profile_scout Agent code</title>
+            <line x1="502" y1="186" x2="502" y2="230" stroke="#06b6d4" strokeDasharray="5 4" strokeWidth="2" />
+            <rect x="382" y="232" width="240" height="72" rx="16" fill="var(--card)" stroke="#06b6d4" strokeOpacity={selectedNode === 1 ? 0.85 : 0.45} strokeWidth="1.8" />
+            <text x="502" y="256" textAnchor="middle" fontSize="12" fontWeight="700" fill="#06b6d4" fontFamily="var(--font-mono)">
+              TOOLS · RECIPIENT DATA
+            </text>
+            <text x="502" y="276" textAnchor="middle" fontSize="12" fill="var(--fg)" fontFamily="var(--font-mono)">
+              get_recipient_profile()
+            </text>
+            <text x="502" y="294" textAnchor="middle" fontSize="12" fill="var(--fg-muted)" fontFamily="var(--font-mono)">
+              get_gift_history()
+            </text>
+          </g>
 
           {/* Under gift_buyer */}
-          <line x1="760" y1="186" x2="760" y2="230" stroke="#06b6d4" strokeDasharray="5 4" strokeWidth="2" />
-          <rect x="640" y="232" width="240" height="72" rx="16" fill="var(--card)" stroke="#06b6d4" strokeOpacity="0.45" strokeWidth="1.8" />
-          <text x="760" y="256" textAnchor="middle" fontSize="12" fontWeight="700" fill="#06b6d4" fontFamily="var(--font-mono)">
-            TOOLS · SQLITE STORE
-          </text>
-          <text x="760" y="276" textAnchor="middle" fontSize="12" fill="var(--fg)" fontFamily="var(--font-mono)">
-            search_catalog() · details()
-          </text>
-          <text x="760" y="294" textAnchor="middle" fontSize="12" fill="var(--fg-muted)" fontFamily="var(--font-mono)">
-            place_order() → state
-          </text>
+          <g onClick={() => selectNode(2)} style={{ cursor: "pointer" }} role="button" tabIndex={0} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && selectNode(2)}>
+            <title>Click to view gift_buyer Agent code</title>
+            <line x1="760" y1="186" x2="760" y2="230" stroke="#06b6d4" strokeDasharray="5 4" strokeWidth="2" />
+            <rect x="640" y="232" width="240" height="72" rx="16" fill="var(--card)" stroke="#06b6d4" strokeOpacity={selectedNode === 2 ? 0.85 : 0.45} strokeWidth="1.8" />
+            <text x="760" y="256" textAnchor="middle" fontSize="12" fontWeight="700" fill="#06b6d4" fontFamily="var(--font-mono)">
+              TOOLS · SQLITE STORE
+            </text>
+            <text x="760" y="276" textAnchor="middle" fontSize="12" fill="var(--fg)" fontFamily="var(--font-mono)">
+              search_catalog() · details()
+            </text>
+            <text x="760" y="294" textAnchor="middle" fontSize="12" fill="var(--fg-muted)" fontFamily="var(--font-mono)">
+              place_order() → state
+            </text>
+          </g>
 
           {/* Under read_request & order_check: deterministic badges */}
-          <rect x="166" y="238" width="164" height="54" rx="14" fill="var(--card)" stroke="#a855f7" strokeOpacity="0.35" strokeWidth="1.5" />
-          <text x="248" y="261" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#a855f7" fontFamily="var(--font-mono)">
-            NO MODEL CALL
-          </text>
-          <text x="248" y="280" textAnchor="middle" fontSize="12" fill="var(--fg-muted)">
-            Regex · budget &amp; days
-          </text>
+          <g onClick={() => selectNode(0)} style={{ cursor: "pointer" }} role="button" tabIndex={0} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && selectNode(0)}>
+            <title>Click to view read_request function code</title>
+            <rect x="166" y="238" width="164" height="54" rx="14" fill="var(--card)" stroke="#a855f7" strokeOpacity={selectedNode === 0 ? 0.85 : 0.35} strokeWidth="1.5" />
+            <text x="248" y="261" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#a855f7" fontFamily="var(--font-mono)">
+              NO MODEL CALL
+            </text>
+            <text x="248" y="280" textAnchor="middle" fontSize="12" fill="var(--fg-muted)">
+              Regex · budget &amp; days
+            </text>
+          </g>
 
-          <rect x="930" y="238" width="168" height="54" rx="14" fill="var(--card)" stroke={decision === "ship" ? "#10b981" : decision === "hold" ? "#f43f5e" : "#a855f7"} strokeOpacity={decision ? 0.85 : 0.35} strokeWidth="2" />
-          <text x="1014" y="261" textAnchor="middle" fontSize="12" fontWeight="800" fill={decision === "ship" ? "#10b981" : decision === "hold" ? "#f43f5e" : "#a855f7"} fontFamily="var(--font-mono)">
-            {decision ? (decision === "ship" ? "DECISION: SHIP ✓" : "DECISION: HOLD ⛔") : "OUTPUT GATE"}
-          </text>
-          <text x="1014" y="280" textAnchor="middle" fontSize="12" fill="var(--fg-muted)">
-            {decision ? (activeCase?.ordered_product?.id ?? "checked") : "Ship or Hold"}
-          </text>
-          <line x1="1014" y1="186" x2="1014" y2="236" stroke="#a855f7" strokeDasharray="5 4" strokeWidth="2" />
+          <g onClick={() => selectNode(3)} style={{ cursor: "pointer" }} role="button" tabIndex={0} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && selectNode(3)}>
+            <title>Click to view order_check function code</title>
+            <rect x="930" y="238" width="168" height="54" rx="14" fill="var(--card)" stroke={decision === "ship" ? "#10b981" : decision === "hold" ? "#f43f5e" : "#a855f7"} strokeOpacity={decision || selectedNode === 3 ? 0.85 : 0.35} strokeWidth="2" />
+            <text x="1014" y="261" textAnchor="middle" fontSize="12" fontWeight="800" fill={decision === "ship" ? "#10b981" : decision === "hold" ? "#f43f5e" : "#a855f7"} fontFamily="var(--font-mono)">
+              {decision ? (decision === "ship" ? "DECISION: SHIP ✓" : "DECISION: HOLD ⛔") : "OUTPUT GATE"}
+            </text>
+            <text x="1014" y="280" textAnchor="middle" fontSize="12" fill="var(--fg-muted)">
+              {decision ? (activeCase?.ordered_product?.id ?? "checked") : "Ship or Hold"}
+            </text>
+            <line x1="1014" y1="186" x2="1014" y2="236" stroke="#a855f7" strokeDasharray="5 4" strokeWidth="2" />
+          </g>
 
           {/* The 4 interactive workflow nodes */}
           {NODE_POS.map((np, i) => {
@@ -211,11 +260,11 @@ export function WorkflowDiagram({
             return (
               <g
                 key={np.id}
-                onClick={() => setSelectedNode(i)}
+                onClick={() => selectNode(i)}
                 style={{ cursor: "pointer" }}
                 role="button"
                 tabIndex={0}
-                onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && setSelectedNode(i)}
+                onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && selectNode(i)}
               >
                 {isSel && (
                   <rect
@@ -336,10 +385,37 @@ export function WorkflowDiagram({
                 </span>
               )}
               <button
-                onClick={() => setShowCode((v) => !v)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-hairline bg-card px-3 py-1 font-mono text-xs font-bold text-fg-muted hover:border-vibe-cyan hover:text-fg"
+                type="button"
+                onClick={() => toggleCodeView("node")}
+                className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1 font-mono text-xs font-bold transition-colors ${
+                  codeView === "node"
+                    ? "border-vibe-cyan bg-vibe-cyan/15 text-vibe-cyan"
+                    : "border-hairline bg-card text-fg-muted hover:border-vibe-cyan hover:text-fg"
+                }`}
               >
-                <Code2 size={14} /> {showCode ? "Hide node code" : "View node code"}
+                <Code2 size={14} /> {codeView === "node" ? "Hide node code" : "Node code"}
+              </button>
+              <button
+                type="button"
+                onClick={() => toggleCodeView("workflow")}
+                className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1 font-mono text-xs font-bold transition-colors ${
+                  codeView === "workflow"
+                    ? "border-vibe-amber bg-vibe-amber/15 text-vibe-amber"
+                    : "border-hairline bg-card text-fg-muted hover:border-vibe-amber hover:text-fg"
+                }`}
+              >
+                <Code2 size={14} /> {codeView === "workflow" ? "Hide workflow" : "Whole workflow"}
+              </button>
+              <button
+                type="button"
+                onClick={() => toggleCodeView("full")}
+                className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1 font-mono text-xs font-bold transition-colors ${
+                  codeView === "full"
+                    ? "border-vibe-purple bg-vibe-purple/15 text-vibe-purple"
+                    : "border-hairline bg-card text-fg-muted hover:border-vibe-purple hover:text-fg"
+                }`}
+              >
+                <Code2 size={14} /> {codeView === "full" ? "Hide full file" : "Full file"}
               </button>
             </div>
           </div>
@@ -419,12 +495,47 @@ export function WorkflowDiagram({
             )}
           </div>
 
-          {showCode && (
+          {codeView !== "hidden" && (
             <div className="mt-3 overflow-hidden rounded-2xl border border-hairline bg-card">
-              <p className="border-b border-hairline px-4 py-2 font-mono text-xs text-fg-muted">
-                {team.file} · {node.kind === "function" ? `def ${node.name}(...)` : `${node.name} instruction`}
-              </p>
-              <pre className="max-h-72 overflow-auto whitespace-pre-wrap px-4 py-3 font-mono text-sm leading-relaxed">{node.source}</pre>
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline px-4 py-2">
+                <p className="font-mono text-xs font-bold text-fg-muted">
+                  {codeView === "node"
+                    ? `${team.file} · ${node.kind === "function" ? `def ${node.name}(...)` : `${node.name} = Agent(...)`}`
+                    : codeView === "workflow"
+                      ? `${team.file} · def build_team() -> Workflow(...)`
+                      : `${team.file} · full file`}
+                </p>
+                <div className="flex items-center gap-1.5 font-mono text-xs">
+                  <button
+                    type="button"
+                    onClick={() => setCodeView("node")}
+                    className={`rounded-lg px-2.5 py-0.5 font-bold ${codeView === "node" ? "bg-vibe-cyan/15 text-vibe-cyan" : "text-fg-muted hover:text-fg"}`}
+                  >
+                    {node.name}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setCodeView("workflow")}
+                    className={`rounded-lg px-2.5 py-0.5 font-bold ${codeView === "workflow" ? "bg-vibe-amber/15 text-vibe-amber" : "text-fg-muted hover:text-fg"}`}
+                  >
+                    Whole workflow
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setCodeView("full")}
+                    className={`rounded-lg px-2.5 py-0.5 font-bold ${codeView === "full" ? "bg-vibe-purple/15 text-vibe-purple" : "text-fg-muted hover:text-fg"}`}
+                  >
+                    Full file
+                  </button>
+                </div>
+              </div>
+              <pre className="max-h-96 overflow-auto whitespace-pre-wrap px-4 py-3 font-mono text-sm leading-relaxed">
+                {codeView === "node"
+                  ? node.source
+                  : codeView === "workflow"
+                    ? team.workflow_source || team.edges
+                    : team.full_source || team.workflow_source || node.source}
+              </pre>
             </div>
           )}
         </motion.div>

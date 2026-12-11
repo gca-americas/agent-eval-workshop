@@ -258,6 +258,13 @@ def test_a_tool_call_reports_the_sql_it_ran() -> None:
 
         team = client.get("/api/lab/team").json()
         assert [n["kind"] for n in team["nodes"]] == ["function", "agent", "agent", "function"]
+        by_name = {n["name"]: n for n in team["nodes"]}
+        assert "profile_scout = Agent(" in by_name["profile_scout"]["source"]
+        assert "output_key=\"recipient_brief\"" in by_name["profile_scout"]["source"]
+        assert "gift_buyer = Agent(" in by_name["gift_buyer"]["source"]
+        assert "def place_order(" in by_name["gift_buyer"]["source"]
+        assert "def build_team(" in team["workflow_source"] and "return Workflow(" in team["workflow_source"]
+        assert "root_agent = build_team()" in team["full_source"]
 
         mt = client.get("/api/lab/cases?split=l07_multiturn3").json()
         assert len(mt["cases"]) == 3 and all(len(c["turns"]) == 2 for c in mt["cases"])

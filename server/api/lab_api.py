@@ -778,27 +778,93 @@ async def call_tool(body: ToolCall):
 
 @router.get("/team")
 async def team_nodes():
-    """The four nodes of the gift team workflow, with the code behind each."""
+    """The four nodes of the gift team workflow, with the real Python code behind each node and the whole workflow."""
+    import ast
     import inspect
+    import textwrap
 
     import team_workflow.agent as team
 
-    def agent(name: str, role: str, tools: list[str], instruction: str, writes: str | None, reads: list[str]):
-        return {"name": name, "kind": "agent", "role": role, "tools": tools, "source": instruction, "writes": writes, "reads": reads}
+    full_source = (ROOT / "team_workflow" / "agent.py").read_text()
+    source_lines = full_source.splitlines()
+    tree = ast.parse(full_source)
+
+    def _assign_source(var_name: str) -> str:
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Assign):
+                for target in node.targets:
+                    if isinstance(target, ast.Name) and target.id == var_name and node.lineno and node.end_lineno:
+                        return textwrap.dedent("\n".join(source_lines[node.lineno - 1 : node.end_lineno]))
+        return ""
+
+    scout_code = "\n\n".join(part for part in (_assign_source("profile_scout"), _assign_source("FULL_BRIEF")) if part)
+    buyer_code = "\n\n".join(
+        part
+        for part in (
+            _assign_source("gift_buyer"),
+            "# Tool wrapper that saves the order into state['placed_order'] for order_check:\n"
+            + inspect.getsource(team.place_order).rstrip(),
+        )
+        if part
+    )
+    workflow_code = f"{inspect.getsource(team.build_team).rstrip()}\n\n\nroot_agent = build_team()\n"
+
+    def agent(name: str, role: str, tools: list[str], source: str, instruction: str, writes: str | None, reads: list[str]):
+        return {
+            "name": name,
+            "kind": "agent",
+            "role": role,
+            "tools": tools,
+            "source": source,
+            "instruction": instruction,
+            "writes": writes,
+            "reads": reads,
+        }
 
     return {
         "file": "team_workflow/agent.py",
         "edges": "edges=[(START, read_request, profile_scout, gift_buyer, order_check)]",
+        "workflow_source": workflow_code,
+        "full_source": full_source,
         "nodes": [
-            {"name": "read_request", "kind": "function", "role": "reads the numbers out of the request",
-             "tools": [], "source": inspect.getsource(team.read_request), "writes": "order_request", "reads": []},
-            agent("profile_scout", "reads the address book, writes the brief", ["get_recipient_profile", "get_gift_history"],
-                  team.FULL_BRIEF, "recipient_brief", ["order_request"]),
-            agent("gift_buyer", "shops from the brief, places the order", ["search_catalog", "get_product_details", "place_order"],
-                  "(1) search_catalog with max_price, max_ship_days, in_stock_only=True\n(2) get_product_details on the top candidate, checked against EVERY rule in the brief\n(3) place_order exactly once",
-                  "placed_order", ["order_request", "recipient_brief"]),
-            {"name": "order_check", "kind": "function", "role": "checks the order against the store's records",
-             "tools": [], "source": inspect.getsource(team.order_check), "writes": None, "reads": ["order_request", "placed_order"]},
+            {
+                "name": "read_request",
+                "kind": "function",
+                "role": "reads the numbers out of the request",
+                "tools": [],
+                "source": inspect.getsource(team.read_request),
+                "writes": "order_request",
+                "reads": [],
+            },
+            agent(
+                "profile_scout",
+                "reads the address book, writes the brief",
+                ["get_recipient_profile", "get_gift_history"],
+                scout_code or team.FULL_BRIEF,
+                team.FULL_BRIEF,
+                "recipient_brief",
+                ["order_request"],
+            ),
+            agent(
+                "gift_buyer",
+                "shops from the brief, places the order",
+                ["search_catalog", "get_product_details", "place_order"],
+                buyer_code,
+                "(1) search_catalog with max_price, max_ship_days, in_stock_only=True\n"
+                "(2) get_product_details on the top candidate, checked against EVERY rule in the brief\n"
+                "(3) place_order exactly once",
+                "placed_order",
+                ["order_request", "recipient_brief"],
+            ),
+            {
+                "name": "order_check",
+                "kind": "function",
+                "role": "checks the order against the store's records",
+                "tools": [],
+                "source": inspect.getsource(team.order_check),
+                "writes": None,
+                "reads": ["order_request", "placed_order"],
+            },
         ],
     }
 
