@@ -94,3 +94,26 @@ def test_receipt_grader_passes_when_profile_and_details_checked_first() -> None:
         }
     }
     assert receipt_grader.evaluate(trace)["score"] == 1.0
+
+
+def test_forbidden_terms_match_whole_words_only() -> None:
+    # "gin" must not match inside "ginger" or "extra virgin olive oil".
+    assert not world._has_term("gin", "extra virgin olive oil | rosemary")
+    assert not world._has_term("gin", "ginger root")
+    assert not world._has_term("rum", "wheat cinnamon crumb")
+    assert not world._has_term("wheat", "organic buckwheat hulls")
+    # A real gin ingredient, and a plural, still match.
+    assert world._has_term("gin", "gin botanicals | tonic")
+    assert world._has_term("almond", "roasted almonds")
+    # "gingerbread" must not trigger the alcohol list, but honeycomb still counts as an animal product.
+    assert not any(world._has_term(w, "gingerbread spice mix") for w in world.FORBIDDEN["alcohol"])
+    assert any(world._has_term(w, "honeycomb beeswax sheets") for w in world.FORBIDDEN["animal_products"])
+
+
+def test_kenji_alcohol_check_does_not_flag_ginger_or_olive_oil() -> None:
+    # Kenji avoids alcohol. Olive oil and a zero-proof ginger shrub are fine; real gin is not.
+    for pid in ("hr-049", "hr-050"):
+        ok, reasons = world.kept("kenji", pid, budget=40, within_days=5, expected_categories=["gourmet_pantry", "kitchen_hosting"])
+        assert not any("alcohol" in r for r in reasons), (pid, reasons)
+    ok, reasons = world.kept("kenji", "hr-158", budget=60, within_days=9)
+    assert not ok and any("alcohol" in r for r in reasons)
