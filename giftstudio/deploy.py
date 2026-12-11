@@ -246,7 +246,8 @@ def main() -> int:
     ap.add_argument("--by", default="terminal", choices=("setup", "workbench", "terminal"))
     args = ap.parse_args()
 
-    env = {**dotenv(), **{k: v for k, v in os.environ.items() if k in PASS_THROUGH}}
+    # Prefer .env (written by ./setup_codelab.sh) over stale Cloud Shell env vars; --project still wins below.
+    env = {**{k: v for k, v in os.environ.items() if k in PASS_THROUGH}, **dotenv()}
     project = args.project or env.get("GOOGLE_CLOUD_PROJECT")
     if not project:
         out = subprocess.run(["gcloud", "config", "get-value", "project"], capture_output=True, text=True)

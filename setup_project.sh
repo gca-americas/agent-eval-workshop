@@ -48,11 +48,72 @@ if [ -z "$(gcloud auth list --filter=status:ACTIVE --format='value(account)' 2>/
         "  gcloud auth login"
 fi
 
-# ── 1 · reuse an existing project when one is ready ──────────────────────────
+# ── 1 · inspect open billing accounts & reuse a ready project ────────────────
 # Preference order before creating a brand-new project:
 #   1. latest active, billing-linked gdp-event-* project (event-provisioned)
 #   2. the project recorded in ~/project_id.txt (from a previous run)
-#   3. the active gcloud config project, if it exists and has billing
+#   3. the active gcloud config project, unless you have a GDP Credit billing
+#      account that the old project is not using
+BILLING_LIST="$(gcloud billing accounts list \
+    --filter="open=true" \
+    --format="value(displayName,name)" 2>/dev/null || true)"
+
+# "[2026-12-08] GDP Credit: 1234" — newest first.
+GDP_LINE="$(printf '%s\n' "$BILLING_LIST" \
+    | grep -iE '^\[[0-9]{4}-[0-9]{2}-[0-9]{2}\][[:space:]]*GDP[[:space:]]+Credit:' \
+    | sort -r | head -1 || true)"
+GDP_ACCOUNT_ID=""
+GDP_ACCOUNT_DISPLAY=""
+if [ -n "$GDP_LINE" ]; then
+    _gdp_name="${GDP_LINE##*$'\t'}"
+    GDP_ACCOUNT_ID="${_gdp_name#billingAccounts/}"
+    GDP_ACCOUNT_DISPLAY="${GDP_LINE%%$'\t'*}"
+fi
+
+project_billing_id() {
+    local pid="$1" ba
+    ba="$(gcloud billing projects describe "$pid" \
+            --format='value(billingAccountName)' 2>/dev/null || true)"
+    printf '%s' "${ba#billingAccounts/}"
+}
+
+billing_display_for_id() {
+    local target="$1" line name id disp
+    [ -n "$target" ] || return 0
+    while IFS= read -r line; do
+        [ -n "$line" ] || continue
+        name="${line##*$'\t'}"
+        id="${name#billingAccounts/}"
+        disp="${line%%$'\t'*}"
+        if [ "$id" = "$target" ]; then
+            printf '%s' "$disp"
+            return 0
+        fi
+    done <<< "$BILLING_LIST"
+}
+
+is_gdp_billing_id() {
+    local target="$1" disp
+    [ -n "$target" ] || return 1
+    disp="$(billing_display_for_id "$target")"
+    printf '%s\n' "$disp" | grep -qiE '^\[[0-9]{4}-[0-9]{2}-[0-9]{2}\][[:space:]]*GDP[[:space:]]+Credit:'
+}
+
+report_project_billing() {
+    local pid="$1" ba_id ba_disp
+    ba_id="$(project_billing_id "$pid")"
+    ba_disp="$(billing_display_for_id "$ba_id")"
+    if [ -n "$ba_disp" ]; then
+        info "billing account: $ba_disp ($ba_id)"
+        if printf '%s\n' "$ba_disp" | grep -qi 'free trial'; then
+            warn "this project is linked to a Free Trial billing account."
+            warn "New Google Cloud Free Trial accounts return HTTP 403 on Vertex AI Gemini until upgraded to a paid billing account (or switched to a workshop GDP Credit)."
+        fi
+    elif [ -n "$ba_id" ]; then
+        info "billing account: $ba_id"
+    fi
+}
+
 project_is_usable() {
     local pid="$1"
     gcloud projects describe "$pid" --format='value(projectId)' >/dev/null 2>&1 || return 1
@@ -81,6 +142,7 @@ if EVENT_PROJECT="$(find_gdp_event_project)"; then
     printf '%s\n' "$EVENT_PROJECT" > "$PROJECT_FILE"
     gcloud config set project "$EVENT_PROJECT" >/dev/null 2>&1
     tick "using event project $EVENT_PROJECT (active, billing linked)"
+    report_project_billing "$EVENT_PROJECT"
     tick "recorded in $PROJECT_FILE and set as the active gcloud project"
     say "Project ready: $EVENT_PROJECT"
     printf '  Next:  ./setup_codelab.sh\n\n'
@@ -95,6 +157,11 @@ if [ -f "$PROJECT_FILE" ]; then
         if project_is_usable "$EXISTING"; then
             gcloud config set project "$EXISTING" >/dev/null 2>&1
             tick "reusing $EXISTING (exists, billing linked)"
+            report_project_billing "$EXISTING"
+            if [ -n "$GDP_ACCOUNT_ID" ] && ! is_gdp_billing_id "$(project_billing_id "$EXISTING")"; then
+                warn "you also have a GDP Credit billing account: $GDP_ACCOUNT_DISPLAY ($GDP_ACCOUNT_ID)"
+                warn "to create a fresh project on your GDP Credit instead, run: rm -f ~/project_id.txt && ./setup_project.sh"
+            fi
             say "Project ready: $EXISTING"
             printf '  Next:  ./setup_codelab.sh\n\n'
             exit 0
@@ -107,57 +174,65 @@ CONFIG_PROJECT="$(gcloud config get-value project 2>/dev/null || true)"
 if [ -n "$CONFIG_PROJECT" ] && [ "$CONFIG_PROJECT" != "(unset)" ] && [ "$CONFIG_PROJECT" != "$EXISTING" ]; then
     info "Found gcloud config project → $CONFIG_PROJECT"
     if project_is_usable "$CONFIG_PROJECT"; then
-        printf '%s\n' "$CONFIG_PROJECT" > "$PROJECT_FILE"
-        gcloud config set project "$CONFIG_PROJECT" >/dev/null 2>&1
-        tick "reusing $CONFIG_PROJECT (exists, billing linked)"
-        tick "recorded in $PROJECT_FILE"
-        say "Project ready: $CONFIG_PROJECT"
-        printf '  Next:  ./setup_codelab.sh\n\n'
-        exit 0
+        CONFIG_BA_ID="$(project_billing_id "$CONFIG_PROJECT")"
+        if [ -n "$GDP_ACCOUNT_ID" ] && ! is_gdp_billing_id "$CONFIG_BA_ID"; then
+            info "$CONFIG_PROJECT is linked to a non-GDP billing account, and you have GDP Credit ($GDP_ACCOUNT_DISPLAY)"
+            info "creating a fresh project on your GDP Credit instead of reusing $CONFIG_PROJECT"
+        else
+            printf '%s\n' "$CONFIG_PROJECT" > "$PROJECT_FILE"
+            gcloud config set project "$CONFIG_PROJECT" >/dev/null 2>&1
+            tick "reusing $CONFIG_PROJECT (exists, billing linked)"
+            report_project_billing "$CONFIG_PROJECT"
+            tick "recorded in $PROJECT_FILE"
+            say "Project ready: $CONFIG_PROJECT"
+            printf '  Next:  ./setup_codelab.sh\n\n'
+            exit 0
+        fi
+    else
+        warn "$CONFIG_PROJECT is missing or has no billing — creating a fresh project."
     fi
-    warn "$CONFIG_PROJECT is missing or has no billing — creating a fresh project."
 fi
 
 # ── 2 · pick a billing account ───────────────────────────────────────────────
 # Preference order:
 #   1. newest "[YYYY-MM-DD] GDP Credit: ..." account, if you redeemed credits
-#   2. any open billing account (free trial or personal billing account)
+#   2. an open paid billing account (avoiding "Free Trial" accounts when others exist)
 say "1 · Billing account"
-
-BILLING_LIST="$(gcloud billing accounts list \
-    --filter="open=true" \
-    --format="value(displayName,name)" 2>/dev/null || true)"
 
 if [ -z "$BILLING_LIST" ]; then
     die "No open billing account on this Google account." \
-        "This lab calls Gemini on Vertex AI and deploys GiftStudio to Cloud Run, which need billing enabled." \
+        "This lab calls Gemini on Vertex AI and deploys GiftStudio to Cloud Run, which require a workshop credit or an eligible paid billing account." \
         "" \
         "If you were given a Google Cloud credit for this session, claim it" \
-        "first — it takes about a minute and creates the billing account for" \
-        "you. Then re-run:" \
+        "first — it takes about a minute and creates the GDP Credit billing" \
+        "account for you. Then re-run:" \
         "" \
         "  ./setup_project.sh" \
         "" \
-        "No credit? Any Google Cloud account with billing works, including" \
-        "the free trial:" \
-        "  https://console.cloud.google.com/freetrial" \
+        "Working on your own? Link an upgraded paid Google Cloud billing" \
+        "account (new Free Trial accounts return HTTP 403 on Vertex AI Gemini" \
+        "until upgraded to a paid account):" \
+        "  https://console.cloud.google.com/billing" \
         "" \
         "Already claimed one? Check that gcloud is signed in as the same" \
         "account you claimed it with:" \
         "  gcloud auth list"
 fi
 
-# "[2026-12-08] GDP Credit: 1234" — newest first.
-GDP_LINE="$(printf '%s\n' "$BILLING_LIST" \
-    | grep -iE '^\[[0-9]{4}-[0-9]{2}-[0-9]{2}\][[:space:]]*GDP[[:space:]]+Credit:' \
-    | sort -r | head -1 || true)"
-
 if [ -n "$GDP_LINE" ]; then
     ACCOUNT_LINE="$GDP_LINE"
     info "using the newest GDP Credit account"
 else
-    ACCOUNT_LINE="$(printf '%s\n' "$BILLING_LIST" | head -1)"
-    info "no GDP Credit account found — using your open billing account"
+    NON_TRIAL_LINE="$(printf '%s\n' "$BILLING_LIST" | grep -vi 'free trial' | head -1 || true)"
+    if [ -n "$NON_TRIAL_LINE" ]; then
+        ACCOUNT_LINE="$NON_TRIAL_LINE"
+        info "no GDP Credit account found — using your open paid billing account"
+    else
+        ACCOUNT_LINE="$(printf '%s\n' "$BILLING_LIST" | head -1)"
+        warn "only a Free Trial billing account was found."
+        warn "New Google Cloud Free Trial accounts return HTTP 403 on Vertex AI Gemini."
+        warn "Claim your workshop GDP Credit or upgrade to a paid billing account at https://console.cloud.google.com/billing."
+    fi
 fi
 
 ACCOUNT_NAME="${ACCOUNT_LINE##*$'\t'}"

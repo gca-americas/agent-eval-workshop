@@ -13,6 +13,7 @@ Run:
 from __future__ import annotations
 
 import contextlib
+import os
 import pathlib
 import sys
 
@@ -25,7 +26,12 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-load_dotenv(ROOT / ".env")
+# Always prefer the repo's .env (written by ./setup_codelab.sh) over stale Cloud Shell env vars.
+load_dotenv(ROOT / ".env", override=True)
+if os.environ.get("GOOGLE_GENAI_USE_ENTERPRISE", "").lower() in ("1", "true"):
+    os.environ["GOOGLE_GENAI_USE_VERTEXAI"] = "True"
+    os.environ.pop("GOOGLE_API_KEY", None)
+    os.environ.pop("GEMINI_API_KEY", None)
 
 from server.api import code, eval_api, gift_dock, lab_api, prod_api, world  # noqa: E402
 from server.services import reload as agent_reload  # noqa: E402

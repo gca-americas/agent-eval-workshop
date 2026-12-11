@@ -135,8 +135,16 @@ fi
 
 gcloud config set project "$PROJECT" -q >/dev/null 2>&1 || true
 
+LINKED_BA="$(gcloud billing projects describe "$PROJECT" --format='value(billingAccountName)' 2>/dev/null || true)"
+LINKED_BA_ID="${LINKED_BA#billingAccounts/}"
+if [ -n "$LINKED_BA_ID" ]; then
+    LINKED_BA_NAME="$(gcloud billing accounts describe "$LINKED_BA_ID" --format='value(displayName)' 2>/dev/null || true)"
+    info "billing: ${LINKED_BA_NAME:+$LINKED_BA_NAME ($LINKED_BA_ID)}${LINKED_BA_NAME:-$LINKED_BA_ID}"
+fi
+
 API_PROBE_ERR="$(mktemp)"
-trap 'rm -f "$API_PROBE_ERR"' EXIT
+MODEL_CHECK_ERR=""
+trap 'rm -f "$API_PROBE_ERR" "${MODEL_CHECK_ERR:-}"' EXIT
 
 api_listed() {
     gcloud services list --enabled --project="$PROJECT" \
@@ -266,23 +274,88 @@ tick "wrote .env (project=${PROJECT}, room=#${EVENT_CODE}, sender='${SENDER_NAME
 
 # ── 5 · prove Gemini answers via Vertex AI ADC ───────────────────────────────
 say "4 · Live model check"
-if ! .venv/bin/python - <<'PY'
+MODEL_CHECK_ERR="$(mktemp)"
+MODEL_CHECK_RC=0
+.venv/bin/python - <<'PY' 2>"$MODEL_CHECK_ERR" || MODEL_CHECK_RC=$?
 import os
+import sys
+import time
 from dotenv import load_dotenv
+
 load_dotenv(".env", override=True)
 if os.environ.get("GOOGLE_GENAI_USE_ENTERPRISE", "").lower() in ("1", "true"):
     os.environ["GOOGLE_GENAI_USE_VERTEXAI"] = "True"
+    os.environ.pop("GOOGLE_API_KEY", None)
+    os.environ.pop("GEMINI_API_KEY", None)
+
 from google import genai
+
 model = os.environ.get("GIFTSHOP_MODEL", "gemini-3.5-flash-lite")
-client = genai.Client()
-r = client.models.generate_content(model=model, contents="Reply with exactly: Hearth and Ribbon ready.")
-print(f"  ✓ {model}: {(r.text or '').strip()[:60]}")
+
+def is_billing_ineligible(exc: Exception) -> bool:
+    msg = str(exc).lower()
+    return "eligible paid billing account" in msg
+
+# Retry transient IAM propagation on brand-new projects, but fail fast on billing 403s.
+# Run 2 quick calls back-to-back so intermittent billing blocks are caught here, not in the UI.
+last_err: Exception | None = None
+for attempt, wait_s in enumerate((0, 8, 15), start=1):
+    if wait_s:
+        print(f"  · model check not ready yet (attempt {attempt}/3), retrying in {wait_s}s...", flush=True)
+        time.sleep(wait_s)
+    try:
+        client = genai.Client()
+        r1 = client.models.generate_content(model=model, contents="Reply with exactly: Hearth and Ribbon ready.")
+        time.sleep(0.5)
+        r2 = client.models.generate_content(model=model, contents="Reply with exactly: OK")
+        if (r1.text or "").strip() and (r2.text or "").strip():
+            print(f"  ✓ {model}: {(r1.text or '').strip()[:60]} (2/2 live calls passed)")
+            sys.exit(0)
+        last_err = RuntimeError("Model returned an empty response.")
+    except Exception as exc:
+        last_err = exc
+        if is_billing_ineligible(exc):
+            print(f"{type(exc).__name__}: {exc}", file=sys.stderr)
+            sys.exit(43)
+
+print(f"{type(last_err).__name__}: {last_err}", file=sys.stderr)
+sys.exit(1)
 PY
-then
-    warn "Live Gemini check did not succeed yet (ADC or IAM may still be propagating)."
-    warn "If you are on a laptop, run: gcloud auth application-default login"
-    warn "The Workbench will still start and fall back to Recorded runs if needed."
+
+if [ "$MODEL_CHECK_RC" -eq 43 ]; then
+    ERR_TEXT="$(cat "$MODEL_CHECK_ERR" 2>/dev/null || true)"
+    rm -f "$MODEL_CHECK_ERR"
+    die "Vertex AI returned HTTP 403: this project's billing account is not eligible for Gemini on Vertex AI." \
+        "Project: $PROJECT${LINKED_BA_ID:+ · Billing account: ${LINKED_BA_NAME:+$LINKED_BA_NAME ($LINKED_BA_ID)}${LINKED_BA_NAME:-$LINKED_BA_ID}}" \
+        "" \
+        "Error:" \
+        "  $ERR_TEXT" \
+        "" \
+        "Why this happens:" \
+        "  Vertex AI Gemini requires a workshop GDP Credit or an upgraded paid billing account." \
+        "  Newly created Google Cloud Free Trial accounts are blocked with HTTP 403 until upgraded." \
+        "" \
+        "How to fix:" \
+        "  1. Check your billing accounts:       gcloud billing accounts list" \
+        "  2. Check this project's billing:      gcloud billing projects describe $PROJECT" \
+        "  3. If you redeemed a workshop credit (or want a fresh project on a paid account):" \
+        "       rm -f ~/project_id.txt && ./setup_project.sh && ./setup_codelab.sh" \
+        "  4. If using a personal Free Trial account, upgrade it to a paid billing account at:" \
+        "       https://console.cloud.google.com/billing"
+elif [ "$MODEL_CHECK_RC" -ne 0 ]; then
+    ERR_TEXT="$(cat "$MODEL_CHECK_ERR" 2>/dev/null || true)"
+    rm -f "$MODEL_CHECK_ERR"
+    die "Live Gemini check failed on project $PROJECT." \
+        "Error:" \
+        "  $ERR_TEXT" \
+        "" \
+        "How to fix:" \
+        "  • In Cloud Shell on a brand-new project, wait ~60s for IAM propagation and re-run ./setup_codelab.sh" \
+        "  • On a laptop, authenticate Application Default Credentials first:" \
+        "      gcloud auth application-default login" \
+        "      ./setup_codelab.sh"
 fi
+rm -f "$MODEL_CHECK_ERR"
 
 # ── 6 · verify repo & initialize day-one sandbox (first run only) ────────────
 say "5 · Verify workshop & initialize day-one sandbox"

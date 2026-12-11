@@ -61,7 +61,7 @@ def _dotenv() -> dict[str, str]:
 
 
 def _cfg(key: str, default: str = "") -> str:
-    return (os.environ.get(key) or _dotenv().get(key) or default).strip()
+    return (_dotenv().get(key) or os.environ.get(key) or default).strip()
 
 
 def _pid_alive(pid: int) -> bool:
