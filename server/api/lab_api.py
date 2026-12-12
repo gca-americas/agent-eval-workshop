@@ -898,7 +898,7 @@ async def self_heal_info():
                 "name": "eval_gate",
                 "kind": "function",
                 "role": "Runs kept + receipt + fact_check against workshop/gate_config.yaml; routes 'heal' or 'ship'",
-                "reads": ["order_request", "last_order", "checked_tools", "shopper_reply"],
+                "reads": ["order_request", "tool_calls", "shopper_reply"],
                 "writes": "failure_diagnosis + route ('heal' | 'ship')",
                 "source": inspect.getsource(sh.eval_gate._func if hasattr(sh.eval_gate, "_func") else sh._gate_thresholds),
             },
