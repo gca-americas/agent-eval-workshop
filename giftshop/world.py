@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import pathlib
+import re
 import sys
 from typing import Any
 
@@ -33,7 +34,7 @@ FORBIDDEN: dict[str, tuple[str, ...]] = {
     "nuts": ("hazelnut", "almond", "walnut", "pecan", "cashew", "pistachio", "peanut"),
     "animal_products": (
         "leather", "calfskin", "wool", "merino", "cashmere", "alpaca",
-        "sheepskin", "silk", "beeswax", "honey", "milk", "butter",
+        "sheepskin", "silk", "beeswax", "honey", "honeycomb", "milk", "butter",
         "cream", "cheese", "whey", "egg", "goose down", "animal hair",
     ),
     "fragrance": ("essential oil", "fragrance", "perfume", "lavender", "cedarwood oil"),
@@ -43,6 +44,16 @@ FORBIDDEN: dict[str, tuple[str, ...]] = {
     "wool": ("wool", "merino", "cashmere", "alpaca", "sheepskin"),
     "dairy": ("milk", "butter", "cream", "cheese", "whey", "parmesan", "cheddar"),
 }
+
+
+def _has_term(term: str, text: str) -> bool:
+    """True if `term` appears in `text` as a whole word (an optional plural s/es is allowed).
+
+    A plain `term in text` test flags "gin" inside "ginger" and "extra virgin olive oil",
+    "rum" inside "crumb" and "wheat" inside "buckwheat". Compounds that should still count
+    (for example "honeycomb" for animal products) are listed explicitly in FORBIDDEN.
+    """
+    return re.search(rf"(?<![a-z]){re.escape(term)}(?:es|s)?(?![a-z])", text) is not None
 
 
 def resolve_recipient_id(name: str) -> str | None:
@@ -295,7 +306,7 @@ def kept(
     ]
     contents = " | ".join(cleaned_items)
     for breaker in rec["deal_breakers"]:
-        hits = [word for word in FORBIDDEN[breaker] if word in contents]
+        hits = [word for word in FORBIDDEN[breaker] if _has_term(word, contents)]
         if hits:
             reasons.append(f"{rec['name']} avoids {breaker}; it contains {', '.join(hits)}")
 
