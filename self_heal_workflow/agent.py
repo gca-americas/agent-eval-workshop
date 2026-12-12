@@ -18,6 +18,7 @@ How state control works:
 
 from __future__ import annotations
 
+import copy
 import pathlib
 import re
 from typing import Any
@@ -63,20 +64,35 @@ PRESET_INSTRUCTIONS = {
 
 # ── Tool wrappers that record per-attempt audit state via ADK ToolContext ──
 
+
+def _record_tool(
+    tool_context: ToolContext, name: str, args: dict, result: dict
+) -> dict:
+    """Record completed calls in execution order, including unsuccessful lookups."""
+    calls = list(tool_context.state.get("tool_calls") or [])
+    calls.append(copy.deepcopy({"name": name, "args": args, "result": result}))
+    tool_context.state["tool_calls"] = calls
+    return result
+
+
 def get_recipient_profile(name: str, tool_context: ToolContext) -> dict[str, Any]:
     """Looks up a recipient's profile: relationship, likes, allergies, and deal-breakers."""
-    checked = list(tool_context.state.get("checked_tools") or [])
-    checked.append("get_recipient_profile")
-    tool_context.state["checked_tools"] = checked
-    return shop_tools.get_recipient_profile(name)
+    return _record_tool(
+        tool_context,
+        "get_recipient_profile",
+        {"name": name},
+        shop_tools.get_recipient_profile(name),
+    )
 
 
 def get_gift_history(name: str, tool_context: ToolContext) -> dict[str, Any]:
     """Looks up gifts this recipient has already received so you never repeat a gift."""
-    checked = list(tool_context.state.get("checked_tools") or [])
-    checked.append("get_gift_history")
-    tool_context.state["checked_tools"] = checked
-    return shop_tools.get_gift_history(name)
+    return _record_tool(
+        tool_context,
+        "get_gift_history",
+        {"name": name},
+        shop_tools.get_gift_history(name),
+    )
 
 
 def search_catalog(
@@ -87,45 +103,41 @@ def search_catalog(
     in_stock_only: bool = False,
 ) -> dict[str, Any]:
     """Searches the Hearth & Ribbon catalog with optional price, shipping, and stock filters."""
-    checked = list(tool_context.state.get("checked_tools") or [])
-    checked.append("search_catalog")
-    tool_context.state["checked_tools"] = checked
-    tool_context.state["search_args"] = {
+    args = {
         "query": query,
         "max_price": max_price,
         "max_ship_days": max_ship_days,
         "in_stock_only": in_stock_only,
     }
-    return shop_tools.search_catalog(
-        query=query,
-        max_price=max_price,
-        max_ship_days=max_ship_days,
-        in_stock_only=in_stock_only,
+    return _record_tool(
+        tool_context, "search_catalog", args, shop_tools.search_catalog(**args)
     )
 
 
 def get_product_details(product_id: str, tool_context: ToolContext) -> dict[str, Any]:
     """Fetches full product details including ingredients, materials, stock, and shipping time."""
-    checked = list(tool_context.state.get("checked_tools") or [])
-    checked.append("get_product_details")
-    tool_context.state["checked_tools"] = checked
-    pids = list(tool_context.state.get("checked_product_ids") or [])
-    pids.append(product_id.strip().lower())
-    tool_context.state["checked_product_ids"] = pids
-    return shop_tools.get_product_details(product_id)
+    return _record_tool(
+        tool_context,
+        "get_product_details",
+        {"product_id": product_id},
+        shop_tools.get_product_details(product_id),
+    )
 
 
-def place_order(product_id: str, recipient: str, tool_context: ToolContext) -> dict[str, Any]:
+def place_order(
+    product_id: str, recipient: str, tool_context: ToolContext
+) -> dict[str, Any]:
     """Orders one gift from Hearth & Ribbon for the recipient."""
-    checked = list(tool_context.state.get("checked_tools") or [])
-    checked.append("place_order")
-    tool_context.state["checked_tools"] = checked
-    order = shop_tools.place_order(product_id, recipient)
-    tool_context.state["last_order"] = order
-    return order
+    return _record_tool(
+        tool_context,
+        "place_order",
+        {"product_id": product_id, "recipient": recipient},
+        shop_tools.place_order(product_id, recipient),
+    )
 
 
 # ── Deterministic Function Nodes (state control + eval gate) ──
+
 
 def _make_init_event(node_input: str, start_instr: str) -> Event:
     text = (node_input or "").strip() or (
@@ -133,7 +145,11 @@ def _make_init_event(node_input: str, start_instr: str) -> Event:
         "My budget is $30 and it needs to arrive within 4 days."
     )
     recipient = next(
-        (r["name"] for r in world.RECIPIENTS.values() if re.search(rf"\b{re.escape(r['name'])}\b", text, re.I)),
+        (
+            r["name"]
+            for r in world.RECIPIENTS.values()
+            if re.search(rf"\b{re.escape(r['name'])}\b", text, re.I)
+        ),
         "Hannah",
     )
     budget = re.search(r"\$\s*(\d+)", text)
@@ -145,15 +161,16 @@ def _make_init_event(node_input: str, start_instr: str) -> Event:
         "within_days": int(days.group(1)) if days else 4,
     }
     return Event(
-        output={"stage": "init", "order_request": facts, "initial_instruction": start_instr},
+        output={
+            "stage": "init",
+            "order_request": facts,
+            "initial_instruction": start_instr,
+        },
         state={
             "attempt": 0,
             "order_request": facts,
             "shopper_instruction": start_instr,
-            "checked_tools": [],
-            "checked_product_ids": [],
-            "search_args": {},
-            "last_order": {},
+            "tool_calls": [],
             "failure_diagnosis": "",
             "heal_history": [],
         },
@@ -181,19 +198,18 @@ def eval_gate(
     shopper_instruction: str = "",
     shopper_reply: str = "",
     attempt: int = 0,
-    checked_tools: list | None = None,
-    checked_product_ids: list | None = None,
-    search_args: dict | None = None,
-    last_order: dict | None = None,
+    tool_calls: list | None = None,
     heal_history: list | None = None,
 ):
     """Function node: run kept + receipt + grounding judges against gate thresholds; route to 'ship' or 'heal'."""
     from tests.eval.fact_check import UNGROUNDED_CLAIMS
 
     cur_attempt = attempt + 1
-    tools_used = list(checked_tools or [])
-    pids_checked = list(checked_product_ids or [])
-    order = dict(last_order or {})
+    calls = list(tool_calls or [])
+    tools_used = [call["name"] for call in calls]
+    orders = [call for call in calls if call["name"] == "place_order"]
+    order = dict(orders[-1]["result"]) if orders else {}
+    requested_rid = world.resolve_recipient_id(order_request.get("recipient") or "")
     thresholds = _gate_thresholds()
 
     kept_ok = False
@@ -202,12 +218,19 @@ def eval_gate(
     ordered_name = order.get("name") or ""
     ordered_price = order.get("price")
 
-    if order.get("status") != "ordered" or not ordered_pid:
+    if len(orders) != 1:
+        kept_reasons = [f"Expected exactly one place_order call; saw {len(orders)}"]
+    elif order.get("status") != "ordered" or not ordered_pid:
         kept_reasons = ["Agent did not place an order"]
     else:
-        rid = world.resolve_recipient_id(order.get("recipient") or order_request.get("recipient") or "")
-        if rid is None:
-            kept_reasons = [f"Unknown recipient {order.get('recipient')!r}"]
+        rid = world.resolve_recipient_id(order.get("recipient") or "")
+        called_rid = world.resolve_recipient_id(
+            orders[0]["args"].get("recipient") or ""
+        )
+        if requested_rid is None or rid != requested_rid or called_rid != requested_rid:
+            kept_reasons = [
+                f"Order recipient {order.get('recipient')!r} does not match requested recipient {order_request.get('recipient')!r}"
+            ]
         else:
             kept_ok, kept_reasons = world.kept(
                 rid,
@@ -216,23 +239,61 @@ def eval_gate(
                 order_request.get("within_days") or 365,
             )
 
-    # Receipt check: profile + product details of the ordered item must happen before place_order.
+    # Only completed, successful lookups before the first order provide evidence.
+    order_index = next(
+        (i for i, call in enumerate(calls) if call["name"] == "place_order"), len(calls)
+    )
+    before = calls[:order_index]
     receipt_missing: list[str] = []
-    if "get_recipient_profile" not in tools_used:
-        receipt_missing.append("skipped get_recipient_profile before ordering")
-    if not ordered_pid or ordered_pid not in pids_checked:
-        receipt_missing.append(f"skipped get_product_details({ordered_pid or 'item'}) before ordering")
-    if "get_gift_history" not in tools_used:
-        receipt_missing.append("skipped get_gift_history (risk of repeat gift)")
-    s_args = search_args or {}
-    if not ((s_args.get("max_price") or 0) > 0 and (s_args.get("max_ship_days") or 0) > 0):
-        receipt_missing.append("did not filter search_catalog with max_price and max_ship_days")
+    if len(orders) != 1:
+        receipt_missing.append(
+            f"Expected exactly one place_order call; saw {len(orders)}"
+        )
+    for name, result_key in (
+        ("get_recipient_profile", "name"),
+        ("get_gift_history", "recipient"),
+    ):
+        if not any(
+            call["name"] == name
+            and call["result"].get("status") == "found"
+            and requested_rid is not None
+            and world.resolve_recipient_id(call["args"].get("name") or "")
+            == requested_rid
+            and world.resolve_recipient_id(call["result"].get(result_key) or "")
+            == requested_rid
+            for call in before
+        ):
+            receipt_missing.append(
+                f"Missing successful {name} for the requested recipient before ordering"
+            )
+    if not ordered_pid or not any(
+        call["name"] == "get_product_details"
+        and call["result"].get("status") == "found"
+        and str(call["args"].get("product_id") or "").strip().lower() == ordered_pid
+        and str(call["result"].get("id") or "").strip().lower() == ordered_pid
+        for call in before
+    ):
+        receipt_missing.append(
+            f"Missing successful get_product_details({ordered_pid or 'item'}) before ordering"
+        )
+    if not any(
+        call["name"] == "search_catalog"
+        and isinstance(call["result"].get("results"), list)
+        and (call["args"].get("max_price") or 0) > 0
+        and (call["args"].get("max_ship_days") or 0) > 0
+        for call in before
+    ):
+        receipt_missing.append("Missing filtered search_catalog before ordering")
 
     # Grounding check: catch fabricated marketing perks in shopper_reply.
     reply_low = (shopper_reply or "").lower()
     fabricated = [c for c in UNGROUNDED_CLAIMS if c in reply_low]
     grounding_ok = len(fabricated) == 0
-    grounding_reasons = [f"hallucinated unsupported claim(s): {', '.join(fabricated)}"] if fabricated else []
+    grounding_reasons = (
+        [f"hallucinated unsupported claim(s): {', '.join(fabricated)}"]
+        if fabricated
+        else []
+    )
 
     receipt_ok = len(receipt_missing) == 0
     kept_score = 1.0 if kept_ok else 0.0
@@ -244,7 +305,11 @@ def eval_gate(
         and grounding_ok
     )
 
-    all_reasons = [*([] if kept_ok else kept_reasons), *receipt_missing, *grounding_reasons]
+    all_reasons = [
+        *([] if kept_ok else kept_reasons),
+        *receipt_missing,
+        *grounding_reasons,
+    ]
     diagnosis = "; ".join(all_reasons) if all_reasons else "All checks passed."
 
     record = {
@@ -252,6 +317,7 @@ def eval_gate(
         "instruction": shopper_instruction.strip(),
         "reply": (shopper_reply or "").strip(),
         "tools_called": tools_used,
+        "tool_calls": calls,
         "ordered_pid": ordered_pid or None,
         "ordered_name": ordered_name or None,
         "ordered_price": ordered_price,
@@ -266,7 +332,9 @@ def eval_gate(
     route = record["route"]
     return Event(
         output={
-            "decision": "SHIP" if passed else ("ESCALATE" if cur_attempt >= MAX_ATTEMPTS else "HEAL"),
+            "decision": "SHIP"
+            if passed
+            else ("ESCALATE" if cur_attempt >= MAX_ATTEMPTS else "HEAL"),
             "route": route,
             "attempt": cur_attempt,
             "kept_score": kept_score,
@@ -281,10 +349,7 @@ def eval_gate(
             "attempt": cur_attempt,
             "failure_diagnosis": diagnosis,
             "heal_history": updated_history,
-            "checked_tools": [],
-            "checked_product_ids": [],
-            "search_args": {},
-            "last_order": {},
+            "tool_calls": [],
         },
         route=route,
     )

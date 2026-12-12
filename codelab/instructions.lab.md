@@ -896,9 +896,15 @@ agent's instruction and an **eval gate node** to control routing:
 |---|---|---|---|
 | `seed_state` | function | writes `order_request`, `shopper_instruction` (v1) | Initializes shared workflow state with the starting (broken) instruction |
 | `gift_shopper` | agent | reads `{shopper_instruction}`, writes `shopper_reply` | Shops using the live instruction currently stored in workflow state |
-| `eval_gate` | function | reads `last_order`, `checked_tools`, `shopper_reply`; writes `failure_diagnosis` | Grades `kept`, `receipt`, and `fact_check` against `workshop/gate_config.yaml` and emits `route="heal"` or `route="ship"` |
+| `eval_gate` | function | reads `tool_calls` (ordered arguments and results), `shopper_reply`; writes `failure_diagnosis` | Grades `kept`, `receipt`, and `fact_check` against `workshop/gate_config.yaml` and emits `route="heal"` or `route="ship"` |
 | `heal_instruction` | agent | reads `{failure_diagnosis}`, overwrites `shopper_instruction` (v2) | Rewrites `state.shopper_instruction` to fix every failed gate check, then loops back to `gift_shopper` |
 | `ship_gift` | function | reads `heal_history` | Ships the verified order once `eval_gate` emits `route="ship"` |
+
+Each attempt records completed tool calls with their arguments and results. The gate
+requires exactly one order for the requested recipient. Profile and history lookups
+must succeed for that recipient, product details must succeed for the ordered item,
+and a filtered search must finish before the order. Calls after ordering do not
+count. The audit resets before a retry, while the attempt history keeps the evidence.
 
 The cyclic routing is declared directly in ADK:
 
