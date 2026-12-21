@@ -218,7 +218,7 @@ ask() {
 }
 
 EVENT_DEFAULT="${VILLAGE_EVENT:-$(env_get VILLAGE_EVENT)}"
-[ -n "$EVENT_DEFAULT" ] || EVENT_DEFAULT="devfest"
+[ -n "$EVENT_DEFAULT" ] || EVENT_DEFAULT="annielive"
 
 NAME_DEFAULT="${VILLAGE_NAME:-$(env_get VILLAGE_NAME)}"
 if [ -z "$NAME_DEFAULT" ] || [ "$NAME_DEFAULT" = "Holiday Shopper" ]; then
@@ -234,7 +234,7 @@ VILLAGE_URL="${CUR_VILLAGE:-$DEFAULT_VILLAGE_URL}"
 info "press Enter to keep the [default] — both answers are saved in .env"
 EVENT_CODE="$(ask 'Ribbon Village event code' "$EVENT_DEFAULT")"
 EVENT_CODE="$(printf '%s' "$EVENT_CODE" | tr '[:upper:]' '[:lower:]' | tr -cd 'a-z0-9-')"
-[ -n "$EVENT_CODE" ] || EVENT_CODE="devfest"
+[ -n "$EVENT_CODE" ] || EVENT_CODE="annielive"
 SENDER_NAME="$(ask 'Your display name on gift tags' "$NAME_DEFAULT")"
 
 # ── 4 · write .env (preserving any custom user variables) ────────────────────

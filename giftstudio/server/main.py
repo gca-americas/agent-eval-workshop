@@ -41,7 +41,7 @@ VILLAGER_ANIMALS: dict[str, tuple[str, str]] = {
 
 _profile: dict[str, str] = {
     "village_url": os.environ.get("VILLAGE_URL", "").strip().rstrip("/"),
-    "event_code": os.environ.get("VILLAGE_EVENT", "devfest").strip().lower() or "devfest",
+    "event_code": os.environ.get("VILLAGE_EVENT", "annielive").strip().lower() or "annielive",
     "sender_name": os.environ.get("VILLAGE_NAME", "Holiday Shopper").strip() or "Holiday Shopper",
     "sender_id": os.environ.get("VILLAGE_PROJECT", os.environ.get("GOOGLE_CLOUD_PROJECT", "")).strip(),
 }
@@ -120,7 +120,7 @@ def update_profile(body: ProfileUpdate):
 @app.post("/api/send")
 async def send_gift(body: SendRequest):
     sender_name = (body.sender_name or _profile["sender_name"] or "Holiday Shopper").strip()
-    event_code = (body.event_code or _profile["event_code"] or "devfest").strip().lower()
+    event_code = (body.event_code or _profile["event_code"] or "annielive").strip().lower()
     village_url = (body.village_url or _profile["village_url"]).strip().rstrip("/")
     if not village_url:
         raise HTTPException(400, "VILLAGE_URL is not configured. Set it in your profile or Cloud Run env vars.")

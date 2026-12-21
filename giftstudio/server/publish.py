@@ -16,7 +16,7 @@ async def publish_gift(
     base = village_url.strip().rstrip("/")
     if not base:
         raise RuntimeError("VILLAGE_URL is not configured on GiftStudio.")
-    code = (event_code or "devfest").strip().lower()
+    code = (event_code or "annielive").strip().lower()
     endpoint = f"{base}/api/events/{code}/gifts"
 
     last_err: Exception | None = None

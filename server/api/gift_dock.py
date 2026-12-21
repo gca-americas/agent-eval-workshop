@@ -135,7 +135,7 @@ async def _compute_status(live_probe: bool = False) -> dict[str, Any]:
     building = _lock_active() or rec.get("status") == "deploying"
     service_url = (rec.get("url") or "").strip().rstrip("/")
     village_url = _cfg("VILLAGE_URL", DEFAULT_VILLAGE_URL).rstrip("/")
-    event_code = _cfg("VILLAGE_EVENT", "devfest").lower() or "devfest"
+    event_code = _cfg("VILLAGE_EVENT", "annielive").lower() or "annielive"
     sender_name = _cfg("VILLAGE_NAME", "Holiday Shopper") or "Holiday Shopper"
     project = _cfg("GOOGLE_CLOUD_PROJECT", rec.get("project") or "")
 
@@ -201,7 +201,7 @@ async def gift_send(body: SendGiftBody):
         raise HTTPException(409, msg)
 
     sender_name = (body.sender_name or st["sender_name"] or "Holiday Shopper").strip()
-    event_code = (body.event_code or st["event_code"] or "devfest").strip().lower()
+    event_code = (body.event_code or st["event_code"] or "annielive").strip().lower()
     village_url = st["village_url"]
     service_url = st["service_url"]
 

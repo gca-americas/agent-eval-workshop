@@ -152,7 +152,7 @@ function GiftDockDrawer() {
   const { status, open, setOpen, refresh, lastSent, setLastSent } = useGiftDock();
   const [selectedId, setSelectedId] = useState("hannah");
   const [note, setNote] = useState("");
-  const [eventCode, setEventCode] = useState("devfest");
+  const [eventCode, setEventCode] = useState("annielive");
   const [senderName, setSenderName] = useState("");
   const [sending, setSending] = useState(false);
   const [deploying, setDeploying] = useState(false);
@@ -222,7 +222,7 @@ function GiftDockDrawer() {
   };
 
   const treeOverviewUrl = status?.village_url
-    ? `${status.village_url}/e/${encodeURIComponent(eventCode.trim() || "devfest")}/tree`
+    ? `${status.village_url}/e/${encodeURIComponent(eventCode.trim() || "annielive")}/tree`
     : "";
 
   return (

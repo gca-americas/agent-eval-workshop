@@ -168,7 +168,7 @@ cd ~/agent-eval-workshop
 
 The script asks **two questions** — press **Enter** to accept either default:
 
-- **Event code:** the Ribbon Village room code from your instructor (or press **Enter** for `devfest`).
+- **Event code:** the Ribbon Village room code from your instructor (or press **Enter** for `annielive`).
 - **Display name:** the name shown on your gift tags (or press **Enter** to use your Google account name).
 
 Then `./setup_codelab.sh` completes the rest automatically:
@@ -194,7 +194,7 @@ Setup finished. EvalStudio Workbench is already running.
   Open this and start at Session 1
       https://4700-<your-cloud-shell-host>/step/foundation
 
-  Ribbon Village 3D tree: https://ribbon-village-680476413759.us-central1.run.app/e/devfest/tree
+  Ribbon Village 3D tree: https://ribbon-village-680476413759.us-central1.run.app/e/annielive/tree
 
   Background server controls:
       log      runs/lab.log

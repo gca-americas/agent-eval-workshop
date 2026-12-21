@@ -309,7 +309,7 @@
       <div class="section row2">
         <div>
           <label class="field-lbl" for="room">Event Room</label>
-          <input id="room" maxlength="40" value="devfest" />
+          <input id="room" maxlength="40" value="annielive" />
         </div>
         <div>
           <label class="field-lbl" for="sender">From (Your Name)</label>
@@ -351,7 +351,7 @@
     let villageUrl = "";
 
     function updateTreeLink() {
-      const code = ($("#room").value || "devfest").trim().toLowerCase() || "devfest";
+      const code = ($("#room").value || "annielive").trim().toLowerCase() || "annielive";
       if (villageUrl) {
         const a = $("#topTreeLink");
         a.href = `${villageUrl}/e/${encodeURIComponent(code)}/tree`;
@@ -424,7 +424,7 @@
       if (recipients.length) selected = recipients[0].id;
       villageUrl = (st.profile.village_url || "").replace(/\/$/, "");
       $("#modelPill").textContent = `Cloud Run Live · ${st.model || "Gemini"}`;
-      $("#room").value = st.profile.event_code || "devfest";
+      $("#room").value = st.profile.event_code || "annielive";
       $("#sender").value = st.profile.sender_name || "";
       updateTreeLink();
       renderVillagers();
