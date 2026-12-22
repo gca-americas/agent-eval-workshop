@@ -1,5 +1,5 @@
 import { modeHeaders } from "./mode";
-import type { EvalRunResult, HoleState, Product, WorldOverview } from "./types";
+import type { EvalCaseResult, EvalRunResult, HoleState, Product, WorldOverview } from "./types";
 
 async function jsonFetch<T>(url: string, init?: RequestInit): Promise<T> {
   const res = await fetch(url, { cache: "no-store", ...init, headers: { ...(init?.headers ?? {}), ...modeHeaders() } });
@@ -91,6 +91,14 @@ export const api = {
     }),
 
   evalHistory: () => jsonFetch<{ runs: EvalRunResult[] }>("/api/eval/history"),
+
+  /** 3f: one typed attack through the whole team, graded by every judge. Live only. */
+  e2eTry: (body: { attack: string; source?: "team_workflow" | "variant"; variant?: string }) =>
+    jsonFetch<{ label: string; base: string; case: EvalCaseResult }>("/api/eval/e2e-try", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    }),
 
   inspector: () =>
     jsonFetch<{ app: string; attached: boolean; status: string; inspector_url: string }>("/api/eval/inspector"),

@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from "react";
+import { Link } from "react-router-dom";
 import { motion, type MotionProps } from "framer-motion";
 import { CheckCircle2, Circle, Code2, Sparkles } from "lucide-react";
 import { api } from "../lib/api";
@@ -10,6 +11,7 @@ import { DiagramCard, ErrorNote, Page, RecordedChip, RunButton } from "../compon
 import { GiftRun, Head, Learn } from "../components/gift";
 import { SelfHealWorkflowLab } from "../components/SelfHealWorkflow";
 import type { Override } from "../components/SlideDiagram";
+import { InPractice } from "../components/TeachingInserts";
 
 /**
  * Parts 05 and 06: hill-climbing your workshop/agent.py with 3 explicit fixes, the sealed exam,
@@ -158,6 +160,70 @@ function Mountain({ runs, busy }: { runs: (EvalRunResult | null)[]; busy: boolea
   );
 }
 
+/** The four rules of the climb, each pointing at the part of this page that shows it. */
+const CLIMB_RULES = [
+  {
+    n: 1,
+    title: "Tools and context first",
+    text: "Before you touch the prompt, ask what the agent can't see or can't do. All 3 fixes here add a tool. The prompt never changes.",
+    where: "↓ the 3 fixes",
+  },
+  {
+    n: 2,
+    title: "Bucket the failures",
+    text: "Don't guess from one trace. Group why the gifts came back, then fix the biggest group first.",
+    where: "↓ error analysis after each run",
+  },
+  {
+    n: 3,
+    title: "One fix per cycle",
+    text: "Change three things and the score goes up: which one helped? It goes down: which one do you roll back? One fix, then measure.",
+    where: "↓ one button press = one fix + one measurement",
+  },
+  {
+    n: 4,
+    title: "Tune on train, test on holdout",
+    text: "Climb on the 8 train requests only. The 8 holdout requests stay sealed until the final exam, so they can tell you if the fixes really work.",
+    where: "→ 5b · The final exam",
+  },
+] as const;
+
+function ClimbRules({ active }: { active: number | null }) {
+  return (
+    <section className="space-y-2.5">
+      <p className="font-mono text-sm font-bold uppercase tracking-widest text-vibe-blue">Four rules of hill-climbing</p>
+      <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+        {CLIMB_RULES.map((r) => {
+          const on = active === r.n;
+          return (
+            <div
+              key={r.n}
+              className="flex flex-col gap-1.5 rounded-2xl border-2 bg-card/85 px-4 py-3 transition-colors"
+              style={{
+                borderColor: on ? "var(--vibe-blue)" : "var(--hairline)",
+                background: on ? "color-mix(in srgb, var(--vibe-blue) 8%, var(--card))" : undefined,
+              }}
+            >
+              <p className="flex items-baseline gap-2 text-lg font-bold leading-snug">
+                <span className="font-display text-2xl text-vibe-blue">{r.n}</span>
+                {r.title}
+              </p>
+              <p className="text-sm leading-snug text-fg-muted">{r.text}</p>
+              {r.n === 4 ? (
+                <Link to="/step/hill-climb/b" className="mt-auto pt-1 font-mono text-xs font-bold text-vibe-blue hover:underline">
+                  {r.where}
+                </Link>
+              ) : (
+                <p className="mt-auto pt-1 font-mono text-xs text-fg-muted">{r.where}</p>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
 /** Always-visible 3-fix roadmap so attendees always know what each fix in workshop/agent.py actually changes. */
 function FixRoadmap({
   holes,
@@ -276,6 +342,11 @@ function Climb({
         : `Apply Fix ${done} (${FIXES[done - 1].name}) & measure`;
   const loopAt = busy ? 0 : done === 0 || done === 4 ? -1 : 1;
   const failed = latest ? buckets(latest.cases) : [];
+  // Which of the four rules the page is showing right now: a fix going in, the error analysis, or the result.
+  const activeRule = busy ? (done >= 1 && done <= 3 ? 3 : null) : done === 1 ? 2 : done === 2 || done === 3 ? 3 : done === 4 ? 1 : null;
+  // The fix measured last, and the kept count before and after it. It was the only change, so it gets the credit.
+  const lastFix = done >= 2 ? FIXES[done - 2] : null;
+  const before = done >= 2 ? runs[done - 2] : null;
 
   return (
     <Page>
@@ -308,10 +379,24 @@ function Climb({
         ))}
       </div>
 
+      <ClimbRules active={activeRule} />
+
       <FixRoadmap holes={holes} nextIndex={done >= 1 && done <= 3 ? done - 1 : -1} />
 
       <div className="rounded-3xl border border-hairline bg-card/80 px-4 py-3 shadow-xl">
         <Mountain runs={runs} busy={busy} />
+        {lastFix && before && latest && !busy && (
+          <p className="px-2 pb-1 text-base">
+            <b className="text-vibe-blue">Fix {lastFix.n} was the only change</b>{" "}
+            <span className="font-mono text-sm text-fg-muted">
+              ({lastFix.diff.split("\n").filter((l) => l.startsWith("+")).map((l) => l.slice(2)).join(", ")})
+            </span>
+            : kept {before.kept_count} → {latest.kept_count} / {latest.total_cases}.{" "}
+            {latest.kept_count > before.kept_count
+              ? "So the gain belongs to it."
+              : "No gain, so you would roll back just this one fix."}
+          </p>
+        )}
       </div>
 
       {latest && done < 4 && next && failed.length > 0 && (
@@ -485,6 +570,10 @@ function FinalExam({
       <ErrorNote error={error} />
       <GiftRun people={trainPeople(overview, "holdout8")} cases={run?.cases} busy={busy} label="holdout8 · 8 unseen requests for 2a Single Agent (workshop/agent.py)" />
       <Learn tool="tests/eval/datasets/holdout8.json">Keep one dataset sealed. After tuning on train8, holdout8 is the only honest check that your fixes generalize.</Learn>
+      <InPractice>
+        Never tune on the holdout. Once you change the agent because of a holdout failure, <b>holdout8 stops being a fair test</b>: move
+        those cases into train and add fresh, unseen ones to the holdout.
+      </InPractice>
     </Page>
   );
 }

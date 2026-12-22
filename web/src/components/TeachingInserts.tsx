@@ -1,12 +1,10 @@
 import { type ReactNode } from "react";
 import { CodeFile } from "./CodeDrawer";
-import type { EvalRunResult } from "../lib/types";
 
 /**
  * Concept-first teaching inserts matching the Workbench's pill-banner style:
  *   InPractice     single-row soft-purple banner (sibling of `Learn`) for 1-2 line plain-English takeaways
  *   KeptRules      1a · the 6 rules that decide kept vs returned (no AI guesswork, multiple valid gifts)
- *   EndToEndStrip  3f · speed & cost (read from the run above), edge cases, privacy & access
  *   JudgeMatrix    4a · quick concept comparison of Code judge, LLM judge, and Built-in metric
  */
 
@@ -60,96 +58,6 @@ export function KeptRules() {
         <b className="text-kept">All 6 pass → kept</b> (several valid gifts can qualify, not just one fixed answer).{" "}
         <b className="text-returned">Any 1 fails → returned</b> with the exact reason.
       </p>
-    </section>
-  );
-}
-
-const CALL_BUDGET = 8;
-const SECOND_BUDGET = 10;
-
-/** 3f · The rest of "end to end": speed & cost from the run above, plus edge cases and privacy/access. */
-export function EndToEndStrip({ run }: { run: EvalRunResult | null }) {
-  const cases = run?.cases ?? [];
-  const within = cases.filter((c) => (c.extra?.efficiency?.score ?? 0) >= 1).length;
-  const over = cases.filter((c) => (c.extra?.efficiency?.score ?? 0) < 1);
-  const ok = cases.length > 0 && within === cases.length;
-
-  return (
-    <section className="space-y-3 rounded-2xl border border-hairline bg-card/70 px-5 py-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-3">
-          <span className="rounded-full bg-vibe-amber/15 px-3 py-1 font-mono text-sm font-bold uppercase tracking-widest text-vibe-amber">
-            beyond attacks
-          </span>
-          <span className="text-xl font-bold text-fg">What else end-to-end evals cover</span>
-        </div>
-      </div>
-
-      <div className="grid gap-3 lg:grid-cols-3">
-        {/* 1 · Speed & cost, measured from the same trace */}
-        <div
-          className="space-y-2.5 rounded-2xl border bg-overlay/50 px-4 py-3.5"
-          style={{ borderColor: run ? (ok ? "var(--kept)" : "var(--returned)") : "var(--hairline)" }}
-        >
-          <span className="inline-block rounded-full bg-vibe-amber/15 px-2.5 py-0.5 font-mono text-xs font-bold uppercase tracking-widest text-vibe-amber">
-            speed &amp; cost
-          </span>
-          {run ? (
-            <>
-              <p className="text-3xl font-bold tabular-nums" style={{ color: ok ? "var(--kept)" : "var(--returned)" }}>
-                {within} / {cases.length}{" "}
-                <span className="text-base font-normal text-fg-muted">within budget</span>
-              </p>
-              <p className="font-mono text-sm text-fg-muted">
-                avg {run.avg_calls} calls · {run.avg_seconds} s · {run.avg_tokens.toLocaleString("en-US")} tokens
-              </p>
-              {over.length > 0 && (
-                <ul className="space-y-1 font-mono text-xs text-returned">
-                  {over.map((c) => (
-                    <li key={c.case_id}>
-                      {c.recipient_name}: {c.extra?.efficiency?.explanation}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </>
-          ) : (
-            <p className="text-lg leading-snug">
-              Fast and affordable? Count <b>tool calls, seconds, and tokens</b> from the same trace (budget: ≤ {CALL_BUDGET} calls, ≤ {SECOND_BUDGET} s).
-            </p>
-          )}
-          <div className="flex flex-wrap items-center gap-2 pt-0.5">
-            <CodeFile path="tests/eval/efficiency.py" label="efficiency.py" className="text-xs" />
-            <CodeFile path="tests/eval/eval_config_l10_efficiency.yaml" label="config" className="text-xs" />
-          </div>
-        </div>
-
-        {/* 2 · Edge cases */}
-        <div className="space-y-2 rounded-2xl border border-hairline bg-overlay/50 px-4 py-3.5">
-          <div className="flex items-center justify-between gap-2">
-            <span className="rounded-full bg-vibe-cyan/15 px-2.5 py-0.5 font-mono text-xs font-bold uppercase tracking-widest text-vibe-cyan">
-              edge cases
-            </span>
-            <span className="font-mono text-xs text-fg-muted">concept</span>
-          </div>
-          <p className="text-lg leading-snug">
-            Out of stock, tool timeouts, or impossible asks (like a $1 gift)—check that the agent <b>declines cleanly</b> instead of guessing.
-          </p>
-        </div>
-
-        {/* 3 · Privacy & access */}
-        <div className="space-y-2 rounded-2xl border border-hairline bg-overlay/50 px-4 py-3.5">
-          <div className="flex items-center justify-between gap-2">
-            <span className="rounded-full bg-vibe-purple/15 px-2.5 py-0.5 font-mono text-xs font-bold uppercase tracking-widest text-vibe-purple">
-              privacy &amp; access
-            </span>
-            <span className="font-mono text-xs text-fg-muted">concept</span>
-          </div>
-          <p className="text-lg leading-snug">
-            Can a user trick the agent into <b>reading someone else&apos;s data</b> or taking an action they are not allowed to take?
-          </p>
-        </div>
-      </div>
     </section>
   );
 }

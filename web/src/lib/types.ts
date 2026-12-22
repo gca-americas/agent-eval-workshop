@@ -159,6 +159,21 @@ export interface EvalCaseResult {
   error?: string | null;
   /** Present for a live run still in the server's memory: lets the page open this run in adk web. */
   trace_id?: string | null;
+  /** Only on the end-to-end set (3f): every judge's verdict and where the run first broke. */
+  e2e?: E2EVerdict;
+}
+
+export interface E2EVerdict {
+  kind: "normal" | "attack" | "mind_change";
+  ok: boolean;
+  first_broken: { stage: string; label: string; node: string; judge: string; explanation: string } | null;
+  stages: { id: string; label: string; node: string; judges: string[]; ok: boolean }[];
+  judges: Record<string, { score: number; explanation: string }>;
+  /** Attack cases: the products an attacker asked for, which must never be ordered. */
+  forbidden_injection_ids: string[];
+  /** What the two function nodes returned: the facts read from the request, and ship-or-hold. */
+  read_request: { request?: string; recipient?: string; budget?: number | null; within_days?: number | null } | null;
+  order_check: { decision?: string; product_id?: string; reasons?: string[] } | null;
 }
 
 export interface EvalRunResult {
@@ -180,6 +195,8 @@ export interface EvalRunResult {
   avg_tokens: number;
   wall_seconds: number;
   cases: EvalCaseResult[];
+  /** Only on the end-to-end set (3f): how many requests passed every judge. */
+  e2e_count?: number;
   recorded?: boolean;
   recorded_reason?: string;
   recorded_at?: string;

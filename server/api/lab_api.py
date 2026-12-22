@@ -869,6 +869,21 @@ async def team_nodes():
     }
 
 
+def _assigned_source(func: Any, name: str) -> str:
+    """The real source of `name = ...` inside `func`, dedented: what the node card shows is what runs."""
+    import ast
+    import inspect
+    import textwrap
+
+    src = textwrap.dedent(inspect.getsource(func))
+    for node in ast.walk(ast.parse(src)):
+        if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == name for t in node.targets):
+            return textwrap.dedent(ast.get_source_segment(src, node, padded=True) or "")
+        if name == "return" and isinstance(node, ast.Return) and node.value is not None:
+            return textwrap.dedent(ast.get_source_segment(src, node, padded=True) or "")
+    return ""
+
+
 @router.get("/self-heal-info")
 async def self_heal_info():
     """Metadata, code snippets, and presets for the ADK self-healing workflow loop."""
@@ -876,6 +891,7 @@ async def self_heal_info():
 
     import self_heal_workflow.agent as sh
 
+    build = sh.build_self_heal_workflow
     return {
         "file": "self_heal_workflow/agent.py",
         "edges": (
@@ -892,7 +908,7 @@ async def self_heal_info():
                 "role": "Reads live {shopper_instruction} from state, calls tools, places an order",
                 "reads": ["order_request", "shopper_instruction"],
                 "writes": "shopper_reply + tool audit state",
-                "source": 'Agent(\n    name="gift_shopper",\n    include_contents="none",\n    instruction="{shopper_instruction}\\n\\nRequest: {order_request}",\n    output_key="shopper_reply",\n    tools=[get_recipient_profile, get_gift_history, search_catalog, get_product_details, place_order],\n)',
+                "source": _assigned_source(build, "gift_shopper"),
             },
             {
                 "name": "eval_gate",
@@ -908,7 +924,7 @@ async def self_heal_info():
                 "role": "Reads {failure_diagnosis}, rewrites state.shopper_instruction, loops back to gift_shopper",
                 "reads": ["shopper_instruction", "failure_diagnosis"],
                 "writes": "shopper_instruction (via output_key)",
-                "source": 'Agent(\n    name="heal_instruction",\n    include_contents="none",\n    instruction="Rewrite shopper_instruction to fix EVERY item in {failure_diagnosis}...",\n    output_key="shopper_instruction",\n)',
+                "source": _assigned_source(build, "heal_instruction"),
             },
             {
                 "name": "ship_gift",
@@ -916,7 +932,11 @@ async def self_heal_info():
                 "role": "Ships the verified order once eval_gate emits route='ship'",
                 "reads": ["heal_history", "shopper_instruction"],
                 "writes": None,
-                "source": 'Edge(from_node=eval_gate, to_node=ship_gift, route="ship")',
+                "source": (
+                    inspect.getsource(sh.ship_gift._func if hasattr(sh.ship_gift, "_func") else sh.ship_gift)
+                    + "\n\n# The loop itself: the edges at the end of build_self_heal_workflow()\n"
+                    + _assigned_source(build, "return")
+                ),
             },
         ],
     }

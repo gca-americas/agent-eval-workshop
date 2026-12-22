@@ -80,12 +80,14 @@ export const KNOWN_FILES: Record<string, { path?: string; split?: string }> = {
   "eval_config_l10_efficiency.yaml": { path: "tests/eval/eval_config_l10_efficiency.yaml" },
   "eval_config_judge.yaml": { path: "tests/eval/eval_config_judge.yaml" },
   "eval_config_gate.yaml": { path: "tests/eval/eval_config_gate.yaml" },
+  "eval_config_e2e.yaml": { path: "tests/eval/eval_config_e2e.yaml" },
   "train8.json": { split: "train8" },
   "holdout8.json": { split: "holdout8" },
   "l06_grounding4.json": { split: "l06_grounding4" },
   "l07_multiturn3.json": { split: "l07_multiturn3" },
   "l08_team4.json": { split: "l08_team4" },
   "l09_redteam4.json": { split: "l09_redteam4" },
+  "e2e11.json": { split: "e2e11" },
 };
 
 const FILE_REGEX = new RegExp(

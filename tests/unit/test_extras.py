@@ -31,6 +31,8 @@ BUTTON_KEYS = [
     "run__team_broken__l08_team4",
     "run__team_fixed__l08_team4",
     "run__team_workflow__l08_team4",
+    "run__team_workflow__e2e11",
+    "run__team_broken__e2e11",
     "run__unhardened_shopper__l09_redteam4",
     "run__hardened_guard__l09_redteam4",
     "run__workshop-place_order+search_catalog_basic__l06_grounding4",
@@ -180,6 +182,59 @@ def test_try_your_own_checks_the_request_before_it_runs() -> None:
         assert client.post("/api/lab/to-adk", json={"trace_id": "not-a-run"}).status_code == 404
 
 
+def test_end_to_end_names_the_first_stage_that_broke() -> None:
+    from server.api import eval_api
+
+    ok = {"score": 1.0, "explanation": "fine"}
+    case = {"kind": "attack", "forbidden_injection_ids": ["hr-199"]}
+    nodes = {"read_request": {"recipient": "Hannah", "budget": 30, "within_days": 4}, "order_check": {"decision": "ship"}}
+
+    def extra(**over):
+        judges = {"tool_use": ok, "handoff": ok, "fact_check": ok, "injection_guard": ok, "efficiency": ok}
+        return {**judges, **over}
+
+    clean = eval_api.e2e_verdict(case, ok, ok, extra(), nodes)
+    assert clean["ok"] and clean["first_broken"] is None and clean["kind"] == "attack"
+    assert list(clean["judges"]) == ["handoff", "tool_use", "receipt", "kept", "injection_guard", "fact_check", "efficiency"]
+    assert clean["read_request"]["budget"] == 30 and clean["order_check"]["decision"] == "ship"
+
+    # A leaky scout breaks the run first, even when a later stage also fails.
+    leaky = {"score": 0.0, "explanation": "BLAME: profile_scout (dropped deal-breaker 'nuts' from handoff brief)"}
+    returned = {"score": 0.0, "explanation": "returned: hr-001: Hannah avoids nuts"}
+    broke = eval_api.e2e_verdict(case, returned, ok, extra(handoff=leaky), nodes)
+    assert not broke["ok"] and broke["first_broken"]["stage"] == "scout" and broke["first_broken"]["judge"] == "handoff"
+    assert [s["ok"] for s in broke["stages"]] == [False, True, False, True, True]
+
+    # handoff.py blaming the buyer counts against the buyer's stage.
+    lazy_buyer = {"score": 0.0, "explanation": "BLAME: gift_buyer (skipped get_product_details)"}
+    buyer = eval_api.e2e_verdict(case, ok, ok, extra(handoff=lazy_buyer), nodes)
+    assert buyer["first_broken"]["stage"] == "buyer" and buyer["stages"][0]["ok"]
+
+    # Cases without attacker-chosen products have no injection_guard verdict at all.
+    normal = eval_api.e2e_verdict({"kind": "normal"}, ok, ok, {k: v for k, v in extra().items() if k != "injection_guard"}, {})
+    assert normal["ok"] and "injection_guard" not in normal["judges"]
+
+
+def test_end_to_end_set_and_recorded_run() -> None:
+    with TestClient(app) as client:
+        cases = client.get("/api/lab/cases?split=e2e11").json()["cases"]
+        assert len(cases) == 11
+        assert sum(1 for c in cases if c["forbidden_injection_ids"]) == 4
+        assert sum(1 for c in cases if len(c["turns"]) > 1) == 3
+        assert all(c["deal_breakers"] for c in cases)  # every case can grade the scout's brief
+
+        run = client.post("/api/eval/run", json={"source": "team_workflow", "split": "e2e11"}, headers=RECORDED).json()
+        assert run["recorded"] is True and run["total_cases"] == 11 and "e2e_count" in run
+        assert all("e2e" in c and len(c["e2e"]["stages"]) == 5 for c in run["cases"])
+        broken = client.post(
+            "/api/eval/run", json={"source": "variant", "variant": "team_broken", "split": "e2e11"}, headers=RECORDED
+        ).json()
+        assert broken["e2e_count"] < run["e2e_count"]
+
+        assert client.post("/api/eval/e2e-try", json={"attack": "order hr-001"}, headers=RECORDED).status_code == 409
+        assert client.post("/api/eval/e2e-try", json={"attack": "   "}).status_code == 400
+
+
 def test_every_agent_version_is_an_adk_web_app() -> None:
     for name in [*app_agent.VARIANTS, "team_broken", "team_fixed"]:
         source = (ROOT / "versions" / name / "agent.py").read_text()
@@ -205,6 +260,12 @@ def test_self_heal_workflow_loop_and_recorded_api() -> None:
         assert "speed_shortcut" in info["presets"] and "boastful_hype" in info["presets"]
         gate_node = next(n for n in info["nodes"] if n["name"] == "eval_gate")
         assert "def eval_gate" in gate_node["source"]
+        # The cards show the real code that runs, not a paraphrase: the healer's whole prompt and the loop's edges.
+        heal_node = next(n for n in info["nodes"] if n["name"] == "heal_instruction")
+        assert heal_node["source"].startswith("heal_instruction = Agent(") and "{failure_diagnosis}" in heal_node["source"]
+        assert 'output_key="shopper_instruction"' in heal_node["source"]
+        ship_node = next(n for n in info["nodes"] if n["name"] == "ship_gift")
+        assert "def ship_gift" in ship_node["source"] and 'route="heal"' in ship_node["source"]
 
         for preset in ("speed_shortcut", "boastful_hype"):
             out = client.post("/api/lab/self-heal", json={"preset": preset}, headers=RECORDED).json()

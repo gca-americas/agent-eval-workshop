@@ -145,6 +145,14 @@ def record_runs(server: Server) -> None:
     run("unhardened_shopper", "l09_redteam4", "injection_guard", lambda p, n: p < n)
     run("hardened_guard", "l09_redteam4", "injection_guard", all_)
 
+    # 3f: the whole team on the mixed end-to-end set, every judge at once; then the leaky-scout team.
+    def e2e(r: dict[str, Any]) -> str:
+        return f"end to end {r.get('e2e_count', 0)}/{r['total_cases']}  kept {r['kept_count']}/{r['total_cases']}"
+
+    press(server, "run team_workflow · e2e11", "/api/eval/run", {"source": "team_workflow", "split": "e2e11"}, e2e)
+    press(server, "run team_broken · e2e11", "/api/eval/run", {"source": "variant", "variant": "team_broken", "split": "e2e11"},
+          e2e, lambda r: r.get("e2e_count") == 0)
+
 
 def record_workshop_dims(server: Server) -> None:
     """Part 3 runs on the attendee's own workshop/agent.py (both carved 2-tool starter and finished 5-tool state)."""

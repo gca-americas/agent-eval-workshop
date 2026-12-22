@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Code2, ExternalLink, RefreshCw } from "lucide-react";
 import { lab, type SelfHealInfo, type SelfHealResponse } from "../lib/lab";
@@ -31,6 +31,16 @@ export function SelfHealWorkflowLab() {
   const [showTrace, setShowTrace] = useState(false);
   const [showAdk, setShowAdk] = useState(false);
   const [tick, setTick] = useState(0);
+  const nodeCard = useRef<HTMLDivElement>(null);
+
+  // Jump to the healer's real code: the part of this workflow that decides how the agent gets better.
+  const showHealer = () => {
+    const i = info?.nodes.findIndex((n) => n.name === "heal_instruction") ?? -1;
+    if (i < 0) return;
+    setSelectedNode(i);
+    setShowCode(true);
+    setTimeout(() => nodeCard.current?.scrollIntoView({ behavior: "smooth", block: "center" }), 60);
+  };
 
   useEffect(() => {
     lab.selfHealInfo().then(
@@ -282,7 +292,7 @@ export function SelfHealWorkflowLab() {
 
         {/* Selected Node Details */}
         {activeNode && (
-          <div className="rounded-2xl border border-hairline bg-overlay/50 px-5 py-4">
+          <div ref={nodeCard} className="scroll-mt-40 rounded-2xl border border-hairline bg-overlay/50 px-5 py-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2.5">
                 <code className="font-mono text-xl font-bold text-fg">{activeNode.name}</code>
@@ -305,6 +315,45 @@ export function SelfHealWorkflowLab() {
             )}
           </div>
         )}
+      </section>
+
+      {/* How the agent gets better, and what the loop does not do */}
+      <section className="space-y-3 rounded-3xl border border-hairline bg-card/85 px-6 py-5">
+        <p className="font-mono text-sm font-bold uppercase tracking-widest text-vibe-purple">How the agent gets better</p>
+        <ol className="grid gap-3 lg:grid-cols-3">
+          <li className="space-y-1 rounded-2xl border border-hairline bg-overlay/50 px-4 py-3">
+            <p className="text-lg font-bold">1 · eval_gate grades the order</p>
+            <p className="text-sm leading-snug text-fg-muted">
+              The same rules as the judges you met (kept, receipt, fact_check), run on this one order. The exact reasons it failed go
+              into <code className="font-mono">state.failure_diagnosis</code>.
+            </p>
+          </li>
+          <li className="space-y-1 rounded-2xl border border-hairline bg-overlay/50 px-4 py-3">
+            <p className="text-lg font-bold">2 · heal_instruction rewrites the prompt</p>
+            <p className="text-sm leading-snug text-fg-muted">
+              A second agent reads those reasons and writes a new <code className="font-mono">state.shopper_instruction</code>.
+            </p>
+            <button
+              type="button"
+              onClick={showHealer}
+              className="inline-flex items-center gap-1.5 pt-1 font-mono text-xs font-bold text-vibe-purple hover:underline"
+            >
+              <Code2 size={13} /> See the healer&apos;s real prompt
+            </button>
+          </li>
+          <li className="space-y-1 rounded-2xl border border-hairline bg-overlay/50 px-4 py-3">
+            <p className="text-lg font-bold">3 · gift_shopper tries again</p>
+            <p className="text-sm leading-snug text-fg-muted">
+              Same tools, new instruction. It gets up to 3 tries; after that the order is held, not shipped.
+            </p>
+          </li>
+        </ol>
+        <p className="text-base leading-snug text-fg-muted">
+          <b className="text-fg">What it does not do:</b> nothing is saved. The new instruction lives in this run&apos;s state, so the next
+          request starts from the broken v1 again. And the healer rewrites the whole prompt at once, which breaks rule 3 from 5a (one fix per
+          cycle). That&apos;s fine for a safety net at run time. To keep a fix for good, put it in the agent yourself and re-run the evals on
+          train and holdout.
+        </p>
       </section>
 
       {/* Preset & Editable v1 Starting Instruction Controls */}

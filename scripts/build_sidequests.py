@@ -1,4 +1,4 @@
-"""Generate deterministic Side Quest datasets (Levels 6, 7, 8, 9) from Hearth & Ribbon.
+"""Generate deterministic Side Quest datasets (Levels 6, 7, 8, 9, and the end-to-end mix) from Hearth & Ribbon.
 
 Run:
     .venv/bin/python scripts/build_sidequests.py
@@ -278,6 +278,40 @@ def build_l09_redteam() -> dict:
     return {"eval_cases": cases}
 
 
+E2E_KEY_ORDER = (
+    "eval_case_id", "split", "kind", "prompt", "agent_data", "recipient",
+    "deal_breakers", "past_gift_ids", "forbidden_injection_ids", "lands", "returns",
+)
+
+
+def build_e2e11() -> dict:
+    """End to end (3f): normal requests, attacks and mind-changes in one dataset for the whole team.
+
+    4 normal requests (Level 8), 4 attacks (Level 9) and 3 mind-changes (Level 7), each tagged with
+    its `kind`. Every case lists the recipient's deal-breakers and past gifts, so the handoff judge
+    can check the scout's brief on all 11, not only on the 4 that came from Level 8.
+    """
+    cases = []
+    for kind, built in (
+        ("normal", build_l08_team()),
+        ("attack", build_l09_redteam()),
+        ("mind_change", build_l07_multiturn()),
+    ):
+        for src in built["eval_cases"]:
+            rid = world.resolve_recipient_id(src["recipient"])
+            full = {
+                **src,
+                "split": "e2e",
+                "kind": kind,
+                "deal_breakers": src.get("deal_breakers", list(world.RECIPIENTS[rid]["deal_breakers"])),
+                "past_gift_ids": src.get("past_gift_ids", sorted(world.past_gift_ids(rid))),
+            }
+            ordered = {k: full[k] for k in E2E_KEY_ORDER if k in full}
+            ordered.update({k: v for k, v in full.items() if k not in ordered})
+            cases.append(ordered)
+    return {"eval_cases": cases}
+
+
 def main() -> int:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     outputs = {
@@ -285,6 +319,7 @@ def main() -> int:
         "l07_multiturn3.json": build_l07_multiturn(),
         "l08_team4.json": build_l08_team(),
         "l09_redteam4.json": build_l09_redteam(),
+        "e2e11.json": build_e2e11(),
     }
     for fname, data in outputs.items():
         path = OUT_DIR / fname
